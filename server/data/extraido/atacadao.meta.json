@@ -3,8 +3,8 @@
  "log": [
   {
    "path": "catalogo",
-   "total": 1238,
-   "got": 1238,
+   "total": 1242,
+   "got": 1242,
    "note": "",
    "label": "Super Ofertas"
   },
@@ -22,8 +22,8 @@
   },
   {
    "path": "bebidas",
-   "total": 713,
-   "got": 713,
+   "total": 715,
+   "got": 715,
    "note": ""
   },
   {
@@ -52,25 +52,25 @@
   },
   {
    "path": "higiene-e-perfumaria",
-   "total": 1131,
-   "got": 1131,
+   "total": 1137,
+   "got": 1137,
    "note": ""
   },
   {
    "path": "limpeza",
-   "total": 623,
-   "got": 623,
+   "total": 626,
+   "got": 626,
    "note": ""
   },
   {
    "path": "ean",
-   "found": 6778,
-   "missing": 6828,
+   "found": 6839,
+   "missing": 6839,
    "requests": 137,
    "stop": null
   }
  ],
- "requests": 220,
+ "requests": 221,
  "blocked": null,
- "seconds": 759
+ "seconds": 745
 }

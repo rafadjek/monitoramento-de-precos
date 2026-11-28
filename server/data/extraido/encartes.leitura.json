@@ -1,5 +1,5 @@
 {
- "startedAt": "2026-11-28T16:06:56.143Z",
+ "startedAt": "2026-11-28T19:33:15.289Z",
  "pages": [
   {
    "market": "Assaí",
@@ -49,7 +49,7 @@
    "offerId": "encarte-2026-11-28",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004931632.jpg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 3,
    "model": "ocr+gemma-4-31b-it",
    "reader": "ocr+gemma-4-31b-it"
@@ -144,7 +144,7 @@
    "offerId": "1oehXAn5VvhodbNCOG9jTti07RAAq5Txv",
    "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1oehXAn5VvhodbNCOG9jTti07RAAq5Txv",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 194,
    "model": "gemini-flash-lite-latest",
    "reader": "gemini",
@@ -156,7 +156,7 @@
    "offerId": "1s_J100zIP3HneCo1V1xyjGpGCs-iVqVK",
    "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1s_J100zIP3HneCo1V1xyjGpGCs-iVqVK",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 11,
    "model": "ocr+gemma-4-31b-it",
    "reader": "ocr+gemma-4-31b-it"
@@ -167,7 +167,7 @@
    "offerId": "1jga7T4-budrN_mLW737BmDXZB-dh92d9",
    "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1jga7T4-budrN_mLW737BmDXZB-dh92d9",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 6,
    "model": "ocr+gemma-4-31b-it",
    "reader": "ocr+gemma-4-31b-it"
@@ -177,15 +177,18 @@
    "arquivo": "atacadao-folheto",
    "offerId": "1B51Ys4410g_3JXGQ4P3V70sWhaT_9GDr",
    "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1B51Ys4410g_3JXGQ4P3V70sWhaT_9GDr",
-   "ok": false,
-   "error": "gemini: limite de uso atingido (gemini-3.5-flash-lite 429 { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: ) | reserva: openrouter: PDF não suportado na reserva de imagem"
+   "ok": true,
+   "cached": false,
+   "products": 16,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "gemma-4-31b-it: preço fora do OCR: 29.9 (Costela Ripa / Costela Quadrada Reserva); 30.9 (Linguiça Calabresa Defumada Ceratti); 59.9 (Peito de Frango)"
   }
  ],
- "finishedAt": "2026-11-28T16:49:57.340Z",
- "newReads": 5,
+ "finishedAt": "2026-11-28T19:43:36.399Z",
+ "newReads": 1,
  "readerMode": "ocr-primeiro",
  "porLeitor": {
-  "ocr": 3,
   "gemini": 1
  }
 }
