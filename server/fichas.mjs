@@ -92,8 +92,8 @@ export async function pedir(p, itens) {
   }
   if (p.tipo === 'codex') {
     // Só no PC do Rafael: Codex CLI logado com a conta do ChatGPT (codex exec lê o pedido da entrada padrão).
-    const saida = path.join(process.env.TEMP || 'D:\Temp', `codex-ficha-${process.pid}-${Date.now()}.txt`);
-    const r = spawnSync('codex.cmd', ['exec', '--skip-git-repo-check', '--sandbox', 'read-only', '--ephemeral', '--output-last-message', saida, '-'], { input: texto, encoding: 'utf8', maxBuffer: 64e6, shell: true, cwd: process.env.TEMP || 'D:\Temp', timeout: 600000 });
+    const saida = path.join(process.env.TEMP || 'D:\\Temp', `codex-ficha-${process.pid}-${Date.now()}.txt`);
+    const r = spawnSync('codex.cmd', ['exec', '--skip-git-repo-check', '--sandbox', 'read-only', '--ephemeral', '--output-last-message', saida, '-'], { input: texto, encoding: 'utf8', maxBuffer: 64e6, shell: true, cwd: process.env.TEMP || 'D:\\Temp', timeout: 600000 });
     if (!fs.existsSync(saida) && /usage limit|rate limit|quota/i.test(String(r.stderr))) throw new CotaEsgotada('codex: limite de uso');
     if (r.status !== 0 || !fs.existsSync(saida)) throw new Error(`codex saiu com ${r.status}: ${String(r.stderr || r.error).slice(-160)}`);
     const out = fs.readFileSync(saida, 'utf8'); fs.rmSync(saida, { force: true });
