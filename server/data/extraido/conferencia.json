@@ -1,14 +1,14 @@
 {
- "geradoEm": "2026-11-28T16:56:59.268Z",
- "semente": 588690375,
+ "geradoEm": "2026-11-28T20:14:35.776Z",
+ "semente": 600546884,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3300,
-   "coletadoEm": "2026-11-28T16:05:30.903Z",
+   "produtosNoSite": 3297,
+   "coletadoEm": "2026-11-28T19:31:27.018Z",
    "loja": "Av. Barão de Mauá, 2005",
    "conferidos": 15,
    "batem": 15,
@@ -22,86 +22,57 @@
   "Atacadão": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 7039,
-   "coletadoEm": "2026-11-28T16:06:56.143Z",
+   "produtosNoSite": 7066,
+   "coletadoEm": "2026-11-28T19:33:15.289Z",
    "loja": "Mauá Itapark",
-   "conferidos": 14,
-   "batem": 13,
+   "conferidos": 15,
+   "batem": 14,
    "divergentes": 1,
-   "inconclusivos": 1,
+   "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
    "divergencias": [
     {
-     "id": "atacadao:36136",
-     "nome": "Queijo Mussarela Président F4 Preço por quilo na peça",
-     "url": "https://www.atacadao.com.br/queijo-mussarela-president-f4-55974-36136/p",
-     "nossoPreco": 19.45,
-     "listPrice": 38.9,
-     "condicao": null,
-     "tipo": "menor-preco-nao-usado",
+     "id": "atacadao:61658",
+     "nome": "Lava Roupas em Pó Bulnez 800g",
+     "url": "https://www.atacadao.com.br/lava-roupas-em-po-bulnez-13760-61658/p",
+     "nossoPreco": 4.69,
+     "listPrice": 5.29,
+     "condicao": "a partir de 4 un",
+     "tipo": "preco-diferente",
      "precosNaLoja": [
       {
-       "valor": 19.45,
-       "rotulo": "ident F4 Preço por quilo na peça R$ 19,45"
-      },
-      {
-       "valor": 9.73,
-       "rotulo": "R$ 19,45 R$ 9,73"
-      },
-      {
-       "valor": 9.73,
-       "rotulo": "-50% R$ 9,73/kg",
-       "porPeso": true
-      },
-      {
-       "valor": 9.73,
-       "rotulo": "= 1 unidade R$ 9,73"
+       "valor": 5.29,
+       "rotulo": "1 unidade · R$ 5,29"
       }
      ],
-     "menorNaLoja": 9.73,
-     "diferencaPct": 99.9,
-     "motivo": "a loja mostra R$ 9,73 (R$ 19,45 R$ 9,73) e o site publica R$ 19,45"
+     "menorNaLoja": 5.29,
+     "diferencaPct": -11.3,
+     "motivo": "a loja não mostra R$ 4,69; o menor que ela mostra é R$ 5,29"
     }
    ],
-   "inconclusivosLista": [
-    {
-     "id": "atacadao:8cdd711c5e98",
-     "nome": "Bebida Alcoólica Mista Absolut Sprite",
-     "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1s_J100zIP3HneCo1V1xyjGpGCs-iVqVK",
-     "nossoPreco": 7.99,
-     "motivo": "erro na leitura: page.goto: Download is starting"
-    }
-   ]
+   "inconclusivosLista": []
   },
   "Coop": {
-   "metodo": "página do produto",
+   "metodo": null,
    "noSite": true,
-   "produtosNoSite": 4552,
-   "coletadoEm": "2026-11-28T16:21:41.444Z",
-   "loja": "Barão de Mauá",
-   "conferidos": 14,
-   "batem": 14,
+   "produtosNoSite": 4538,
+   "coletadoEm": "2026-11-28T19:45:43.015Z",
+   "loja": null,
+   "conferidos": 0,
+   "batem": 0,
    "divergentes": 0,
-   "inconclusivos": 1,
+   "inconclusivos": 0,
    "bloqueado": false,
-   "erro": null,
+   "erro": "escolha da loja parou em \"Retire Hoje\" (locator.click: Timeout 20000ms exceeded.); tela: SUPERMERCADO DROGARIA Seja Cooperado Portal Coop Trabalhe Conosco Atendimento Nossas lojas Meus pedidos Buscar Entrar ENTRAR Loja Industrial Alterar loja fechar CEP: 09310-000 Alterar CEP Como deseja receber suas compras? Retire na Loja Grátis Retire Amanhã das 8h às 9h Entrega AGENDADA a partir de ",
    "divergencias": [],
-   "inconclusivosLista": [
-    {
-     "id": "coop:40907241",
-     "nome": "Fralda Descartável Infantil Huggies Tripla Proteção Disney Baby XXG 32 Unidades",
-     "url": "https://www.coopsupermercado.com.br/fralda-descartavel-infantil-tripla-protecao-xxg-com-32-unidades-huggies-s/p",
-     "nossoPreco": 36.89,
-     "motivo": "bloco do produto não encontrado na página"
-    }
-   ]
+   "inconclusivosLista": []
   },
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8764,
-   "coletadoEm": "2026-11-28T16:03:22.706Z",
+   "produtosNoSite": 8757,
+   "coletadoEm": "2026-11-28T19:29:25.250Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -115,8 +86,8 @@
   "Semar": {
    "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
    "noSite": true,
-   "produtosNoSite": 9909,
-   "coletadoEm": "2026-11-28T16:02:43.733Z",
+   "produtosNoSite": 9900,
+   "coletadoEm": "2026-11-28T19:28:50.422Z",
    "loja": "loja 1705 (06 Mauá)",
    "conferidos": 15,
    "batem": 15,
@@ -130,16 +101,39 @@
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6201,
-   "coletadoEm": "2026-11-28T16:02:36.104Z",
+   "produtosNoSite": 6153,
+   "coletadoEm": "2026-11-28T19:28:44.522Z",
    "loja": "loja 1643",
    "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
+   "batem": 14,
+   "divergentes": 1,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
+   "divergencias": [
+    {
+     "id": "extra:1650766",
+     "nome": "Chococino em Cápsula Alpino Nescafé Dolce Gusto Caixa 178g 10 Unidades",
+     "url": "https://www.extramercado.com.br/produto/1650766/chococino-em-capsula-alpino-nescafe-dolce-gusto-caixa-178g-10-unidades",
+     "nossoPreco": 15,
+     "listPrice": 29.99,
+     "condicao": "cada levando 4 (leve 4 pague 2)",
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 29.99,
+       "rotulo": "preço da loja"
+      },
+      {
+       "valor": 29.99,
+       "rotulo": "preço de venda"
+      }
+     ],
+     "menorNaLoja": 29.99,
+     "diferencaPct": -50,
+     "motivo": "a loja não mostra R$ 15,00; o menor que ela mostra é R$ 29,99"
+    }
+   ],
    "inconclusivosLista": []
   },
   "Drogaria São Paulo": {
@@ -164,65 +158,29 @@
    "coletadoEm": "2026-11-28T09:52:16.186Z",
    "loja": "site (retirada nas lojas de Mauá)",
    "conferidos": 15,
-   "batem": 12,
-   "divergentes": 3,
+   "batem": 14,
+   "divergentes": 1,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
    "divergencias": [
     {
-     "id": "farma-conde:190207",
-     "nome": "Cobavital Caixa 30 Comprimidos",
-     "url": "https://www.farmaconde.com.br/cobavital-caixa-30-comprimidos/p",
-     "nossoPreco": 43.89,
-     "listPrice": 48.43,
+     "id": "farma-conde:91876",
+     "nome": "Triancinolona Acetonida 1mg/g Eurofarma Genérico Pomada Uso Bucal 10g",
+     "url": "https://www.farmaconde.com.br/triancinolona-acetonida-1mg-g-eurofarma-generico-pomada-uso-bucal-10g/p",
+     "nossoPreco": 12.79,
+     "listPrice": 16.49,
      "condicao": null,
      "tipo": "preco-diferente",
      "precosNaLoja": [
       {
-       "valor": 45.99,
+       "valor": 13.89,
        "rotulo": "preço (Farma Conde)"
       }
      ],
-     "menorNaLoja": 45.99,
-     "diferencaPct": -4.6,
-     "motivo": "a loja não mostra R$ 43,89; o menor que ela mostra é R$ 45,99"
-    },
-    {
-     "id": "farma-conde:75929",
-     "nome": "Cetoprofeno 20mg Teuto Genérico Suspensão Gotas Frasco 20ml",
-     "url": "https://www.farmaconde.com.br/cetoprofeno-20mg-teuto-generico-suspensao-gotas-frasco-20ml/p",
-     "nossoPreco": 15.49,
-     "listPrice": 19.94,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 16.19,
-       "rotulo": "preço (Farma Conde)"
-      }
-     ],
-     "menorNaLoja": 16.19,
-     "diferencaPct": -4.3,
-     "motivo": "a loja não mostra R$ 15,49; o menor que ela mostra é R$ 16,19"
-    },
-    {
-     "id": "farma-conde:932186",
-     "nome": "Asepxia Sabonete Suavizante Barra 80g",
-     "url": "https://www.farmaconde.com.br/asepxia-sabonete-suavizante-barra-80g/p",
-     "nossoPreco": 13.99,
-     "listPrice": null,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 13.49,
-       "rotulo": "preço (Farma Conde)"
-      }
-     ],
-     "menorNaLoja": 13.49,
-     "diferencaPct": 3.7,
-     "motivo": "a loja não mostra R$ 13,99; o menor que ela mostra é R$ 13,49"
+     "menorNaLoja": 13.89,
+     "diferencaPct": -7.9,
+     "motivo": "a loja não mostra R$ 12,79; o menor que ela mostra é R$ 13,89"
     }
    ],
    "inconclusivosLista": []
