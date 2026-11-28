@@ -94,6 +94,7 @@ export async function pedir(p, itens) {
     // Só no PC do Rafael: Codex CLI logado com a conta do ChatGPT (codex exec lê o pedido da entrada padrão).
     const saida = path.join(process.env.TEMP || 'D:\Temp', `codex-ficha-${process.pid}-${Date.now()}.txt`);
     const r = spawnSync('codex.cmd', ['exec', '--skip-git-repo-check', '--sandbox', 'read-only', '--ephemeral', '--output-last-message', saida, '-'], { input: texto, encoding: 'utf8', maxBuffer: 64e6, shell: true, cwd: process.env.TEMP || 'D:\Temp', timeout: 600000 });
+    if (!fs.existsSync(saida) && /usage limit|rate limit|quota/i.test(String(r.stderr))) throw new CotaEsgotada('codex: limite de uso');
     if (r.status !== 0 || !fs.existsSync(saida)) throw new Error(`codex saiu com ${r.status}: ${String(r.stderr || r.error).slice(-160)}`);
     const out = fs.readFileSync(saida, 'utf8'); fs.rmSync(saida, { force: true });
     if (/usage limit|rate limit|quota/i.test(out + r.stderr) && !out.includes('"itens"')) throw new CotaEsgotada('codex: limite de uso');
@@ -149,7 +150,7 @@ export async function lerNovas(nomes, { maxLotes = Infinity, minutos = 40, arq =
         const resp = interpretar(await pedir(p, itens), new Set(itens.map((x) => x.id)));
         const hoje = new Date().toISOString().slice(0, 10);
         parte.forEach(([k], i) => { const f = resp.get(String(i + 1)); if (f && f.produto) { base.fichas[k] = { ...f, m: p.nome, em: hoje }; lidas++; } });
-        fs.writeFileSync(arq, JSON.stringify(base));
+        fs.writeFileSync(arq + '.tmp', JSON.stringify(base)); fs.renameSync(arq + '.tmp', arq);
         usados[p.nome] = (usados[p.nome] ?? 0) + 1;
         lotes++; falhasSeguidas = 0;
       } catch (e) {
