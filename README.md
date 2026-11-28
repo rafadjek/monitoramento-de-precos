@@ -11,7 +11,9 @@
 > **Estado atual (2026-11-28)**
 > - Coleta diária voltou a publicar em 28/11 (run 46094512416 com sucesso, site com data de 28/11). De 23 a 27/11 ela falhava todo dia no passo "Guardar dados coletados": `git pull --rebase` recusava rodar com arquivos alterados fora do commit. Corrigido com `--autostash` (commit ae6c205, em `atualizar.yml` e `farmacias.yml`); o que sobrava sem commit não foi identificado.
 > - 28/11: coleta passou a ser disparada por Worker da Cloudflare (`worker-disparo/`, segredo `GITHUB_TOKEN` no Worker, token fino do GitHub que expira em 1 ano; renovar com `npx wrangler secret put GITHUB_TOKEN`). O `schedule` do GitHub foi removido. Disparo manual de teste feito em 28/11 (HTTP 204).
-> - Falta conferir o juiz de IA (cadeia Gemini → OpenRouter → OpenCode → Groq) numa coleta agendada: `juiz-veredictos.json` ainda mostra a última execução em 23/11.
+> - **Fichas (28/11): fila coberta.** Varredura longa (`fichas.yml`, disparo manual e às 05h10 pelo Worker; 6 leitores em paralelo, lote 100, modelos `:free` do OpenRouter listados em `FICHAS_OR_MODELS` no workflow) subiu de ~2,5 mil para **38.993 fichas**; dos 14.648 nomes da fila só 2 ficaram sem ficha. Medição de 28/11: fichas "mesmo produto" batem com os rótulos do Rafael em 91 de 92 (98,9%). Ao terminar, `fichas.yml` dispara `atualizar.yml` para publicar.
+> - Outros provedores de ficha em `fichas.mjs` (só PC): `FICHAS_PROVEDORES=codex` (Codex CLI logado no ChatGPT) e `oclivre` (escada OpenCode). OpenCode/Zen estava no limite grátis, Mistral exige pagamento, Groq/Gemini esgotam rápido (cota é por pedido/dia: lote grande rende mais). OpenRouter com ≥US$10 de crédito dá 1.000 pedidos/dia nos `:free`.
+> - Falta conferir o juiz de IA (pares restantes, com fotos) numa coleta agendada: `juiz-veredictos.json` mostrava a última execução em 23/11; ver quanto sobra da fila depois da publicação de 28/11.
 > - Black Friday na página de venda termina em 30/11 (decisão do Rafael: deixar encerrar; para outro evento, acrescentar em `EVENTS`).
 > - Avisos sem gravidade em 27/11: Baronesa com timeout, Apify com 403, Instagram do Consulado do Churrasco sem posts.
 
