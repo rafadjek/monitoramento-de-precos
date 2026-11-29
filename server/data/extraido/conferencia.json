@@ -1,6 +1,6 @@
 {
- "geradoEm": "2026-11-29T05:23:57.262Z",
- "semente": 633508370,
+ "geradoEm": "2026-11-29T09:17:14.350Z",
+ "semente": 647505458,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
@@ -8,7 +8,7 @@
    "metodo": "página do produto",
    "noSite": true,
    "produtosNoSite": 3332,
-   "coletadoEm": "2026-11-29T04:34:07.378Z",
+   "coletadoEm": "2026-11-29T08:14:33.085Z",
    "loja": "Av. Barão de Mauá, 2005",
    "conferidos": 15,
    "batem": 15,
@@ -22,33 +22,59 @@
   "Atacadão": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 7066,
-   "coletadoEm": "2026-11-29T04:35:25.561Z",
+   "produtosNoSite": 6793,
+   "coletadoEm": "2026-11-29T08:16:28.369Z",
    "loja": "Mauá Itapark",
    "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
+   "batem": 13,
+   "divergentes": 2,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
    "divergencias": [
     {
-     "id": "atacadao:22116",
-     "nome": "Inseticida Aerossol SBP Ação Magnética 360ml",
-     "url": "https://www.atacadao.com.br/inseticida-aerossol-sbp-acao-magnetica-86992-22116/p",
-     "nossoPreco": 22.5,
-     "listPrice": 23.9,
+     "id": "atacadao:59396",
+     "nome": "Vinagre Orgânico Almaromi Maçã 500ml",
+     "url": "https://www.atacadao.com.br/vinagre-organico-almaromi-maca-10209-59396/p",
+     "nossoPreco": 21.9,
+     "listPrice": 25.9,
      "condicao": "a partir de 3 un",
      "tipo": "preco-diferente",
      "precosNaLoja": [
       {
-       "valor": 23.9,
-       "rotulo": "1 unidade · R$ 23,90"
+       "valor": 25.9,
+       "rotulo": "1 unidade · R$ 25,90"
       }
      ],
-     "menorNaLoja": 23.9,
-     "diferencaPct": -5.9,
-     "motivo": "a loja não mostra R$ 22,50; o menor que ela mostra é R$ 23,90"
+     "menorNaLoja": 25.9,
+     "diferencaPct": -15.4,
+     "motivo": "a loja não mostra R$ 21,90; o menor que ela mostra é R$ 25,90"
+    },
+    {
+     "id": "atacadao:45233",
+     "nome": "Biscoito Choco Biscuit Nestlé Ao Leite 78g",
+     "url": "https://www.atacadao.com.br/biscoito-choco-biscuit-nestle-ao-leite-95563-45233/p",
+     "nossoPreco": 4.99,
+     "listPrice": null,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 6.29,
+       "rotulo": "preço de 1 unidade"
+      },
+      {
+       "valor": 5.89,
+       "rotulo": "a partir de 3 un"
+      },
+      {
+       "valor": 6.29,
+       "rotulo": "a partir de 3 un"
+      }
+     ],
+     "menorNaLoja": 5.89,
+     "diferencaPct": -15.3,
+     "motivo": "a loja não mostra R$ 4,99; o menor que ela mostra é R$ 5,89"
     }
    ],
    "inconclusivosLista": []
@@ -56,8 +82,8 @@
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4519,
-   "coletadoEm": "2026-11-29T04:49:04.569Z",
+   "produtosNoSite": 4550,
+   "coletadoEm": "2026-11-29T08:28:18.021Z",
    "loja": "Barão de Mauá",
    "conferidos": 15,
    "batem": 15,
@@ -71,55 +97,23 @@
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8728,
-   "coletadoEm": "2026-11-29T04:31:58.964Z",
+   "produtosNoSite": 8722,
+   "coletadoEm": "2026-11-29T08:12:43.545Z",
    "loja": "038-MAUA",
    "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "nagumo:2714",
-     "nome": "Mandioca",
-     "url": "https://www.nagumo.com.br/categoria/departamentos/hortifruti/legumes/tuberculos/mandioca-2714.html",
-     "nossoPreco": 2.98,
-     "listPrice": 4.98,
-     "condicao": null,
-     "tipo": "menor-preco-nao-usado",
-     "precosNaLoja": [
-      {
-       "valor": 4.98,
-       "rotulo": "Preço baixou! De R$ 4,98"
-      },
-      {
-       "valor": 2.98,
-       "rotulo": "Por: R$ 2,98"
-      },
-      {
-       "valor": 1.79,
-       "rotulo": "Peso médio por unidade 600g R$ 1,79"
-      },
-      {
-       "valor": 2.98,
-       "rotulo": "R$ 1,79 R$ 2,98/kg",
-       "porPeso": true
-      }
-     ],
-     "menorNaLoja": 1.79,
-     "diferencaPct": 66.5,
-     "motivo": "a loja mostra R$ 1,79 (Peso médio por unidade 600g R$ 1,79) e o site publica R$ 2,98"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   },
   "Semar": {
    "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
    "noSite": true,
    "produtosNoSite": 9837,
-   "coletadoEm": "2026-11-29T04:31:23.191Z",
+   "coletadoEm": "2026-11-29T08:12:07.173Z",
    "loja": "loja 1705 (06 Mauá)",
    "conferidos": 15,
    "batem": 15,
@@ -134,38 +128,15 @@
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
    "produtosNoSite": 6100,
-   "coletadoEm": "2026-11-29T04:31:16.626Z",
+   "coletadoEm": "2026-11-29T08:11:51.726Z",
    "loja": "loja 1643",
    "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "extra:407771",
-     "nome": "Café em Cápsula Torrado e Moído Espresso Tradicional Pilão Caixa 52g 10 Unidades",
-     "url": "https://www.extramercado.com.br/produto/407771/cafe-em-capsula-torrado-e-moido-espresso-tradicional-pilao-caixa-52g-10-unidades",
-     "nossoPreco": 9.98,
-     "listPrice": 19.96,
-     "condicao": "cada levando 4 (leve 4 pague 2)",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 19.96,
-       "rotulo": "preço da loja"
-      },
-      {
-       "valor": 19.96,
-       "rotulo": "preço de venda"
-      }
-     ],
-     "menorNaLoja": 19.96,
-     "diferencaPct": -50,
-     "motivo": "a loja não mostra R$ 9,98; o menor que ela mostra é R$ 19,96"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   },
   "Drogaria São Paulo": {
@@ -190,65 +161,29 @@
    "coletadoEm": "2026-11-28T09:52:16.186Z",
    "loja": "site (retirada nas lojas de Mauá)",
    "conferidos": 15,
-   "batem": 12,
-   "divergentes": 3,
+   "batem": 14,
+   "divergentes": 1,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
    "divergencias": [
     {
-     "id": "farma-conde:53926",
-     "nome": "Decadron 0,75mg Caixa 20 Comprimidos",
-     "url": "https://www.farmaconde.com.br/decadron-0-75mg-caixa-20-comprimidos/p",
-     "nossoPreco": 13.29,
-     "listPrice": 16.02,
+     "id": "farma-conde:245829",
+     "nome": "Cloridrato de Donepezila 5mg EMS Genérico Caixa 30 Comprimidos Revestidos",
+     "url": "https://www.farmaconde.com.br/cloridrato-de-donepezila-5mg-ems-generico-caixa-30-comprimidos-revestidos/p",
+     "nossoPreco": 51.08,
+     "listPrice": 181.73,
      "condicao": null,
      "tipo": "preco-diferente",
      "precosNaLoja": [
       {
-       "valor": 13.19,
+       "valor": 63.9,
        "rotulo": "preço (Farma Conde)"
       }
      ],
-     "menorNaLoja": 13.19,
-     "diferencaPct": 0.8,
-     "motivo": "a loja não mostra R$ 13,29; o menor que ela mostra é R$ 13,19"
-    },
-    {
-     "id": "farma-conde:809517",
-     "nome": "Corticorten 5mg Caixa 20 Comprimidos",
-     "url": "https://www.farmaconde.com.br/corticorten-5mg-caixa-20-comprimidos/p",
-     "nossoPreco": 15.49,
-     "listPrice": 18.84,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 15.58,
-       "rotulo": "preço (Farma Conde)"
-      }
-     ],
-     "menorNaLoja": 15.58,
-     "diferencaPct": -0.6,
-     "motivo": "a loja não mostra R$ 15,49; o menor que ela mostra é R$ 15,58"
-    },
-    {
-     "id": "farma-conde:899286",
-     "nome": "Brometo de Ipratrópio 0,25mg/ml EMS Genérico Solução Inalante Gotas Frasco 20ml",
-     "url": "https://www.farmaconde.com.br/brometo-de-ipratropio-0-25mg-ml-ems-generico-solucao-inalante-gotas-frasco-20ml/p",
-     "nossoPreco": 10.09,
-     "listPrice": 19.41,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 9.49,
-       "rotulo": "preço (Farma Conde)"
-      }
-     ],
-     "menorNaLoja": 9.49,
-     "diferencaPct": 6.3,
-     "motivo": "a loja não mostra R$ 10,09; o menor que ela mostra é R$ 9,49"
+     "menorNaLoja": 63.9,
+     "diferencaPct": -20.1,
+     "motivo": "a loja não mostra R$ 51,08; o menor que ela mostra é R$ 63,90"
     }
    ],
    "inconclusivosLista": []
