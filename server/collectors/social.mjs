@@ -276,6 +276,8 @@ async function collect(net) {
   if (MOCK) return readJson(MOCK, []).filter((p) => p.net === net && TARGETS[p.market] && recent(p.when)).map((p) => ({ ...p, via: 'mock' }));
   for (const [name, fn] of SERVICES) {
     if (!KEYS[name] || SKIP.has(name)) continue;
+    // Bright Data: franquia grátis de 5.000 registros/mês, reservada ao Facebook (o Instagram já funciona pelo Crawlbase)
+    if (name === 'brightdata' && net === 'ig') continue;
     try {
       const posts = (await fn(net)).filter((p) => p.market && recent(p.when));
       console.log(`  ${net === 'ig' ? 'instagram' : 'facebook'}: ${name} trouxe ${posts.length} posts recentes`);
