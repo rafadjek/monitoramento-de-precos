@@ -115,6 +115,10 @@ async function main() {
   if (!rows.length) { console.error('swift: nenhum produto coletado; mantendo arquivos anteriores'); process.exit(1); }
   // coleta cortada no meio não sobrescreve um arquivo anterior maior (melhor preço de ontem do que catálogo pela metade)
   const out = `${OUT_DIR}swift.json`;
+  // coleta que veio com menos de 70% do arquivo anterior (ex.: slug de departamento mudou e voltou vazio) também não o substitui
+  if (fs.existsSync(out)) {
+    try { if (rows.length < 0.7 * JSON.parse(fs.readFileSync(out, 'utf8')).length) { console.error('swift: coleta veio com menos de 70% do arquivo anterior; mantendo o anterior'); process.exit(1); } } catch { /* arquivo anterior ilegível: grava */ }
+  }
   if (stopped && fs.existsSync(out)) {
     try { if (JSON.parse(fs.readFileSync(out, 'utf8')).length > rows.length) { console.error('swift: coleta incompleta; mantendo arquivo anterior'); process.exit(1); } } catch { /* arquivo anterior ilegível: grava o novo */ }
   }

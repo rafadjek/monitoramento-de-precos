@@ -3,7 +3,7 @@ import { bestPair, buildPlan, encodeCart, keyOf, rankMarkets, shareText, type Ca
 import { brl, type Group } from '../lib';
 import { Icon, MarketLogo } from './Parts';
 import { isApp, isNative, nativeShare } from '../native';
-import { Star, conditionText } from './ProductList';
+import { Star, conditionText, ehPorKg } from './ProductList';
 
 // open/onToggle: no celular o painel fica no topo, fechado num resumo de uma linha; no computador fica sempre aberto
 type Props = { cart: CartItem[]; setCart: (c: CartItem[]) => void; groups: Map<string, Group>; markets: string[]; open: boolean; onToggle: () => void };
@@ -81,7 +81,7 @@ export function CartPanel({ cart, setCart, groups, markets, open, onToggle }: Pr
                       {it && g.items.length > 1 && !g.suspect && !g.odd.includes(it.id) && it.market === g.items[0].market && (
                         <span className="inline-flex items-center gap-1 text-[0.7rem] font-bold text-neon"><Icon name="crown" className="h-3 w-3" fill />Menor preço</span>
                       )}
-                      <span className="num ml-auto inline-flex items-center font-bold text-ink">{brl(line.total)}{cond && <Star text={cond} />}</span>
+                      <span className="num ml-auto inline-flex items-center font-bold text-ink">{brl(line.total)}{it && ehPorKg(it) && <span className="ml-1 text-[0.8rem] font-bold text-gold">/kg</span>}{cond && <Star text={cond} />}</span>
                     </div>
                   ) : <p className="mt-1 text-xs text-gold">nenhum mercado da lista tem este item</p>}
                 </li>

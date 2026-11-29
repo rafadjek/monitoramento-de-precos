@@ -16,6 +16,8 @@ type Props = {
   hist: HistMeta | null; base: string;
 };
 
+// peça de peso variável (carne da Swift, Tony BRJ...): o preço mostrado é o do kg, não o da peça
+export const ehPorKg = (o: Indexed) => !!o.condition && /por kg/i.test(o.condition);
 const byQty = (o: Indexed) => !!o.condition && /levando|a partir|leve \d/i.test(o.condition);
 
 // Texto da condição da oferta, mostrado ao passar o mouse (ou tocar) no asterisco
@@ -55,7 +57,7 @@ function Tag({ g, it, best, temEscolha, picked, onSelect }: { g: Group; it: Inde
           {cond && <Star text={cond} />}
         </span>
         <span className={`mt-0.5 block text-[0.72rem] ${verde ? 'font-bold text-neon' : 'text-muted'}`}>
-          {odd ? <b className="text-signal">preço fora do padrão</b> : ''}
+          {odd ? <b className="text-signal">preço fora do padrão</b> : ehPorKg(it) ? <b className="text-[0.82rem] text-gold">preço do kg</b> : ''}
         </span>
       </button>
       {it.productUrl && (
