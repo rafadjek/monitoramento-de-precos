@@ -83,6 +83,8 @@ async function photo(url) {
   return out;
 }
 
+// Itens de cesta básica e consumo diário: o juiz olha estes pares antes dos demais
+const CESTA = /\b(arroz|feijao|acucar|oleo|leite|cafe|farinha|fuba|macarrao|sal|margarina|manteiga|ovos?|frango|carne|bife|patinho|acem|coxao|file|linguica|salsicha|pao|bolacha|biscoito|aveia|sardinha|atum|molho de tomate|extrato de tomate|sabao|detergente|amaciante|agua sanitaria|desinfetante|papel higienico|sabonete|creme dental|shampoo|desodorante|refrigerante|suco)\b/;
 let modelIdx = 0;
 const falhas = []; // motivo de cada troca de modelo, gravado no erro para diagnóstico
 async function ask(pairs, examples) {
@@ -448,7 +450,10 @@ if (state.ativo && !process.argv.includes('--so-prova') && aprovadoProv(provedor
   // dentro do mesmo grau, o par mais provável de ser o mesmo produto vem primeiro (sem palavra de variante na diferença,
   // nomes parecidos, preço próximo): a cota do dia é pequena e o juiz quase sempre diz "diferente" para sabor e cor
   for (const c of fila) c.prob = probabilidade(sigs[c.ia].core, sigs[c.ib].core, offers[c.ia].price, offers[c.ib].price);
-  fila.sort((x, y) => (encarte(y) - encarte(x)) || (x.vez - y.vez) || (y.prob - x.prob) || (x.d - y.d));
+  // cesta básica e itens do dia a dia primeiro (pedido do Rafael, 29/11): as junções que mais importam aparecem antes no site
+  const cesta = (c) => CESTA.test(strip(offers[c.ia].name)) || CESTA.test(strip(offers[c.ib].name));
+  fila.sort((x, y) => (cesta(y) - cesta(x)) || (encarte(y) - encarte(x)) || (x.vez - y.vez) || (y.prob - x.prob) || (x.d - y.d));
+  console.log(`juiz: ${fila.filter(cesta).length} pares de cesta básica vão antes dos demais`);
   const semVariante = fila.filter((c) => c.prob >= 2).length;
   console.log(`juiz: ${semVariante} de ${fila.length} pares sem palavra de variante na diferença (vão primeiro)`);
   console.log(`juiz: ${cand.size} pares sem veredito; até ${MAX_LOTES} lotes de ${BATCH}`);
