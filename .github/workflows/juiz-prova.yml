@@ -36,6 +36,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_JUIZ_KEY: ${{ secrets.GEMINI_JUIZ_KEY }}
           JUIZ_OR_MODELS: ${{ inputs.modelos }}
+          JUIZ_PROVA_N: '170'
         run: node judge.mjs --provedor=openrouter --forcar-prova
       - name: Guardar
         if: always()
