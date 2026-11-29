@@ -105,11 +105,22 @@ async function brightdata(net) {
   const d = new Date(SINCE);
   const start = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}-${d.getFullYear()}`;
   const H = { Authorization: `Bearer ${KEYS.brightdata}`, 'Content-Type': 'application/json' };
-  // Facebook: o dataset de posts de página é "coleta por endereço" (sem type/discover_by; formato de start_date não documentado: o filtro de data fica do nosso lado)
-  const qs = net === 'ig' ? '&type=discover_new&discover_by=url' : '';
-  let r = await fetch(`https://api.brightdata.com/datasets/v3/scrape?dataset_id=${ds}&format=json${qs}&include_errors=true`, {
-    method: 'POST', headers: H, body: JSON.stringify(urls.map((url) => (net === 'ig' ? { url, num_of_posts: 6, start_date: start } : { url, num_of_posts: 6 }))), signal: AbortSignal.timeout(180000),
-  });
+  // Instagram: descoberta por endereço do perfil, sempre assíncrona (/trigger + consulta do snapshot).
+  // Facebook: o dataset de posts de página é "coleta por endereço" (/scrape). O formato de start_date não é documentado: o filtro de data fica do nosso lado.
+  let r;
+  if (net === 'ig') {
+    r = await fetch(`https://api.brightdata.com/datasets/v3/trigger?dataset_id=${ds}&notify=false&include_errors=true&type=discover_new&discover_by=url`, {
+      method: 'POST', headers: H, body: JSON.stringify({ input: urls.map((url) => ({ url, num_of_posts: 6 })), limit_per_input: null }), signal: AbortSignal.timeout(60000),
+    });
+    if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).slice(0, 160)}`);
+    const idIg = (await r.json()).snapshot_id;
+    if (!idIg) throw new Error('trigger sem snapshot_id');
+    r = { status: 202, json: async () => ({ snapshot_id: idIg }) };
+  } else {
+    r = await fetch(`https://api.brightdata.com/datasets/v3/scrape?dataset_id=${ds}&format=json&include_errors=true`, {
+      method: 'POST', headers: H, body: JSON.stringify(urls.map((url) => ({ url, num_of_posts: 6 }))), signal: AbortSignal.timeout(180000),
+    });
+  }
   if (r.status === 202) {
     const { snapshot_id: id } = await r.json();
     // espera limitada (~8 min no pior caso): coleta que não termina não pode segurar a publicação do site
@@ -122,11 +133,11 @@ async function brightdata(net) {
   }
   if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).slice(0, 160)}`);
   const items = await r.json();
-  return (Array.isArray(items) ? items : []).filter((p) => !p.error).map((p) => {
+  return (Array.isArray(items) ? items : []).filter((p) => !p.error && !/reel|video|clips/i.test(String(p.content_type || p.product_type || p.post_type || ''))).map((p) => {
     const owner = p.user_posted || p.page_name || p.profile_name || '';
     const market = net === 'ig' ? marketOfIg(owner) || marketOfIg(String(p.input?.url || '').split('/')[3]) : marketOfFb(p.page_url || p.input?.url || p.url);
-    const images = [...(p.photos || []), ...(p.attachments || []).filter((a) => !/video/i.test(a?.type || '')).map((a) => a.url || a.attachment_url || a.thumbnail_url), p.post_image, p.post_external_image]
-      .filter((u) => typeof u === 'string');
+    const images = [...(p.photos || []), ...(p.attachments || []).filter((a) => !/video/i.test(a?.type || '')).map((a) => a.url || a.attachment_url || a.thumbnail_url), p.post_image]
+      .filter((u) => typeof u === 'string' && /^https?:\/\/\S+(fbcdn|scontent|cdninstagram|\.(jpe?g|png|webp))/i.test(u));
     return { market, net, code: p.shortcode || p.post_id || p.id || String(p.url || '').split('/').filter(Boolean).pop(), when: toIso(p.date_posted || p.timestamp), link: p.url, images: images.length ? images : findImages(p), owner };
   });
 }
@@ -180,6 +191,7 @@ async function socialcrawl(net) {
 }
 
 async function crawlbase(net) {
+  if (net === 'fb') return []; // 29/11: o extrator de Facebook voltou 0 posts em todas as páginas e gastou a cota grátis (500 pedidos) do Instagram
   // Crawling API com os extratores prontos do Crawlbase (instagram-profile e facebook-page).
   // A documentação não detalha os campos: as imagens dos posts são achadas em qualquer campo (findImages).
   const out = [];
@@ -275,13 +287,11 @@ const STATUS = { em: new Date().toISOString(), servicos: [] };
 const SKIP = new Set(String(process.env.SOCIAL_SKIP || '').split(',').map((x) => x.trim()).filter(Boolean));
 async function collect(net) {
   // perfis de bairro do Instagram só entram se a pré-checagem achou post novo
-  TARGETS = Object.fromEntries(Object.entries(MARKETS).filter(([, m]) => (net === 'ig' ? m.ig : m.fb) && (net !== 'ig' || m.segment !== 'bairro' || hasNew(PRE[m.ig], vistos[m.ig]))));
+  TARGETS = Object.fromEntries(Object.entries(MARKETS).filter(([, m]) => (net === 'ig' ? m.ig : m.fb && !m.ig) && (net !== 'ig' || m.segment !== 'bairro' || hasNew(PRE[m.ig], vistos[m.ig]))));
   if (!Object.keys(TARGETS).length) { console.log(`  ${net === 'ig' ? 'instagram' : 'facebook'}: nenhum perfil para consultar`); return []; }
   if (MOCK) return readJson(MOCK, []).filter((p) => p.net === net && TARGETS[p.market] && recent(p.when)).map((p) => ({ ...p, via: 'mock' }));
   for (const [name, fn] of SERVICES) {
     if (!KEYS[name] || SKIP.has(name)) continue;
-    // Bright Data: franquia grátis de 5.000 registros/mês, reservada ao Facebook (o Instagram já funciona pelo Crawlbase)
-    if (name === 'brightdata' && net === 'ig') continue;
     try {
       const posts = (await fn(net)).filter((p) => p.market && recent(p.when));
       console.log(`  ${net === 'ig' ? 'instagram' : 'facebook'}: ${name} trouxe ${posts.length} posts recentes`);
