@@ -1,5 +1,5 @@
 {
- "em": "2026-11-29T16:55:05.729Z",
+ "em": "2026-11-29T19:23:18.889Z",
  "servicos": [
   {
    "net": "ig",
@@ -39,7 +39,7 @@
   {
    "net": "fb",
    "name": "crawlbase",
-   "posts": 0
+   "erro": "HTTP 520 {\"original_status\":400,\"pc_status\":704,\"cb_status\":704,\"url\":\"https://www.facebook.com/profile.php?id=61572556502031\",\"domain_complexity\":\"standard\",\"body\":\"\\u0"
   },
   {
    "teste": "socialcrawl",
@@ -59,16 +59,16 @@
   },
   "STUK": {
    "net": "ig",
-   "tentativas": 2,
-   "recebidos": 0,
-   "video": 0,
+   "tentativas": 1,
+   "recebidos": 12,
+   "video": 10,
    "semCodigo": 0,
    "semImagem": 0,
-   "aproveitados": 0
+   "aproveitados": 2
   },
   "Lourencini": {
    "net": "ig",
-   "tentativas": 2,
+   "tentativas": 1,
    "recebidos": 13,
    "video": 4,
    "semCodigo": 1,
@@ -97,14 +97,14 @@
    "net": "ig",
    "tentativas": 1,
    "recebidos": 12,
-   "video": 6,
+   "video": 7,
    "semCodigo": 0,
    "semImagem": 0,
-   "aproveitados": 6
+   "aproveitados": 5
   },
   "Mercado Baratinho": {
    "net": "ig",
-   "tentativas": 2,
+   "tentativas": 1,
    "recebidos": 12,
    "video": 2,
    "semCodigo": 0,
@@ -166,24 +166,6 @@
    "aproveitados": 0
   },
   "Família Lima (fb)": {
-   "net": "fb",
-   "tentativas": 2,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0
-  },
-  "Mercado Capital (fb)": {
-   "net": "fb",
-   "tentativas": 2,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0
-  },
-  "Mercadinho Parceiro (fb)": {
    "net": "fb",
    "tentativas": 2,
    "recebidos": 0,
