@@ -1,5 +1,5 @@
 {
- "em": "2026-11-29T20:22:57.460Z",
+ "em": "2026-11-29T21:39:18.500Z",
  "servicos": [
   {
    "net": "ig",
@@ -19,7 +19,7 @@
   {
    "net": "ig",
    "name": "crawlbase",
-   "erro": "HTTP 520 {\"original_status\":\"429\",\"pc_status\":576,\"cb_status\":576,\"url\":\"https://www.instagram.com/mercadinhoparceiro/\",\"domain_complexity\":\"standard\",\"body\":\"Request fa"
+   "posts": 23
   },
   {
    "net": "fb",
@@ -39,7 +39,7 @@
   {
    "net": "fb",
    "name": "crawlbase",
-   "erro": "HTTP 520 {\"original_status\":0,\"pc_status\":0,\"cb_status\":0,\"url\":\"https://www.facebook.com/redenevada/\",\"domain_complexity\":\"standard\",\"body\":\"Request failed, with status"
+   "posts": 0
   },
   {
    "teste": "socialcrawl",
@@ -51,11 +51,11 @@
   "Nevada": {
    "net": "ig",
    "tentativas": 2,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
+   "recebidos": 13,
+   "video": 3,
+   "semCodigo": 1,
    "semImagem": 0,
-   "aproveitados": 0
+   "aproveitados": 9
   },
   "STUK": {
    "net": "ig",
@@ -68,7 +68,7 @@
   },
   "Lourencini": {
    "net": "ig",
-   "tentativas": 2,
+   "tentativas": 1,
    "recebidos": 13,
    "video": 4,
    "semCodigo": 1,
@@ -92,6 +92,130 @@
    "semCodigo": 1,
    "semImagem": 0,
    "aproveitados": 8
+  },
+  "Mercadinho Parceiro": {
+   "net": "ig",
+   "tentativas": 2,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0
+  },
+  "Mercado Baratinho": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 12,
+   "video": 2,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 10
+  },
+  "Carnes Santana": {
+   "net": "ig",
+   "tentativas": 2,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0
+  },
+  "Sacolão São Jorge": {
+   "net": "ig",
+   "tentativas": 2,
+   "recebidos": 13,
+   "video": 2,
+   "semCodigo": 1,
+   "semImagem": 0,
+   "aproveitados": 10
+  },
+  "Consulado do Churrasco": {
+   "net": "ig",
+   "tentativas": 2,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0
+  },
+  "Nevada (fb)": {
+   "net": "fb",
+   "tentativas": 2,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0
+  },
+  "STUK (fb)": {
+   "net": "fb",
+   "tentativas": 2,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Lourencini (fb)": {
+   "net": "fb",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Família Lima (fb)": {
+   "net": "fb",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Mercado Capital (fb)": {
+   "net": "fb",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Mercadinho Parceiro (fb)": {
+   "net": "fb",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Mercado Tudo Bom (fb)": {
+   "net": "fb",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Max Carnes Oratório (fb)": {
+   "net": "fb",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
   }
  }
 }
