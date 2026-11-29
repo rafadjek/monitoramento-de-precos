@@ -1,5 +1,5 @@
 {
- "em": "2026-11-29T19:23:18.889Z",
+ "em": "2026-11-29T20:22:57.460Z",
  "servicos": [
   {
    "net": "ig",
@@ -19,7 +19,7 @@
   {
    "net": "ig",
    "name": "crawlbase",
-   "posts": 26
+   "erro": "HTTP 520 {\"original_status\":\"429\",\"pc_status\":576,\"cb_status\":576,\"url\":\"https://www.instagram.com/mercadinhoparceiro/\",\"domain_complexity\":\"standard\",\"body\":\"Request fa"
   },
   {
    "net": "fb",
@@ -39,7 +39,7 @@
   {
    "net": "fb",
    "name": "crawlbase",
-   "erro": "HTTP 520 {\"original_status\":400,\"pc_status\":704,\"cb_status\":704,\"url\":\"https://www.facebook.com/profile.php?id=61572556502031\",\"domain_complexity\":\"standard\",\"body\":\"\\u0"
+   "erro": "HTTP 520 {\"original_status\":0,\"pc_status\":0,\"cb_status\":0,\"url\":\"https://www.facebook.com/redenevada/\",\"domain_complexity\":\"standard\",\"body\":\"Request failed, with status"
   },
   {
    "teste": "socialcrawl",
@@ -50,12 +50,12 @@
  "crawlbasePerfis": {
   "Nevada": {
    "net": "ig",
-   "tentativas": 1,
-   "recebidos": 13,
-   "video": 3,
-   "semCodigo": 1,
+   "tentativas": 2,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
    "semImagem": 0,
-   "aproveitados": 9
+   "aproveitados": 0
   },
   "STUK": {
    "net": "ig",
@@ -68,7 +68,7 @@
   },
   "Lourencini": {
    "net": "ig",
-   "tentativas": 1,
+   "tentativas": 2,
    "recebidos": 13,
    "video": 4,
    "semCodigo": 1,
@@ -92,87 +92,6 @@
    "semCodigo": 1,
    "semImagem": 0,
    "aproveitados": 8
-  },
-  "Mercadinho Parceiro": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 12,
-   "video": 7,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 5
-  },
-  "Mercado Baratinho": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 12,
-   "video": 2,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 10
-  },
-  "Carnes Santana": {
-   "net": "ig",
-   "tentativas": 2,
-   "recebidos": 12,
-   "video": 2,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 10
-  },
-  "Sacolão São Jorge": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 13,
-   "video": 2,
-   "semCodigo": 1,
-   "semImagem": 0,
-   "aproveitados": 10
-  },
-  "Consulado do Churrasco": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 12,
-   "video": 12,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0
-  },
-  "Nevada (fb)": {
-   "net": "fb",
-   "tentativas": 2,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0
-  },
-  "STUK (fb)": {
-   "net": "fb",
-   "tentativas": 2,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0
-  },
-  "Lourencini (fb)": {
-   "net": "fb",
-   "tentativas": 2,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0
-  },
-  "Família Lima (fb)": {
-   "net": "fb",
-   "tentativas": 2,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0
   }
  }
 }
