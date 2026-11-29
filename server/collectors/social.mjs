@@ -326,6 +326,8 @@ for (const p of [...igPosts, ...(await collect('fb'))]) {
     // validade (ver relatório: readers/folheto.mjs precisa ler fallbackUntil/fallbackNote e repassar segment).
     ...(bairro && !p.noDate ? { fallbackUntil: endOfDay(new Date(Date.parse(p.when) + SEM_VALIDADE_DIAS * 86400e3).toISOString()), fallbackNote: `post de ${dm(p.when)}, sem validade impressa` } : {}),
     ...(bairro ? { segment: m.segment, cidades: m.cidades } : {}),
+    // 29/11: posts de promoção têm faixas por dia (ex.: 'Sexta e sábado 27 e 28/11' x 'Sexta, sábado e domingo 27, 28 e 29/11'); o leitor dá a validade de cada bloco
+    ...(m.daily ? {} : { blockValidity: true }),
     stores: [p.market], storeScope: `Ofertas publicadas no ${rede} ${p.owner || p.market}`,
     via: p.via, link: p.link, images, imageKeys: images.map((_, i) => `${p.net}:${p.code}:${i}`), collectedAt: new Date().toISOString(),
   };
