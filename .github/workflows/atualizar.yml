@@ -120,6 +120,15 @@ jobs:
           if [ -n "${CAT:-}" ]; then wait $CAT || RC=$?; cat ../coleta-catalogos.log; fi
           exit $RC
 
+      # Swift (loja online de carnes, VTEX): ~36 pedidos, 1 por segundo, ~1 min. Fora do run-all para uma falha dela
+      # não derrubar a etapa dos catálogos; sem coleta nova, o site usa o arquivo anterior (e o tira após 48 h).
+      - name: Coletar Swift
+        if: github.event_name != 'push'
+        working-directory: server
+        continue-on-error: true
+        timeout-minutes: 10
+        run: node collectors/swift.mjs
+
       # Fase 18: ficha de cada produto (marca, linha, versão, sabor), lida uma vez por nome com IA só de texto e guardada
       # em data/extraido/fichas.json. Usa os modelos Flash-Lite (cota própria, não disputa com o juiz), depois Groq e
       # OpenRouter. Só na coleta agendada ou manual; cota esgotada encerra sem erro e o que já foi lido fica salvo.

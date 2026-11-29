@@ -62,6 +62,7 @@ const LOGOS: Record<string, { src?: string; bg?: string; word?: string; wordCls?
   'Drogaria São Paulo': { src: 'logos/drogaria-sao-paulo.png', k: 1.35 },
   'Farma Conde': { src: 'logos/farma-conde.png', k: 1.35 },
   'Tony BRJ Carnes': { src: 'logos/tony-brj.png', bg: '#000000', k: 1.5 },
+  Swift: { word: 'Swift', bg: '#C8102E', wordCls: 'font-display text-lg font-extrabold italic tracking-wide text-white' },
 };
 
 const H_REM: Record<string, number> = { 'h-4': 1, 'h-5': 1.25, 'h-6': 1.5, 'h-7': 1.75, 'h-8': 2, 'h-9': 2.25, 'h-10': 2.5 };

@@ -37,6 +37,9 @@ const MARKETS = {
   'Mercadinho Parceiro': { ig: 'mercadinhoparceiro', fb: 'https://www.facebook.com/p/mercadinho-Parceiro-61560723461690/', daily: false, segment: 'bairro', cidades: ['Mauá'] },
   'Mercado Baratinho': { ig: 'mercadobaratinhooficial', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // 3 lojas
   'Carnes Santana': { ig: '_carnessantanamaua', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] },
+  // 29/11: só Facebook (sem Instagram conhecido). O Facebook só volta posts por serviço pago (Apify renova em 01/12; ScrapeCreators sem crédito)
+  'Mercado Tudo Bom': { ig: null, fb: 'https://www.facebook.com/MERCADOTUDOBOM/', daily: false, segment: 'bairro', cidades: ['Mauá'] },
+  'Max Carnes Oratório': { ig: null, fb: 'https://www.facebook.com/p/Max-Carnes-Oratorio-100063569021119/', daily: false, segment: 'bairro', cidades: ['Mauá'] },
   // Em teste (saem à parte, não vão para o site):
   'Sacolão São Jorge': { ig: 'sacolaosaojorge', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true }, // Guapituba
   'Consulado do Churrasco': { ig: 'consuladodochurrascopremium', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true },

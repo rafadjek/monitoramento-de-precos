@@ -17,7 +17,7 @@ const index = { generatedAt: new Date().toISOString(), markets: [], retired: [] 
 // Trava contra preço velho: mercado de catálogo (coletado do site, sem validade por oferta) cuja coleta
 // mais recente passou do limite sai da comparação, em vez de mostrar preço antigo como se fosse de hoje.
 // Encarte e Instagram já saem pela validade de cada oferta. Limite em horas; MAX_AGE_HOURS sobrescreve (teste).
-const CATALOG_MARKETS = new Set(['Atacadão', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Tony BRJ Carnes']);
+const CATALOG_MARKETS = new Set(['Atacadão', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Tony BRJ Carnes', 'Swift']);
 const MAX_AGE_HOURS = Number(process.env.MAX_AGE_HOURS) > 0 ? Number(process.env.MAX_AGE_HOURS) : 48;
 const brDate = (t) => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
 
@@ -77,11 +77,14 @@ const STORE_LABEL = {
   'Drogaria São Paulo': 'preço do site com retirada nas lojas de Mauá e Ribeirão Pires',
   'Farma Conde': 'preço do site com retirada nas lojas de Mauá (Av. Barão de Mauá, 732 e Av. Castelo Branco, 2365)',
   'Tony BRJ Carnes': 'catálogo online do açougue da Vila Assis, Mauá',
+  Swift: 'loja online da Swift, entrega em Mauá (CEP 09361-040); carnes e alimentos, preço do kg nas peças de peso variável',
   'Família Lima': 'ofertas do Instagram (@supermercadofamilialima)',
   'Mercado Capital': 'ofertas do Instagram (@mercadocapitalmaua)',
   'Mercadinho Parceiro': 'ofertas do Instagram (@mercadinhoparceiro)',
   'Mercado Baratinho': 'ofertas do Instagram (@mercadobaratinhooficial), 3 lojas em Mauá',
   'Carnes Santana': 'ofertas do Instagram (@_carnessantanamaua)',
+  'Mercado Tudo Bom': 'ofertas do Facebook (Mercado Tudo Bom), Mauá',
+  'Max Carnes Oratório': 'ofertas do Facebook (Max Carnes Oratório), Mauá',
 };
 // Cidades das lojas usadas por mercado (filtro do site).
 const CITIES = {
@@ -89,10 +92,11 @@ const CITIES = {
   Nagumo: ['Mauá'], Semar: ['Mauá'], Joanin: ['Mauá', 'Ribeirão Pires'], 'Roldão': ['Mauá'], Dia: ['Mauá'], STUK: ['Ribeirão Pires'], Nevada: ['Mauá'], Lourencini: ['Mauá'],
   // loja online de Ribeirão Pires (desde 19/11; antes era a de São Bernardo); só entrega
   Extra: ['Ribeirão Pires'],
-  'Drogaria São Paulo': ['Mauá', 'Ribeirão Pires'], 'Farma Conde': ['Mauá'], 'Tony BRJ Carnes': ['Mauá'],
+  'Drogaria São Paulo': ['Mauá', 'Ribeirão Pires'], 'Farma Conde': ['Mauá'], 'Tony BRJ Carnes': ['Mauá'], Swift: ['Mauá'],
   // comércio de bairro do Instagram (social.mjs)
   'Família Lima': ['Mauá', 'Ribeirão Pires'], 'Mercado Capital': ['Mauá'], 'Mercadinho Parceiro': ['Mauá'],
   'Mercado Baratinho': ['Mauá'], 'Carnes Santana': ['Mauá'],
+  'Mercado Tudo Bom': ['Mauá'], 'Max Carnes Oratório': ['Mauá'],
 };
 // Mercados sem fonte coletável: aparecem no site só com o caminho para as ofertas.
 index.infoOnly = [{

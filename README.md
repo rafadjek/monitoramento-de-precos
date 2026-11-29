@@ -90,6 +90,7 @@ Se um coletor falhar ou voltar muito menos produtos que na semana anterior, o `r
 | Farma Conde | API VTEX pública, simulação nas 2 lojas de Mauá (Barão de Mauá 732, Castelo Branco 2365) | funcionando (~6,3 mil) |
 | Drogarias Joanin | Tabloide de drogarias do Joanin (`JOANIN_DROGARIAS=1`), lido por IA | funcionando |
 | **Comércio de bairro (Fase 14)** | | |
+| Swift (loja online) | VTEX Intelligent Search `swift.com.br`, 1 pedido/s, ~36 pedidos; CEP de Mauá (09361-040) não tem vendedor local, então vale o preço padrão do site; peça de peso variável = preço do kg. Roda no passo "Coletar Swift" do `atualizar.yml` | funcionando (~950) |
 | Tony BRJ Carnes (Vila Assis) | Catálogo OnBeef, API pública `api.onbeefapp.com.br`, sem IA | funcionando (~180) |
 | Família Lima, Mercado Capital, Mercadinho Parceiro, Mercado Baratinho, Carnes Santana | Artes de oferta do Instagram (`social.mjs`), lidas por IA; sem data impressa, vale 3 dias após o post. Pré-checagem grátis do perfil antes de gastar crédito do serviço | funcionando |
 | Sacolão São Jorge, Consulado do Churrasco | Instagram, em teste (`social-encartes-teste.json`, fora do site) | em teste |
