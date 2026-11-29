@@ -1,6 +1,6 @@
 {
- "geradoEm": "2026-11-29T12:59:41.083Z",
- "semente": 660852191,
+ "geradoEm": "2026-11-29T14:13:15.394Z",
+ "semente": 665266502,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
@@ -8,7 +8,7 @@
    "metodo": "página do produto",
    "noSite": true,
    "produtosNoSite": 3332,
-   "coletadoEm": "2026-11-29T12:07:54.735Z",
+   "coletadoEm": "2026-11-29T13:23:35.519Z",
    "loja": "Av. Barão de Mauá, 2005",
    "conferidos": 15,
    "batem": 15,
@@ -23,85 +23,100 @@
    "metodo": "página do produto",
    "noSite": true,
    "produtosNoSite": 7021,
-   "coletadoEm": "2026-11-29T12:09:11.706Z",
+   "coletadoEm": "2026-11-29T13:25:54.087Z",
    "loja": "Mauá Itapark",
-   "conferidos": 14,
+   "conferidos": 15,
    "batem": 13,
-   "divergentes": 1,
-   "inconclusivos": 1,
+   "divergentes": 2,
+   "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
    "divergencias": [
     {
-     "id": "atacadao:34458",
-     "nome": "Queijo Azul Ipanema Preço por quilo na peça",
-     "url": "https://www.atacadao.com.br/queijo-azul-ipanema-87028-34458/p",
-     "nossoPreco": 19.98,
-     "listPrice": 49.97,
+     "id": "atacadao:41670",
+     "nome": "Queijo Mussarela Fatiado Tirolez quilo",
+     "url": "https://www.atacadao.com.br/queijo-mussarela-fatiado-tirolez-88884-41670/p",
+     "nossoPreco": 18.57,
+     "listPrice": 61.9,
+     "condicao": null,
+     "tipo": "menor-preco-nao-usado",
+     "precosNaLoja": [
+      {
+       "valor": 18.57,
+       "rotulo": "Mussarela Fatiado Tirolez quilo R$ 18,57"
+      },
+      {
+       "valor": 5.57,
+       "rotulo": "R$ 18,57 R$ 5,57"
+      },
+      {
+       "valor": 5.57,
+       "rotulo": "-70% R$ 5,57/kg",
+       "porPeso": true
+      },
+      {
+       "valor": 5.57,
+       "rotulo": "= 1 unidade R$ 5,57"
+      }
+     ],
+     "menorNaLoja": 5.57,
+     "diferencaPct": 233.4,
+     "motivo": "a loja mostra R$ 5,57 (R$ 18,57 R$ 5,57) e o site publica R$ 18,57"
+    },
+    {
+     "id": "atacadao:8088",
+     "nome": "Flat Beef Bov Reserva Resf Preço por quilo na bandeja",
+     "url": "https://www.atacadao.com.br/carne-bovina-flat-beef-reserva-resfriada-85224-8088/p",
+     "nossoPreco": 15.72,
+     "listPrice": 62.9,
      "condicao": null,
      "tipo": "preco-diferente",
      "precosNaLoja": [
       {
-       "valor": 19.99,
-       "rotulo": "Ipanema Preço por quilo na peça R$ 19,99"
+       "valor": 15.73,
+       "rotulo": "Resf Preço por quilo na bandeja R$ 15,73"
       },
       {
-       "valor": 7.99,
-       "rotulo": "R$ 19,99 R$ 7,99"
+       "valor": 3.93,
+       "rotulo": "R$ 15,73 R$ 3,93"
       },
       {
-       "valor": 7.99,
-       "rotulo": "-60% R$ 7,99/kg",
+       "valor": 3.93,
+       "rotulo": "-75% R$ 3,93/kg",
        "porPeso": true
       },
       {
-       "valor": 7.99,
-       "rotulo": "= 1 unidade R$ 7,99"
+       "valor": 3.93,
+       "rotulo": "= 1 unidade R$ 3,93"
       }
      ],
-     "menorNaLoja": 7.99,
-     "diferencaPct": 150.1,
-     "motivo": "a loja não mostra R$ 19,98; o menor que ela mostra é R$ 7,99"
+     "menorNaLoja": 3.93,
+     "diferencaPct": 300,
+     "motivo": "a loja não mostra R$ 15,72; o menor que ela mostra é R$ 3,93"
     }
    ],
-   "inconclusivosLista": [
-    {
-     "id": "atacadao:c165503ae64e",
-     "nome": "Água Mineral Crystal Com gás",
-     "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1s_J100zIP3HneCo1V1xyjGpGCs-iVqVK",
-     "nossoPreco": 1.89,
-     "motivo": "erro na leitura: page.goto: Download is starting"
-    }
-   ]
+   "inconclusivosLista": []
   },
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4557,
-   "coletadoEm": "2026-11-29T12:21:53.966Z",
+   "produtosNoSite": 4555,
+   "coletadoEm": "2026-11-29T13:38:30.913Z",
    "loja": "Barão de Mauá",
-   "conferidos": 14,
-   "batem": 14,
+   "conferidos": 15,
+   "batem": 15,
    "divergentes": 0,
-   "inconclusivos": 1,
+   "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": [
-    {
-     "id": "coop:40902462",
-     "nome": "Purificador de ar spray odorizante freshmatic lavanda refil Air Wick",
-     "url": "https://www.coopsupermercado.com.br/purificador-de-ar-spray-odorizante-freshmatic-lavanda-refil-air-wick-s/p",
-     "nossoPreco": 26.59,
-     "motivo": "bloco do produto não encontrado na página"
-    }
-   ]
+   "inconclusivosLista": []
   },
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8741,
-   "coletadoEm": "2026-11-29T12:06:02.245Z",
+   "produtosNoSite": 8737,
+   "coletadoEm": "2026-11-29T13:21:28.318Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -116,30 +131,22 @@
    "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
    "noSite": true,
    "produtosNoSite": 9838,
-   "coletadoEm": "2026-11-29T12:05:27.268Z",
+   "coletadoEm": "2026-11-29T13:20:57.081Z",
    "loja": "loja 1705 (06 Mauá)",
-   "conferidos": 14,
-   "batem": 14,
+   "conferidos": 15,
+   "batem": 15,
    "divergentes": 0,
-   "inconclusivos": 1,
+   "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": [
-    {
-     "id": "semar:7973699",
-     "nome": "LIMPADOR VEJA LIMP. PESADA CLORO ATIVO 20% DESC 500ml",
-     "url": "https://www.semarentrega.com.br/loja-06-maua/produto/limpador-veja-limp-pesada-cloro-ativo-20-desc-500ml",
-     "nossoPreco": 11.19,
-     "motivo": "busca da API falhou"
-    }
-   ]
+   "inconclusivosLista": []
   },
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6087,
-   "coletadoEm": "2026-11-29T12:05:11.674Z",
+   "produtosNoSite": 6079,
+   "coletadoEm": "2026-11-29T13:20:38.970Z",
    "loja": "loja 1643",
    "conferidos": 15,
    "batem": 14,
@@ -149,30 +156,26 @@
    "erro": null,
    "divergencias": [
     {
-     "id": "extra:1654532",
-     "nome": "Batata Frita Ondulada Churrasco Elma Chips Ruffles Pacote 68g",
-     "url": "https://www.extramercado.com.br/produto/1654532/batata-frita-ondulada-churrasco-elma-chips-ruffles-pacote-68g",
-     "nossoPreco": 4.64,
-     "listPrice": 9.29,
+     "id": "extra:321427",
+     "nome": "Café em Cápsula Torrado e Moído Espresso Pleno Três Corações Caixa com 10 Unidades",
+     "url": "https://www.extramercado.com.br/produto/321427/cafe-em-capsula-torrado-e-moido-espresso-pleno-tres-coracoes-caixa-com-10-unidades",
+     "nossoPreco": 11.99,
+     "listPrice": 23.98,
      "condicao": "cada levando 4 (leve 4 pague 2)",
      "tipo": "preco-diferente",
      "precosNaLoja": [
       {
-       "valor": 9.29,
+       "valor": 23.98,
        "rotulo": "preço da loja"
       },
       {
-       "valor": 9.29,
+       "valor": 23.98,
        "rotulo": "preço de venda"
-      },
-      {
-       "valor": 4.65,
-       "rotulo": "leve 4 pague 2 (preço de cada)"
       }
      ],
-     "menorNaLoja": 4.65,
-     "diferencaPct": -0.2,
-     "motivo": "a loja não mostra R$ 4,64; o menor que ela mostra é R$ 4,65"
+     "menorNaLoja": 23.98,
+     "diferencaPct": -50,
+     "motivo": "a loja não mostra R$ 11,99; o menor que ela mostra é R$ 23,98"
     }
    ],
    "inconclusivosLista": []
@@ -184,31 +187,12 @@
    "coletadoEm": "2026-11-29T10:24:51.179Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "drogaria-sao-paulo:875686",
-     "nome": "Barra de Proteína Bold Tube Avelã 40g",
-     "url": "https://www.drogariasaopaulo.com.br/barra-de-proteina-bold-tube-avela-40g/p",
-     "nossoPreco": 12.99,
-     "listPrice": 14.59,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 11.24,
-       "rotulo": "preço (Drogaria São Paulo)"
-      }
-     ],
-     "menorNaLoja": 11.24,
-     "diferencaPct": 15.6,
-     "motivo": "a loja não mostra R$ 12,99; o menor que ela mostra é R$ 11,24"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   },
   "Farma Conde": {
