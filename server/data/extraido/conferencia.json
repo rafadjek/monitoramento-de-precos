@@ -1,6 +1,6 @@
 {
- "geradoEm": "2026-11-29T09:17:14.350Z",
- "semente": 647505458,
+ "geradoEm": "2026-11-29T12:59:41.083Z",
+ "semente": 660852191,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
@@ -8,7 +8,7 @@
    "metodo": "página do produto",
    "noSite": true,
    "produtosNoSite": 3332,
-   "coletadoEm": "2026-11-29T08:14:33.085Z",
+   "coletadoEm": "2026-11-29T12:07:54.735Z",
    "loja": "Av. Barão de Mauá, 2005",
    "conferidos": 15,
    "batem": 15,
@@ -22,83 +22,86 @@
   "Atacadão": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 6793,
-   "coletadoEm": "2026-11-29T08:16:28.369Z",
+   "produtosNoSite": 7021,
+   "coletadoEm": "2026-11-29T12:09:11.706Z",
    "loja": "Mauá Itapark",
-   "conferidos": 15,
+   "conferidos": 14,
    "batem": 13,
-   "divergentes": 2,
-   "inconclusivos": 0,
+   "divergentes": 1,
+   "inconclusivos": 1,
    "bloqueado": false,
    "erro": null,
    "divergencias": [
     {
-     "id": "atacadao:59396",
-     "nome": "Vinagre Orgânico Almaromi Maçã 500ml",
-     "url": "https://www.atacadao.com.br/vinagre-organico-almaromi-maca-10209-59396/p",
-     "nossoPreco": 21.9,
-     "listPrice": 25.9,
-     "condicao": "a partir de 3 un",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 25.9,
-       "rotulo": "1 unidade · R$ 25,90"
-      }
-     ],
-     "menorNaLoja": 25.9,
-     "diferencaPct": -15.4,
-     "motivo": "a loja não mostra R$ 21,90; o menor que ela mostra é R$ 25,90"
-    },
-    {
-     "id": "atacadao:45233",
-     "nome": "Biscoito Choco Biscuit Nestlé Ao Leite 78g",
-     "url": "https://www.atacadao.com.br/biscoito-choco-biscuit-nestle-ao-leite-95563-45233/p",
-     "nossoPreco": 4.99,
-     "listPrice": null,
+     "id": "atacadao:34458",
+     "nome": "Queijo Azul Ipanema Preço por quilo na peça",
+     "url": "https://www.atacadao.com.br/queijo-azul-ipanema-87028-34458/p",
+     "nossoPreco": 19.98,
+     "listPrice": 49.97,
      "condicao": null,
      "tipo": "preco-diferente",
      "precosNaLoja": [
       {
-       "valor": 6.29,
-       "rotulo": "preço de 1 unidade"
+       "valor": 19.99,
+       "rotulo": "Ipanema Preço por quilo na peça R$ 19,99"
       },
       {
-       "valor": 5.89,
-       "rotulo": "a partir de 3 un"
+       "valor": 7.99,
+       "rotulo": "R$ 19,99 R$ 7,99"
       },
       {
-       "valor": 6.29,
-       "rotulo": "a partir de 3 un"
+       "valor": 7.99,
+       "rotulo": "-60% R$ 7,99/kg",
+       "porPeso": true
+      },
+      {
+       "valor": 7.99,
+       "rotulo": "= 1 unidade R$ 7,99"
       }
      ],
-     "menorNaLoja": 5.89,
-     "diferencaPct": -15.3,
-     "motivo": "a loja não mostra R$ 4,99; o menor que ela mostra é R$ 5,89"
+     "menorNaLoja": 7.99,
+     "diferencaPct": 150.1,
+     "motivo": "a loja não mostra R$ 19,98; o menor que ela mostra é R$ 7,99"
     }
    ],
-   "inconclusivosLista": []
+   "inconclusivosLista": [
+    {
+     "id": "atacadao:c165503ae64e",
+     "nome": "Água Mineral Crystal Com gás",
+     "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1s_J100zIP3HneCo1V1xyjGpGCs-iVqVK",
+     "nossoPreco": 1.89,
+     "motivo": "erro na leitura: page.goto: Download is starting"
+    }
+   ]
   },
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4550,
-   "coletadoEm": "2026-11-29T08:28:18.021Z",
+   "produtosNoSite": 4557,
+   "coletadoEm": "2026-11-29T12:21:53.966Z",
    "loja": "Barão de Mauá",
-   "conferidos": 15,
-   "batem": 15,
+   "conferidos": 14,
+   "batem": 14,
    "divergentes": 0,
-   "inconclusivos": 0,
+   "inconclusivos": 1,
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": []
+   "inconclusivosLista": [
+    {
+     "id": "coop:40902462",
+     "nome": "Purificador de ar spray odorizante freshmatic lavanda refil Air Wick",
+     "url": "https://www.coopsupermercado.com.br/purificador-de-ar-spray-odorizante-freshmatic-lavanda-refil-air-wick-s/p",
+     "nossoPreco": 26.59,
+     "motivo": "bloco do produto não encontrado na página"
+    }
+   ]
   },
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8722,
-   "coletadoEm": "2026-11-29T08:12:43.545Z",
+   "produtosNoSite": 8741,
+   "coletadoEm": "2026-11-29T12:06:02.245Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -112,54 +115,32 @@
   "Semar": {
    "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
    "noSite": true,
-   "produtosNoSite": 9837,
-   "coletadoEm": "2026-11-29T08:12:07.173Z",
+   "produtosNoSite": 9838,
+   "coletadoEm": "2026-11-29T12:05:27.268Z",
    "loja": "loja 1705 (06 Mauá)",
-   "conferidos": 15,
-   "batem": 15,
+   "conferidos": 14,
+   "batem": 14,
    "divergentes": 0,
-   "inconclusivos": 0,
+   "inconclusivos": 1,
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": []
+   "inconclusivosLista": [
+    {
+     "id": "semar:7973699",
+     "nome": "LIMPADOR VEJA LIMP. PESADA CLORO ATIVO 20% DESC 500ml",
+     "url": "https://www.semarentrega.com.br/loja-06-maua/produto/limpador-veja-limp-pesada-cloro-ativo-20-desc-500ml",
+     "nossoPreco": 11.19,
+     "motivo": "busca da API falhou"
+    }
+   ]
   },
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6100,
-   "coletadoEm": "2026-11-29T08:11:51.726Z",
+   "produtosNoSite": 6087,
+   "coletadoEm": "2026-11-29T12:05:11.674Z",
    "loja": "loja 1643",
-   "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
-   "inconclusivos": 0,
-   "bloqueado": false,
-   "erro": null,
-   "divergencias": [],
-   "inconclusivosLista": []
-  },
-  "Drogaria São Paulo": {
-   "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
-   "noSite": true,
-   "produtosNoSite": 4389,
-   "coletadoEm": "2026-11-28T10:16:48.794Z",
-   "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
-   "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
-   "inconclusivos": 0,
-   "bloqueado": false,
-   "erro": null,
-   "divergencias": [],
-   "inconclusivosLista": []
-  },
-  "Farma Conde": {
-   "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
-   "noSite": true,
-   "produtosNoSite": 6249,
-   "coletadoEm": "2026-11-28T09:52:16.186Z",
-   "loja": "site (retirada nas lojas de Mauá)",
    "conferidos": 15,
    "batem": 14,
    "divergentes": 1,
@@ -168,24 +149,81 @@
    "erro": null,
    "divergencias": [
     {
-     "id": "farma-conde:245829",
-     "nome": "Cloridrato de Donepezila 5mg EMS Genérico Caixa 30 Comprimidos Revestidos",
-     "url": "https://www.farmaconde.com.br/cloridrato-de-donepezila-5mg-ems-generico-caixa-30-comprimidos-revestidos/p",
-     "nossoPreco": 51.08,
-     "listPrice": 181.73,
+     "id": "extra:1654532",
+     "nome": "Batata Frita Ondulada Churrasco Elma Chips Ruffles Pacote 68g",
+     "url": "https://www.extramercado.com.br/produto/1654532/batata-frita-ondulada-churrasco-elma-chips-ruffles-pacote-68g",
+     "nossoPreco": 4.64,
+     "listPrice": 9.29,
+     "condicao": "cada levando 4 (leve 4 pague 2)",
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 9.29,
+       "rotulo": "preço da loja"
+      },
+      {
+       "valor": 9.29,
+       "rotulo": "preço de venda"
+      },
+      {
+       "valor": 4.65,
+       "rotulo": "leve 4 pague 2 (preço de cada)"
+      }
+     ],
+     "menorNaLoja": 4.65,
+     "diferencaPct": -0.2,
+     "motivo": "a loja não mostra R$ 4,64; o menor que ela mostra é R$ 4,65"
+    }
+   ],
+   "inconclusivosLista": []
+  },
+  "Drogaria São Paulo": {
+   "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
+   "noSite": true,
+   "produtosNoSite": 4605,
+   "coletadoEm": "2026-11-29T10:24:51.179Z",
+   "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
+   "conferidos": 15,
+   "batem": 14,
+   "divergentes": 1,
+   "inconclusivos": 0,
+   "bloqueado": false,
+   "erro": null,
+   "divergencias": [
+    {
+     "id": "drogaria-sao-paulo:875686",
+     "nome": "Barra de Proteína Bold Tube Avelã 40g",
+     "url": "https://www.drogariasaopaulo.com.br/barra-de-proteina-bold-tube-avela-40g/p",
+     "nossoPreco": 12.99,
+     "listPrice": 14.59,
      "condicao": null,
      "tipo": "preco-diferente",
      "precosNaLoja": [
       {
-       "valor": 63.9,
-       "rotulo": "preço (Farma Conde)"
+       "valor": 11.24,
+       "rotulo": "preço (Drogaria São Paulo)"
       }
      ],
-     "menorNaLoja": 63.9,
-     "diferencaPct": -20.1,
-     "motivo": "a loja não mostra R$ 51,08; o menor que ela mostra é R$ 63,90"
+     "menorNaLoja": 11.24,
+     "diferencaPct": 15.6,
+     "motivo": "a loja não mostra R$ 12,99; o menor que ela mostra é R$ 11,24"
     }
    ],
+   "inconclusivosLista": []
+  },
+  "Farma Conde": {
+   "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
+   "noSite": true,
+   "produtosNoSite": 6201,
+   "coletadoEm": "2026-11-29T09:51:29.453Z",
+   "loja": "site (retirada nas lojas de Mauá)",
+   "conferidos": 15,
+   "batem": 15,
+   "divergentes": 0,
+   "inconclusivos": 0,
+   "bloqueado": false,
+   "erro": null,
+   "divergencias": [],
    "inconclusivosLista": []
   }
  }
