@@ -23,8 +23,8 @@
   {
    "path": "bebidas",
    "total": 715,
-   "got": 715,
-   "note": ""
+   "got": 400,
+   "note": "resposta sem products"
   },
   {
    "path": "frios-e-congelados",
@@ -58,19 +58,19 @@
   },
   {
    "path": "limpeza",
-   "total": 626,
-   "got": 626,
+   "total": 623,
+   "got": 623,
    "note": ""
   },
   {
    "path": "ean",
-   "found": 6789,
-   "missing": 6839,
-   "requests": 137,
+   "found": 6566,
+   "missing": 6566,
+   "requests": 132,
    "stop": null
   }
  ],
- "requests": 221,
+ "requests": 214,
  "blocked": null,
- "seconds": 722
+ "seconds": 712
 }

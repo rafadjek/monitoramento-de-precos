@@ -1,5 +1,5 @@
 {
- "em": "2026-11-29T04:31:40.257Z",
+ "em": "2026-11-29T08:12:11.504Z",
  "servicos": [
   {
    "net": "ig",
@@ -19,7 +19,7 @@
   {
    "net": "ig",
    "name": "crawlbase",
-   "posts": 22
+   "posts": 13
   },
   {
    "net": "fb",
@@ -39,7 +39,7 @@
   {
    "net": "fb",
    "name": "crawlbase",
-   "erro": "HTTP 520 {\"original_status\":0,\"pc_status\":0,\"cb_status\":0,\"url\":\"https://www.facebook.com/LourenciniSupermercados/\",\"domain_complexity\":\"standard\",\"body\":\"Request failed"
+   "erro": "HTTP 520 {\"original_status\":515,\"pc_status\":515,\"cb_status\":515,\"url\":\"https://www.facebook.com/redenevada/\",\"domain_complexity\":\"standard\",\"body\":\"Request failed, with "
   },
   {
    "teste": "socialcrawl",
@@ -51,11 +51,11 @@
   "Nevada": {
    "net": "ig",
    "tentativas": 2,
-   "recebidos": 12,
-   "video": 3,
+   "recebidos": 0,
+   "video": 0,
    "semCodigo": 0,
    "semImagem": 0,
-   "aproveitados": 9
+   "aproveitados": 0
   },
   "STUK": {
    "net": "ig",
@@ -68,12 +68,12 @@
   },
   "Lourencini": {
    "net": "ig",
-   "tentativas": 2,
-   "recebidos": 0,
-   "video": 0,
+   "tentativas": 1,
+   "recebidos": 12,
+   "video": 4,
    "semCodigo": 0,
    "semImagem": 0,
-   "aproveitados": 0
+   "aproveitados": 8
   },
   "Família Lima": {
    "net": "ig",
@@ -86,12 +86,12 @@
   },
   "Mercado Capital": {
    "net": "ig",
-   "tentativas": 1,
-   "recebidos": 13,
-   "video": 4,
-   "semCodigo": 1,
+   "tentativas": 2,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
    "semImagem": 0,
-   "aproveitados": 8
+   "aproveitados": 0
   },
   "Mercadinho Parceiro": {
    "net": "ig",
@@ -114,11 +114,11 @@
   "Carnes Santana": {
    "net": "ig",
    "tentativas": 2,
-   "recebidos": 0,
-   "video": 0,
+   "recebidos": 12,
+   "video": 2,
    "semCodigo": 0,
    "semImagem": 0,
-   "aproveitados": 0
+   "aproveitados": 10
   },
   "Sacolão São Jorge": {
    "net": "ig",
@@ -131,27 +131,9 @@
   },
   "Consulado do Churrasco": {
    "net": "ig",
-   "tentativas": 1,
+   "tentativas": 2,
    "recebidos": 12,
    "video": 12,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0
-  },
-  "Nevada (fb)": {
-   "net": "fb",
-   "tentativas": 2,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0
-  },
-  "STUK (fb)": {
-   "net": "fb",
-   "tentativas": 2,
-   "recebidos": 0,
-   "video": 0,
    "semCodigo": 0,
    "semImagem": 0,
    "aproveitados": 0
