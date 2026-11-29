@@ -210,7 +210,7 @@ async function askCompat(prov, pairs, todos) {
     let corpo = null;
     try { corpo = JSON.parse(t); } catch { /* resposta que não é JSON */ }
     const out = lerJsonSolto(corpo?.choices?.[0]?.message?.content);
-    if (!out || !Array.isArray(out.results)) { erros.push(`${model}: resposta sem JSON`); continue; }
+    if (!out || !Array.isArray(out.results)) { const ch = corpo?.choices?.[0]; erros.push(`${model}: resposta sem JSON (${ch?.finish_reason ?? corpo?.error?.message ?? 'sem choices'}; ${String(ch?.message?.content ?? '').replace(/s+/g, ' ').slice(0, 90)})`); continue; }
     modeloCompat[prov] = i;
     return { model: `${prov}:${model}`, results: new Map(out.results.map((x) => [String(x.id), x.same === true || x.same === 'true'])) };
   }
