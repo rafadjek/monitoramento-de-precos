@@ -1,5 +1,5 @@
 {
- "em": "2026-11-29T21:39:18.500Z",
+ "em": "2026-11-29T21:50:14.912Z",
  "servicos": [
   {
    "net": "ig",
@@ -19,12 +19,17 @@
   {
    "net": "ig",
    "name": "crawlbase",
-   "posts": 23
+   "posts": 0
   },
   {
    "net": "fb",
    "name": "apify",
    "erro": "HTTP 403 {\n  \"error\": {\n    \"type\": \"platform-feature-disabled\",\n    \"message\": \"You've used the $5.00 of monthly usage included in the Free plan, so Actor runs and othe"
+  },
+  {
+   "net": "fb",
+   "name": "brightdata",
+   "erro": "HTTP 400 Incorrect discovery collector id Available types: "
   },
   {
    "net": "fb",
@@ -50,106 +55,117 @@
  "crawlbasePerfis": {
   "Nevada": {
    "net": "ig",
-   "tentativas": 2,
-   "recebidos": 13,
-   "video": 3,
-   "semCodigo": 1,
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
    "semImagem": 0,
-   "aproveitados": 9
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
   },
   "STUK": {
    "net": "ig",
    "tentativas": 1,
-   "recebidos": 12,
-   "video": 10,
+   "recebidos": 0,
+   "video": 0,
    "semCodigo": 0,
    "semImagem": 0,
-   "aproveitados": 2
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
   },
   "Lourencini": {
    "net": "ig",
    "tentativas": 1,
-   "recebidos": 13,
-   "video": 4,
-   "semCodigo": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
    "semImagem": 0,
-   "aproveitados": 8
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
   },
   "Família Lima": {
    "net": "ig",
    "tentativas": 1,
-   "recebidos": 13,
+   "recebidos": 0,
    "video": 0,
-   "semCodigo": 1,
+   "semCodigo": 0,
    "semImagem": 0,
-   "aproveitados": 12
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
   },
   "Mercado Capital": {
    "net": "ig",
    "tentativas": 1,
-   "recebidos": 13,
-   "video": 4,
-   "semCodigo": 1,
-   "semImagem": 0,
-   "aproveitados": 8
-  },
-  "Mercadinho Parceiro": {
-   "net": "ig",
-   "tentativas": 2,
    "recebidos": 0,
    "video": 0,
    "semCodigo": 0,
    "semImagem": 0,
-   "aproveitados": 0
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Mercadinho Parceiro": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
   },
   "Mercado Baratinho": {
    "net": "ig",
    "tentativas": 1,
-   "recebidos": 12,
-   "video": 2,
+   "recebidos": 0,
+   "video": 0,
    "semCodigo": 0,
    "semImagem": 0,
-   "aproveitados": 10
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
   },
   "Carnes Santana": {
    "net": "ig",
-   "tentativas": 2,
+   "tentativas": 1,
    "recebidos": 0,
    "video": 0,
    "semCodigo": 0,
    "semImagem": 0,
-   "aproveitados": 0
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
   },
   "Sacolão São Jorge": {
    "net": "ig",
-   "tentativas": 2,
-   "recebidos": 13,
-   "video": 2,
-   "semCodigo": 1,
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
    "semImagem": 0,
-   "aproveitados": 10
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
   },
   "Consulado do Churrasco": {
    "net": "ig",
-   "tentativas": 2,
+   "tentativas": 1,
    "recebidos": 0,
    "video": 0,
    "semCodigo": 0,
    "semImagem": 0,
-   "aproveitados": 0
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
   },
   "Nevada (fb)": {
    "net": "fb",
-   "tentativas": 2,
+   "tentativas": 1,
    "recebidos": 0,
    "video": 0,
    "semCodigo": 0,
    "semImagem": 0,
-   "aproveitados": 0
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
   },
   "STUK (fb)": {
    "net": "fb",
-   "tentativas": 2,
+   "tentativas": 1,
    "recebidos": 0,
    "video": 0,
    "semCodigo": 0,
