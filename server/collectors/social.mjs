@@ -105,8 +105,10 @@ async function brightdata(net) {
   const d = new Date(SINCE);
   const start = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}-${d.getFullYear()}`;
   const H = { Authorization: `Bearer ${KEYS.brightdata}`, 'Content-Type': 'application/json' };
-  let r = await fetch(`https://api.brightdata.com/datasets/v3/scrape?dataset_id=${ds}&format=json&type=discover_new&discover_by=url&include_errors=true`, {
-    method: 'POST', headers: H, body: JSON.stringify(urls.map((url) => ({ url, num_of_posts: 6, start_date: start }))), signal: AbortSignal.timeout(120000),
+  // Facebook: o dataset de posts de página é "coleta por endereço" (sem type/discover_by; formato de start_date não documentado: o filtro de data fica do nosso lado)
+  const qs = net === 'ig' ? '&type=discover_new&discover_by=url' : '';
+  let r = await fetch(`https://api.brightdata.com/datasets/v3/scrape?dataset_id=${ds}&format=json${qs}&include_errors=true`, {
+    method: 'POST', headers: H, body: JSON.stringify(urls.map((url) => (net === 'ig' ? { url, num_of_posts: 6, start_date: start } : { url, num_of_posts: 6 }))), signal: AbortSignal.timeout(180000),
   });
   if (r.status === 202) {
     const { snapshot_id: id } = await r.json();
@@ -121,7 +123,7 @@ async function brightdata(net) {
   return (Array.isArray(items) ? items : []).filter((p) => !p.error).map((p) => {
     const owner = p.user_posted || p.page_name || p.profile_name || '';
     const market = net === 'ig' ? marketOfIg(owner) || marketOfIg(String(p.input?.url || '').split('/')[3]) : marketOfFb(p.page_url || p.input?.url || p.url);
-    const images = [...(p.photos || []), ...(p.attachments || []).filter((a) => !/video/i.test(a?.type || '')).map((a) => a.url || a.attachment_url), p.post_image]
+    const images = [...(p.photos || []), ...(p.attachments || []).filter((a) => !/video/i.test(a?.type || '')).map((a) => a.url || a.attachment_url || a.thumbnail_url), p.post_image, p.post_external_image]
       .filter((u) => typeof u === 'string');
     return { market, net, code: p.shortcode || p.post_id || p.id || String(p.url || '').split('/').filter(Boolean).pop(), when: toIso(p.date_posted || p.timestamp), link: p.url, images: images.length ? images : findImages(p), owner };
   });
