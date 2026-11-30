@@ -1,5 +1,5 @@
 {
- "startedAt": "2026-11-29T21:52:16.836Z",
+ "startedAt": "2026-11-29T23:55:04.889Z",
  "pages": [
   {
    "market": "Assaí",
@@ -190,6 +190,74 @@
    "reader": "ocr+gemma-4-31b-it"
   },
   {
+   "market": "Mercado Tudo Bom",
+   "offerId": "fb-1784141510381169",
+   "url": "https://scontent.fmct8-1.fna.fbcdn.net/v/t39.30808-6/928177004_1784141803714473_4053295275861875353_n.jpg?stp=dst-jpg_tt6&cstp=mx1131x1600&ctp=s1131x1600&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=PtCbtm1ZaQYQ7kNvwFpuwwO&_nc_oc=AdoCo1a9rrrqgREVUicqhJ5MET6yK_3DiH5DTCNMahOfn9Vr7zO4MsmbGyRlnGJ96tQ&_nc_zt=23&_nc_ht=scontent.fmct8-1.fna&_nc_gid=RdFSEh7wn6CHZCAi-RKlRw&_nc_ss=79389&oh=00_AQWhEGeBoWfMfq1wm6vbLeKN-ynv6mumOrTwi36AXmth2A&oe=6B1293D5",
+   "ok": true,
+   "cached": false,
+   "products": 36,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "groq:openai/gpt-oss-120b: 1 preços nos itens, 30 no OCR (leitura incompleta)",
+   "semAlternativos": true
+  },
+  {
+   "market": "Mercado Tudo Bom",
+   "offerId": "fb-1784141510381169",
+   "url": "https://scontent.fmct8-1.fna.fbcdn.net/v/t39.30808-6/930679090_1784141797047807_2080980186858829282_n.jpg?stp=dst-jpg_tt6&cstp=mx1131x1600&ctp=s1131x1600&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=QuLMyQ_0h3cQ7kNvwGrSHes&_nc_oc=AdoniG3D0wvbgKEQzNHgIT6NrN7QAFy6ud1wuh1CVA0kTQOIOZWLjcAOh4uW0FLc_tY&_nc_zt=23&_nc_ht=scontent.fmct8-1.fna&_nc_gid=RdFSEh7wn6CHZCAi-RKlRw&_nc_ss=79389&oh=00_AQURd9xZQEwTTcqlXMdr3jD5Ofu0VCFX0Uz5vfhAQMfsFw&oe=6B12989F",
+   "ok": true,
+   "cached": false,
+   "products": 22,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Mercado Tudo Bom",
+   "offerId": "fb-1782063727255614",
+   "url": "https://scontent.fmct7-1.fna.fbcdn.net/v/t39.30808-6/926852166_1782063917255595_721832411019679466_n.jpg?stp=dst-jpg_tt6&cstp=mx1131x1600&ctp=s1131x1600&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=xx0TeitfRkAQ7kNvwFw8lKZ&_nc_oc=AdrNeS8AZEyKLiJbnew8jOzw6tJKgPLJzFOgUs-38XCigwnXuX4Wlb_FaqtWspy6Y8w&_nc_zt=23&_nc_ht=scontent.fmct7-1.fna&_nc_gid=iW-yqgKU0SH5ugeCVa_Wlw&_nc_ss=79389&oh=00_AQVq4u8si50rAEKgJdjh284cQMQtXFBCmiYDHiDDGo1xzg&oe=6B127E7B",
+   "ok": true,
+   "cached": false,
+   "products": 23,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "groq:openai/gpt-oss-120b: 1 preços nos itens, 22 no OCR (leitura incompleta)",
+   "semAlternativos": true
+  },
+  {
+   "market": "Mercado Tudo Bom",
+   "offerId": "fb-1782063727255614",
+   "url": "https://scontent.fmct7-1.fna.fbcdn.net/v/t39.30808-6/925945809_1782063923922261_7064495710328429500_n.jpg?stp=dst-jpg_tt6&cstp=mx1131x1600&ctp=s1131x1600&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=A0xs03Qe7aQQ7kNvwHO7xZ-&_nc_oc=AdqvEKWb_hTROEw3JqZKaGX7p_wSRRe6wtRoKLoMCtdfwci6VaeOG-g0MneN2_GvStE&_nc_zt=23&_nc_ht=scontent.fmct7-1.fna&_nc_gid=iW-yqgKU0SH5ugeCVa_Wlw&_nc_ss=79389&oh=00_AQUYlNIXw0nvjuhtWMk44b6EbZuZFDzJhmMd_G15zTXaZQ&oe=6B129B15",
+   "ok": true,
+   "cached": false,
+   "products": 36,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "groq:openai/gpt-oss-120b: 0 itens, mas 32 preços no OCR"
+  },
+  {
+   "market": "Mercado Tudo Bom",
+   "offerId": "fb-1778228310972489",
+   "url": "https://scontent.fmct8-1.fna.fbcdn.net/v/t39.30808-6/928261805_1778228504305803_6303729046539445281_n.jpg?stp=dst-jpg_tt6&cstp=mx1130x1600&ctp=s1130x1600&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=xpLhkuXNHBoQ7kNvwGQLClA&_nc_oc=Adqb8lcE3srs1Jrog43XhLouuiqHOCyILB9JsyMs2vb2c2zeto357BLXKZ5I4JONbBY&_nc_zt=23&_nc_ht=scontent.fmct8-1.fna&_nc_gid=5_XV44ZVjpC0Q9_dBeH_HQ&_nc_ss=79389&oh=00_AQWCNK0RQB9d6NavSbaDmKw4wENI0zLuKXDvvqPv6E98Cg&oe=6B127D2F",
+   "ok": true,
+   "cached": false,
+   "products": 36,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "groq:openai/gpt-oss-120b: 2 preços nos itens, 31 no OCR (leitura incompleta)",
+   "semAlternativos": true
+  },
+  {
+   "market": "Mercado Tudo Bom",
+   "offerId": "fb-1778228310972489",
+   "url": "https://scontent.fmct7-1.fna.fbcdn.net/v/t39.30808-6/923247745_1778228510972469_4784414318114570147_n.jpg?stp=dst-jpg_tt6&cstp=mx1137x1600&ctp=s1137x1600&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=PY9sV94E0mQQ7kNvwF4j5mA&_nc_oc=Adra3UFdLGLUfWISg2OyCngRfCj2RdWzXvcjMoLKfuq-mh3XvpM9cR_N-W7-mfr5XLc&_nc_zt=23&_nc_ht=scontent.fmct7-1.fna&_nc_gid=5_XV44ZVjpC0Q9_dBeH_HQ&_nc_ss=79389&oh=00_AQWeCoQL9Hdol9w_xXlPbEXi4c12EJi4rnGejDx-5s2RGA&oe=6B127F99",
+   "ok": true,
+   "cached": false,
+   "products": 33,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "groq:openai/gpt-oss-120b: 0 itens, mas 31 preços no OCR"
+  },
+  {
    "market": "Atacadão",
    "arquivo": "atacadao-folheto",
    "offerId": "1oehXAn5VvhodbNCOG9jTti07RAAq5Txv",
@@ -236,8 +304,11 @@
    "motivoGemini": "gemma-4-31b-it: preço fora do OCR: 29.9 (Costela Ripa / Costela Quadrada Reserva); 30.9 (Linguiça Calabresa Defumada Ceratti); 59.9 (Peito de Frango)"
   }
  ],
- "finishedAt": "2026-11-29T21:52:16.864Z",
- "newReads": 0,
+ "finishedAt": "2026-11-30T00:31:10.003Z",
+ "newReads": 6,
  "readerMode": "ocr-primeiro",
- "porLeitor": {}
+ "porLeitor": {
+  "gemini": 5,
+  "ocr": 1
+ }
 }
