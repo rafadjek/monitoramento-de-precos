@@ -123,13 +123,14 @@ async function brightdata(net) {
   }
   if (r.status === 202) {
     const { snapshot_id: id } = await r.json();
-    // espera limitada (~8 min no pior caso): coleta que não termina não pode segurar a publicação do site
-    for (let i = 0; i < 16; i++) {
+    // espera limitada: coleta que não termina não pode segurar a publicação do site. Instagram (12 perfis) levou mais de 8 min em 30/11
+    const tentativas = net === 'ig' ? 150 : 16;
+    for (let i = 0; i < tentativas; i++) {
       await sleep(10000);
       r = await fetch(`https://api.brightdata.com/datasets/v3/snapshot/${id}?format=json`, { headers: H, signal: AbortSignal.timeout(20000) });
       if (r.status !== 202) break;
     }
-    if (r.status === 202) throw new Error(`snapshot ${id} ainda em andamento depois de 8 min`);
+    if (r.status === 202) throw new Error(`snapshot ${id} ainda em andamento depois de ${Math.round(tentativas / 6)} min`);
   }
   if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).slice(0, 160)}`);
   const items = await r.json();
