@@ -1,0 +1,39 @@
+name: Diagnóstico Bright Data (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      snapshot:
+        description: 'ID do snapshot (sd_...)'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  consultar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Progresso e resumo do snapshot
+        env:
+          BRIGHTDATA_TOKEN: ${{ secrets.BRIGHTDATA_TOKEN }}
+          SNAP: ${{ inputs.snapshot }}
+        run: |
+          echo "== progresso"
+          curl -s -H "Authorization: Bearer $BRIGHTDATA_TOKEN" "https://api.brightdata.com/datasets/v3/progress/$SNAP"
+          echo
+          echo "== resumo dos registros"
+          curl -s -H "Authorization: Bearer $BRIGHTDATA_TOKEN" "https://api.brightdata.com/datasets/v3/snapshot/$SNAP?format=json" -o snap.json -w "HTTP %{http_code}\n"
+          node -e '
+            const fs = require("fs");
+            let j; try { j = JSON.parse(fs.readFileSync("snap.json", "utf8")); } catch (e) { console.log("sem JSON:", fs.readFileSync("snap.json", "utf8").slice(0, 300)); process.exit(0); }
+            if (!Array.isArray(j)) { console.log("resposta:", JSON.stringify(j).slice(0, 300)); process.exit(0); }
+            console.log("registros:", j.length, "| com erro:", j.filter((p) => p.error).length);
+            const por = {};
+            for (const p of j) { const k = p.user_posted || p.input?.url || "?"; (por[k] ??= []).push(p); }
+            for (const [k, v] of Object.entries(por)) console.log(k, v.length, "posts; datas:", v.map((p) => String(p.date_posted || "").slice(0, 10)).join(","), "| tipos:", [...new Set(v.map((p) => p.content_type || p.product_type))].join("/"));
+            const ex = j.find((p) => !p.error) || {};
+            console.log("campos de um post:", Object.keys(ex).join(","));
+            console.log("amostra photos:", JSON.stringify((ex.photos || []).slice(0, 2)).slice(0, 300), "| images:", JSON.stringify((ex.images || []).slice(0, 1)).slice(0, 200));
+          '
