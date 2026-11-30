@@ -1,14 +1,14 @@
 {
- "geradoEm": "2026-11-30T05:19:20.907Z",
- "semente": 719632015,
+ "geradoEm": "2026-11-30T09:07:21.053Z",
+ "semente": 733312161,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3328,
-   "coletadoEm": "2026-11-30T04:34:07.720Z",
+   "produtosNoSite": 3329,
+   "coletadoEm": "2026-11-30T08:14:33.619Z",
    "loja": "Av. Barão de Mauá, 2005",
    "conferidos": 15,
    "batem": 15,
@@ -23,8 +23,155 @@
    "metodo": "página do produto",
    "noSite": true,
    "produtosNoSite": 7021,
-   "coletadoEm": "2026-11-30T04:35:40.266Z",
+   "coletadoEm": "2026-11-30T08:16:07.621Z",
    "loja": "Mauá Itapark",
+   "conferidos": 15,
+   "batem": 10,
+   "divergentes": 5,
+   "inconclusivos": 0,
+   "bloqueado": false,
+   "erro": null,
+   "divergencias": [
+    {
+     "id": "atacadao:33866",
+     "nome": "Bisteca Suína Frimesa Congelada Preço por quilo no pacote",
+     "url": "https://www.atacadao.com.br/bisteca-suina-frimesa-congelada-51471-33866/p",
+     "nossoPreco": 4.95,
+     "listPrice": 16.5,
+     "condicao": null,
+     "tipo": "menor-preco-nao-usado",
+     "precosNaLoja": [
+      {
+       "valor": 4.95,
+       "rotulo": "gelada Preço por quilo no pacote R$ 4,95"
+      },
+      {
+       "valor": 1.49,
+       "rotulo": "R$ 4,95 R$ 1,49"
+      },
+      {
+       "valor": 1.49,
+       "rotulo": "-70% R$ 1,49/kg",
+       "porPeso": true
+      },
+      {
+       "valor": 1.49,
+       "rotulo": "= 1 unidade R$ 1,49"
+      }
+     ],
+     "menorNaLoja": 1.49,
+     "diferencaPct": 232.2,
+     "motivo": "a loja mostra R$ 1,49 (R$ 4,95 R$ 1,49) e o site publica R$ 4,95"
+    },
+    {
+     "id": "atacadao:11940",
+     "nome": "Sabonete Phebo Toque de Lavanda 90g",
+     "url": "https://www.atacadao.com.br/sabonete-phebo-toque-de-lavanda-37838-11940/p",
+     "nossoPreco": 3.95,
+     "listPrice": null,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 4.6,
+       "rotulo": "preço de 1 unidade"
+      },
+      {
+       "valor": 4.35,
+       "rotulo": "a partir de 3 un"
+      },
+      {
+       "valor": 4.6,
+       "rotulo": "a partir de 3 un"
+      }
+     ],
+     "menorNaLoja": 4.35,
+     "diferencaPct": -9.2,
+     "motivo": "a loja não mostra R$ 3,95; o menor que ela mostra é R$ 4,35"
+    },
+    {
+     "id": "atacadao:60261",
+     "nome": "Desodorante Aerossol Rexona Men Xtracool 200ml",
+     "url": "https://www.atacadao.com.br/desodorante-aerossol-rexona-men-xtracool-11441-60261/p",
+     "nossoPreco": 13.7,
+     "listPrice": null,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 19.99,
+       "rotulo": "preço de 1 unidade"
+      },
+      {
+       "valor": 18.99,
+       "rotulo": "a partir de 3 un"
+      },
+      {
+       "valor": 19.99,
+       "rotulo": "a partir de 3 un"
+      }
+     ],
+     "menorNaLoja": 18.99,
+     "diferencaPct": -27.9,
+     "motivo": "a loja não mostra R$ 13,70; o menor que ela mostra é R$ 18,99"
+    },
+    {
+     "id": "atacadao:64238",
+     "nome": "Refresco em Pó Tang Joia da Ilha 18g",
+     "url": "https://www.atacadao.com.br/refresco-em-po-tang-18241-64238/p",
+     "nossoPreco": 0.94,
+     "listPrice": null,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 1.49,
+       "rotulo": "preço de 1 unidade"
+      },
+      {
+       "valor": 1.29,
+       "rotulo": "a partir de 3 un"
+      },
+      {
+       "valor": 1.49,
+       "rotulo": "a partir de 3 un"
+      }
+     ],
+     "menorNaLoja": 1.29,
+     "diferencaPct": -27.1,
+     "motivo": "a loja não mostra R$ 0,94; o menor que ela mostra é R$ 1,29"
+    },
+    {
+     "id": "atacadao:9789",
+     "nome": "Mistura para Bolo Apti Laranja 400g",
+     "url": "https://www.atacadao.com.br/mistura-para-bolo-apti-laranja-58685-9789/p",
+     "nossoPreco": 2.38,
+     "listPrice": null,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 2.98,
+       "rotulo": "tura para Bolo Apti Laranja 400g R$ 2,98"
+      },
+      {
+       "valor": 2.98,
+       "rotulo": "1 unidade · R$ 2,98"
+      }
+     ],
+     "menorNaLoja": 2.98,
+     "diferencaPct": -20.1,
+     "motivo": "a loja não mostra R$ 2,38; o menor que ela mostra é R$ 2,98"
+    }
+   ],
+   "inconclusivosLista": []
+  },
+  "Coop": {
+   "metodo": "página do produto",
+   "noSite": true,
+   "produtosNoSite": 4493,
+   "coletadoEm": "2026-11-30T08:27:18.432Z",
+   "loja": "Barão de Mauá",
    "conferidos": 15,
    "batem": 15,
    "divergentes": 0,
@@ -34,108 +181,11 @@
    "divergencias": [],
    "inconclusivosLista": []
   },
-  "Coop": {
-   "metodo": "página do produto",
-   "noSite": true,
-   "produtosNoSite": 4506,
-   "coletadoEm": "2026-11-30T04:47:52.342Z",
-   "loja": "Barão de Mauá",
-   "conferidos": 15,
-   "batem": 11,
-   "divergentes": 4,
-   "inconclusivos": 0,
-   "bloqueado": false,
-   "erro": null,
-   "divergencias": [
-    {
-     "id": "coop:40899417",
-     "nome": "Água de Coco Kerococo 1L",
-     "url": "https://www.coopsupermercado.com.br/agua-de-coco-kerococo-1l/p",
-     "nossoPreco": 12.59,
-     "listPrice": 13.29,
-     "condicao": "para cooperado",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 14.59,
-       "rotulo": "Cod. 40899417 R$ 14,59"
-      }
-     ],
-     "menorNaLoja": 14.59,
-     "diferencaPct": -13.7,
-     "motivo": "a loja não mostra R$ 12,59; o menor que ela mostra é R$ 14,59"
-    },
-    {
-     "id": "coop:40901327",
-     "nome": "Café Torrado e Moído Melitta Sabor da Fazenda 500g",
-     "url": "https://www.coopsupermercado.com.br/cafe-torrado-e-moido-melitta-sabor-da-fazenda-500g/p",
-     "nossoPreco": 25.99,
-     "listPrice": 28.99,
-     "condicao": "para cooperado",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 31.99,
-       "rotulo": "Cod. 40901327 R$ 31,99"
-      },
-      {
-       "valor": 27.19,
-       "rotulo": "R$ 31,99 R$ 27,19"
-      },
-      {
-       "valor": 25.59,
-       "rotulo": "Cooperado R$ 25,59/1",
-       "cooperado": true
-      }
-     ],
-     "menorNaLoja": 25.59,
-     "diferencaPct": 1.6,
-     "motivo": "a loja não mostra R$ 25,99; o menor que ela mostra é R$ 25,59"
-    },
-    {
-     "id": "coop:40900821",
-     "nome": "Energético Monster Energy 473ml",
-     "url": "https://www.coopsupermercado.com.br/energetico-monster-energy-473ml-s/p",
-     "nossoPreco": 7.99,
-     "listPrice": 8.89,
-     "condicao": "para cooperado",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 10.29,
-       "rotulo": "Cod. 40900821 R$ 10,29"
-      }
-     ],
-     "menorNaLoja": 10.29,
-     "diferencaPct": -22.4,
-     "motivo": "a loja não mostra R$ 7,99; o menor que ela mostra é R$ 10,29"
-    },
-    {
-     "id": "coop:40905661",
-     "nome": "Vassoura piacaba v35 Condor",
-     "url": "https://www.coopsupermercado.com.br/vassoura-piacaba-v35-condor-s/p",
-     "nossoPreco": 15.99,
-     "listPrice": 17.99,
-     "condicao": "para cooperado",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 19.99,
-       "rotulo": "Cod. 40905661 R$ 19,99"
-      }
-     ],
-     "menorNaLoja": 19.99,
-     "diferencaPct": -20,
-     "motivo": "a loja não mostra R$ 15,99; o menor que ela mostra é R$ 19,99"
-    }
-   ],
-   "inconclusivosLista": []
-  },
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8615,
-   "coletadoEm": "2026-11-30T04:31:52.842Z",
+   "produtosNoSite": 8614,
+   "coletadoEm": "2026-11-30T08:12:25.905Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -150,41 +200,22 @@
    "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
    "noSite": true,
    "produtosNoSite": 9784,
-   "coletadoEm": "2026-11-30T04:31:21.206Z",
+   "coletadoEm": "2026-11-30T08:11:53.151Z",
    "loja": "loja 1705 (06 Mauá)",
    "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "semar:7973181",
-     "nome": "DOCE AURORA LEITE 400G TRAD PT",
-     "url": "https://www.semarentrega.com.br/loja-06-maua/produto/doce-aurora-leite-400g-trad-pt",
-     "nossoPreco": 11.99,
-     "listPrice": 12.99,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 12.99,
-       "rotulo": "preço de tabela"
-      }
-     ],
-     "menorNaLoja": 12.99,
-     "diferencaPct": -7.7,
-     "motivo": "a loja não mostra R$ 11,99; o menor que ela mostra é R$ 12,99"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   },
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
    "produtosNoSite": 5944,
-   "coletadoEm": "2026-11-30T04:31:07.577Z",
+   "coletadoEm": "2026-11-30T08:11:46.707Z",
    "loja": "loja 1643",
    "conferidos": 15,
    "batem": 15,
@@ -202,12 +233,49 @@
    "coletadoEm": "2026-11-29T10:24:51.179Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
+   "batem": 13,
+   "divergentes": 2,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
+   "divergencias": [
+    {
+     "id": "drogaria-sao-paulo:860018",
+     "nome": "Aparelho para Barbear Recarregável + Carga Gillette Mach3 1 Unidade",
+     "url": "https://www.drogariasaopaulo.com.br/aparelho-para-barbear-recarregavel-carga-gillette-mach3-1-unidade/p",
+     "nossoPreco": 28.99,
+     "listPrice": 32.99,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 23.69,
+       "rotulo": "preço (Drogaria São Paulo)"
+      }
+     ],
+     "menorNaLoja": 23.69,
+     "diferencaPct": 22.4,
+     "motivo": "a loja não mostra R$ 28,99; o menor que ela mostra é R$ 23,69"
+    },
+    {
+     "id": "drogaria-sao-paulo:522635",
+     "nome": "Desodorante Antitranspirante Aerossol Nivea Protect & Care Feminino 150ml",
+     "url": "https://www.drogariasaopaulo.com.br/desodorante-aerosol-nivea-protect-care-150ml/p",
+     "nossoPreco": 17.99,
+     "listPrice": null,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 13.99,
+       "rotulo": "preço (Drogaria São Paulo)"
+      }
+     ],
+     "menorNaLoja": 13.99,
+     "diferencaPct": 28.6,
+     "motivo": "a loja não mostra R$ 17,99; o menor que ela mostra é R$ 13,99"
+    }
+   ],
    "inconclusivosLista": []
   },
   "Farma Conde": {
