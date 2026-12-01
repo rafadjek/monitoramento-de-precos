@@ -62,7 +62,9 @@ const timing = { catalogMs: 0, simMs: 0, catalogReq: 0, simReq: 0 };
 class Stop extends Error {}
 
 async function http(path, init, kind) {
-  for (let t = 0; t < 3; t++) {
+  // o catálogo insiste mais (até ~1 min de espera): uma página que falha descarta a coleta inteira
+  const tentativas = kind === 'catalog' ? 6 : 3;
+  for (let t = 0; t < tentativas; t++) {
     if (elapsedMin() > MAX_MIN) throw new Stop('teto de tempo atingido');
     await sleep(PAUSE_MS);
     requests++;
@@ -72,7 +74,7 @@ async function http(path, init, kind) {
       r = await fetch(`${BASE}${path}`, { ...init, headers: { 'user-agent': UA, ...(init?.headers || {}) } });
     } catch (e) {
       timing[kind + 'Ms'] += Date.now() - a;
-      if (t === 2) throw new Error(`rede: ${e.message}`);
+      if (t === tentativas - 1) throw new Error(`rede: ${e.message}`);
       await sleep(3000);
       continue;
     }
@@ -89,7 +91,7 @@ async function http(path, init, kind) {
 
 // ---------- catálogo ----------
 const cents = (c) => (c / 100).toFixed(2);
-async function catalog(loC, hiC, from) {
+export async function catalog(loC, hiC, from) {
   const fq = `P:[${cents(loC)} TO ${cents(hiC)}]`;
   const r = await http(`/api/catalog_system/pub/products/search?fq=${encodeURIComponent(fq)}&_from=${from}&_to=${from + 49}`, undefined, 'catalog');
   if (r.status >= 300) {
@@ -156,16 +158,23 @@ export function somarFilial(out, ids, j, filial) {
   });
 }
 
-// Consulta uma filial. Se a chamada falha (5xx), divide o lote ao meio.
-async function simBatch(ids, filial, out, fails) {
+// Mais de 1% das consultas (item x filial) sem resposta: a lista sairia incompleta sem ninguém perceber.
+export const muitasFalhas = (semResposta, simulados) => semResposta > simulados * FILIAIS.length * 0.01;
+
+// Consulta uma filial. Se a chamada falha, divide o lote ao meio. Um item ruim num lote de 300 gera ~10 falhas
+// seguidas; 20 seguidas é a filial fora do ar, e a coleta para dizendo qual é.
+const MAX_SEGUIDAS = 20;
+export async function simBatch(ids, filial, out, fails) {
   const j = await simulate(ids, filial.seller);
   if (!j || !Array.isArray(j.items) || !Array.isArray(j.logisticsInfo)) {
+    if (++fails.seguidas >= MAX_SEGUIDAS) throw new Stop(`filial ${filial.nome} sem resposta (${MAX_SEGUIDAS} falhas seguidas)`);
     if (ids.length === 1) { fails.sim++; return; }
     const h = ids.length >> 1;
     await simBatch(ids.slice(0, h), filial, out, fails);
     await simBatch(ids.slice(h), filial, out, fails);
     return;
   }
+  fails.seguidas = 0;
   somarFilial(out, ids, j, filial);
 }
 
@@ -234,7 +243,7 @@ async function main() {
   const seen = new Set();
   const byDept = {};
   const drop = { departamentoIgnorado: 0, repetido: 0, semNomeOuEan: 0, semRetiradaLocal: 0, simFalhou: 0, consultasSemResposta: 0, outros: {} };
-  const fails = { sim: 0 };
+  const fails = { sim: 0, seguidas: 0 };
   const fichas = { prescricao: {}, classificacao: {}, tipo: {} };
   let rawItems = 0, multiItem = 0, rxSemFicha = 0, medSemFicha = 0, simulados = 0;
   let stopped = null;
@@ -302,6 +311,7 @@ async function main() {
   const finishedAt = new Date().toISOString();
   if (!rows.length) { console.error('nenhum produto coletado; mantendo arquivos anteriores'); process.exit(1); }
   drop.consultasSemResposta = fails.sim;
+  if (!stopped && muitasFalhas(fails.sim, simulados)) stopped = `${fails.sim} consultas sem resposta`;
   // Coleta cortada no meio não substitui a completa: sai com erro e o run-all mantém os preços anteriores.
   if (stopped && !/limite de páginas/.test(stopped)) { console.error(`coleta incompleta (${stopped}) com ${rows.length} produtos; mantendo os arquivos anteriores`); process.exit(1); }
   const byCat = rows.reduce((a, r) => ((a[r.category] = (a[r.category] || 0) + 1), a), {});

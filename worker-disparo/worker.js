@@ -6,7 +6,7 @@ const REPO = 'rafadjek/monitoramento-de-precos';
 // cron (UTC) -> workflow
 const POR_CRON = {
   '30 5 * * *': 'atualizar.yml', // 02h30 de Brasília: 1ª coleta, depois da troca de preços da Coop (vista entre 01h46 e 02h30)
-  '30 9 * * *': 'farmacias.yml', // 06h30 de Brasília (às 05h10 a Drogaria São Paulo deu 1.401 itens "não pode ser entregue", o normal é ~500; 01/12/2026): ~55 min; termina antes da 2ª coleta, que publica esses preços
+  '30 9 * * *': 'farmacias.yml', // 06h30 de Brasília (às 05h10 a Drogaria São Paulo deu 1.401 itens "não pode ser entregue", o normal é ~500; 01/12/2026): ~30 min; termina antes da 2ª coleta, que publica esses preços
   '40 10 * * *': 'fichas.yml', // 07h40 de Brasília, depois das farmácias: depois da troca de preços do Atacadão (entre 05h15 e 06h10 em 30/11/2026) e da cota do Gemini renovar (08h UTC); no fim, o fichas.yml dispara a coleta
 };
 
