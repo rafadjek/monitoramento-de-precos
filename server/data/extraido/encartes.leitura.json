@@ -1,6 +1,27 @@
 {
- "startedAt": "2026-12-01T04:37:35.571Z",
+ "startedAt": "2026-12-01T09:38:12.054Z",
  "pages": [
+  {
+   "market": "Assaí",
+   "offerId": "177007-948",
+   "url": "https://d2q57q7k4hzryv.cloudfront.net/RPA/v3/177007/campanha-177007-cluster-948-pagina-1.jpeg",
+   "ok": true,
+   "cached": false,
+   "products": 16,
+   "model": "ocr+groq:openai/gpt-oss-120b",
+   "reader": "ocr+groq:openai/gpt-oss-120b"
+  },
+  {
+   "market": "Assaí",
+   "offerId": "177007-948",
+   "url": "https://d2q57q7k4hzryv.cloudfront.net/RPA/v3/177007/campanha-177007-cluster-948-pagina-2.jpeg",
+   "ok": true,
+   "cached": false,
+   "products": 24,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "groq:openai/gpt-oss-120b: 0 itens, mas 27 preços no OCR"
+  },
   {
    "market": "Baronesa",
    "offerId": "encarte-2026-12-01",
@@ -106,20 +127,209 @@
    "motivoGemini": "groq:openai/gpt-oss-120b: 17 preços nos itens, 51 no OCR (leitura incompleta)"
   },
   {
-   "market": "Mercado Baratinho",
-   "offerId": "ig-DgPvLFRBYv4",
-   "url": "https://scontent-phl2-1.cdninstagram.com/v/t51.82787-15/934179310_18240207556321030_8613396033340786522_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTY1NDg2MDUyOTE3NTU0NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=ekcROnTeq68Q7kNvwEeegvM&_nc_oc=AdpBXLmVFzxmWOTjR3M7Ne8eY_F-I8yZYuQmOh1afFHTDn48hphp0YVot5Imi-Q5yNk&_nc_zt=23&_nc_ht=scontent-phl2-1.cdninstagram.com&_nc_gid=d9-h5ihrOY9Esgi924f3KA&_nc_ss=7a389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWN_FONrWTvpU-or5AnM2_X65fVNN7-HrkR7mhJzOLvSw&oe=6B1426DA",
+   "market": "Mercado Capital",
+   "offerId": "ig-DgYUiC_lr6e",
+   "url": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/938120083_18119045741599763_7906098095427552645_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjAxMDUxMjk2MzU5NDIxNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=hQsEAnbS-M4Q7kNvwEsyPKE&_nc_oc=AdoiPeh0owfLkBG_zyUegLAUSADXL8jcVbu7RZUXtCzUA6ApaKZxVQW3SrlnV72-jj8&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=-9Cfk6jHkQWHQkalxD9cGw&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXP-aZh4CjGwpoeObsz4blhFcnD_Z_xkzmRT9qpjcQ20A&oe=6B146C03",
    "ok": true,
    "cached": true,
-   "products": 18,
-   "model": "gemini-flash-lite-latest",
-   "reader": "gemini",
-   "motivoGemini": "groq:openai/gpt-oss-120b: preço fora do OCR: 0.58 (Pilão Café); 0.39 (Doritos 120g); 0.99 (Doritos 250,6g)"
+   "products": 1,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "ig-DgYUiC_lr6e",
+   "url": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/939568137_18119045750599763_1961553958077097906_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjAxMDUxMjk5NzEyNjI4MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=mzVCs0_cJbUQ7kNvwEMmaZt&_nc_oc=Adr7U9ArWUKdIejrnKemrcgNmT2nBFEMgLyNHXCOPIvXaDDKlvFEKsLNP4mRYAjb2Os&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=-9Cfk6jHkQWHQkalxD9cGw&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQU8UIPP1V7MRufuzmWbE15WutExbSM5UuMk-NLKanigPw&oe=6B144B74",
+   "ok": true,
+   "cached": true,
+   "products": 1,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "ig-DgYUiC_lr6e",
+   "url": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/938034527_18119045759599763_4914000289684248141_n.webp?_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjAxMDUxMjk0Njc5NzI2Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=dPTgrPjqT-kQ7kNvwGgaKsl&_nc_oc=AdrkztW4uBZrEhcmzPA2-jkzXRwqheDN_ge_8scBZuY4YB5DI0nEFwXSxE9K0bKMJUg&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=-9Cfk6jHkQWHQkalxD9cGw&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUvgYlcYK0LoO8tvvSr7MipeBcxBymmhcLOHYsSbsIaDA&oe=6B1454E5",
+   "ok": true,
+   "cached": true,
+   "products": 1,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "ig-DgYUiC_lr6e",
+   "url": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/938743338_18119045807599763_8698622413491716723_n.webp?_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjAxMDUxMjk3MTk0OTA4Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=kS4yht8gaw0Q7kNvwEkJwE3&_nc_oc=Adq-fwEPRJVYT5qjFLLRQlIdKdZ1Aagi3Qb4nnmJfykR_7lA86RIzGHKDVw6o5bGqWc&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_gid=-9Cfk6jHkQWHQkalxD9cGw&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUcJtd1GkHv-h5zGxiSmQ0-0hfjXZhaoXsjscg8Nyf3xw&oe=6B147D25",
+   "ok": true,
+   "cached": true,
+   "products": 1,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "ig-DgYUiC_lr6e",
+   "url": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/937187272_18119045816599763_7591265258821351847_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjAxMDUxMzEzMTM0ODU5MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=naGIekP53TwQ7kNvwHEYx4t&_nc_oc=AdrjnPIsrroxsILNBTJfS_RUQE9igbegLU60ArkjDkEiosgnQlPlfyUkSG2SokKxrVs&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=-9Cfk6jHkQWHQkalxD9cGw&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQVxcAUkLwyxHXoH7Kqc77IajMdhBCMUY41OE0x4o6vEUw&oe=6B1450B6",
+   "ok": true,
+   "cached": true,
+   "products": 1,
+   "model": "ocr+groq:openai/gpt-oss-120b",
+   "reader": "ocr+groq:openai/gpt-oss-120b"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "ig-DgYUiC_lr6e",
+   "url": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/936907079_18119045849599763_4259953732278823277_n.webp?_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjAxMDUxMjk3MTk1MjQ3Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=3JJbZwOlaUkQ7kNvwFBw9q-&_nc_oc=AdoXAJppyODfVthtEFnumHnX8iyq6dutQsSh9dP_q7sTObB9Taj9tecK0dA-zfuuaKI&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_gid=-9Cfk6jHkQWHQkalxD9cGw&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQVKdwcFWOIYb9vV4A0V9rw8D1CMXyGkqfuHjp7Js3gRnw&oe=6B144B65",
+   "ok": true,
+   "cached": true,
+   "products": 1,
+   "model": "ocr+groq:openai/gpt-oss-120b",
+   "reader": "ocr+groq:openai/gpt-oss-120b"
+  },
+  {
+   "market": "Nevada",
+   "offerId": "ig-DgOPYn2hGs3",
+   "url": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-15/933740790_18580767061075787_1778074085492254936_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTIzMzU3ODU1MzYwMDgyMw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHMuMTA4OC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=VSzo2qhwSgsQ7kNvwE7U_1x&_nc_oc=AdquYHZX9l4L5rDMbEIi6hnkenXvwkfoINJVa1LLoNQLiz0LPaHwrgKo3pdnHoJKOkk&_nc_zt=23&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_gid=jJVncCpTkccl83k-v969BA&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQU1XhgGSxlDLwKTXcdJ3dgIOkC0AAAsNmzdNmqvBCAz9w&oe=6B14787C",
+   "ok": true,
+   "cached": true,
+   "products": 2,
+   "model": "ocr+groq:openai/gpt-oss-120b",
+   "reader": "ocr+groq:openai/gpt-oss-120b"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "ig-DgP9wFxkedx",
+   "url": "https://scontent-sjc3-1.cdninstagram.com/v/t51.82787-15/930796249_18118680593599763_4681972491989900098_n.webp?_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTcxODkzMzgzNjk1NjQ5NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=vdm-oL_zYRsQ7kNvwGS6b-z&_nc_oc=AdoZaOkj4AGQGiRNafWBvs7Gkqiom15bDfgt-uQqO2e_6dXnEGCb0XcYBVf04nf0HLc&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&_nc_gid=yvbBamvZ29qW9ZkI3FjXrg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQV8ekMmtqFGjnou30xd86EHXGpVWB-B2Oh__gaIbvtufQ&oe=6B1480DC",
+   "ok": true,
+   "cached": true,
+   "products": 0,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "ig-DgP9wFxkedx",
+   "url": "https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-15/930412542_18118680608599763_5830979452841553616_n.webp?_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTcxODkzOTU2NjI4NTIyOA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=xEsW8mB2G5wQ7kNvwEq9WP2&_nc_oc=AdolKJ58UPPJUmfRtb4AxHL-sBdf-dUtbg5l-hTUBCad_V7NFIyZhquoMvxudqagfYk&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&_nc_gid=yvbBamvZ29qW9ZkI3FjXrg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXPqLYKbukEMk6Ju8WM-w7eg-uHjHD6xeejW4CnnoSQdQ&oe=6B1472FC",
+   "ok": true,
+   "cached": true,
+   "products": 1,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Nevada",
+   "offerId": "ig-DgTCjUMhVuO",
+   "url": "https://scontent-dfw6-2.cdninstagram.com/v/t39.30808-6/924044041_1604822308355386_4832058892060398998_n.jpg?stp=c0.0.1121.1402a_dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDU4NDUwMDg2NTE2MTMyMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTEyMi5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=Oy43aFTuwK8Q7kNvwEmWiO-&_nc_oc=Adp2wWzdj_rUizYk1FFne600kuZN-3-ufgGUkqA1J399JRo5hWJaGG5IxaHcaCF-KtY&_nc_zt=23&_nc_ht=scontent-dfw6-2.cdninstagram.com&_nc_gid=WSRkEdRDM1QPkylSNH0_2A&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUbQd4R0jtTL5dRMiHRryQkvBHe0w7XWTRh6UaAbmeifA&oe=6B14622D",
+   "ok": true,
+   "cached": true,
+   "products": 1,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Nevada",
+   "offerId": "ig-DgTCjUMhVuO",
+   "url": "https://scontent-dfw6-1.cdninstagram.com/v/t39.30808-6/934356083_1604822348355382_3898690216718720629_n.jpg?stp=c0.2.1077.1346a_dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDU4NDQ5OTk2NzY0NDQzNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA3Ny5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=i8Z8r-kT2vUQ7kNvwFuXIJ8&_nc_oc=AdoY3tkHd25hTlhCNDsjiTFjKhC9E3k0m-Y5dJKs21VHiMvJLi8xJ3nzdYw41Y5Chpg&_nc_zt=23&_nc_ht=scontent-dfw6-1.cdninstagram.com&_nc_gid=WSRkEdRDM1QPkylSNH0_2A&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXjWXtuz-eoK1GeUHpHK3iJTdTe3J31GIUufJjdpRfAOA&oe=6B144FC3",
+   "ok": true,
+   "cached": true,
+   "products": 2,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Nevada",
+   "offerId": "ig-DgTCjUMhVuO",
+   "url": "https://scontent-dfw6-1.cdninstagram.com/v/t39.30808-6/922746393_1604822341688716_2237069437723403186_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDU4NDUwMDY1NTU1ODkyOA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=QS8agqItFZAQ7kNvwG5czbk&_nc_oc=Adp9dYgqOvAaLVda_Td9DZlyfKrPSRbmtOKiamkLLEtEbDx6G7sjyA0JSyiI4_UXB_U&_nc_zt=23&_nc_ht=scontent-dfw6-1.cdninstagram.com&_nc_gid=WSRkEdRDM1QPkylSNH0_2A&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWrhk8Br0atvHT685YjQ00prHrcCEiIH1UaK01AbFCaPw&oe=6B14631C",
+   "ok": true,
+   "cached": true,
+   "products": 3,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Nevada",
+   "offerId": "ig-DgTCjUMhVuO",
+   "url": "https://scontent-dfw5-3.cdninstagram.com/v/t39.30808-6/925925350_1604822345022049_6072288258704729061_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDU4NDUwMDUyOTY5ODI3MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=gwWTQ9wHC4AQ7kNvwE0whXM&_nc_oc=AdqZVkDBVBm-7-XtaDLO3V_iEdprNZT3opEbUsviRl1AEmh4J7QZ5Cl5EU26sMf2TWw&_nc_zt=23&_nc_ht=scontent-dfw5-3.cdninstagram.com&_nc_gid=WSRkEdRDM1QPkylSNH0_2A&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUPGtS4z6OxFhd8i7cQQ4x2thTMISEbsGRmAgk4mzygTA&oe=6B14501E",
+   "ok": true,
+   "cached": true,
+   "products": 1,
+   "model": "ocr+groq:openai/gpt-oss-120b",
+   "reader": "ocr+groq:openai/gpt-oss-120b"
+  },
+  {
+   "market": "Nevada",
+   "offerId": "ig-DgTCjUMhVuO",
+   "url": "https://scontent-dfw6-1.cdninstagram.com/v/t39.30808-6/930620655_1604822391688711_7039264561610763356_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDU4NDUwMDc3MzEyNTYyOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=1xYJWrS04EoQ7kNvwGY0chK&_nc_oc=AdrmFc8naPlvGJhbqJR4a_2y6FfQZbDiIz-r8caVM089NhqYu0LGXItOYVtcjaW0VWc&_nc_zt=23&_nc_ht=scontent-dfw6-1.cdninstagram.com&_nc_gid=WSRkEdRDM1QPkylSNH0_2A&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUd7J8H5IYPQt78UPWYiR59e1x2STV0RncSg10SXP06hw&oe=6B147F99",
+   "ok": true,
+   "cached": true,
+   "products": 2,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Nevada",
+   "offerId": "ig-DgTCjUMhVuO",
+   "url": "https://scontent-dfw5-2.cdninstagram.com/v/t39.30808-6/929314738_1604822388355378_3150650073747704493_n.jpg?stp=c0.2.1077.1346a_dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDU4NDQ5OTk1MDk1NDYzMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA3Ny5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=RnkmgnQD340Q7kNvwGV7BUR&_nc_oc=AdptJQuTEC2wjXn80CTEwSdLo6eoPwYPpH7VACqLR_YbDcZspGqMsJGkwTdaL9Oe1hs&_nc_zt=23&_nc_ht=scontent-dfw5-2.cdninstagram.com&_nc_gid=WSRkEdRDM1QPkylSNH0_2A&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXZeNvOkuKJXOyOVnuBtg26ga4l1Y_j8s9u2fdm_oIzoQ&oe=6B145B54",
+   "ok": true,
+   "cached": true,
+   "products": 3,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Lourencini",
+   "offerId": "ig-DgQScD8lpoD",
+   "url": "https://scontent-lga3-2.cdninstagram.com/v/t39.30808-6/921183146_1575302067958894_6493613384805368223_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTgwOTk0MjQzNzY4MTYzMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=OIQ6IAXaZY0Q7kNvwEq_2QW&_nc_oc=AdrGcgePVj3BME5p32_otBTrG0jvL6Bf8Pu1veQLuPyzjU5rKjoiuPqrIdMAjAxDiGI&_nc_zt=23&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_gid=WUC9o301RjaF8g0ff4y9-A&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQX2VHmYcdbT_VjgEMc6OwhabpYqDjRRwTU7yi0ClRG4eQ&oe=6B146C06",
+   "ok": true,
+   "cached": true,
+   "products": 4,
+   "model": "ocr+groq:openai/gpt-oss-120b",
+   "reader": "ocr+groq:openai/gpt-oss-120b"
+  },
+  {
+   "market": "Lourencini",
+   "offerId": "ig-DgQScD8lpoD",
+   "url": "https://scontent-lga3-2.cdninstagram.com/v/t39.30808-6/911617338_1575302047958896_2754656456515064236_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTgwOTk0MTIzODA1OTM2Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=qjBRdG7OQe8Q7kNvwGdjRtb&_nc_oc=AdrO6CvsAkQxYQSY-br6f1cg1KsrcKoifGtxadXl-9cP83mqVdHKL0SaE6i79DGrxJU&_nc_zt=23&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_gid=WUC9o301RjaF8g0ff4y9-A&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWlbF9O9sYY9M-7YDu25s_5I0qNKNzUToobUBEjlmF1Tw&oe=6B14513D",
+   "ok": true,
+   "cached": true,
+   "products": 4,
+   "model": "ocr+groq:openai/gpt-oss-120b",
+   "reader": "ocr+groq:openai/gpt-oss-120b"
+  },
+  {
+   "market": "Lourencini",
+   "offerId": "ig-DgQScD8lpoD",
+   "url": "https://scontent-lga3-1.cdninstagram.com/v/t39.30808-6/925365635_1575302061292228_333413115989360168_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTgwOTk0MDg5NDE4MDQ3NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=4S_B9iDie40Q7kNvwEhfwwS&_nc_oc=AdrUA92_V4jlJSOqycuOgSrAxWwVYo_dt-6DIrVh27qgrqhNvvp7F3QV1-RMYSnXfNk&_nc_zt=23&_nc_ht=scontent-lga3-1.cdninstagram.com&_nc_gid=WUC9o301RjaF8g0ff4y9-A&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUMoXAPNQukjmhNaC2SWqOz7TxO2ZfHCxN_z5bz7ZZbAA&oe=6B145339",
+   "ok": true,
+   "cached": true,
+   "products": 4,
+   "model": "ocr+groq:openai/gpt-oss-120b",
+   "reader": "ocr+groq:openai/gpt-oss-120b"
+  },
+  {
+   "market": "Lourencini",
+   "offerId": "ig-DgQScD8lpoD",
+   "url": "https://scontent-lga3-1.cdninstagram.com/v/t39.30808-6/924066266_1575302074625560_3280616152791272073_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTgwOTk0MTE0NTgyMzU2NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=erIefHWH9m0Q7kNvwFnnU9y&_nc_oc=AdrrPYXyjPc8sDn528UjFu1QFTMVZFWwbXVn9lXhECjzTYf6CEw1Wxxuq59O1WiMvCs&_nc_zt=23&_nc_ht=scontent-lga3-1.cdninstagram.com&_nc_gid=WUC9o301RjaF8g0ff4y9-A&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUV6lGi-GmcAalOp7uZ3bD--emhce1emws6CP9X1DaJow&oe=6B145BB2",
+   "ok": true,
+   "cached": true,
+   "products": 4,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Lourencini",
+   "offerId": "ig-DgQScD8lpoD",
+   "url": "https://scontent-lga3-3.cdninstagram.com/v/t39.30808-6/928221034_1575302064625561_8528184085149841600_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTgwOTk0MTg0MjA0ODMyNw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=TGmFSB5IATEQ7kNvwEAEwpP&_nc_oc=Adr2U2yJ4fbe2IwUD7VGx_txfT9NRbDNunQDTGRfw_C0kEUrYthnNngnOkziOcBkI-Y&_nc_zt=23&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_gid=WUC9o301RjaF8g0ff4y9-A&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQW-sPxyNGPfgwx4Nx9VlajQbiqiKWome4_xiWQejSdllg&oe=6B146692",
+   "ok": true,
+   "cached": true,
+   "products": 4,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
   },
   {
    "market": "STUK",
    "offerId": "ig-DgYiPjRmz-Z",
-   "url": "https://scontent-dfw5-2.cdninstagram.com/v/t51.82787-15/939830695_18253665529315091_1339877421456099392_n.webp?_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjEzMTExMjAxNTU0MDU4MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=_uc51O4VjnkQ7kNvwE3LCD2&_nc_oc=Adoz7wndH7fYDyl1T6OSTsp6_XcdbjBAloYsT4KrxuBPe0f0yDcUDbcWOaQ066CXpGY&_nc_zt=23&_nc_ht=scontent-dfw5-2.cdninstagram.com&_nc_gid=KcNmpnnzda2pWaKPYFoJmQ&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQU4gA12x1yllHZqZL62aNUkLyiYX4FCGvZ1jJ8IxBG3IQ&oe=6B14089F",
+   "url": "https://scontent-dfw5-2.cdninstagram.com/v/t51.82787-15/939830695_18253665529315091_1339877421456099392_n.webp?_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjEzMTExMjAxNTU0MDU4MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=_uc51O4VjnkQ7kNvwEeizjH&_nc_oc=AdoelqnvnfsMJMw2OjaPe7wgeFcJuJOxuZebBSuJWB-QMSPDYpNkvxU_WQjXVoxhfvs&_nc_zt=23&_nc_ht=scontent-dfw5-2.cdninstagram.com&_nc_gid=bzx_TYlZDgzVlPcRblwr5Q&_nc_ss=7a389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXox1TTg6SmWmV1ypf1FmQCZ-Nb6TzsdB7R0AlOBAuDlw&oe=6B14791F",
    "ok": true,
    "cached": true,
    "products": 7,
@@ -129,7 +339,7 @@
   {
    "market": "STUK",
    "offerId": "ig-DgYiPjRmz-Z",
-   "url": "https://scontent-dfw6-1.cdninstagram.com/v/t51.82787-15/936787428_18253665538315091_8008809925559103450_n.webp?_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjEzMTExMjIwODU0ODI4NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=oxazhLHdvrgQ7kNvwFBOwAI&_nc_oc=Adq423JZjVXIiSMYFrBNg-HUbzcUjPkabiSUVtTCQp4-NIIFkWup4XOtRmSu_rBTCmA&_nc_zt=23&_nc_ht=scontent-dfw6-1.cdninstagram.com&_nc_gid=KcNmpnnzda2pWaKPYFoJmQ&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQVrIB9qZcOlI45Mc79zCDLIaZNEp4jdFFJOl4g-BlB1zQ&oe=6B140F7E",
+   "url": "https://scontent-dfw6-1.cdninstagram.com/v/t51.82787-15/936787428_18253665538315091_8008809925559103450_n.webp?_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjEzMTExMjIwODU0ODI4NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=oxazhLHdvrgQ7kNvwHGOrTe&_nc_oc=AdrtNps8GttGDDutSwM7mspZRFJ-sxUBmn_FdaeEPob7IYMu8HFwh0N0GZlPCaEONkM&_nc_zt=23&_nc_ht=scontent-dfw6-1.cdninstagram.com&_nc_gid=bzx_TYlZDgzVlPcRblwr5Q&_nc_ss=7a389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQV6kZ8FFXzNdMT6R6OHQdZk5ilYrU6TyANZQrSKiwuUQw&oe=6B147FFE",
    "ok": true,
    "cached": true,
    "products": 10,
@@ -140,7 +350,7 @@
   {
    "market": "STUK",
    "offerId": "ig-DgYiPjRmz-Z",
-   "url": "https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/934603034_18253665547315091_4339117098480563782_n.webp?_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjEzMTExNzk0NjMzODIzMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=LsauNKUqS7kQ7kNvwEqi4qp&_nc_oc=AdrGFf7Xpk597Zo8FdN1N_b5pYRmr8Yl6XrSzOrZfGuPtw7hqpIbNck5BwCL0xfbsNw&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=KcNmpnnzda2pWaKPYFoJmQ&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWfzSNriT9jxTU9brJTb803mB8-eO9DOKnKJV300GuxcA&oe=6B142829",
+   "url": "https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/934603034_18253665547315091_4339117098480563782_n.webp?_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjEzMTExNzk0NjMzODIzMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=LsauNKUqS7kQ7kNvwHG77ea&_nc_oc=AdoColdah0h8gtGb0roEYRBLY6tsOwJ4qFxS7637B_eSSfSRiRZ2fBGyyfg4gGEWaI4&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=bzx_TYlZDgzVlPcRblwr5Q&_nc_ss=7a389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUb4L_wtJUVfAYm6ZOpGQUj1IBD-8Tdbb1mMAI843GJRQ&oe=6B146069",
    "ok": true,
    "cached": true,
    "products": 12,
@@ -151,279 +361,17 @@
   {
    "market": "STUK",
    "offerId": "ig-DgYiPjRmz-Z",
-   "url": "https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/936421104_18253665565315091_1824703063131448135_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjEzMTExODU3NTU1Mzc0Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=nwWtr0F5KRoQ7kNvwE66Udi&_nc_oc=AdqY6Wflw1E4ir00Hl2BePtfSy4qXU72ylbId5-BK30AO5tYRUkWP8eSZ8xffbN1RbY&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=KcNmpnnzda2pWaKPYFoJmQ&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWEKQsRLEHqWQaf7DeDge7n0MiSOTOQCHxwlPmk2CpKCA&oe=6B1404C3",
+   "url": "https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/936421104_18253665565315091_1824703063131448135_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjEzMTExODU3NTU1Mzc0Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=nwWtr0F5KRoQ7kNvwGfQE9s&_nc_oc=AdrSNi3zVWKiVQtoXZ_uRzcObQGnjH1rjCDDXk7sRihAx3MiHcerbyHcd_BvHgDuKc0&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=bzx_TYlZDgzVlPcRblwr5Q&_nc_ss=7a389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUkl7adnnG1WckqSD1ZFLmaQNSAiJU27sJJMj-BQbRDYw&oe=6B147543",
    "ok": true,
    "cached": true,
    "products": 4,
    "model": "ocr+gemma-4-31b-it",
    "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "ig-DgYUiC_lr6e",
-   "url": "https://scontent-lax3-2.cdninstagram.com/v/t51.82787-15/938120083_18119045741599763_7906098095427552645_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjAxMDUxMjk2MzU5NDIxNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=hQsEAnbS-M4Q7kNvwEocytf&_nc_oc=AdrUk0j75W6w1_ijEgzzpI7-gPBsyeE0hwF2PsR2DQBHqwS5pUCq-MpL5zTUh0IjfRQ&_nc_zt=23&_nc_ht=scontent-lax3-2.cdninstagram.com&_nc_gid=CVRqIxY-dGzZCxSxyQvIvw&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWuSVzgtkmW3VXAXq2yUTdrtfoB1gtA8qSbcQHCkWAa9w&oe=6B1433C3",
-   "ok": true,
-   "cached": true,
-   "products": 1,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "ig-DgYUiC_lr6e",
-   "url": "https://scontent-lax7-1.cdninstagram.com/v/t51.82787-15/939568137_18119045750599763_1961553958077097906_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjAxMDUxMjk5NzEyNjI4MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=mzVCs0_cJbUQ7kNvwGTwk2G&_nc_oc=AdrYO1ZsPfn7tb9ilSMfBCY7Xet1OIpQAO3bNDZ0VrUTo39BqXaooX8MV9hVEPpD4KQ&_nc_zt=23&_nc_ht=scontent-lax7-1.cdninstagram.com&_nc_gid=CVRqIxY-dGzZCxSxyQvIvw&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUvaEqbmqnMYUWVmunwYezBZDk8dviZq9devRIQZQCUSQ&oe=6B141334",
-   "ok": true,
-   "cached": true,
-   "products": 1,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "ig-DgYUiC_lr6e",
-   "url": "https://scontent-lax3-1.cdninstagram.com/v/t51.82787-15/938034527_18119045759599763_4914000289684248141_n.webp?_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjAxMDUxMjk0Njc5NzI2Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=dPTgrPjqT-kQ7kNvwETZ4by&_nc_oc=AdpsB5aRClzzMX3BiveGF4jjFGxTxEoR2xqCPb0ww7u8t29iE3ZGPhoHFP-FCqbTRvw&_nc_zt=23&_nc_ht=scontent-lax3-1.cdninstagram.com&_nc_gid=CVRqIxY-dGzZCxSxyQvIvw&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWl6QGOkUG7dCGIvm91QzBxI3BdHpVv1Tl4X6P0kMW7ig&oe=6B141CA5",
-   "ok": true,
-   "cached": true,
-   "products": 1,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "ig-DgYUiC_lr6e",
-   "url": "https://scontent-lax3-1.cdninstagram.com/v/t51.82787-15/938743338_18119045807599763_8698622413491716723_n.webp?_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjAxMDUxMjk3MTk0OTA4Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=kS4yht8gaw0Q7kNvwHTSQpl&_nc_oc=AdqcqFKibJTxwBSjNcggfxq8Uh_dhPXgk9OWMokhHe5EVsLaGzoI9uX_g7EgFliStSA&_nc_zt=23&_nc_ht=scontent-lax3-1.cdninstagram.com&_nc_gid=CVRqIxY-dGzZCxSxyQvIvw&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWQnA5Cq6dTxwjzmA5t8k9vq45H9Vecw66j8QEfqh7-Dg&oe=6B140CA5",
-   "ok": true,
-   "cached": true,
-   "products": 1,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "ig-DgYUiC_lr6e",
-   "url": "https://scontent-lax3-1.cdninstagram.com/v/t51.82787-15/937187272_18119045816599763_7591265258821351847_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjAxMDUxMzEzMTM0ODU5MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=naGIekP53TwQ7kNvwED3P14&_nc_oc=Ado1IX8kXQoet2A9x4yWQ4e1zqxpfC4WzlJ2o4rCukzIrWqF-wh6EnfP_naChw853NY&_nc_zt=23&_nc_ht=scontent-lax3-1.cdninstagram.com&_nc_gid=CVRqIxY-dGzZCxSxyQvIvw&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWlLpMNpfBrOtP7laVD8Ax2zheSme0mJIiKjZq9pqwSfw&oe=6B141876",
-   "ok": true,
-   "cached": true,
-   "products": 1,
-   "model": "ocr+groq:openai/gpt-oss-120b",
-   "reader": "ocr+groq:openai/gpt-oss-120b"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "ig-DgYUiC_lr6e",
-   "url": "https://scontent-lax3-2.cdninstagram.com/v/t51.82787-15/936907079_18119045849599763_4259953732278823277_n.webp?_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjAxMDUxMjk3MTk1MjQ3Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=3JJbZwOlaUkQ7kNvwEqtOiL&_nc_oc=AdrR5p2tycFjBjn4w5qfFvC51vaMBOX6z_yc7B4plofkaFnPnDtFEpfqUOLO_2GGPrA&_nc_zt=23&_nc_ht=scontent-lax3-2.cdninstagram.com&_nc_gid=CVRqIxY-dGzZCxSxyQvIvw&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWT2hS55l06r2_H_Fp0EbbLlFGI1hlolVhizijqrnxEzw&oe=6B141325",
-   "ok": true,
-   "cached": true,
-   "products": 1,
-   "model": "ocr+groq:openai/gpt-oss-120b",
-   "reader": "ocr+groq:openai/gpt-oss-120b"
-  },
-  {
-   "market": "Nevada",
-   "offerId": "ig-DgPh17YBmqR",
-   "url": "https://scontent-sjc3-1.cdninstagram.com/v/t39.30808-6/933121844_1603281788509438_8922752154905223170_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTU5NjIzMjE5NTU5ODk5Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=o69Y8vuz3FsQ7kNvwGc5zH4&_nc_oc=AdqEDa150IzYrqBe8pTi5WoNW5Gm4RjI9tQr4V-LnIZ5inXvuF1FTfrjtByQXgm4xOk&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&_nc_gid=xlqyMlMPmTv6vFr1hGRaIA&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWpPGFPv6CLa2VCCeaaAQFjafAue_CiwEtX7XpO303alA&oe=6B140F35",
-   "ok": true,
-   "cached": true,
-   "products": 0,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "ig-DgP9wFxkedx",
-   "url": "https://scontent-waw2-1.cdninstagram.com/v/t51.82787-15/930796249_18118680593599763_4681972491989900098_n.webp?_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTcxODkzMzgzNjk1NjQ5NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=vdm-oL_zYRsQ7kNvwEPhgMO&_nc_oc=AdpB21QVBLw4zOCoQjxgZWxC4RSvbiNzxOYcLi9hcmbWrJ2XSciqcTUdwj4tI22upno&_nc_zt=23&_nc_ht=scontent-waw2-1.cdninstagram.com&_nc_gid=JZcFnfJUeH8ckxl35-JKlQ&_nc_ss=79789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUtCvkSdoOXncCMcZc-QRhjEjYJTAOCyMs-UVK4A1UMYA&oe=6B14105C",
-   "ok": true,
-   "cached": true,
-   "products": 0,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "ig-DgP9wFxkedx",
-   "url": "https://scontent-waw2-1.cdninstagram.com/v/t51.82787-15/930412542_18118680608599763_5830979452841553616_n.webp?_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTcxODkzOTU2NjI4NTIyOA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=JylrqaGoXlsQ7kNvwELjDbR&_nc_oc=AdotLQAUyls0AZITN2cjvMs_9UeQD1I40GbR6CS32doXIjtRkfSBCZc1BwP2TdOf1Mw&_nc_zt=23&_nc_ht=scontent-waw2-1.cdninstagram.com&_nc_gid=JZcFnfJUeH8ckxl35-JKlQ&_nc_ss=79789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUMloKYJdZCm4-T_Dae3czw0ZGw3PmzXlb5lqa8GPIE6Q&oe=6B143ABC",
-   "ok": true,
-   "cached": true,
-   "products": 1,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "ig-DgOExWflU5x",
-   "url": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/902949185_18118555430599763_1318936098366508635_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5ODk4NjYwMTk0OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=ANJ-DWzy0LUQ7kNvwFhRhEO&_nc_oc=Adp-Iq5PfKP9oYCIZmkO5pjS9Rnxzp0xuLhbAUbHEf3gqZifJbjjXJgNUguoauvFm1A&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=eOUWfujeaOtHlUVJFpTyyw&_nc_ss=7a389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWnmSmvtPfoyONlXQ-crlRWl0bOx4F6JR4AZiXRm__Taw&oe=6B14148C",
-   "ok": true,
-   "cached": true,
-   "products": 1,
-   "model": "gemini-flash-lite-latest",
-   "reader": "gemini",
-   "motivoGemini": "groq:openai/gpt-oss-120b: preço fora do OCR: 0.99 (Pão de forma Tradicional Visconti 400g)"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "ig-DgOExWflU5x",
-   "url": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/902949166_18118555454599763_8794398172183321545_n.webp?_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5OTE2Mjc3MjE0NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=7sebXipao3UQ7kNvwE6Tatk&_nc_oc=AdqAE7iwtGMum62-6dwp_ax-jowVwUTg5e83C-VwE0IOtQvu-ZqtcT1KMqxoKhjgb_k&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=eOUWfujeaOtHlUVJFpTyyw&_nc_ss=7a389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQVpSn9seoI2fyauatYXkZdkdtY1yrjhMcUTIvl260YfvA&oe=6B1427EA",
-   "ok": true,
-   "cached": true,
-   "products": 1,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "ig-DgOExWflU5x",
-   "url": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/929692669_18118555481599763_2133592334510550196_n.webp?_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5OTI0NjY2NzUzOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=UPjnQ00ok8gQ7kNvwGKuDRi&_nc_oc=AdrYhm0X9xISyZahPibD96fdLGa2heYgDwnHG_uxKZuSbqII0IZyqSInZRMGW6McMa0&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=eOUWfujeaOtHlUVJFpTyyw&_nc_ss=7a389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQX54YYIqGE7zSmrhAbTexNdXAPomUeBq_y5a95bufo76Q&oe=6B140951",
-   "ok": true,
-   "cached": true,
-   "products": 0,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "ig-DgOExWflU5x",
-   "url": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/928813012_18118555508599763_4013127456526653304_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5OTA5NTYzODgxMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=AHYjMfC8AP4Q7kNvwHlpIF0&_nc_oc=AdrS1x7aYg9v70kZJqJrZJw7ttbrHx9KqpF0Yifz6lZKqlu_tOR0aj8ZjaKtxJTW2e0&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=eOUWfujeaOtHlUVJFpTyyw&_nc_ss=7a389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUzIiyfVBxY2e6Ibr1XOwjew-aX0ccjya46qbnmj4uqQQ&oe=6B1420D7",
-   "ok": true,
-   "cached": true,
-   "products": 1,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "ig-DgOExWflU5x",
-   "url": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/902949093_18118555526599763_1593582218850413467_n.webp?_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5OTEwNDA1Mjc5Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=-6db4bDb34MQ7kNvwFrzo4d&_nc_oc=Adru0i5Fasm4G8Qyjar1k9EkNfAukxQxfA164I_OQPz-I7P2efcI76aRKgVRS_Qk6Bk&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_gid=eOUWfujeaOtHlUVJFpTyyw&_nc_ss=7a389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWuIGAVL324h_uNHu2ma2vJO2D3_nyBYS0AFqMN9t_GvA&oe=6B140952",
-   "ok": true,
-   "cached": true,
-   "products": 1,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "ig-DgOExWflU5x",
-   "url": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/902949052_18118555562599763_7298677773422382092_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5OTE1NDM1NjY0MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=kveyusq10YAQ7kNvwGe_DCq&_nc_oc=Adp_26EdE2Wg_9MIAaCB89Oc1Jo36eAOnmhJ033FXG2GCr5b1SJADA4cbP13meVn8Dw&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=eOUWfujeaOtHlUVJFpTyyw&_nc_ss=7a389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUMSlg3HdmiVsDeFe9QMHRcF9JWLqemiPAkrnkbF254kw&oe=6B141BA9",
-   "ok": true,
-   "cached": true,
-   "products": 1,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "ig-DgOExWflU5x",
-   "url": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/902949148_18118555571599763_8425586296625021321_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5OTE3MTE3NDA1Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=yoIdmx-chwMQ7kNvwEb0e58&_nc_oc=AdqzJ-UfpFBm0TZnGSenrcubxgysyIXEp25EdmyA_-FkFNE5pBas_vvYFFWD7QZBimo&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_gid=eOUWfujeaOtHlUVJFpTyyw&_nc_ss=7a389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWhU3VyZhcdRM-G8c7AnH9hD9OHuRVwKWwEYClVIwjNcw&oe=6B140A94",
-   "ok": true,
-   "cached": true,
-   "products": 1,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "ig-DgOExWflU5x",
-   "url": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/902949111_18118555613599763_2543604299844144494_n.webp?_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5ODk4NjYzMzEwOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=zJO194-mYAMQ7kNvwGUmPOK&_nc_oc=AdoibGeT7Z3TlqxAckNMTLVPV_3XyfnubzDcmKVGvAc-8kEJyGHqy9fW9_2wmXJpk1E&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=eOUWfujeaOtHlUVJFpTyyw&_nc_ss=7a389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQX7GFx8urMJ0ZXaoibOKVwm7Iua-0uZTroj6IMipwSIIA&oe=6B141BDC",
-   "ok": true,
-   "cached": true,
-   "products": 1,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "ig-DgOExWflU5x",
-   "url": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/902949015_18118555637599763_6594324314173582562_n.webp?_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5OTE2Mjc2MTQxOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=rnuZjqW51HMQ7kNvwEkkXS0&_nc_oc=AdrQNWLt-DKggBJ9rDJByPdFpOEnqNaZOyyrQFpZBs_r1KmkgPeciErPTPzoLyhJzQY&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=eOUWfujeaOtHlUVJFpTyyw&_nc_ss=7a389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQVx3j3XocYPboVPLXlo6wOFkywoJzopoteLrgpF6ZU1ow&oe=6B140816",
-   "ok": true,
-   "cached": true,
-   "products": 2,
-   "model": "ocr+groq:openai/gpt-oss-120b",
-   "reader": "ocr+groq:openai/gpt-oss-120b"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "ig-DgOExWflU5x",
-   "url": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/902949143_18118555652599763_3293026903556272963_n.webp?_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5OTE2Mjc0ODY3Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=2rbUj0JbXEMQ7kNvwGWc9xu&_nc_oc=Adr0-HXGpM-jlLL5C1yMSYVfsqL6uxJ5lT1-MfxsPHJ_6dURN6LXvBsO5cVcv1ZiMHY&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_gid=eOUWfujeaOtHlUVJFpTyyw&_nc_ss=7a389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQVP7fDOiBpLZ8by8uYfXBYpY4rPKgAUGXt6Uq9kuu1mCw&oe=6B141591",
-   "ok": true,
-   "cached": true,
-   "products": 1,
-   "model": "gemini-flash-lite-latest",
-   "reader": "gemini",
-   "motivoGemini": "groq:openai/gpt-oss-120b: preço fora do OCR: 0.99 (Água sanitária Suprema 2L)"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "ig-DgOExWflU5x",
-   "url": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/930356272_18118555688599763_8826355443311198786_n.webp?_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5OTE3MTE4ODg2Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=q1tdMiKlZOUQ7kNvwExkQWA&_nc_oc=AdrVq_llV4WGHmwokzd-Ap5X3Ju3jGmIbIsPeBhl-WdrMvW8TaN_AcJrOtBkyEAQaa8&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=eOUWfujeaOtHlUVJFpTyyw&_nc_ss=7a389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQV4AVS6-c-pEPoNYZRVRdV0KZHw8Rw9sU5X-N4uCTBswA&oe=6B141410",
-   "ok": true,
-   "cached": true,
-   "products": 1,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "ig-DgOExWflU5x",
-   "url": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/927596745_18118555703599763_1533715392768472693_n.webp?_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5OTE1NDM5NjE3NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=UjKsmQ4gwtUQ7kNvwFJNlCh&_nc_oc=AdqB99pzXU2e6kzJTXxE-YjrlGrTHekXD2nImHDcR0KclopsZlUEj_nLLcVikCiV0YM&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=eOUWfujeaOtHlUVJFpTyyw&_nc_ss=7a389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXEDjbwWtcDrd5VobcJighv7ZflqJu4P3mpkK9-ouqpaQ&oe=6B140B11",
-   "ok": true,
-   "cached": true,
-   "products": 0,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Nevada",
-   "offerId": "ig-DgSM928Bwmx",
-   "url": "https://scontent-hou1-1.cdninstagram.com/v/t39.30808-6/929521889_1604419601728990_1331198758591198042_n.jpg?stp=c0.0.1079.1326a_dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDM0ODgzMzQ1OTUwMzA2NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=7a8m_C4SFtEQ7kNvwGKhQuv&_nc_oc=Adr23O9gPNQ45B2qY8Aq5EEz-BD_Js88f__3L4SWDXhLnmd4Fz_3Q6Ex-mhMaLJxodo&_nc_zt=23&_nc_ht=scontent-hou1-1.cdninstagram.com&_nc_gid=T-Fl8jR7Yp2Ey9t2aP1ggg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUxMDm7UK_uuOkrRrnWQB-YiqM55zyR8PM671rm0MkWJQ&oe=6B141267",
-   "ok": true,
-   "cached": true,
-   "products": 0,
-   "model": "ocr+groq:openai/gpt-oss-120b",
-   "reader": "ocr+groq:openai/gpt-oss-120b"
-  },
-  {
-   "market": "Nevada",
-   "offerId": "ig-DgSM928Bwmx",
-   "url": "https://scontent-hou1-1.cdninstagram.com/v/t39.30808-6/927575516_1604419615062322_178183693864292617_n.jpg?stp=c0.1.1078.1324a_dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDM0ODgzMzYxMDcxNzk3NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA3OC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=GYguCleauhkQ7kNvwFKZn__&_nc_oc=AdohP8hf1tYa6_kUtb-UfZEcqmsx0SDuKhcQ8B62MHjaJFhuRbV8cVSB9THf76kpUpU&_nc_zt=23&_nc_ht=scontent-hou1-1.cdninstagram.com&_nc_gid=T-Fl8jR7Yp2Ey9t2aP1ggg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXVirRbxSTz6z6q2T0EvOtOuwqaw-qcsa07Tl_AD5-NQw&oe=6B143037",
-   "ok": true,
-   "cached": true,
-   "products": 4,
-   "model": "ocr+groq:openai/gpt-oss-120b",
-   "reader": "ocr+groq:openai/gpt-oss-120b"
-  },
-  {
-   "market": "Mercadinho Parceiro",
-   "offerId": "ig-DgQiODwCY-N",
-   "url": "https://instagram.faar2-2.fna.fbcdn.net/v/t51.82787-15/933239347_18102931709389709_5251088206766550921_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTg3ODY2NzI0MjE4NzgzMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=7LFqU1kj7ycQ7kNvwFjvEVT&_nc_oc=Adoi4V09xVVsLcz5hg4ewMQ2GKz93DWNNM75GQ3JszaaQEPII1b1M4F7OdbehYATPPA&_nc_zt=23&_nc_ht=instagram.faar2-2.fna&_nc_gid=gom-aj35QFVuq75a6URBEw&_nc_ss=79789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWCRd0qz-ez5s5xL9MH4YCdVFaAfDVr3nM4v_JBB8RDaA&oe=6B142BFF",
-   "ok": true,
-   "cached": true,
-   "products": 1,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercadinho Parceiro",
-   "offerId": "ig-DgQiODwCY-N",
-   "url": "https://instagram.faar2-2.fna.fbcdn.net/v/t51.82787-15/935749834_18102931745389709_7547742953875773836_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTg3ODY3NzU1MTc2NDc0OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=0AoQJgOck7MQ7kNvwEb_Ixg&_nc_oc=AdpSegmGbNsh1iCwIRrBhWTbOGDoiQ3v2-nbBtKfzTG8nFpfgHCVx7w2Q38BIN1nn0I&_nc_zt=23&_nc_ht=instagram.faar2-2.fna&_nc_gid=gom-aj35QFVuq75a6URBEw&_nc_ss=79789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXjjYi9if-tsMCsaPtbcLwkHsd3BA6kHSkPr03RiioHcQ&oe=6B1439DA",
-   "ok": true,
-   "cached": true,
-   "products": 1,
-   "model": "ocr+groq:openai/gpt-oss-120b",
-   "reader": "ocr+groq:openai/gpt-oss-120b"
-  },
-  {
-   "market": "Mercadinho Parceiro",
-   "offerId": "ig-DgQiODwCY-N",
-   "url": "https://instagram.faar2-2.fna.fbcdn.net/v/t51.82787-15/930880353_18102931736389709_4855985661208200053_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTg3ODY3NzQyNTk0OTcwNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTI1NC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=nI6-auYI2ukQ7kNvwFJ8FcX&_nc_oc=AdrY-316ZcHdEfyfTbOfkZla0PqVJJVSXQxn_GoIG6ef9T1BPOChScSQJTkIXVs8AL8&_nc_zt=23&_nc_ht=instagram.faar2-2.fna&_nc_gid=gom-aj35QFVuq75a6URBEw&_nc_ss=79789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWt_8KVrViJoyvFOEv2ikJ4VdHGmW2VLEUfkK5zV6DLgw&oe=6B1420F3",
-   "ok": true,
-   "cached": true,
-   "products": 0,
-   "model": "ocr+groq:openai/gpt-oss-120b",
-   "reader": "ocr+groq:openai/gpt-oss-120b"
   },
   {
    "market": "Família Lima",
    "offerId": "ig-DgPR6R7Ee_1",
-   "url": "https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/933179672_18116770661465670_8750753372417661904_n.webp?_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTUyNTU0MzQ4MDM5NDQ2Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=eh5AfKaLgQQQ7kNvwE_zc_E&_nc_oc=Adqu_HJQyVzPpEkDNTE9r-IXgsYV2oIpc-fasEgXNq9Iq4UXieShbmmwwgMZwTuLzmI&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=jWVRu00zFS7GFFVtVHGgzA&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXWvnDB550jgzLP9XcL24kvu4UdI8_W_-pCYHTUac8MRQ&oe=6B1436C2",
+   "url": "https://instagram.fhsv1-1.fna.fbcdn.net/v/t51.82787-15/933179672_18116770661465670_8750753372417661904_n.webp?_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTUyNTU0MzQ4MDM5NDQ2Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=eh5AfKaLgQQQ7kNvwGTiwhf&_nc_oc=Ado0gRO7N0DkZmXXDzNfP6NrwNiKyqJyFzg7CwvbQiy7pS4_2I_mghmBP2NMK-TReeI&_nc_zt=23&_nc_ht=instagram.fhsv1-1.fna&_nc_gid=NpCtsMN34atyK3W3SDePNQ&_nc_ss=79789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWjtNdAgrSr6p_Cg5LhpK6GAKP4NhjclrA15njjXEeu3Q&oe=6B146F02",
    "ok": true,
    "cached": true,
    "products": 52,
@@ -434,7 +382,7 @@
   {
    "market": "Família Lima",
    "offerId": "ig-DgPR6R7Ee_1",
-   "url": "https://scontent-dfw6-1.cdninstagram.com/v/t51.82787-15/932007542_18116770685465670_9211843720649037449_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTUyNTU1MTA3MjIzNDYzMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=NR0OvIjcfcgQ7kNvwEewNHe&_nc_oc=AdqWegF7MvJ17iYORMa1qZikBOU7QlYexHRzG3li1LxXQSCIYklcBKaFTi-a1t-8pgk&_nc_zt=23&_nc_ht=scontent-dfw6-1.cdninstagram.com&_nc_gid=jWVRu00zFS7GFFVtVHGgzA&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQVDXcpGIGFfaS0_urh8FGBsSg1AmW95Z7BYXXq9Tz90FA&oe=6B141D68",
+   "url": "https://instagram.fhsv1-1.fna.fbcdn.net/v/t51.82787-15/932007542_18116770685465670_9211843720649037449_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTUyNTU1MTA3MjIzNDYzMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=NR0OvIjcfcgQ7kNvwE-KKcS&_nc_oc=AdqgISTvPYnfH0H0oG2ba30H7VW23uUmlmfr-HCi1oQ-iGjsYNP7Bp1A6F1jgrhQ7bM&_nc_zt=23&_nc_ht=instagram.fhsv1-1.fna&_nc_gid=NpCtsMN34atyK3W3SDePNQ&_nc_ss=79789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXf4-BKWECDyOsLHpZiBi0BRe6LjDQdEIMNHZZOVK5Zxg&oe=6B1455A8",
    "ok": true,
    "cached": true,
    "products": 5,
@@ -445,7 +393,7 @@
   {
    "market": "Lourencini",
    "offerId": "ig-DgN5tzsDk4u",
-   "url": "https://scontent-sjc6-1.cdninstagram.com/v/t39.30808-6/927436461_1574197204736047_1607532247827750698_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTEzODI1ODEwNTMyMjQ3Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=dQq_bYX76oQQ7kNvwFx-jqr&_nc_oc=Adrk25zloU2WQESOIYK0eqCDuipKZ7DsyJRfUG4iV84GIO1Yd3FzS4i68CkOHZmFptc&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&_nc_gid=WKkA4eLE9ahVBxdPDrbAoQ&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQW_tC2kIydiK-zCEXj6UBGEYJFjU1UHGcsn78gn-AVI5Q&oe=6B1415AF",
+   "url": "https://scontent-sea5-2.cdninstagram.com/v/t39.30808-6/927436461_1574197204736047_1607532247827750698_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTEzODI1ODEwNTMyMjQ3Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=x1IyOyGSXWsQ7kNvwGEhO_C&_nc_oc=AdrO2Y2nJW2pVyWVJSQVd11DxNFkHK3TsRVMwL5WCIj0NjdCcZtVLw4N0yDEE5X3tlY&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_gid=fA326whGZgRTvkR74f1yMg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWJJw9rsLtGmAuCWO9_4FBboqwDp59uoOwqUYIFRtfZEg&oe=6B144DEF",
    "ok": true,
    "cached": true,
    "products": 3,
@@ -456,7 +404,7 @@
   {
    "market": "Lourencini",
    "offerId": "ig-DgN5tzsDk4u",
-   "url": "https://scontent-sjc6-1.cdninstagram.com/v/t39.30808-6/924509017_1574197288069372_9172930937945650530_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTEzODI1ODk4NjEyMDAwNw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=SqnvQgwcLBUQ7kNvwF6jL2x&_nc_oc=AdryYpFvv0V9UsPi-kZQHglOkEkI9tyL-UepklpGPgeh72odHK56FEVW4TMtsgkRhxk&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&_nc_gid=WKkA4eLE9ahVBxdPDrbAoQ&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXKux-VhNK8bdvbRCTjPSKHfM6Vp5vhkjh_rcZR_N7iBA&oe=6B14300A",
+   "url": "https://scontent-sea5-1.cdninstagram.com/v/t39.30808-6/924509017_1574197288069372_9172930937945650530_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTEzODI1ODk4NjEyMDAwNw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=SqnvQgwcLBUQ7kNvwEpfbPH&_nc_oc=Adon332YVmIOUdhwW2nrgrQcRjgGWiMSVUO_hu96BJGS0sakKAB6KTlfokGFhfTFeMQ&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=fA326whGZgRTvkR74f1yMg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUG3keaZ5J91KMz4DN6VNeVa6hzQ6AC2vXIPvElOppK5A&oe=6B14684A",
    "ok": true,
    "cached": true,
    "products": 2,
@@ -466,7 +414,7 @@
   {
    "market": "Lourencini",
    "offerId": "ig-DgN5tzsDk4u",
-   "url": "https://scontent-sjc6-1.cdninstagram.com/v/t39.30808-6/932564369_1574197241402710_4296001095582654979_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTEzODI1ODY0MjE2NjI1OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=uM7JSi99PvsQ7kNvwH8lX5G&_nc_oc=Ado2QuVTmKzv7iOUXyR845JpYXdT302TzUxOgWzpgrJxumdPdtE74YnTEultIzsax2E&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&_nc_gid=WKkA4eLE9ahVBxdPDrbAoQ&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWsIrCkpvTPyw0bueKPRwT_MNntYHZsc5lx-r7m2fhzrw&oe=6B142CA5",
+   "url": "https://scontent-sea5-2.cdninstagram.com/v/t39.30808-6/932564369_1574197241402710_4296001095582654979_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTEzODI1ODY0MjE2NjI1OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=uM7JSi99PvsQ7kNvwFZ29FA&_nc_oc=AdpTKMuf71SRfQGiXkX0Byvuwr_LAnu2_iddJdUvtGekEgGgdul2GVhe9BR47qH7HLI&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_gid=fA326whGZgRTvkR74f1yMg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQVI7yOFB3hL7e9V9z3Ew4rcrs1NNgOu3kjFbMGcdt7Ptg&oe=6B1464E5",
    "ok": true,
    "cached": true,
    "products": 0,
@@ -476,7 +424,7 @@
   {
    "market": "Lourencini",
    "offerId": "ig-DgN5tzsDk4u",
-   "url": "https://scontent-sjc3-1.cdninstagram.com/v/t39.30808-6/930499596_1574197284736039_3032976678889452645_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTEzODI1NzU4NTIyNTAzNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=l7H-fRbe66EQ7kNvwG62jIa&_nc_oc=AdqgU1ZCtzyoGHs-Y9KBT3mPMv-Voz_WNo1_yRViU4aOBgj0y9VKD4PJtukJ3kAD_u4&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&_nc_gid=WKkA4eLE9ahVBxdPDrbAoQ&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUp2jkG4zKInCzfOmgEcHTQQpwZRNGQnYoNK1oDVRAI_w&oe=6B142E7C",
+   "url": "https://scontent-sea5-1.cdninstagram.com/v/t39.30808-6/930499596_1574197284736039_3032976678889452645_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTEzODI1NzU4NTIyNTAzNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=l7H-fRbe66EQ7kNvwHXz34t&_nc_oc=Adq17KbPAp7xl1jV9X91TLNgGuuGhNssQ6JHYjXfwYMyHPr7eLzKLLbf5mlF09FfRcI&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=fA326whGZgRTvkR74f1yMg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQU1BgPuhUmNRoPyRcftSDu08VeqWmSJcEgpmqWyyzM3kw&oe=6B1466BC",
    "ok": true,
    "cached": true,
    "products": 3,
@@ -486,7 +434,7 @@
   {
    "market": "Lourencini",
    "offerId": "ig-DgN5tzsDk4u",
-   "url": "https://scontent-sjc3-1.cdninstagram.com/v/t39.30808-6/928441539_1574197278069373_7380455804999941517_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTEzODI1ODg1MTkwOTI0Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=AKRCERlDO1kQ7kNvwG70ryN&_nc_oc=AdpYf-gp1Fb7tIF33kdunyZ3kCPDaojxq9fRbTh9vmvTon62x7pN-n3AMIm2MykelHo&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&_nc_gid=WKkA4eLE9ahVBxdPDrbAoQ&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXvMoWQupsUX7ApxU71uBDit0MuIhsQc3AggeehWxitjw&oe=6B140B81",
+   "url": "https://scontent-sea5-1.cdninstagram.com/v/t39.30808-6/928441539_1574197278069373_7380455804999941517_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTEzODI1ODg1MTkwOTI0Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=AKRCERlDO1kQ7kNvwEQ0HpG&_nc_oc=AdqrID0OLJCB7ptEG4yF05go780_tMMDBIg7YQcXVSdXKsYOBNNuRPLPF-IqPUKJyWY&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=fA326whGZgRTvkR74f1yMg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWxcT4OoAtvfv2WoJDZm7CcLJL2Bto3IwS1THKqki5uvg&oe=6B147C01",
    "ok": true,
    "cached": true,
    "products": 3,
@@ -497,7 +445,7 @@
   {
    "market": "Lourencini",
    "offerId": "ig-DgN5tzsDk4u",
-   "url": "https://scontent-sjc3-1.cdninstagram.com/v/t39.30808-6/929817339_1574197281402706_2717042219369864391_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTEzODI1Nzk2MjcyMTQwNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=JsVygsNpb4oQ7kNvwGK_AHq&_nc_oc=Adpb0QXyiyH6ac6--mlt2Vad8kzjiisUv9UaE1FFJnbwwbbn7TYfQYBi7MFPmyBIs38&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&_nc_gid=WKkA4eLE9ahVBxdPDrbAoQ&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQVOiQufyZP3Uj2W66u4MCeemsgAhClJXRLScHB4-lzMkg&oe=6B141F47",
+   "url": "https://scontent-sea5-1.cdninstagram.com/v/t39.30808-6/929817339_1574197281402706_2717042219369864391_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTEzODI1Nzk2MjcyMTQwNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=JsVygsNpb4oQ7kNvwEfJp91&_nc_oc=AdrHuKNnz7v9nHEXvgU7gfA3duNRBRbUkxDrjh9dZaxlnGQJMKCrow4biCSMdP615dM&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=fA326whGZgRTvkR74f1yMg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXmnP83IKuAt5KV13w7tr6XpMMRdIa1FOIrWEIfeZLOxQ&oe=6B145787",
    "ok": true,
    "cached": true,
    "products": 3,
@@ -508,7 +456,7 @@
   {
    "market": "Lourencini",
    "offerId": "ig-DgN5tzsDk4u",
-   "url": "https://scontent-sjc6-1.cdninstagram.com/v/t39.30808-6/925737491_1574197244736043_4033092379652378553_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTEzODI1ODMxNTAyMjk4MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=uo5Tza2MEPAQ7kNvwEFeY2L&_nc_oc=AdogssXVzvssSKCj2e4_R6iNwjFSk1Vfmb3pGIqWQ4tv4Uo6yZMYb44un1LiNvcrrjY&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&_nc_gid=WKkA4eLE9ahVBxdPDrbAoQ&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQVmnqM_VnpzqMXocDj6Z4mHxKK6cW2aqeL7Ie8kCX6FKw&oe=6B142092",
+   "url": "https://scontent-sea5-1.cdninstagram.com/v/t39.30808-6/925737491_1574197244736043_4033092379652378553_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTEzODI1ODMxNTAyMjk4MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=uo5Tza2MEPAQ7kNvwGbKXdk&_nc_oc=Adoz2-MlK_UuKfVnZiAajoiGa21PtV_YL9IJT_KYxxohNxZawXXnv5CTuC-jR4ctIUg&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=fA326whGZgRTvkR74f1yMg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQVyidg93ZrC7pdXlR2XAh8pXwzi5WVGSMmm7TsT1DB1cw&oe=6B1458D2",
    "ok": true,
    "cached": true,
    "products": 3,
@@ -516,9 +464,142 @@
    "reader": "ocr+gemma-4-31b-it"
   },
   {
+   "market": "Mercado Capital",
+   "offerId": "ig-DgOExWflU5x",
+   "url": "https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/902949185_18118555430599763_1318936098366508635_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5ODk4NjYwMTk0OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=ANJ-DWzy0LUQ7kNvwEcqFqE&_nc_oc=AdqQfQeO69WztP5V_xFuvsb9xHESYUglrhwPuYpIarovRPROX8_OKksA_K62uqOYdzk&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=ClBnfY_Kc2C3_QOgQ8OPPg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUauhKdzt2HlTUSerHiTYot2kYuOD-6obZ6zkekKtn2zA&oe=6B144CCC",
+   "ok": true,
+   "cached": true,
+   "products": 1,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "groq:openai/gpt-oss-120b: preço fora do OCR: 0.99 (Pão de forma Tradicional Visconti 400g)"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "ig-DgOExWflU5x",
+   "url": "https://scontent-dfw5-2.cdninstagram.com/v/t51.82787-15/902949166_18118555454599763_8794398172183321545_n.webp?_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5OTE2Mjc3MjE0NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=7sebXipao3UQ7kNvwEA1BTw&_nc_oc=AdrgiLq7cpLL9q7yN3c4SO5GMh0hish2Fl4uTEJlocGaL3QeDq3tm9_Su_ncM7dcLUo&_nc_zt=23&_nc_ht=scontent-dfw5-2.cdninstagram.com&_nc_gid=ClBnfY_Kc2C3_QOgQ8OPPg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXu9C5p6hS1mR33KSqOOJ_mY2nyOHvTtQolDYjZ8cRVIg&oe=6B14602A",
+   "ok": true,
+   "cached": true,
+   "products": 1,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "ig-DgOExWflU5x",
+   "url": "https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/929692669_18118555481599763_2133592334510550196_n.webp?_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5OTI0NjY2NzUzOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=UPjnQ00ok8gQ7kNvwFLdZ9r&_nc_oc=AdpiVybPfVtU2dIlmyk6qmOoV0O33gGOHavabY20cwWbWCLEDsvS4qSqkDt86kH9kC4&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=ClBnfY_Kc2C3_QOgQ8OPPg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQU9IoazCBrJLTxJMaUcECs8ORJGGTk5gJ1FI59f_oLM0w&oe=6B1479D1",
+   "ok": true,
+   "cached": true,
+   "products": 0,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "ig-DgOExWflU5x",
+   "url": "https://scontent-dfw6-2.cdninstagram.com/v/t51.82787-15/928813012_18118555508599763_4013127456526653304_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5OTA5NTYzODgxMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=AHYjMfC8AP4Q7kNvwFZAjNs&_nc_oc=Adr2gP3IhM1T3lzJ1Q675LyDF-ovGo7UWUAAwnwj_KswkJ1UtundWAGFusYYhGMQF7g&_nc_zt=23&_nc_ht=scontent-dfw6-2.cdninstagram.com&_nc_gid=ClBnfY_Kc2C3_QOgQ8OPPg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXHRn9BFtcNtoAZO9UJivUxIKfpuffTsUOVgNr0MFj23g&oe=6B145917",
+   "ok": true,
+   "cached": true,
+   "products": 1,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "ig-DgOExWflU5x",
+   "url": "https://scontent-dfw5-2.cdninstagram.com/v/t51.82787-15/902949093_18118555526599763_1593582218850413467_n.webp?_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5OTEwNDA1Mjc5Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=-6db4bDb34MQ7kNvwEwnWkC&_nc_oc=AdrH9AqHhf4RRmjqLLphhP_H6YV9s_nCSf6RBSct7ljX0Fm7CUMikWIx6ZX_ZkEqZ2g&_nc_zt=23&_nc_ht=scontent-dfw5-2.cdninstagram.com&_nc_gid=ClBnfY_Kc2C3_QOgQ8OPPg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUfU2ZRNft0DF_S-1XxPb0Y3N2eaZKC1o-5B-GyHAKskw&oe=6B1479D2",
+   "ok": true,
+   "cached": true,
+   "products": 1,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "ig-DgOExWflU5x",
+   "url": "https://scontent-dfw5-3.cdninstagram.com/v/t51.82787-15/902949052_18118555562599763_7298677773422382092_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5OTE1NDM1NjY0MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=kveyusq10YAQ7kNvwEPYANT&_nc_oc=AdoyV9eCdzl9JP9DMPqt-UOkiiDwwLHxw0k4L09HuNAtAq8r46UOBmrxgbka0hpl6SM&_nc_zt=23&_nc_ht=scontent-dfw5-3.cdninstagram.com&_nc_gid=ClBnfY_Kc2C3_QOgQ8OPPg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXMBHSNsoItv1wMfm9-1zR4FWRySVvaQD-0vbajQIdlrw&oe=6B1453E9",
+   "ok": true,
+   "cached": true,
+   "products": 1,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "ig-DgOExWflU5x",
+   "url": "https://scontent-dfw6-1.cdninstagram.com/v/t51.82787-15/902949148_18118555571599763_8425586296625021321_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5OTE3MTE3NDA1Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=yoIdmx-chwMQ7kNvwExrJLP&_nc_oc=AdrZPNJKIl-khg5Q3je5WfaeJZiooRX_TljC4EqidW5lxlA7E7G5l-aqa-UJJIol8Qg&_nc_zt=23&_nc_ht=scontent-dfw6-1.cdninstagram.com&_nc_gid=ClBnfY_Kc2C3_QOgQ8OPPg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXu1EMjPQ8vJt29zJQ27ucUZgm7fCyCmHTDdn6StUvuAQ&oe=6B147B14",
+   "ok": true,
+   "cached": true,
+   "products": 1,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "ig-DgOExWflU5x",
+   "url": "https://scontent-dfw6-2.cdninstagram.com/v/t51.82787-15/902949111_18118555613599763_2543604299844144494_n.webp?_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5ODk4NjYzMzEwOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=zJO194-mYAMQ7kNvwFPX6ry&_nc_oc=AdrAsf5E1dZxREZdkb8ktBl-9T6sjeyGAVRa--4YbksEoWCDquycZbdFV8a-yiIb-VQ&_nc_zt=23&_nc_ht=scontent-dfw6-2.cdninstagram.com&_nc_gid=ClBnfY_Kc2C3_QOgQ8OPPg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXAjOikkfm1VB-Q42c9fuyXJel0KeUtTX_a6BKsy50kBw&oe=6B14541C",
+   "ok": true,
+   "cached": true,
+   "products": 1,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "ig-DgOExWflU5x",
+   "url": "https://scontent-dfw5-3.cdninstagram.com/v/t51.82787-15/902949015_18118555637599763_6594324314173582562_n.webp?_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5OTE2Mjc2MTQxOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=rnuZjqW51HMQ7kNvwF71cnF&_nc_oc=Adq0Thwq22Ka1r207KI4AvPOzV_0qPwj8ro1AkgzGJDm1bzDFGh9T_b_jZH4QQazqjQ&_nc_zt=23&_nc_ht=scontent-dfw5-3.cdninstagram.com&_nc_gid=ClBnfY_Kc2C3_QOgQ8OPPg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQW9XJNVQ5yG-m2lQ93DEdX3rWSAhHHyFsCtKKI6pfG1Ww&oe=6B147896",
+   "ok": true,
+   "cached": true,
+   "products": 2,
+   "model": "ocr+groq:openai/gpt-oss-120b",
+   "reader": "ocr+groq:openai/gpt-oss-120b"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "ig-DgOExWflU5x",
+   "url": "https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/902949143_18118555652599763_3293026903556272963_n.webp?_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5OTE2Mjc0ODY3Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=2rbUj0JbXEMQ7kNvwHJUVGX&_nc_oc=AdpvgMAJgo3yOdpv21usfma6c5iBFAkgCTmHJlkzdJT2hM1It16e9YMDF1uwzZNxdVY&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=ClBnfY_Kc2C3_QOgQ8OPPg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWAcGBPn83KNwKoaufWyAqZOOEw1BXnWME2U7iub2EhNA&oe=6B144DD1",
+   "ok": true,
+   "cached": true,
+   "products": 1,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "groq:openai/gpt-oss-120b: preço fora do OCR: 0.99 (Água sanitária Suprema 2L)"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "ig-DgOExWflU5x",
+   "url": "https://scontent-dfw5-2.cdninstagram.com/v/t51.82787-15/930356272_18118555688599763_8826355443311198786_n.webp?_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5OTE3MTE4ODg2Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=q1tdMiKlZOUQ7kNvwGZ82sA&_nc_oc=Adro9HLi7bHDA1SGAtW1OBnx774sFpGWlSk18GUg29U8RydwWpyFHUMbxuDvmuvcJBI&_nc_zt=23&_nc_ht=scontent-dfw5-2.cdninstagram.com&_nc_gid=ClBnfY_Kc2C3_QOgQ8OPPg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQVIlpqlLEfa_txpJBnbbfea9EqDqGzi2bec1HpoAjiLYw&oe=6B144C50",
+   "ok": true,
+   "cached": true,
+   "products": 1,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "ig-DgOExWflU5x",
+   "url": "https://scontent-dfw5-2.cdninstagram.com/v/t51.82787-15/927596745_18118555703599763_1533715392768472693_n.webp?_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODk4Mzk5OTE1NDM5NjE3NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=UjKsmQ4gwtUQ7kNvwFCsU1J&_nc_oc=AdoDN2G5BPnyniC1Y26zTmAhu14SQnRJZU2BzSCxe1wPBoOl4XbbUJej2oa2ULkYpSY&_nc_zt=23&_nc_ht=scontent-dfw5-2.cdninstagram.com&_nc_gid=ClBnfY_Kc2C3_QOgQ8OPPg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQVgX6VyJkIB3NwkyOGobILW6OZiWsgZsWRZ9DTjiMArZQ&oe=6B147B91",
+   "ok": true,
+   "cached": true,
+   "products": 0,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Mercado Baratinho",
+   "offerId": "ig-DgPvLFRBYv4",
+   "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/934179310_18240207556321030_8613396033340786522_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTY1NDg2MDUyOTE3NTU0NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=ekcROnTeq68Q7kNvwHbFxxJ&_nc_oc=AdofQmp63zRKa0U3rY67cnpPdRHm5LmBr0kwycTaKaUVISNsFHZSHvic5SRiIw-OhsM&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=cGLO0G7xVubX04Bi9GXRyw&_nc_ss=79789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWKrFYOoqWr8Z3olKLJ7dIDJN1owlsr2inQxcMytlRZJg&oe=6B145F1A",
+   "ok": true,
+   "cached": true,
+   "products": 18,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "groq:openai/gpt-oss-120b: preço fora do OCR: 0.58 (Pilão Café); 0.39 (Doritos 120g); 0.99 (Doritos 250,6g)"
+  },
+  {
    "market": "Lourencini",
    "offerId": "ig-DgR5_e8kuoq",
-   "url": "https://scontent-dfw5-2.cdninstagram.com/v/t39.30808-6/928078783_1575309097958191_346611739447601800_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDI2NTM2NjU4NDMzNDI2Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=KsIY3np-A1gQ7kNvwGfUz91&_nc_oc=Adotw6n9h0CmE2u6-X7nYJP9LZdHgaM2ywMJkOL0jey7DSe45GJVzGfsRi_ay_9k4mI&_nc_zt=23&_nc_ht=scontent-dfw5-2.cdninstagram.com&_nc_gid=ZULwjGVmYYyY_h2zDa0vzA&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQVp2ysuvvtmmQ8MS59f3tz6fcVYGjrRyPIAEaHv6j3FMg&oe=6B141427",
+   "url": "https://scontent-dfw5-2.cdninstagram.com/v/t39.30808-6/928078783_1575309097958191_346611739447601800_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDI2NTM2NjU4NDMzNDI2Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=TXYC7xcr47cQ7kNvwHKKC3h&_nc_oc=AdpCneFbaX4OQgeFPXhTJJ1X178F2NInPOCePTp18Qty0D3FsbAuSLROZnQhYT_sgI8&_nc_zt=23&_nc_ht=scontent-dfw5-2.cdninstagram.com&_nc_gid=RS7pcQpFrIurFqqTUc6_BQ&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXwDtBaLoGjd_RtSWIDK540ZA9XHilbgx_x-mq8soNNDA&oe=6B144C67",
    "ok": true,
    "cached": true,
    "products": 1,
@@ -528,7 +609,7 @@
   {
    "market": "Lourencini",
    "offerId": "ig-DgR5_e8kuoq",
-   "url": "https://scontent-dfw5-1.cdninstagram.com/v/t39.30808-6/937029887_1575309141291520_5456522547190232055_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDI2NTM2NTE4MzQ0Njg3OQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=LYRjIwr7stwQ7kNvwGQ1QdG&_nc_oc=Adph99_2TSVsHP6sGMOe8bEyWKHp4icqKlXPAqSdUPeRaXR2O3FY6HrerMrNTjLs0tU&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=ZULwjGVmYYyY_h2zDa0vzA&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQVuYWkhSxJx11U_eVzkbyW1d5mZYNA6T01e8SOlOjRICA&oe=6B142C87",
+   "url": "https://scontent-dfw5-1.cdninstagram.com/v/t39.30808-6/937029887_1575309141291520_5456522547190232055_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDI2NTM2NTE4MzQ0Njg3OQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=LYRjIwr7stwQ7kNvwHoIIP8&_nc_oc=AdpfSaq7sOzk-cgNiH8qVHSlP4_NqB3q5OqHBiVReLfdp_bW_XYW-ppLNjMvlmkLv1k&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=RS7pcQpFrIurFqqTUc6_BQ&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWd9IHCZ1Yq9t2ubEaXWE4_QV-7jhAY1DfllC_vLde-3Q&oe=6B1464C7",
    "ok": true,
    "cached": true,
    "products": 2,
@@ -538,7 +619,7 @@
   {
    "market": "Lourencini",
    "offerId": "ig-DgR5_e8kuoq",
-   "url": "https://scontent-dfw6-2.cdninstagram.com/v/t39.30808-6/933052082_1575309107958190_1605323484664118443_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDI2NTM2NTM1OTYwNzc3NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=p1YQO1vmPvoQ7kNvwFHSyP-&_nc_oc=Adrq9neqs1td-dK2o2U5ZcELUixHPwLnTsUe1mP45UJDX5EqMUopkWXfyMoJA4-0OKA&_nc_zt=23&_nc_ht=scontent-dfw6-2.cdninstagram.com&_nc_gid=ZULwjGVmYYyY_h2zDa0vzA&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQX9oLzMuF8UnAYCKFiPj8WPPhczIbL8Qwz5drdF0Cnovg&oe=6B1416A8",
+   "url": "https://scontent-dfw6-2.cdninstagram.com/v/t39.30808-6/933052082_1575309107958190_1605323484664118443_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDI2NTM2NTM1OTYwNzc3NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=p1YQO1vmPvoQ7kNvwHk7lGJ&_nc_oc=AdouSRoVdJyS4eMQARLi4l7Lo9u3SKF2ncxhoEyCZIA9QOcerqjvgZCHPzda3wc9S4A&_nc_zt=23&_nc_ht=scontent-dfw6-2.cdninstagram.com&_nc_gid=RS7pcQpFrIurFqqTUc6_BQ&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXxfiHQg4wYtyqGR7h_5Jgfx8KIdlGil8krve-AI5qbBg&oe=6B144EE8",
    "ok": true,
    "cached": true,
    "products": 2,
@@ -548,7 +629,7 @@
   {
    "market": "Lourencini",
    "offerId": "ig-DgR5_e8kuoq",
-   "url": "https://scontent-dfw5-3.cdninstagram.com/v/t39.30808-6/927987390_1575309127958188_5196590222513367239_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDI2NTM2ODI4NzE5NzUxMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=51hGGpEwFVAQ7kNvwEqr1r9&_nc_oc=AdqluY2q06569VK1GnBHkOLGH0DAz01TFThAUzc2ZKVmk1CCA13iYIfiW3aQAsme5Tk&_nc_zt=23&_nc_ht=scontent-dfw5-3.cdninstagram.com&_nc_gid=ZULwjGVmYYyY_h2zDa0vzA&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUDhy7V3QcV_4hl__YJovqv_4Zr8jCWqQHGYdWHjI3kNA&oe=6B1420BA",
+   "url": "https://scontent-dfw5-3.cdninstagram.com/v/t39.30808-6/927987390_1575309127958188_5196590222513367239_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDI2NTM2ODI4NzE5NzUxMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=51hGGpEwFVAQ7kNvwHTYblK&_nc_oc=Adqjez0cnMb17T4jWe6qWZYeP2S02l1B_EBzd4TImmi_gXVj7fMAiVYB7F50ejrqxWE&_nc_zt=23&_nc_ht=scontent-dfw5-3.cdninstagram.com&_nc_gid=RS7pcQpFrIurFqqTUc6_BQ&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQW3S4HWHvL92e1LiOy-uthGuu0dCdcmFIvbR96Ng5KjEg&oe=6B1458FA",
    "ok": true,
    "cached": true,
    "products": 3,
@@ -558,7 +639,37 @@
   {
    "market": "Lourencini",
    "offerId": "ig-DgR5_e8kuoq",
-   "url": "https://scontent-dfw5-2.cdninstagram.com/v/t39.30808-6/916899343_1575309137958187_5892811518480543396_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDI2NTM2NTQ1MTg2Njc2NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=OYiaZHLdknwQ7kNvwFyo5kJ&_nc_oc=AdqD6PiujcyVEJvoQyih2asRl-74179V6GWOwIqq8EGJmWe_K9_zCG2PU66ruJ-qJOg&_nc_zt=23&_nc_ht=scontent-dfw5-2.cdninstagram.com&_nc_gid=ZULwjGVmYYyY_h2zDa0vzA&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQW-_P0Kphqk8U_fUTomuB9qkxIpQsMy9xlAHkBaY8KeWg&oe=6B141672",
+   "url": "https://scontent-dfw5-2.cdninstagram.com/v/t39.30808-6/916899343_1575309137958187_5892811518480543396_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDI2NTM2NTQ1MTg2Njc2NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=OYiaZHLdknwQ7kNvwETjD2T&_nc_oc=Adqr6HWHQ0PRozb2iHgVFLpTKWm4qepw2NCtZeYelNbyyUC7Tgk20w0UX5_y5mGH91o&_nc_zt=23&_nc_ht=scontent-dfw5-2.cdninstagram.com&_nc_gid=RS7pcQpFrIurFqqTUc6_BQ&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQX46K1AxSFFI-X3LSLJ5HuF2OBTfTYDHMy1F1REI0yTJg&oe=6B144EB2",
+   "ok": true,
+   "cached": true,
+   "products": 3,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Lourencini",
+   "offerId": "ig-DgN90ImlhW1",
+   "url": "https://scontent-dfw5-2.cdninstagram.com/v/t39.30808-6/932974858_1574230624732705_6358061340221337388_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTE1NjI5MjI3OTI1Njk2Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=HyjCu75a52oQ7kNvwFYuSRE&_nc_oc=Adp-5wue3b2pcN4pajZdAg_AZbVYCCn7d_uQa5j32Cmu7CF25CgVW0u-bUS8iW96WWc&_nc_zt=23&_nc_ht=scontent-dfw5-2.cdninstagram.com&_nc_gid=w3JAsd-zd4r7RQgsZdAkxg&_nc_ss=7a389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWw8bOqcuFn94B754KVRfaevZ0_Gg3m8bDADoBKr1FBdg&oe=6B1454A8",
+   "ok": true,
+   "cached": true,
+   "products": 3,
+   "model": "ocr+groq:openai/gpt-oss-120b",
+   "reader": "ocr+groq:openai/gpt-oss-120b"
+  },
+  {
+   "market": "Lourencini",
+   "offerId": "ig-DgN90ImlhW1",
+   "url": "https://scontent-dfw5-2.cdninstagram.com/v/t39.30808-6/933423950_1574230618066039_9173101579676508840_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTE1NjI5MjE5NTM0ODA2Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=O2xPkRho3xUQ7kNvwGLy-x0&_nc_oc=Adq35ls1e1OkS8qdgx0--gnaFHG2z7s1-5zYRFQyiOT-FA_EedhZiqG_uDwTaSiV1yU&_nc_zt=23&_nc_ht=scontent-dfw5-2.cdninstagram.com&_nc_gid=w3JAsd-zd4r7RQgsZdAkxg&_nc_ss=7a389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUONZSK_GBWH4H1-p6x0uuh9nXKZ6macydKcdCyC_ywqg&oe=6B1478D9",
+   "ok": true,
+   "cached": true,
+   "products": 4,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Lourencini",
+   "offerId": "ig-DgN90ImlhW1",
+   "url": "https://scontent-dfw5-2.cdninstagram.com/v/t39.30808-6/933122896_1574230628066038_277968992123765660_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTE1NjI5Mjc1NzQxNTQyMw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=sljtW-nOPsoQ7kNvwEcYTHb&_nc_oc=AdoOhyxjz35GVrnmvALSbQe6SnDIO7CeyDE5Q3DdDwAeV5dPsw6U8qETCiytokbV2ps&_nc_zt=23&_nc_ht=scontent-dfw5-2.cdninstagram.com&_nc_gid=w3JAsd-zd4r7RQgsZdAkxg&_nc_ss=7a389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXDh5QjsnUYHa0KX6ksZPPKESWfIdKltBQVGgC4A2cu6g&oe=6B144E95",
    "ok": true,
    "cached": true,
    "products": 3,
@@ -567,8 +678,38 @@
   },
   {
    "market": "Nevada",
-   "offerId": "ig-DgTCjUMhVuO",
-   "url": "https://scontent-lga3-2.cdninstagram.com/v/t39.30808-6/924044041_1604822308355386_4832058892060398998_n.jpg?stp=c0.0.1121.1402a_dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDU4NDUwMDg2NTE2MTMyMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTEyMi5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=Oy43aFTuwK8Q7kNvwEUiDbp&_nc_oc=AdpR1MwjhGfEZq-KyFl9-L3UelVSdOSuz0zGhsCTBKcwwuc8LsAZJY-bVzpCu94XAt4&_nc_zt=23&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_gid=a648knXtf_FMHVD3keqLQg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWmzu9-1A_osR399pnkVGedm246La15x6u5EMkb8dBdnQ&oe=6B1429ED",
+   "offerId": "ig-DgPh17YBmqR",
+   "url": "https://scontent-lax3-1.cdninstagram.com/v/t39.30808-6/933121844_1603281788509438_8922752154905223170_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTU5NjIzMjE5NTU5ODk5Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=o69Y8vuz3FsQ7kNvwGczfH3&_nc_oc=AdqSvfVsTyqA0TXIkf29NrfM0NR4rB2CLNJg8px8tFFFvZ-la6FK047W2Nd5F1EG0iA&_nc_zt=23&_nc_ht=scontent-lax3-1.cdninstagram.com&_nc_gid=Xbb3Xk0cHLiGjDI-SDNQMA&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUdLSKzFMfMvM3unZDntPhDmziMIHVtRj5q7utnMytiKg&oe=6B147FB5",
+   "ok": true,
+   "cached": true,
+   "products": 0,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Nevada",
+   "offerId": "ig-DgSM928Bwmx",
+   "url": "https://scontent-sea5-1.cdninstagram.com/v/t39.30808-6/929521889_1604419601728990_1331198758591198042_n.jpg?stp=c0.0.1079.1326a_dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDM0ODgzMzQ1OTUwMzA2NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=7a8m_C4SFtEQ7kNvwFqq59C&_nc_oc=AdofznkPjYAYTmt_2AiqtHgDWNM6ozy6elJ37hYbPpcHIWf608ZgbuK4m71tbbi7sU0&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=qxxyL7yN-iTaIXs9gdvVbw&_nc_ss=79389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUom_lfdfQ5RtvvOT6ijcBUr9n2XbQr3f4_e3F_JcqiGg&oe=6B1482E7",
+   "ok": true,
+   "cached": true,
+   "products": 0,
+   "model": "ocr+groq:openai/gpt-oss-120b",
+   "reader": "ocr+groq:openai/gpt-oss-120b"
+  },
+  {
+   "market": "Nevada",
+   "offerId": "ig-DgSM928Bwmx",
+   "url": "https://scontent-sea5-2.cdninstagram.com/v/t39.30808-6/927575516_1604419615062322_178183693864292617_n.jpg?stp=c0.1.1078.1324a_dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDM0ODgzMzYxMDcxNzk3NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA3OC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=GYguCleauhkQ7kNvwHBG9df&_nc_oc=Adr5as-hx_at5o5xFEyETD5lyqQUTjXwsjJC2KEoaYYb19mMo3W0bYIDvQOclu1aRQU&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_gid=qxxyL7yN-iTaIXs9gdvVbw&_nc_ss=79389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUbeZKbK1UjzySpiTIJsml2O58XyMPtqAgJ9cbry-bhaQ&oe=6B146877",
+   "ok": true,
+   "cached": true,
+   "products": 4,
+   "model": "ocr+groq:openai/gpt-oss-120b",
+   "reader": "ocr+groq:openai/gpt-oss-120b"
+  },
+  {
+   "market": "Mercadinho Parceiro",
+   "offerId": "ig-DgQiODwCY-N",
+   "url": "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/933239347_18102931709389709_5251088206766550921_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTg3ODY2NzI0MjE4NzgzMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=7LFqU1kj7ycQ7kNvwGdPLIs&_nc_oc=Ado8PBUnEou_O-7sQFrcVk_ihQRdLUO_gsdnt8wFqovPspgxvJEeyKUBYx0-3aJDseM&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_gid=HbiyPvqI8kwF0PxFNFPLpg&_nc_ss=79389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQVUyLs8_EQv3DRZ9OOD_SFsVbGUa3-naosBBkuH1faZsA&oe=6B14643F",
    "ok": true,
    "cached": true,
    "products": 1,
@@ -576,29 +717,9 @@
    "reader": "ocr+gemma-4-31b-it"
   },
   {
-   "market": "Nevada",
-   "offerId": "ig-DgTCjUMhVuO",
-   "url": "https://scontent-lga3-1.cdninstagram.com/v/t39.30808-6/934356083_1604822348355382_3898690216718720629_n.jpg?stp=c0.2.1077.1346a_dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDU4NDQ5OTk2NzY0NDQzNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA3Ny5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=i8Z8r-kT2vUQ7kNvwHIlXte&_nc_oc=AdpuGbpYLH29czWsydP2nRi6VBDGNo5CH2eonmeIUL6OxD8cA5zixTp-KiSid6Q-DvI&_nc_zt=23&_nc_ht=scontent-lga3-1.cdninstagram.com&_nc_gid=a648knXtf_FMHVD3keqLQg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWuf06vmn90c3t43Z9N6nTyZ5jNtoJSSJdDGu2B9Jt3-w&oe=6B141783",
-   "ok": true,
-   "cached": true,
-   "products": 2,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Nevada",
-   "offerId": "ig-DgTCjUMhVuO",
-   "url": "https://scontent-lga3-2.cdninstagram.com/v/t39.30808-6/922746393_1604822341688716_2237069437723403186_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDU4NDUwMDY1NTU1ODkyOA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=QS8agqItFZAQ7kNvwGv3qGy&_nc_oc=Adq55hbJQ7C92mar-8jwfPDk8ymiJ4j3i8ctGdt01TMJDtsW7INb-c_osimzFYkWcsY&_nc_zt=23&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_gid=a648knXtf_FMHVD3keqLQg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXiQss4i4SkzIkZZFr6AtX2ilfcNf-7eIA6owR8z1Wnmg&oe=6B142ADC",
-   "ok": true,
-   "cached": true,
-   "products": 3,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Nevada",
-   "offerId": "ig-DgTCjUMhVuO",
-   "url": "https://scontent-lga3-3.cdninstagram.com/v/t39.30808-6/925925350_1604822345022049_6072288258704729061_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDU4NDUwMDUyOTY5ODI3MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=gwWTQ9wHC4AQ7kNvwErNKAo&_nc_oc=Adq6pI2hoShb5EfLqi2-QN1Tne19wNyEK114U5pcYvxBSPPvUkRU18QI_I7fL9NVzGY&_nc_zt=23&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_gid=a648knXtf_FMHVD3keqLQg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUT_NFD8nBm5nMAAPyVbKo3firVL_k1YrTlIM5Gb3YUSg&oe=6B1417DE",
+   "market": "Mercadinho Parceiro",
+   "offerId": "ig-DgQiODwCY-N",
+   "url": "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/935749834_18102931745389709_7547742953875773836_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTg3ODY3NzU1MTc2NDc0OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=0AoQJgOck7MQ7kNvwFwYGFq&_nc_oc=AdqQzu18Oddf_ZV0r7AWtcKrwdKXIlB7xBMGk20c2CAfJHIPF6cttbBFdMBBQRvg2eQ&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_gid=HbiyPvqI8kwF0PxFNFPLpg&_nc_ss=79389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXHXZ6qVXO7SIlGtekhqmiwD3TJ0fFpikCZDylWnanoWA&oe=6B14721A",
    "ok": true,
    "cached": true,
    "products": 1,
@@ -606,119 +727,19 @@
    "reader": "ocr+groq:openai/gpt-oss-120b"
   },
   {
-   "market": "Nevada",
-   "offerId": "ig-DgTCjUMhVuO",
-   "url": "https://scontent-lga3-3.cdninstagram.com/v/t39.30808-6/930620655_1604822391688711_7039264561610763356_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDU4NDUwMDc3MzEyNTYyOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=1xYJWrS04EoQ7kNvwFmCFdQ&_nc_oc=Adr5jvCd76tYDHFJp6qcxk9P82EZhbvNkn-IoaeEa6KCW3bEASQH9XU7eT6OGhEAU8U&_nc_zt=23&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_gid=a648knXtf_FMHVD3keqLQg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWY14Cb3UmNMF-wPtZZ09VW_iCqBizXauDTq4UaYwdzeA&oe=6B140F19",
+   "market": "Mercadinho Parceiro",
+   "offerId": "ig-DgQiODwCY-N",
+   "url": "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/930880353_18102931736389709_4855985661208200053_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTg3ODY3NzQyNTk0OTcwNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTI1NC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=nI6-auYI2ukQ7kNvwHGI5Vm&_nc_oc=AdoQHo9yHBSP2KSdrCi6Y3sgHPZbH_0fxnuNuxPRDJoA3OV9YuSOfAjgzJD0xzvctEI&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_gid=HbiyPvqI8kwF0PxFNFPLpg&_nc_ss=79389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQW1BMxMHVcuJh3s6sqY8YNVVaDZOkkkYG6ak9fNJ0veiw&oe=6B145933",
    "ok": true,
    "cached": true,
-   "products": 2,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Nevada",
-   "offerId": "ig-DgTCjUMhVuO",
-   "url": "https://scontent-lga3-2.cdninstagram.com/v/t39.30808-6/929314738_1604822388355378_3150650073747704493_n.jpg?stp=c0.2.1077.1346a_dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDU4NDQ5OTk1MDk1NDYzMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA3Ny5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=RnkmgnQD340Q7kNvwFb-DgU&_nc_oc=Adq9p7eOj5VJVhnq4P-kuUvgn7JPq05mQByXoaPUdq_xL_ZyGmgN0NxUF4ASyu89z1M&_nc_zt=23&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_gid=a648knXtf_FMHVD3keqLQg&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUb4c_zGEzKt9037gyCxIT34Di0r-A0cltXe79CXCEEkA&oe=6B142314",
-   "ok": true,
-   "cached": true,
-   "products": 3,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Nevada",
-   "offerId": "ig-DgOPYn2hGs3",
-   "url": "https://scontent-sjc6-1.cdninstagram.com/v/t51.82787-15/933740790_18580767061075787_1778074085492254936_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTIzMzU3ODU1MzYwMDgyMw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHMuMTA4OC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=VSzo2qhwSgsQ7kNvwFpkoq_&_nc_oc=AdoFDBYaPXLzbYb8XFdtkQrv23pWFthgSy6CgamBVtgD53TgM0r3yNBIcjw1QqbZ2oA&_nc_zt=23&_nc_ht=scontent-sjc6-1.cdninstagram.com&_nc_gid=xd14r_tCiOQKowRThtnjSg&_nc_ss=7a389&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQU5PQI683GO4o_SCoQ1AupW9eiRtLt5Qq2OSwetHEVtWQ&oe=6B1407FC",
-   "ok": true,
-   "cached": true,
-   "products": 2,
+   "products": 0,
    "model": "ocr+groq:openai/gpt-oss-120b",
    "reader": "ocr+groq:openai/gpt-oss-120b"
-  },
-  {
-   "market": "Lourencini",
-   "offerId": "ig-DgQScD8lpoD",
-   "url": "https://scontent-sea5-1.cdninstagram.com/v/t39.30808-6/921183146_1575302067958894_6493613384805368223_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTgwOTk0MjQzNzY4MTYzMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=OIQ6IAXaZY0Q7kNvwHS73p6&_nc_oc=Ado6LQDtK8Re_xNat-jliY1cywRz9TEOsBmJ77nECDvliOrpINsvfJ-XIaEwmQzQS5Y&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=TbvnQYvbh_rJxpFUjJjS0A&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUHYCJMg0xAuA1AZ0194KRNT86B0d1pl1CFM6xO_AxbbQ&oe=6B1433C6",
-   "ok": true,
-   "cached": true,
-   "products": 4,
-   "model": "ocr+groq:openai/gpt-oss-120b",
-   "reader": "ocr+groq:openai/gpt-oss-120b"
-  },
-  {
-   "market": "Lourencini",
-   "offerId": "ig-DgQScD8lpoD",
-   "url": "https://scontent-sea5-1.cdninstagram.com/v/t39.30808-6/911617338_1575302047958896_2754656456515064236_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTgwOTk0MTIzODA1OTM2Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=qjBRdG7OQe8Q7kNvwGnby4O&_nc_oc=AdpXlKa1AVhk0qOQQ_Hboj_NUduBeceGpmDIIsNHew6u7cWb2oZTaZ3ewoCy_y2j6S8&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=TbvnQYvbh_rJxpFUjJjS0A&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWrLMOYzADOf4GEyKqdbDsPipAPzm2gw7G7UYhj0Uz1_A&oe=6B1418FD",
-   "ok": true,
-   "cached": true,
-   "products": 4,
-   "model": "ocr+groq:openai/gpt-oss-120b",
-   "reader": "ocr+groq:openai/gpt-oss-120b"
-  },
-  {
-   "market": "Lourencini",
-   "offerId": "ig-DgQScD8lpoD",
-   "url": "https://scontent-sea5-1.cdninstagram.com/v/t39.30808-6/925365635_1575302061292228_333413115989360168_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTgwOTk0MDg5NDE4MDQ3NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=4S_B9iDie40Q7kNvwEkH65q&_nc_oc=AdqB9-_3W6eBtG3ad9aNZGwRKph434p4kzj9Gz3gB3S9OvuV5B88Nsetqwj0252Ug0c&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=TbvnQYvbh_rJxpFUjJjS0A&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWwcTcxpfF6q6SLBsDn8pGiDEiIIPMH6VWHkeyHrmb0Ng&oe=6B141AF9",
-   "ok": true,
-   "cached": true,
-   "products": 4,
-   "model": "ocr+groq:openai/gpt-oss-120b",
-   "reader": "ocr+groq:openai/gpt-oss-120b"
-  },
-  {
-   "market": "Lourencini",
-   "offerId": "ig-DgQScD8lpoD",
-   "url": "https://scontent-sea5-1.cdninstagram.com/v/t39.30808-6/924066266_1575302074625560_3280616152791272073_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTgwOTk0MTE0NTgyMzU2NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=erIefHWH9m0Q7kNvwEbYZ3b&_nc_oc=Adot6tsOEdlpCRNKApXzStNwxOsK2Vi5jgGcMzPZEZJ6w_54bmObVjkPH89hUHk80JI&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=TbvnQYvbh_rJxpFUjJjS0A&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQVwUs8a7VMv5rF1E9PSAFK_7D1I6xEFIT9s_c00wIrR1Q&oe=6B142372",
-   "ok": true,
-   "cached": true,
-   "products": 4,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Lourencini",
-   "offerId": "ig-DgQScD8lpoD",
-   "url": "https://scontent-sea5-1.cdninstagram.com/v/t39.30808-6/928221034_1575302064625561_8528184085149841600_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTgwOTk0MTg0MjA0ODMyNw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=TGmFSB5IATEQ7kNvwH2u_MK&_nc_oc=AdrQcs9_kK2v98R-u7a-1lr9085KO3h6CdPxPfLpNayj_Z0GdKn1Gx0YOWnyZIV7SE4&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=TbvnQYvbh_rJxpFUjJjS0A&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQU0fYw4yfuK8DWGykXnuKXOTs5s_U39ojqz05XIO1OT1g&oe=6B142E52",
-   "ok": true,
-   "cached": true,
-   "products": 4,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Lourencini",
-   "offerId": "ig-DgN90ImlhW1",
-   "url": "https://scontent-lga3-3.cdninstagram.com/v/t39.30808-6/932974858_1574230624732705_6358061340221337388_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTE1NjI5MjI3OTI1Njk2Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=HyjCu75a52oQ7kNvwESdd2o&_nc_oc=AdotK4yCscKZ72K_agWKjeB0MWPjn9i1cODaC62IyMl0FVyqBLlHIh4omhUeuJmgzOk&_nc_zt=23&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_gid=x6JAWwmKqm7uoDz8kDfaeA&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQX76WcKwERI5gpR02zVOP2YyKa2eJ16CZ0fpFw2_gL5QA&oe=6B141C68",
-   "ok": true,
-   "cached": true,
-   "products": 3,
-   "model": "ocr+groq:openai/gpt-oss-120b",
-   "reader": "ocr+groq:openai/gpt-oss-120b"
-  },
-  {
-   "market": "Lourencini",
-   "offerId": "ig-DgN90ImlhW1",
-   "url": "https://scontent-lga3-1.cdninstagram.com/v/t39.30808-6/933423950_1574230618066039_9173101579676508840_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTE1NjI5MjE5NTM0ODA2Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=O2xPkRho3xUQ7kNvwFg3zxH&_nc_oc=AdqJKjPLCd-HfrWzTRfTdjeScivstavgZIxv97N5PCEb9Ld-wlsSTBnRtiZuY9KBan8&_nc_zt=23&_nc_ht=scontent-lga3-1.cdninstagram.com&_nc_gid=x6JAWwmKqm7uoDz8kDfaeA&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQVVGJj6P9yYVZyvkaQ9rytTXG1ZPPGeLnGBY5nBAwtx_g&oe=6B140859",
-   "ok": true,
-   "cached": true,
-   "products": 4,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Lourencini",
-   "offerId": "ig-DgN90ImlhW1",
-   "url": "https://scontent-lga3-1.cdninstagram.com/v/t39.30808-6/933122896_1574230628066038_277968992123765660_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTE1NjI5Mjc1NzQxNTQyMw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzIn0%3D&_nc_ohc=sljtW-nOPsoQ7kNvwHHaJix&_nc_oc=Ado6yBeujOwaHlxuQ4QoO4R5iTrRaPHO5vuB2APTQuUXahamBCgp43crVsW9-R-qRKI&_nc_zt=23&_nc_ht=scontent-lga3-1.cdninstagram.com&_nc_gid=x6JAWwmKqm7uoDz8kDfaeA&_nc_ss=7a789&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQXkdrrTD8VhTYYSI_MOdSdSSvgb4oTeHPtKXG9yBMDPrA&oe=6B141655",
-   "ok": true,
-   "cached": true,
-   "products": 3,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
   },
   {
    "market": "Mercado Tudo Bom",
    "offerId": "fb-1784141510381169",
-   "url": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.30808-6/928177004_1784141803714473_4053295275861875353_n.jpg?stp=dst-jpg_tt6&cstp=mx1131x1600&ctp=s1131x1600&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=PtCbtm1ZaQYQ7kNvwFlHXkX&_nc_oc=Adrh9Ft_MfxdLfWOghQC8CFGNKrKDDc_eF0o3ogx4oOM8hvoBJti9FbUakGbFpQtFZY&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=5Xa9sijC67_k32oolJ62Lw&_nc_ss=79389&oh=00_AQU0rvTVfKJg-llwbaGa917Qm4A7R4PMy_gt-WdFyp0UuQ&oe=6B141D95",
+   "url": "https://scontent-hkg4-1.xx.fbcdn.net/v/t39.30808-6/928177004_1784141803714473_4053295275861875353_n.jpg?stp=dst-jpg_tt6&cstp=mx1131x1600&ctp=s1131x1600&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=PtCbtm1ZaQYQ7kNvwHXRxDH&_nc_oc=AdoV2DvH5tRtXusTuw-cIqfJKba3iZGVrKNSlk-jv4M49utqBiMFrJ69arsqxtz_VxI&_nc_zt=23&_nc_ht=scontent-hkg4-1.xx&_nc_gid=koQqzXMh3C9Xn0rTvPvNwg&_nc_ss=7a389&oh=00_AQVAHFtA4iy_Z5V9cP3i42omLEFNFwssCgzLpj-b-SZHww&oe=6B1455D5",
    "ok": true,
    "cached": true,
    "products": 36,
@@ -730,7 +751,7 @@
   {
    "market": "Mercado Tudo Bom",
    "offerId": "fb-1784141510381169",
-   "url": "https://scontent-ord5-2.xx.fbcdn.net/v/t39.30808-6/930679090_1784141797047807_2080980186858829282_n.jpg?stp=dst-jpg_tt6&cstp=mx1131x1600&ctp=s1131x1600&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=3LOhz6LKKu8Q7kNvwFrIS94&_nc_oc=AdrRavq0-8ikX04Je_So1OhhTqqE-ejAw66676x-MvYoPmSrne-Si8Mfm-_ygX15Txw&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=5Xa9sijC67_k32oolJ62Lw&_nc_ss=79389&oh=00_AQUazA1Eu0Jw5U-fqlQxE-dwqujD0Fq-fWDuhPYJ1fLp5Q&oe=6B14225F",
+   "url": "https://scontent-hkg1-1.xx.fbcdn.net/v/t39.30808-6/930679090_1784141797047807_2080980186858829282_n.jpg?stp=dst-jpg_tt6&cstp=mx1131x1600&ctp=s1131x1600&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=3LOhz6LKKu8Q7kNvwFRryNd&_nc_oc=AdrtK_GzCQB6JeBEVuGTo8wzfZ6ghNxRO6SEafBO6yGjputF_ASYKHKNg2woulCvoUU&_nc_zt=23&_nc_ht=scontent-hkg1-1.xx&_nc_gid=koQqzXMh3C9Xn0rTvPvNwg&_nc_ss=7a389&oh=00_AQUXuhgM1E_3An6vEPs_15FxzDCi90Q-KcZLlmSQGXoxeA&oe=6B145A9F",
    "ok": true,
    "cached": true,
    "products": 22,
@@ -740,7 +761,7 @@
   {
    "market": "Mercado Tudo Bom",
    "offerId": "fb-1782063727255614",
-   "url": "https://scontent-dfw6-1.xx.fbcdn.net/v/t39.30808-6/926852166_1782063917255595_721832411019679466_n.jpg?stp=dst-jpg_tt6&cstp=mx1131x1600&ctp=s1131x1600&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=xx0TeitfRkAQ7kNvwF4crFr&_nc_oc=AdpdG5wHiZdHLRCwH3LReOAQcKmr5Z3jXhcS34unMy769SzhfVDrLzJ5FAceTUZyTmg&_nc_zt=23&_nc_ht=scontent-dfw6-1.xx&_nc_gid=qjgHWidLTd9m8us_CeZU_w&_nc_ss=7a389&oh=00_AQU6JJfs1udfo3_FJ54cnI2iJQpyrQlTk-16mUypoLcpHA&oe=6B14083B",
+   "url": "https://scontent-hkg1-1.xx.fbcdn.net/v/t39.30808-6/926852166_1782063917255595_721832411019679466_n.jpg?stp=dst-jpg_tt6&cstp=mx1131x1600&ctp=s1131x1600&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=xx0TeitfRkAQ7kNvwHw0Yxb&_nc_oc=Adrzpkow-UK8YZQ-Qo9B0bKEWpNkns60IIBfEqziEVLzGwNC5R_mCXWeQCAH6CpZHm8&_nc_zt=23&_nc_ht=scontent-hkg1-1.xx&_nc_gid=HFOw1P6pxFYX3hv7F6Y6iw&_nc_ss=7a389&oh=00_AQWnURvXDGIp9PJ5hUyENRyAUPjd4aThwvjtRWC02Yt_eA&oe=6B1478BB",
    "ok": true,
    "cached": true,
    "products": 23,
@@ -752,7 +773,7 @@
   {
    "market": "Mercado Tudo Bom",
    "offerId": "fb-1782063727255614",
-   "url": "https://scontent-dfw5-2.xx.fbcdn.net/v/t39.30808-6/925945809_1782063923922261_7064495710328429500_n.jpg?stp=dst-jpg_tt6&cstp=mx1131x1600&ctp=s1131x1600&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=czHC-5M9Ru8Q7kNvwFndkaF&_nc_oc=AdrisxeOvih2JVej94pammMcRFYd64aE4368L0M0CPeFilaeHbue_i56znCxE1UQYvM&_nc_zt=23&_nc_ht=scontent-dfw5-2.xx&_nc_gid=qjgHWidLTd9m8us_CeZU_w&_nc_ss=7a389&oh=00_AQVPJPD-ygzkh4Uda2SDSwjGuy5B5MnUb4p-Bak6f3vwVA&oe=6B1424D5",
+   "url": "https://scontent-hkg1-1.xx.fbcdn.net/v/t39.30808-6/925945809_1782063923922261_7064495710328429500_n.jpg?stp=dst-jpg_tt6&cstp=mx1131x1600&ctp=s1131x1600&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=czHC-5M9Ru8Q7kNvwGPUjSY&_nc_oc=AdpYTpsmIpEPWE3s4k8zn3kXX-nK3WJ04wOhJ88u59HrxDAAF7uZVCjQbvDJ4qFmRBc&_nc_zt=23&_nc_ht=scontent-hkg1-1.xx&_nc_gid=HFOw1P6pxFYX3hv7F6Y6iw&_nc_ss=7a389&oh=00_AQXpHAw431z1BQYgwdw8rosKYTj8HFImmFyMgRm3xIHuXQ&oe=6B145D15",
    "ok": true,
    "cached": true,
    "products": 36,
@@ -766,7 +787,7 @@
    "offerId": "1fv0Bdtk7kFZg0b9GeT6b1Z0LqbB11A7j",
    "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1fv0Bdtk7kFZg0b9GeT6b1Z0LqbB11A7j",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 11,
    "model": "ocr+gemma-4-31b-it",
    "reader": "ocr+gemma-4-31b-it"
@@ -777,14 +798,14 @@
    "offerId": "1jzuBHtoqd1Sf4FHjnE2p3NRcMmQ8AZHy",
    "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1jzuBHtoqd1Sf4FHjnE2p3NRcMmQ8AZHy",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 190,
    "model": "gemini-flash-lite-latest",
    "reader": "gemini",
    "motivoGemini": "PDF com 9 páginas (mais que 4)"
   }
  ],
- "finishedAt": "2026-12-01T04:50:55.744Z",
+ "finishedAt": "2026-12-01T10:07:43.663Z",
  "newReads": 2,
  "readerMode": "ocr-primeiro",
  "porLeitor": {

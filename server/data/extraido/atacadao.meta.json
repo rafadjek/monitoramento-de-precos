@@ -35,8 +35,8 @@
   {
    "path": "carnes-aves-e-peixes",
    "total": 416,
-   "got": 416,
-   "note": ""
+   "got": 160,
+   "note": "resposta sem products"
   },
   {
    "path": "hortifruti",
@@ -64,13 +64,13 @@
   },
   {
    "path": "ean",
-   "found": 6682,
-   "missing": 6682,
-   "requests": 134,
+   "found": 6433,
+   "missing": 6433,
+   "requests": 129,
    "stop": null
   }
  ],
- "requests": 216,
+ "requests": 210,
  "blocked": null,
- "seconds": 699
+ "seconds": 690
 }
