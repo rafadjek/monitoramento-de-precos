@@ -58,7 +58,7 @@ jobs:
           node -e "const f=require('./server/data/extraido/fichas.json');console.log('fichas guardadas:',Object.keys(f.fichas).length)"
 
       - name: Disparar a coleta para publicar no site
-        if: always() # sempre: às 06h30 (BRT) a cota do Gemini já renovou, então a coleta seguinte dá ao juiz de IA cota nova
+        if: always() # sempre: às 07h40 (BRT) a cota do Gemini já renovou, então a coleta seguinte dá ao juiz de IA cota nova
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

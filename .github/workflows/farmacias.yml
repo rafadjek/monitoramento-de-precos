@@ -4,7 +4,7 @@ name: Coletar farmácias e açougue
 # (atualizar.yml já leva ~3 h). Este workflow só coleta e grava os JSON em server/data/extraido;
 # a publicação diária normal (atualizar.yml) é que leva esses preços ao site.
 on:
-  # Disparado pelo Worker `bate-ofertas-disparo` às 05h10 de Brasília. O schedule do GitHub (22h47) rodava só perto das
+  # Disparado pelo Worker `bate-ofertas-disparo` às 06h30 de Brasília (às 05h10 a Drogaria São Paulo veio incompleta em 01/12/2026). O schedule do GitHub (22h47) rodava só perto das
   # 07h, depois das duas coletas, e os preços chegavam ao site com quase um dia de atraso.
   workflow_dispatch:
 
