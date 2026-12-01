@@ -1,14 +1,14 @@
 {
- "geradoEm": "2026-11-30T09:07:21.053Z",
- "semente": 733312161,
+ "geradoEm": "2026-12-01T05:15:46.976Z",
+ "semente": 805818084,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3329,
-   "coletadoEm": "2026-11-30T08:14:33.619Z",
+   "produtosNoSite": 3334,
+   "coletadoEm": "2026-12-01T04:33:49.409Z",
    "loja": "Av. Barão de Mauá, 2005",
    "conferidos": 15,
    "batem": 15,
@@ -22,156 +22,9 @@
   "Atacadão": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 7021,
-   "coletadoEm": "2026-11-30T08:16:07.621Z",
+   "produtosNoSite": 6883,
+   "coletadoEm": "2026-12-01T04:37:35.571Z",
    "loja": "Mauá Itapark",
-   "conferidos": 15,
-   "batem": 10,
-   "divergentes": 5,
-   "inconclusivos": 0,
-   "bloqueado": false,
-   "erro": null,
-   "divergencias": [
-    {
-     "id": "atacadao:33866",
-     "nome": "Bisteca Suína Frimesa Congelada Preço por quilo no pacote",
-     "url": "https://www.atacadao.com.br/bisteca-suina-frimesa-congelada-51471-33866/p",
-     "nossoPreco": 4.95,
-     "listPrice": 16.5,
-     "condicao": null,
-     "tipo": "menor-preco-nao-usado",
-     "precosNaLoja": [
-      {
-       "valor": 4.95,
-       "rotulo": "gelada Preço por quilo no pacote R$ 4,95"
-      },
-      {
-       "valor": 1.49,
-       "rotulo": "R$ 4,95 R$ 1,49"
-      },
-      {
-       "valor": 1.49,
-       "rotulo": "-70% R$ 1,49/kg",
-       "porPeso": true
-      },
-      {
-       "valor": 1.49,
-       "rotulo": "= 1 unidade R$ 1,49"
-      }
-     ],
-     "menorNaLoja": 1.49,
-     "diferencaPct": 232.2,
-     "motivo": "a loja mostra R$ 1,49 (R$ 4,95 R$ 1,49) e o site publica R$ 4,95"
-    },
-    {
-     "id": "atacadao:11940",
-     "nome": "Sabonete Phebo Toque de Lavanda 90g",
-     "url": "https://www.atacadao.com.br/sabonete-phebo-toque-de-lavanda-37838-11940/p",
-     "nossoPreco": 3.95,
-     "listPrice": null,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 4.6,
-       "rotulo": "preço de 1 unidade"
-      },
-      {
-       "valor": 4.35,
-       "rotulo": "a partir de 3 un"
-      },
-      {
-       "valor": 4.6,
-       "rotulo": "a partir de 3 un"
-      }
-     ],
-     "menorNaLoja": 4.35,
-     "diferencaPct": -9.2,
-     "motivo": "a loja não mostra R$ 3,95; o menor que ela mostra é R$ 4,35"
-    },
-    {
-     "id": "atacadao:60261",
-     "nome": "Desodorante Aerossol Rexona Men Xtracool 200ml",
-     "url": "https://www.atacadao.com.br/desodorante-aerossol-rexona-men-xtracool-11441-60261/p",
-     "nossoPreco": 13.7,
-     "listPrice": null,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 19.99,
-       "rotulo": "preço de 1 unidade"
-      },
-      {
-       "valor": 18.99,
-       "rotulo": "a partir de 3 un"
-      },
-      {
-       "valor": 19.99,
-       "rotulo": "a partir de 3 un"
-      }
-     ],
-     "menorNaLoja": 18.99,
-     "diferencaPct": -27.9,
-     "motivo": "a loja não mostra R$ 13,70; o menor que ela mostra é R$ 18,99"
-    },
-    {
-     "id": "atacadao:64238",
-     "nome": "Refresco em Pó Tang Joia da Ilha 18g",
-     "url": "https://www.atacadao.com.br/refresco-em-po-tang-18241-64238/p",
-     "nossoPreco": 0.94,
-     "listPrice": null,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 1.49,
-       "rotulo": "preço de 1 unidade"
-      },
-      {
-       "valor": 1.29,
-       "rotulo": "a partir de 3 un"
-      },
-      {
-       "valor": 1.49,
-       "rotulo": "a partir de 3 un"
-      }
-     ],
-     "menorNaLoja": 1.29,
-     "diferencaPct": -27.1,
-     "motivo": "a loja não mostra R$ 0,94; o menor que ela mostra é R$ 1,29"
-    },
-    {
-     "id": "atacadao:9789",
-     "nome": "Mistura para Bolo Apti Laranja 400g",
-     "url": "https://www.atacadao.com.br/mistura-para-bolo-apti-laranja-58685-9789/p",
-     "nossoPreco": 2.38,
-     "listPrice": null,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 2.98,
-       "rotulo": "tura para Bolo Apti Laranja 400g R$ 2,98"
-      },
-      {
-       "valor": 2.98,
-       "rotulo": "1 unidade · R$ 2,98"
-      }
-     ],
-     "menorNaLoja": 2.98,
-     "diferencaPct": -20.1,
-     "motivo": "a loja não mostra R$ 2,38; o menor que ela mostra é R$ 2,98"
-    }
-   ],
-   "inconclusivosLista": []
-  },
-  "Coop": {
-   "metodo": "página do produto",
-   "noSite": true,
-   "produtosNoSite": 4493,
-   "coletadoEm": "2026-11-30T08:27:18.432Z",
-   "loja": "Barão de Mauá",
    "conferidos": 15,
    "batem": 15,
    "divergentes": 0,
@@ -181,11 +34,135 @@
    "divergencias": [],
    "inconclusivosLista": []
   },
+  "Coop": {
+   "metodo": "página do produto",
+   "noSite": true,
+   "produtosNoSite": 4467,
+   "coletadoEm": "2026-12-01T04:46:39.855Z",
+   "loja": "Barão de Mauá",
+   "conferidos": 15,
+   "batem": 9,
+   "divergentes": 6,
+   "inconclusivos": 0,
+   "bloqueado": false,
+   "erro": null,
+   "divergencias": [
+    {
+     "id": "coop:40941326",
+     "nome": "Bala De Gelatina Oceanitos Fini 80G",
+     "url": "https://www.coopsupermercado.com.br/bala-de-gelatina-oceanitos-fini-80g/p",
+     "nossoPreco": 5.99,
+     "listPrice": 8.19,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 8.19,
+       "rotulo": "Cod. 40941326 R$ 8,19"
+      }
+     ],
+     "menorNaLoja": 8.19,
+     "diferencaPct": -26.9,
+     "motivo": "a loja não mostra R$ 5,99; o menor que ela mostra é R$ 8,19"
+    },
+    {
+     "id": "coop:40901648",
+     "nome": "Suco Del Valle Goiaba Lata 290ml",
+     "url": "https://www.coopsupermercado.com.br/suco-del-valle-goiaba-lata-290ml-s/p",
+     "nossoPreco": 3.79,
+     "listPrice": 4.09,
+     "condicao": "para cooperado",
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 4.59,
+       "rotulo": "Cod. 40901648 R$ 4,59"
+      }
+     ],
+     "menorNaLoja": 4.59,
+     "diferencaPct": -17.4,
+     "motivo": "a loja não mostra R$ 3,79; o menor que ela mostra é R$ 4,59"
+    },
+    {
+     "id": "coop:40936456",
+     "nome": "Gin Tônica Pink Mixed Schweppes 269ml",
+     "url": "https://www.coopsupermercado.com.br/gin-tonica-pink-mixed-schweppes-269ml/p",
+     "nossoPreco": 4.99,
+     "listPrice": 6.59,
+     "condicao": "para cooperado",
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 8.09,
+       "rotulo": "Cod. 40936456 R$ 8,09"
+      }
+     ],
+     "menorNaLoja": 8.09,
+     "diferencaPct": -38.3,
+     "motivo": "a loja não mostra R$ 4,99; o menor que ela mostra é R$ 8,09"
+    },
+    {
+     "id": "coop:40941256",
+     "nome": "Bala De Gelatina Morango Silvestre Fini 80G",
+     "url": "https://www.coopsupermercado.com.br/bala-de-gelatina-morango-silvestre-fini-80g/p",
+     "nossoPreco": 5.99,
+     "listPrice": 8.19,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 8.19,
+       "rotulo": "Cod. 40941256 R$ 8,19"
+      }
+     ],
+     "menorNaLoja": 8.19,
+     "diferencaPct": -26.9,
+     "motivo": "a loja não mostra R$ 5,99; o menor que ela mostra é R$ 8,19"
+    },
+    {
+     "id": "coop:40938527",
+     "nome": "Café Extra Forte Pouch Melitta 500g",
+     "url": "https://www.coopsupermercado.com.br/cafe-extra-forte-pouch-melitta-500g/p",
+     "nossoPreco": 21.99,
+     "listPrice": 27.19,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 27.19,
+       "rotulo": "Cod. 40938527 R$ 27,19"
+      }
+     ],
+     "menorNaLoja": 27.19,
+     "diferencaPct": -19.1,
+     "motivo": "a loja não mostra R$ 21,99; o menor que ela mostra é R$ 27,19"
+    },
+    {
+     "id": "coop:40898821",
+     "nome": "Cápsula de Chocolate Quente Chocolatto 3 Corações 10 unid",
+     "url": "https://www.coopsupermercado.com.br/cafe-em-capsula-3-coracoes-chocolatto-com-10-capsulas/p",
+     "nossoPreco": 9.99,
+     "listPrice": 16.99,
+     "condicao": "para cooperado",
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 23.99,
+       "rotulo": "Cod. 40898821 R$ 23,99"
+      }
+     ],
+     "menorNaLoja": 23.99,
+     "diferencaPct": -58.4,
+     "motivo": "a loja não mostra R$ 9,99; o menor que ela mostra é R$ 23,99"
+    }
+   ],
+   "inconclusivosLista": []
+  },
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8614,
-   "coletadoEm": "2026-11-30T08:12:25.905Z",
+   "produtosNoSite": 8583,
+   "coletadoEm": "2026-12-01T04:31:49.743Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -199,23 +176,31 @@
   "Semar": {
    "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
    "noSite": true,
-   "produtosNoSite": 9784,
-   "coletadoEm": "2026-11-30T08:11:53.151Z",
+   "produtosNoSite": 9769,
+   "coletadoEm": "2026-12-01T04:31:22.610Z",
    "loja": "loja 1705 (06 Mauá)",
-   "conferidos": 15,
-   "batem": 15,
+   "conferidos": 14,
+   "batem": 14,
    "divergentes": 0,
-   "inconclusivos": 0,
+   "inconclusivos": 1,
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": []
+   "inconclusivosLista": [
+    {
+     "id": "semar:7972652",
+     "nome": "LUSTRA MOVEIS POLIFLOR LAVANDA C/ 20% DESC 500ml",
+     "url": "https://www.semarentrega.com.br/loja-06-maua/produto/lustra-moveis-poliflor-lavanda-c-20-desc-500ml",
+     "nossoPreco": 27.98,
+     "motivo": "busca da API falhou"
+    }
+   ]
   },
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 5944,
-   "coletadoEm": "2026-11-30T08:11:46.707Z",
+   "produtosNoSite": 6026,
+   "coletadoEm": "2026-12-01T04:31:06.820Z",
    "loja": "loja 1643",
    "conferidos": 15,
    "batem": 15,
@@ -229,60 +214,23 @@
   "Drogaria São Paulo": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 4605,
-   "coletadoEm": "2026-11-29T10:24:51.179Z",
+   "produtosNoSite": 4467,
+   "coletadoEm": "2026-11-30T11:29:14.468Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
-   "batem": 13,
-   "divergentes": 2,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "drogaria-sao-paulo:860018",
-     "nome": "Aparelho para Barbear Recarregável + Carga Gillette Mach3 1 Unidade",
-     "url": "https://www.drogariasaopaulo.com.br/aparelho-para-barbear-recarregavel-carga-gillette-mach3-1-unidade/p",
-     "nossoPreco": 28.99,
-     "listPrice": 32.99,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 23.69,
-       "rotulo": "preço (Drogaria São Paulo)"
-      }
-     ],
-     "menorNaLoja": 23.69,
-     "diferencaPct": 22.4,
-     "motivo": "a loja não mostra R$ 28,99; o menor que ela mostra é R$ 23,69"
-    },
-    {
-     "id": "drogaria-sao-paulo:522635",
-     "nome": "Desodorante Antitranspirante Aerossol Nivea Protect & Care Feminino 150ml",
-     "url": "https://www.drogariasaopaulo.com.br/desodorante-aerosol-nivea-protect-care-150ml/p",
-     "nossoPreco": 17.99,
-     "listPrice": null,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 13.99,
-       "rotulo": "preço (Drogaria São Paulo)"
-      }
-     ],
-     "menorNaLoja": 13.99,
-     "diferencaPct": 28.6,
-     "motivo": "a loja não mostra R$ 17,99; o menor que ela mostra é R$ 13,99"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   },
   "Farma Conde": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 6201,
-   "coletadoEm": "2026-11-29T09:51:29.453Z",
+   "produtosNoSite": 6176,
+   "coletadoEm": "2026-11-30T11:01:35.699Z",
    "loja": "site (retirada nas lojas de Mauá)",
    "conferidos": 15,
    "batem": 15,
