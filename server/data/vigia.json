@@ -1,15 +1,10 @@
 {
- "verificadoEm": "2026-12-01T09:06:29.761Z",
+ "verificadoEm": "2026-12-01T19:42:56.089Z",
  "problemas": [
   {
    "tipo": "quantidade",
    "mercado": "Drogaria São Paulo",
    "texto": "Drogaria São Paulo: 3458 produtos, o normal é 4389"
-  },
-  {
-   "tipo": "conferencia",
-   "mercado": "Coop",
-   "texto": "Coop: 40% da amostra não bate com a loja"
   }
  ],
  "naoConferido": [],
@@ -35,23 +30,12 @@
   {
    "chave": "quantidade|Drogaria São Paulo: # produtos, o normal é #",
    "primeiro": "2026-12-01T09:06:29.761Z",
-   "ultimo": "2026-12-01T09:06:29.761Z",
+   "ultimo": "2026-12-01T19:42:56.089Z",
    "texto": "Drogaria São Paulo: 3458 produtos, o normal é 4389"
   }
  ],
  "coletas": {
   "atacadao": [
-   {
-    "em": "2026-11-29T04:35:25.561Z",
-    "n": 6839,
-    "cat": {
-     "higiene": 1137,
-     "alimenticios": 5028,
-     "limpeza": 626,
-     "outros": 48
-    },
-    "d50": 0
-   },
    {
     "em": "2026-11-29T08:15:50.875Z",
     "n": 6566,
@@ -128,19 +112,20 @@
      "outros": 47
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-01T09:35:56.353Z",
+    "n": 6433,
+    "cat": {
+     "higiene": 1101,
+     "alimenticios": 4676,
+     "limpeza": 609,
+     "outros": 47
+    },
+    "d50": 0
    }
   ],
   "spani": [
-   {
-    "em": "2026-11-29T04:34:07.378Z",
-    "n": 3332,
-    "cat": {
-     "alimenticios": 2368,
-     "higiene": 597,
-     "limpeza": 367
-    },
-    "d50": 0
-   },
    {
     "em": "2026-11-29T08:14:33.085Z",
     "n": 3332,
@@ -210,19 +195,19 @@
      "limpeza": 371
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-01T09:34:16.424Z",
+    "n": 3335,
+    "cat": {
+     "alimenticios": 2368,
+     "higiene": 596,
+     "limpeza": 371
+    },
+    "d50": 5
    }
   ],
   "coop": [
-   {
-    "em": "2026-11-29T04:49:04.569Z",
-    "n": 4519,
-    "cat": {
-     "alimenticios": 3517,
-     "higiene": 525,
-     "limpeza": 477
-    },
-    "d50": 3
-   },
    {
     "em": "2026-11-29T08:28:18.021Z",
     "n": 4550,
@@ -292,20 +277,19 @@
      "higiene": 514
     },
     "d50": 1
+   },
+   {
+    "em": "2026-12-01T09:47:13.043Z",
+    "n": 4498,
+    "cat": {
+     "alimenticios": 3499,
+     "limpeza": 478,
+     "higiene": 521
+    },
+    "d50": 1
    }
   ],
   "nagumo": [
-   {
-    "em": "2026-11-29T04:31:58.964Z",
-    "n": 8728,
-    "cat": {
-     "alimenticios": 6038,
-     "higiene": 1572,
-     "limpeza": 868,
-     "outros": 250
-    },
-    "d50": 27
-   },
    {
     "em": "2026-11-29T08:12:43.545Z",
     "n": 8722,
@@ -382,20 +366,20 @@
      "higiene": 1573
     },
     "d50": 9
+   },
+   {
+    "em": "2026-12-01T09:31:53.981Z",
+    "n": 8577,
+    "cat": {
+     "alimenticios": 5979,
+     "outros": 163,
+     "limpeza": 862,
+     "higiene": 1573
+    },
+    "d50": 9
    }
   ],
   "semar": [
-   {
-    "em": "2026-11-29T04:31:23.191Z",
-    "n": 9837,
-    "cat": {
-     "outros": 1831,
-     "alimenticios": 5804,
-     "higiene": 1230,
-     "limpeza": 972
-    },
-    "d50": 17
-   },
    {
     "em": "2026-11-29T08:12:07.173Z",
     "n": 9837,
@@ -472,19 +456,20 @@
      "limpeza": 958
     },
     "d50": 14
+   },
+   {
+    "em": "2026-12-01T09:31:28.417Z",
+    "n": 9782,
+    "cat": {
+     "outros": 1837,
+     "alimenticios": 5774,
+     "higiene": 1213,
+     "limpeza": 958
+    },
+    "d50": 8
    }
   ],
   "extra": [
-   {
-    "em": "2026-11-29T04:31:16.626Z",
-    "n": 6100,
-    "cat": {
-     "alimenticios": 4494,
-     "limpeza": 901,
-     "higiene": 705
-    },
-    "d50": 145
-   },
    {
     "em": "2026-11-29T08:11:51.726Z",
     "n": 6100,
@@ -554,6 +539,16 @@
      "higiene": 702
     },
     "d50": 29
+   },
+   {
+    "em": "2026-12-01T09:31:22.175Z",
+    "n": 6025,
+    "cat": {
+     "alimenticios": 4450,
+     "limpeza": 873,
+     "higiene": 702
+    },
+    "d50": 32
    }
   ],
   "drogariasaopaulo": [
@@ -818,6 +813,14 @@
      "alimenticios": 950
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-01T10:14:25.773Z",
+    "n": 950,
+    "cat": {
+     "alimenticios": 950
+    },
+    "d50": 0
    }
   ]
  },
@@ -847,6 +850,20 @@
     "Drogaria São Paulo": 0,
     "Farma Conde": 0
    }
+  },
+  {
+   "em": "2026-12-01T10:25:15.855Z",
+   "pct": {
+    "Spani": 0,
+    "Atacadão": 0,
+    "Coop": 0,
+    "Nagumo": 0,
+    "Semar": 0,
+    "Extra": 0,
+    "Drogaria São Paulo": 20,
+    "Farma Conde": 7
+   },
+   "falhas": {}
   }
  ],
  "redisparos": {}
