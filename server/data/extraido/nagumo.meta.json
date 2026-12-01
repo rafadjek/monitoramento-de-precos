@@ -1,8 +1,8 @@
 {
   "stats": {
     "ofertas-dia": {
-      "siteCount": 2040,
-      "lidos": 2040
+      "siteCount": 2182,
+      "lidos": 2182
     },
     "peixaria": {
       "siteCount": 679,
@@ -21,7 +21,7 @@
       "lidos": 600
     },
     "basicos-e-matinais": {
-      "siteCount": 3470,
+      "siteCount": 3471,
       "lidos": 1200
     },
     "mercearia-salgada": {
@@ -36,23 +36,23 @@
       "siteCount": 7134,
       "lidos": 1500
     },
-    "bebidas": {
-      "siteCount": 4883,
-      "lidos": 1400
-    },
     "limpeza": {
       "siteCount": 2951,
       "lidos": 1200
     },
+    "bebidas": {
+      "siteCount": 4883,
+      "lidos": 1400
+    },
     "higiene-e-perfumaria": {
-      "siteCount": 6093,
+      "siteCount": 6092,
       "lidos": 1900
     }
   },
-  "requests": 149,
+  "requests": 150,
   "aborted": null,
-  "seconds": 484,
-  "ofertaDia": 2040,
-  "precoBaixou": 1226,
-  "produtos": 8614
+  "seconds": 556,
+  "ofertaDia": 2182,
+  "precoBaixou": 1307,
+  "produtos": 8661
 }
