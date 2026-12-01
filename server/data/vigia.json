@@ -1,6 +1,11 @@
 {
- "verificadoEm": "2026-12-01T08:13:46.886Z",
+ "verificadoEm": "2026-12-01T09:06:29.761Z",
  "problemas": [
+  {
+   "tipo": "quantidade",
+   "mercado": "Drogaria São Paulo",
+   "texto": "Drogaria São Paulo: 3458 produtos, o normal é 4389"
+  },
   {
    "tipo": "conferencia",
    "mercado": "Coop",
@@ -24,8 +29,14 @@
   {
    "chave": "conferencia|Coop: # da amostra não bate com a loja",
    "primeiro": "2026-12-01T05:31:07.828Z",
-   "ultimo": "2026-12-01T08:13:46.886Z",
+   "ultimo": "2026-12-01T09:06:29.761Z",
    "texto": "Coop: 40% da amostra não bate com a loja"
+  },
+  {
+   "chave": "quantidade|Drogaria São Paulo: # produtos, o normal é #",
+   "primeiro": "2026-12-01T09:06:29.761Z",
+   "ultimo": "2026-12-01T09:06:29.761Z",
+   "texto": "Drogaria São Paulo: 3458 produtos, o normal é 4389"
   }
  ],
  "coletas": {
@@ -547,16 +558,6 @@
   ],
   "drogariasaopaulo": [
    {
-    "em": "2026-11-23T10:41:36.666Z",
-    "n": 4907,
-    "cat": {
-     "farmacia": 1899,
-     "higiene": 2114,
-     "outros": 894
-    },
-    "d50": 346
-   },
-   {
     "em": "2026-11-24T12:24:38.903Z",
     "n": 5007,
     "cat": {
@@ -625,18 +626,19 @@
      "outros": 753
     },
     "d50": 295
+   },
+   {
+    "em": "2026-12-01T09:01:26.528Z",
+    "n": 3458,
+    "cat": {
+     "farmacia": 1429,
+     "higiene": 1446,
+     "outros": 583
+    },
+    "d50": 214
    }
   ],
   "farmaconde": [
-   {
-    "em": "2026-11-23T10:13:01.083Z",
-    "n": 6098,
-    "cat": {
-     "outros": 4531,
-     "higiene": 1567
-    },
-    "d50": 414
-   },
    {
     "em": "2026-11-24T12:02:31.166Z",
     "n": 6236,
@@ -699,17 +701,18 @@
      "higiene": 1615
     },
     "d50": 434
+   },
+   {
+    "em": "2026-12-01T08:36:04.530Z",
+    "n": 6188,
+    "cat": {
+     "outros": 4534,
+     "higiene": 1654
+    },
+    "d50": 434
    }
   ],
   "tonybrj": [
-   {
-    "em": "2026-11-23T09:51:39.609Z",
-    "n": 176,
-    "cat": {
-     "alimenticios": 176
-    },
-    "d50": 0
-   },
    {
     "em": "2026-11-24T11:40:10.374Z",
     "n": 176,
@@ -760,6 +763,14 @@
    },
    {
     "em": "2026-11-30T10:40:06.534Z",
+    "n": 176,
+    "cat": {
+     "alimenticios": 176
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-01T08:11:09.628Z",
     "n": 176,
     "cat": {
      "alimenticios": 176
