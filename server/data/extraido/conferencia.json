@@ -1,14 +1,14 @@
 {
- "geradoEm": "2026-12-01T05:15:46.976Z",
- "semente": 805818084,
+ "geradoEm": "2026-12-01T10:25:15.855Z",
+ "semente": 824386962,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3334,
-   "coletadoEm": "2026-12-01T04:33:49.409Z",
+   "produtosNoSite": 3335,
+   "coletadoEm": "2026-12-01T09:34:16.424Z",
    "loja": "Av. Barão de Mauá, 2005",
    "conferidos": 15,
    "batem": 15,
@@ -22,9 +22,32 @@
   "Atacadão": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 6883,
-   "coletadoEm": "2026-12-01T04:37:35.571Z",
+   "produtosNoSite": 6634,
+   "coletadoEm": "2026-12-01T09:38:12.054Z",
    "loja": "Mauá Itapark",
+   "conferidos": 14,
+   "batem": 14,
+   "divergentes": 0,
+   "inconclusivos": 1,
+   "bloqueado": false,
+   "erro": null,
+   "divergencias": [],
+   "inconclusivosLista": [
+    {
+     "id": "atacadao:6f1881f31132",
+     "nome": "Empanado de Frango Seara Chicken Supreme Caixeta com 300g",
+     "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1jzuBHtoqd1Sf4FHjnE2p3NRcMmQ8AZHy",
+     "nossoPreco": 8.4,
+     "motivo": "erro na leitura: page.goto: Download is starting"
+    }
+   ]
+  },
+  "Coop": {
+   "metodo": "página do produto",
+   "noSite": true,
+   "produtosNoSite": 4498,
+   "coletadoEm": "2026-12-01T09:47:13.043Z",
+   "loja": "Barão de Mauá",
    "conferidos": 15,
    "batem": 15,
    "divergentes": 0,
@@ -34,135 +57,11 @@
    "divergencias": [],
    "inconclusivosLista": []
   },
-  "Coop": {
-   "metodo": "página do produto",
-   "noSite": true,
-   "produtosNoSite": 4467,
-   "coletadoEm": "2026-12-01T04:46:39.855Z",
-   "loja": "Barão de Mauá",
-   "conferidos": 15,
-   "batem": 9,
-   "divergentes": 6,
-   "inconclusivos": 0,
-   "bloqueado": false,
-   "erro": null,
-   "divergencias": [
-    {
-     "id": "coop:40941326",
-     "nome": "Bala De Gelatina Oceanitos Fini 80G",
-     "url": "https://www.coopsupermercado.com.br/bala-de-gelatina-oceanitos-fini-80g/p",
-     "nossoPreco": 5.99,
-     "listPrice": 8.19,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 8.19,
-       "rotulo": "Cod. 40941326 R$ 8,19"
-      }
-     ],
-     "menorNaLoja": 8.19,
-     "diferencaPct": -26.9,
-     "motivo": "a loja não mostra R$ 5,99; o menor que ela mostra é R$ 8,19"
-    },
-    {
-     "id": "coop:40901648",
-     "nome": "Suco Del Valle Goiaba Lata 290ml",
-     "url": "https://www.coopsupermercado.com.br/suco-del-valle-goiaba-lata-290ml-s/p",
-     "nossoPreco": 3.79,
-     "listPrice": 4.09,
-     "condicao": "para cooperado",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 4.59,
-       "rotulo": "Cod. 40901648 R$ 4,59"
-      }
-     ],
-     "menorNaLoja": 4.59,
-     "diferencaPct": -17.4,
-     "motivo": "a loja não mostra R$ 3,79; o menor que ela mostra é R$ 4,59"
-    },
-    {
-     "id": "coop:40936456",
-     "nome": "Gin Tônica Pink Mixed Schweppes 269ml",
-     "url": "https://www.coopsupermercado.com.br/gin-tonica-pink-mixed-schweppes-269ml/p",
-     "nossoPreco": 4.99,
-     "listPrice": 6.59,
-     "condicao": "para cooperado",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 8.09,
-       "rotulo": "Cod. 40936456 R$ 8,09"
-      }
-     ],
-     "menorNaLoja": 8.09,
-     "diferencaPct": -38.3,
-     "motivo": "a loja não mostra R$ 4,99; o menor que ela mostra é R$ 8,09"
-    },
-    {
-     "id": "coop:40941256",
-     "nome": "Bala De Gelatina Morango Silvestre Fini 80G",
-     "url": "https://www.coopsupermercado.com.br/bala-de-gelatina-morango-silvestre-fini-80g/p",
-     "nossoPreco": 5.99,
-     "listPrice": 8.19,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 8.19,
-       "rotulo": "Cod. 40941256 R$ 8,19"
-      }
-     ],
-     "menorNaLoja": 8.19,
-     "diferencaPct": -26.9,
-     "motivo": "a loja não mostra R$ 5,99; o menor que ela mostra é R$ 8,19"
-    },
-    {
-     "id": "coop:40938527",
-     "nome": "Café Extra Forte Pouch Melitta 500g",
-     "url": "https://www.coopsupermercado.com.br/cafe-extra-forte-pouch-melitta-500g/p",
-     "nossoPreco": 21.99,
-     "listPrice": 27.19,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 27.19,
-       "rotulo": "Cod. 40938527 R$ 27,19"
-      }
-     ],
-     "menorNaLoja": 27.19,
-     "diferencaPct": -19.1,
-     "motivo": "a loja não mostra R$ 21,99; o menor que ela mostra é R$ 27,19"
-    },
-    {
-     "id": "coop:40898821",
-     "nome": "Cápsula de Chocolate Quente Chocolatto 3 Corações 10 unid",
-     "url": "https://www.coopsupermercado.com.br/cafe-em-capsula-3-coracoes-chocolatto-com-10-capsulas/p",
-     "nossoPreco": 9.99,
-     "listPrice": 16.99,
-     "condicao": "para cooperado",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 23.99,
-       "rotulo": "Cod. 40898821 R$ 23,99"
-      }
-     ],
-     "menorNaLoja": 23.99,
-     "diferencaPct": -58.4,
-     "motivo": "a loja não mostra R$ 9,99; o menor que ela mostra é R$ 23,99"
-    }
-   ],
-   "inconclusivosLista": []
-  },
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8583,
-   "coletadoEm": "2026-12-01T04:31:49.743Z",
+   "produtosNoSite": 8577,
+   "coletadoEm": "2026-12-01T09:31:53.981Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -176,31 +75,23 @@
   "Semar": {
    "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
    "noSite": true,
-   "produtosNoSite": 9769,
-   "coletadoEm": "2026-12-01T04:31:22.610Z",
+   "produtosNoSite": 9782,
+   "coletadoEm": "2026-12-01T09:31:28.417Z",
    "loja": "loja 1705 (06 Mauá)",
-   "conferidos": 14,
-   "batem": 14,
+   "conferidos": 15,
+   "batem": 15,
    "divergentes": 0,
-   "inconclusivos": 1,
+   "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": [
-    {
-     "id": "semar:7972652",
-     "nome": "LUSTRA MOVEIS POLIFLOR LAVANDA C/ 20% DESC 500ml",
-     "url": "https://www.semarentrega.com.br/loja-06-maua/produto/lustra-moveis-poliflor-lavanda-c-20-desc-500ml",
-     "nossoPreco": 27.98,
-     "motivo": "busca da API falhou"
-    }
-   ]
+   "inconclusivosLista": []
   },
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6026,
-   "coletadoEm": "2026-12-01T04:31:06.820Z",
+   "produtosNoSite": 6025,
+   "coletadoEm": "2026-12-01T09:31:22.175Z",
    "loja": "loja 1643",
    "conferidos": 15,
    "batem": 15,
@@ -214,31 +105,105 @@
   "Drogaria São Paulo": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 4467,
-   "coletadoEm": "2026-11-30T11:29:14.468Z",
+   "produtosNoSite": 3458,
+   "coletadoEm": "2026-12-01T09:01:26.528Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
+   "batem": 12,
+   "divergentes": 3,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
+   "divergencias": [
+    {
+     "id": "drogaria-sao-paulo:126985",
+     "nome": "Sabonete Neutrogena Deep Clean 80g",
+     "url": "https://www.drogariasaopaulo.com.br/sabonete-neutrogena-deep-clean-80g/p",
+     "nossoPreco": 17.48,
+     "listPrice": 21.99,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 16.87,
+       "rotulo": "preço (Drogaria São Paulo)"
+      }
+     ],
+     "menorNaLoja": 16.87,
+     "diferencaPct": 3.6,
+     "motivo": "a loja não mostra R$ 17,48; o menor que ela mostra é R$ 16,87"
+    },
+    {
+     "id": "drogaria-sao-paulo:356239",
+     "nome": "Antigripal, Analgésico, Antitérmico e Antialérgico Benegrip 500mg + 30mg + 2mg 20 Comprimidos Revestidos",
+     "url": "https://www.drogariasaopaulo.com.br/benegrip-20-comprimidos/p",
+     "nossoPreco": 30.8,
+     "listPrice": 47.49,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 32.34,
+       "rotulo": "preço (Drogaria São Paulo)"
+      }
+     ],
+     "menorNaLoja": 32.34,
+     "diferencaPct": -4.8,
+     "motivo": "a loja não mostra R$ 30,80; o menor que ela mostra é R$ 32,34"
+    },
+    {
+     "id": "drogaria-sao-paulo:218871",
+     "nome": "Shampoo Anticaspa Clear Men Queda Control 400ml",
+     "url": "https://www.drogariasaopaulo.com.br/shampoo-clear-men-queda-control-400ml/p",
+     "nossoPreco": 28.66,
+     "listPrice": 39.9,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 36.59,
+       "rotulo": "preço (Drogaria São Paulo)"
+      }
+     ],
+     "menorNaLoja": 36.59,
+     "diferencaPct": -21.7,
+     "motivo": "a loja não mostra R$ 28,66; o menor que ela mostra é R$ 36,59"
+    }
+   ],
    "inconclusivosLista": []
   },
   "Farma Conde": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 6176,
-   "coletadoEm": "2026-11-30T11:01:35.699Z",
+   "produtosNoSite": 6188,
+   "coletadoEm": "2026-12-01T08:36:04.530Z",
    "loja": "site (retirada nas lojas de Mauá)",
    "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
+   "batem": 14,
+   "divergentes": 1,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
+   "divergencias": [
+    {
+     "id": "farma-conde:247437",
+     "nome": "Curativos Band-Aid Ultra Protection Super Resistente 15 Unidades",
+     "url": "https://www.farmaconde.com.br/curativos-band-aid-ultra-protection-super-resistente-15-unidades/p",
+     "nossoPreco": 14.39,
+     "listPrice": 17.99,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 16.69,
+       "rotulo": "preço (Farma Conde)"
+      }
+     ],
+     "menorNaLoja": 16.69,
+     "diferencaPct": -13.8,
+     "motivo": "a loja não mostra R$ 14,39; o menor que ela mostra é R$ 16,69"
+    }
+   ],
    "inconclusivosLista": []
   }
  }
