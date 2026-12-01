@@ -8,7 +8,8 @@
 //   4. desconto: salto na quantidade de itens com 50% ou mais de desconto (preço e "de" trocados, por exemplo);
 //   5. queda em bloco: muitos itens do mesmo mercado caíram 40% ou mais no mesmo dia;
 //   6. conferência com a loja: 30% ou mais divergem, ou mais de 10% em duas conferências seguidas;
-//   7. idade: catálogo coletado há mais de 30 h.
+//   7. idade: catálogo coletado há mais de 30 h;
+//   8. encartes: ofertas lidas que não venceram e não foram gravadas, ou 4 ou mais imagens sem nenhuma oferta.
 // Conserta sozinho só o item 1 (pede uma nova execução, no máximo uma a cada 20 h por workflow, para poupar as cotas
 // grátis). O resto depende de olhar a loja e o código: fica em data/vigia.json para o Claude corrigir.
 //
@@ -117,6 +118,18 @@ export function conferenciasQueFalharam(conf) {
   return out;
 }
 
+// porMercado vem de encartes.leitura.json: { mercado: { paginas, lidos, vencidos, gravados } }. Mercado sem nenhuma oferta
+// no site é normal quando tudo venceu (5 mercados em 01/12/2026); o que não pode é oferta sumir sem esse motivo.
+export function avaliarEncartes(porMercado) {
+  return Object.entries(porMercado || {}).flatMap(([m, x]) => {
+    if (x.gravados) return [];
+    const semMotivo = x.lidos - x.vencidos;
+    if (semMotivo >= 5) return [{ tipo: 'encarte', mercado: m, texto: `${m}: ${semMotivo} ofertas lidas no encarte não venceram e nenhuma foi gravada` }];
+    if (x.paginas >= 4 && !x.lidos) return [{ tipo: 'encarte', mercado: m, texto: `${m}: ${x.paginas} imagens de encarte lidas e nenhuma oferta encontrada` }];
+    return [];
+  });
+}
+
 // runs: execuções do workflow, da mais nova para a mais antiga. Cancelada não conta. Execução por push também não:
 // ela publica a tela sem coletar os catálogos, então não prova que a coleta funciona nem justifica gastar cota com outra.
 export function avaliarExecucoes(wf, runs, redisparoEm, agora) {
@@ -196,6 +209,7 @@ async function main() {
   }
 
   problemas.push(...quedasEmBloco(lerJson(HISTORICO, {})));
+  problemas.push(...avaliarEncartes(lerJson(path.join(IN, 'encartes.leitura.json'), {}).porMercado));
 
   const c = lerJson(path.join(IN, 'conferencia.json'), null);
   if (c?.geradoEm && estado.conferencias.at(-1)?.em !== c.geradoEm) {

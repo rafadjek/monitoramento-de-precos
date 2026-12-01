@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { avaliarColeta, avaliarConferencia, avaliarExecucoes, conferenciasQueFalharam, lembrarAlertas, quedasEmBloco, resumir, resumirConferencia } from './tools/vigia.mjs';
+import { avaliarColeta, avaliarConferencia, avaliarEncartes, avaliarExecucoes, conferenciasQueFalharam, lembrarAlertas, quedasEmBloco, resumir, resumirConferencia } from './tools/vigia.mjs';
 
 const col = (over = {}) => ({ em: '2026-11-29', n: 6794, cat: { alimenticios: 5000, limpeza: 624 }, d50: 0, ...over });
 const tipos = (l) => l.map((p) => p.tipo);
@@ -62,6 +62,17 @@ test('conferência sem resultado nunca fica em silêncio (Atacadão e Drogaria S
 test('categoria "outros" (pet, bazar, sazonal) não gera alerta, mas o total continua conferido', () => {
   const a = col({ cat: { outros: 250 } });
   assert.deepEqual(avaliarColeta('N', [a, a], col({ cat: { outros: 163 } })), []);
+});
+
+test('encarte: oferta vencida não é problema; oferta que some sem motivo ou leitura vazia é', () => {
+  const m = (x) => ({ paginas: 2, lidos: 0, vencidos: 0, gravados: 0, ...x });
+  // Tudo Bom e Baronesa em 01/12/2026: tudo lido e tudo vencido em 30/11
+  assert.deepEqual(avaliarEncartes({ 'Mercado Tudo Bom': m({ paginas: 4, lidos: 117, vencidos: 117 }), Baronesa: m({ paginas: 4, lidos: 14, vencidos: 14 }) }), []);
+  assert.deepEqual(avaliarEncartes({ STUK: m({ lidos: 30, gravados: 30 }), Nevada: m({ lidos: 2 }) }), []);
+  assert.deepEqual(avaliarEncartes(undefined), []);
+  assert.match(avaliarEncartes({ Joanin: m({ lidos: 40, vencidos: 10 }) })[0].texto, /30 ofertas/);
+  assert.match(avaliarEncartes({ Joanin: m({ paginas: 4 }) })[0].texto, /nenhuma oferta/);
+  assert.deepEqual(avaliarEncartes({ Parceiro: m({ paginas: 3 }) }), []); // posts sem oferta são comuns no comércio de bairro
 });
 
 test('execução por push (só a tela) não prova que a coleta funciona nem pede outra', () => {

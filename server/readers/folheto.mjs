@@ -332,7 +332,7 @@ async function main() {
   if (!manifests.length) throw new Error('uso: node readers/folheto.mjs <manifesto.json> [...] [--dry]');
   const now = new Date();
   const rows = {};
-  const report = { startedAt: now.toISOString(), pages: [] };
+  const report = { startedAt: now.toISOString(), pages: [], porMercado: {} }; // porMercado: o vigia lê
   for (const mf of manifests) {
     if (!fs.existsSync(mf)) { console.warn(`sem manifesto ${mf}`); continue; }
     for (const enc of JSON.parse(fs.readFileSync(mf, 'utf8'))) {
@@ -369,18 +369,22 @@ async function main() {
       }
       // validade: a do manifesto; senão a impressa na página; senão a mais comum entre as páginas do encarte
       const encFrom = mode(pages.map((p) => p.validFrom)), encUntil = mode(pages.map((p) => p.validUntil));
+      const conta = (report.porMercado[key] ??= { paginas: 0, lidos: 0, vencidos: 0, gravados: 0 });
       for (const p of pages) {
+        const itens = dropDerived(p.products.filter(ok).map(normalize));
+        conta.paginas++;
+        conta.lidos += itens.length;
         const validFrom = enc.validFrom ?? startIso(p.validFrom ?? encFrom);
         // comércio de bairro (social.mjs): arte sem data impressa vale até fallbackUntil (3 dias após o post)
         const printed = endIso(p.validUntil ?? encUntil);
         const validUntil = enc.validUntil ?? printed ?? enc.fallbackUntil ?? null;
         const usouFallback = !enc.validUntil && !printed && !!enc.fallbackUntil;
         if (!validUntil) { console.warn(`  sem validade, descartando a página ${p.url}`); continue; }
-        if (new Date(validUntil) < now) continue;
-        for (const it of dropDerived(p.products.filter(ok).map(normalize))) {
+        if (new Date(validUntil) < now) { conta.vencidos += itens.length; continue; }
+        for (const it of itens) {
           // faixa de validade do bloco (só em encarte com blockValidity); sem ela vale a geral
           const v = enc.blockValidity ? itemValidity(it, { validFrom, validUntil }) : { validFrom, validUntil };
-          if (new Date(v.validUntil) < now) continue; // bloco já vencido
+          if (new Date(v.validUntil) < now) { conta.vencidos++; continue; } // bloco já vencido
           const id = sha1(`${enc.market}|${it.name.trim().toLowerCase()}|${it.price}`).slice(0, 12);
           rows[key].set(id, {
             market: enc.market, externalId: id, name: it.name.trim(), brand: it.brand ?? null, ean: null, size: it.size ?? null,
@@ -403,6 +407,7 @@ async function main() {
   if (DRY) return;
   fs.mkdirSync(OUT, { recursive: true });
   for (const [market, map] of Object.entries(rows)) {
+    if (report.porMercado[market]) report.porMercado[market].gravados = map.size;
     const file = path.join(OUT, `${slug(market)}.json`);
     const failed = report.pages.filter((p) => (p.arquivo ?? p.market) === market && !p.ok).length;
     // Leitura toda falhou: mantém o arquivo anterior (o build-site tira o que já venceu).
