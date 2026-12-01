@@ -205,6 +205,16 @@ const LEITORES = {
         // "A partir de N unid. | R$ 7,38 | R$ 6,69 | -9%": o primeiro é o de 1 unidade, o segundo o de N ou mais
         const n = /A partir de (\d+) unid/i.exec(bloco)?.[1];
         if (n && precos.length >= 2) { precos[0].rotulo = 'preço de 1 unidade'; for (const p of precos.slice(1)) p.rotulo = `a partir de ${n} un`; }
+        // Item por peso: a página mostra primeiro o valor da peça (preço do quilo x peso aproximado) e, abaixo, valores em que
+        // o peso entra outra vez na conta (defeito da loja, com "-70%" falso). O site publica o preço do quilo, então
+        // ele é recalculado aqui: valor da peça / peso (margem de 1 centavo no valor da peça).
+        const pesoPeca = /peso aproximado de cada unidade [ée] (\d+(?:[.,]\d+)?)\s?(kg|g)\b/i.exec(bloco);
+        if (pesoPeca && precos.length) {
+          const kg = parseFloat(pesoPeca[1].replace(',', '.')) / (pesoPeca[2].toLowerCase() === 'g' ? 1000 : 1);
+          const peca = precos[0].valor;
+          const valor = Math.abs(o.price * kg - peca) <= 0.0101 ? o.price : Math.round((peca / kg) * 100) / 100;
+          return { precos: [{ valor, rotulo: `preço do quilo (${brl(peca)} a peça de ${pesoPeca[1]}${pesoPeca[2]})`, peso: false, cartao: false, cooperado: false }], loja: s.storeName };
+        }
         return { precos, loja: s.storeName };
       },
       loja: () => s.storeName,

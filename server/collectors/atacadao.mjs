@@ -55,9 +55,20 @@ function sizeFromName(name) {
   return `${x[1]}${x[2].toLowerCase()}`;
 }
 
-function toRecord(node, scope, collectedAt, fromPage) {
+// Item por peso (measurementUnit kg): desde o fim de nov/2026, com multiplicador menor que 1, a API manda em price o valor
+// da porção (preço do quilo x unitMultiplier) e em listPrice o preço do quilo. Não é desconto: a API de catálogo da loja
+// confirma o preço do quilo sem promoção. Só troca quando a conta fecha (margem de 1 centavo pelo arredondamento);
+// uma promoção de verdade, em que a conta não fecha, fica como veio.
+export function precoDoQuilo(offer, node) {
+  const mult = Number(node.unitMultiplier);
+  if (String(node.measurementUnit || '').toLowerCase() !== 'kg' || !(mult > 0 && mult < 1)) return offer;
+  if (!(offer.listPrice > offer.price) || Math.abs(offer.listPrice * mult - offer.price) > 0.0101) return offer;
+  return { ...offer, price: offer.listPrice };
+}
+
+export function toRecord(node, scope, collectedAt, fromPage) {
   // esgotado na loja não entra (o site manda availability = 'outOfStock' e similares)
-  const offers = (node.offers?.offers || []).filter((o) => typeof o.price === 'number' && o.price > 0 && (!o.availability || /available|instock/i.test(o.availability)) && !/out ?of ?stock|unavailable/i.test(o.availability || ''));
+  const offers = (node.offers?.offers || []).filter((o) => typeof o.price === 'number' && o.price > 0 && (!o.availability || /available|instock/i.test(o.availability)) && !/out ?of ?stock|unavailable/i.test(o.availability || '')).map((o) => precoDoQuilo(o, node));
   if (!node.name || !offers.length) return null;
   offers.sort((a, b) => (a.minQuantity || 1) - (b.minQuantity || 1));
   const o = offers[0];
