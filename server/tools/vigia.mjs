@@ -1,0 +1,219 @@
+// Vigia: procura sozinho os problemas que antes só apareciam quando o Rafael perguntava pelo projeto.
+// Roda em .github/workflows/vigia.yml (depois de cada coleta e uma vez por dia) e também no computador.
+//
+// O que confere:
+//   1. execução: a última coleta (atualizar.yml, farmacias.yml) falhou ou passou de 26 h sem terminar bem;
+//   2. site: a data publicada (data/index.json) passou de 30 h;
+//   3. quantidade: catálogo ou categoria com 20% de itens a menos que o normal (mediana das coletas anteriores);
+//   4. desconto: salto na quantidade de itens com 50% ou mais de desconto (preço e "de" trocados, por exemplo);
+//   5. queda em bloco: muitos itens do mesmo mercado caíram 40% ou mais no mesmo dia;
+//   6. conferência com a loja: 30% ou mais divergem, ou mais de 10% em duas conferências seguidas;
+//   7. idade: catálogo coletado há mais de 30 h.
+// Conserta sozinho só o item 1 (pede uma nova execução, no máximo uma a cada 20 h por workflow, para poupar as cotas
+// grátis). O resto depende de olhar a loja e o código: fica em data/vigia.json para o Claude corrigir.
+//
+// Uso (a partir de server/):
+//   node tools/vigia.mjs                só mostra (não grava nada); termina com código 1 se houver problema
+//   node tools/vigia.mjs --gravar       grava data/vigia.json (workflow); sempre termina com código 0
+//   node tools/vigia.mjs --desde-git N  refaz a memória com as últimas N versões de cada catálogo
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { FILE as HISTORICO, dateOf } from '../historico.mjs';
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const IN = path.join(ROOT, 'data/extraido');
+export const ESTADO = path.join(ROOT, 'data/vigia.json');
+const REPO = 'rafadjek/monitoramento-de-precos';
+const SITE = 'https://bate-ofertas.pages.dev/data/index.json';
+// arquivo -> mercado (só catálogos: encarte e Instagram variam muito de um dia para o outro)
+export const CATALOGOS = {
+  atacadao: 'Atacadão', spani: 'Spani', coop: 'Coop', nagumo: 'Nagumo', semar: 'Semar', extra: 'Extra',
+  drogariasaopaulo: 'Drogaria São Paulo', farmaconde: 'Farma Conde', tonybrj: 'Tony BRJ Carnes', swift: 'Swift',
+};
+const WORKFLOWS = ['atualizar.yml', 'farmacias.yml'];
+const GUARDAR = 8; // coletas lembradas por mercado
+const HORA = 3600e3;
+
+const mediana = (l) => { const s = [...l].sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : 0; };
+const ultima = (rows) => rows.reduce((m, r) => (r.collectedAt > m ? r.collectedAt : m), '');
+
+// resumo de uma coleta: total, itens por categoria e itens com 50% ou mais de desconto
+export function resumir(rows) {
+  const cat = {};
+  let d50 = 0;
+  for (const r of rows) {
+    cat[r.category || 'outros'] = (cat[r.category || 'outros'] || 0) + 1;
+    if (r.listPrice > 0 && r.price <= r.listPrice * 0.5) d50++;
+  }
+  return { em: ultima(rows), n: rows.length, cat, d50 };
+}
+
+// compara a coleta de agora com as anteriores (pelo menos 2, para não acusar mercado novo)
+export function avaliarColeta(mercado, antes, agora) {
+  const out = [];
+  if (antes.length < 2) return out;
+  const base = mediana(antes.map((a) => a.n));
+  if (base >= 50 && agora.n < base * 0.8) out.push({ tipo: 'quantidade', mercado, texto: `${mercado}: ${agora.n} produtos, o normal é ${base}` });
+  else {
+    for (const c of new Set(antes.flatMap((a) => Object.keys(a.cat)))) {
+      const b = mediana(antes.map((a) => a.cat[c] || 0));
+      const n = agora.cat[c] || 0;
+      if (b >= 100 && n < b * 0.8) out.push({ tipo: 'categoria', mercado, texto: `${mercado}, ${c}: ${n} produtos, o normal é ${b}` });
+    }
+  }
+  const d = mediana(antes.map((a) => a.d50));
+  if (agora.d50 >= 30 && agora.d50 >= d * 3 + 20) out.push({ tipo: 'desconto', mercado, texto: `${mercado}: ${agora.d50} itens com 50% ou mais de desconto, o normal é ${d}` });
+  return out;
+}
+
+// muitos itens do mesmo mercado com queda de 40% ou mais no último dia do histórico
+export function quedasEmBloco(h) {
+  const por = {};
+  for (const [id, s] of Object.entries(h.ids || {})) {
+    const m = id.slice(0, id.indexOf(':'));
+    const x = (por[m] ??= { n: 0, quedas: 0 });
+    x.n++;
+    const [a, b] = s.slice(-2);
+    if (b && b[0] === h.last && b[1] <= a[1] * 0.6) x.quedas++;
+  }
+  return Object.entries(por).filter(([, x]) => x.quedas >= 50 && x.quedas >= x.n * 0.02)
+    .map(([m, x]) => ({ tipo: 'queda-em-bloco', mercado: m, texto: `${m}: ${x.quedas} itens caíram 40% ou mais em ${dateOf(h.last)}` }));
+}
+
+// conf = [{ em, pct: { mercado: 0..100 } }], da mais antiga para a mais nova
+export function avaliarConferencia(conf) {
+  const [penult, ult] = conf.length > 1 ? conf.slice(-2) : [null, conf[0]];
+  if (!ult) return [];
+  return Object.entries(ult.pct).flatMap(([m, p]) => {
+    const antes = penult?.pct[m] ?? 0;
+    if (p >= 30) return [{ tipo: 'conferencia', mercado: m, texto: `${m}: ${p}% da amostra não bate com a loja` }];
+    if (p > 10 && antes > 10) return [{ tipo: 'conferencia', mercado: m, texto: `${m}: mais de 10% da amostra não bate com a loja em duas conferências seguidas (${antes}% e ${p}%)` }];
+    return [];
+  });
+}
+
+// runs: execuções do workflow, da mais nova para a mais antiga. Cancelada não conta.
+export function avaliarExecucoes(wf, runs, redisparoEm, agora) {
+  const prontas = runs.filter((r) => r.status === 'completed' && !['cancelled', 'skipped'].includes(r.conclusion));
+  const rodando = runs.some((r) => r.status !== 'completed');
+  const boa = prontas.find((r) => r.conclusion === 'success');
+  const horas = boa ? Math.round((agora - Date.parse(boa.updated_at)) / HORA) : null;
+  let texto = null;
+  if (prontas[0] && prontas[0].conclusion !== 'success') texto = `${wf}: a última execução terminou com ${prontas[0].conclusion} (${prontas[0].html_url})`;
+  else if (horas === null || horas > 26) texto = `${wf}: ${horas === null ? 'nenhuma execução boa encontrada' : `última execução boa há ${horas} h`}; conferir o Worker bate-ofertas-disparo`;
+  if (!texto) return { problemas: [], redisparar: false };
+  const podeTentar = !redisparoEm || agora - Date.parse(redisparoEm) > 20 * HORA;
+  return { problemas: [{ tipo: 'execucao', mercado: null, texto }], redisparar: !rodando && podeTentar };
+}
+
+// Alertas dos últimos 14 dias. Um erro que continua vira o "normal" depois de algumas coletas e para de ser apontado;
+// aqui ele segue visível até alguém investigar.
+export function lembrarAlertas(lista, problemas, agoraIso) {
+  const out = lista.filter((a) => Date.parse(agoraIso) - Date.parse(a.ultimo) < 14 * 24 * HORA).map((a) => ({ ...a }));
+  for (const p of problemas) {
+    const chave = `${p.tipo}|${p.texto.replace(/\d[\d.%]*/g, '#').replace(/\(http[^)]*\)/, '')}`;
+    const ja = out.find((a) => a.chave === chave);
+    if (ja) { ja.ultimo = agoraIso; ja.texto = p.texto; } else out.push({ chave, primeiro: agoraIso, ultimo: agoraIso, texto: p.texto });
+  }
+  return out;
+}
+
+// ---------- leitura ----------
+const lerJson = (f, padrao) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return padrao; } };
+
+async function buscar(url, extra = {}) {
+  const r = await fetch(url, { headers: { 'User-Agent': 'bate-ofertas-vigia', ...extra }, signal: AbortSignal.timeout(30000) });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
+
+function memoriaDoGit(n) {
+  const git = (...a) => execFileSync('git', a, { cwd: ROOT, maxBuffer: 1 << 30 }).toString();
+  const coletas = {};
+  for (const arq of Object.keys(CATALOGOS)) {
+    const shas = git('log', `-${n}`, '--format=%H', '--', `data/extraido/${arq}.json`).trim().split('\n').filter(Boolean).reverse();
+    for (const sha of shas) {
+      let rows;
+      try { rows = JSON.parse(git('show', `${sha}:./data/extraido/${arq}.json`)); } catch { continue; }
+      if (Array.isArray(rows) && rows.length) (coletas[arq] ??= []).push(resumir(rows));
+    }
+  }
+  return coletas;
+}
+
+async function main() {
+  const gravar = process.argv.includes('--gravar');
+  const agora = Date.now();
+  const estado = { coletas: {}, conferencias: [], redisparos: {}, alertas: [], ...lerJson(ESTADO, {}) };
+  const iGit = process.argv.indexOf('--desde-git');
+  if (iGit > 0) {
+    estado.coletas = memoriaDoGit(Number(process.argv[iGit + 1]) || GUARDAR);
+    fs.writeFileSync(ESTADO, JSON.stringify(estado, null, 1));
+    console.log('memória refeita:', Object.entries(estado.coletas).map(([m, l]) => `${m} ${l.length}`).join(', '));
+    return;
+  }
+  const problemas = [];
+  const naoConferido = [];
+  const redisparar = [];
+
+  for (const [arq, mercado] of Object.entries(CATALOGOS)) {
+    const rows = lerJson(path.join(IN, `${arq}.json`), null);
+    if (!Array.isArray(rows) || !rows.length) { problemas.push({ tipo: 'sem-dados', mercado, texto: `${mercado}: arquivo de dados vazio ou ilegível` }); continue; }
+    const r = resumir(rows);
+    const lista = (estado.coletas[arq] ??= []);
+    // a própria coleta de agora não entra na conta do "normal"
+    problemas.push(...avaliarColeta(mercado, lista.filter((x) => x.em < r.em), r));
+    const horas = Math.round((agora - Date.parse(r.em)) / HORA);
+    if (horas > 30) problemas.push({ tipo: 'idade', mercado, texto: `${mercado}: dados coletados há ${horas} h` });
+    if (lista.at(-1)?.em !== r.em) lista.push(r);
+    estado.coletas[arq] = lista.slice(-GUARDAR);
+  }
+
+  problemas.push(...quedasEmBloco(lerJson(HISTORICO, {})));
+
+  const c = lerJson(path.join(IN, 'conferencia.json'), null);
+  if (c?.geradoEm && estado.conferencias.at(-1)?.em !== c.geradoEm) {
+    const pct = {};
+    for (const [m, x] of Object.entries(c.mercados || {})) if (x.conferidos >= 10) pct[m] = Math.round((x.divergentes / x.conferidos) * 100);
+    estado.conferencias = [...estado.conferencias, { em: c.geradoEm, pct }].slice(-GUARDAR);
+  }
+  problemas.push(...avaliarConferencia(estado.conferencias));
+
+  try {
+    const idx = await buscar(`${SITE}?t=${agora}`);
+    const horas = Math.round((agora - Date.parse(idx.generatedAt)) / HORA);
+    if (!(horas <= 30)) problemas.push({ tipo: 'site', mercado: null, texto: `site publicado há ${horas} h` });
+  } catch (e) { problemas.push({ tipo: 'site', mercado: null, texto: `site não respondeu (${e.message})` }); }
+
+  const auth = process.env.GH_TOKEN ? { Authorization: `Bearer ${process.env.GH_TOKEN}` } : {};
+  for (const wf of WORKFLOWS) {
+    try {
+      const j = await buscar(`https://api.github.com/repos/${REPO}/actions/workflows/${wf}/runs?branch=main&per_page=20`, auth);
+      const r = avaliarExecucoes(wf, j.workflow_runs, estado.redisparos[wf], agora);
+      problemas.push(...r.problemas);
+      if (r.redisparar) redisparar.push(wf);
+    } catch (e) { naoConferido.push(`${wf}: GitHub não respondeu (${e.message})`); }
+  }
+
+  for (const p of problemas) console.log(`${gravar ? '::error::' : 'PROBLEMA '}${p.texto}`);
+  for (const t of naoConferido) console.log(`${gravar ? '::warning::' : 'NÃO CONFERIDO '}${t}`);
+  if (!problemas.length) console.log(naoConferido.length ? 'Vigia: nenhum problema no que deu para conferir.' : 'Vigia: tudo certo.');
+  if (redisparar.length) console.log(`${gravar ? 'Vai pedir' : 'O vigia da nuvem pediria'} nova execução de: ${redisparar.join(', ')}`);
+
+  const alertas = lembrarAlertas(estado.alertas, problemas, new Date(agora).toISOString());
+  const antigos = alertas.filter((a) => !problemas.some((p) => p.texto === a.texto));
+  if (antigos.length) console.log('Alertas dos últimos 14 dias (conferir se a causa foi resolvida):');
+  for (const a of antigos) console.log(`  ${a.primeiro.slice(0, 10)} a ${a.ultimo.slice(0, 10)}: ${a.texto}`);
+
+  if (gravar) {
+    estado.alertas = alertas;
+    for (const wf of redisparar) estado.redisparos[wf] = new Date(agora).toISOString();
+    fs.writeFileSync(ESTADO, JSON.stringify({ verificadoEm: new Date(agora).toISOString(), problemas, naoConferido, ...semResumo(estado) }, null, 1));
+    if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `problemas=${problemas.length}\nredisparar=${redisparar.join(' ')}\n`);
+  } else if (problemas.length) process.exitCode = 1;
+}
+const semResumo = ({ alertas, coletas, conferencias, redisparos }) => ({ alertas, coletas, conferencias, redisparos });
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

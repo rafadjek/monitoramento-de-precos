@@ -1,0 +1,64 @@
+name: Vigia (confere e refaz coleta que falhou)
+
+# Roda depois de cada coleta e uma vez por dia (se o Worker de disparo parar, nenhuma coleta termina e só o horário
+# fixo percebe; atraso do GitHub aqui não atrapalha). Não coleta nada e não usa IA nem cota de terceiros.
+# Achou problema: a execução fica vermelha e o detalhe vai para server/data/vigia.json.
+# Coleta que falhou ou não rodou: pede uma nova, no máximo uma a cada 20 h por workflow.
+on:
+  workflow_run:
+    workflows: ['Atualizar preços e publicar', 'Coletar farmácias e açougue']
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '0 15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: vigia
+  cancel-in-progress: false
+
+jobs:
+  vigiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Conferir
+        id: vigia
+        working-directory: server
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/vigia.mjs --gravar
+
+      # Antes de pedir nova execução: é este arquivo que impede pedir de novo sem parar. Se o envio falhar, nada é pedido.
+      - name: Guardar o resultado
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add server/data/vigia.json
+          git diff --cached --quiet || (git commit -m "Vigia: resultado da conferência [skip ci]" && git pull --rebase --autostash -X theirs && git push)
+
+      - name: Refazer a coleta que falhou
+        if: steps.vigia.outputs.redisparar != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LISTA: ${{ steps.vigia.outputs.redisparar }}
+        run: |
+          for wf in $LISTA; do gh workflow run "$wf" -R "$GITHUB_REPOSITORY" --ref main; done
+
+      - name: Avisar (execução vermelha) se houver problema
+        if: steps.vigia.outputs.problemas != '0'
+        run: |
+          echo "Problemas encontrados: veja os avisos acima e server/data/vigia.json"
+          exit 1

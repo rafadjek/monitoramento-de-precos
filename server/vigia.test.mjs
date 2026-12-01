@@ -1,0 +1,67 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { avaliarColeta, avaliarConferencia, avaliarExecucoes, lembrarAlertas, quedasEmBloco, resumir } from './tools/vigia.mjs';
+
+const col = (over = {}) => ({ em: '2026-11-29', n: 6794, cat: { alimenticios: 5000, limpeza: 624 }, d50: 0, ...over });
+const tipos = (l) => l.map((p) => p.tipo);
+const AGORA = Date.parse('2026-11-30T12:00:00Z');
+const run = (conclusion, updated_at, status = 'completed') => ({ status, conclusion, updated_at, html_url: 'x' });
+
+test('resumir: conta categorias e descontos de 50% ou mais', () => {
+  const r = resumir([
+    { category: 'limpeza', price: 5, listPrice: 10, collectedAt: 'a' },
+    { category: 'limpeza', price: 9, listPrice: 10, collectedAt: 'b' },
+    { price: 9, listPrice: null, collectedAt: 'a' },
+  ]);
+  assert.deepEqual(r, { em: 'b', n: 3, cat: { limpeza: 2, outros: 1 }, d50: 1 });
+});
+
+test('categoria incompleta é percebida mesmo com o total quase igual (limpeza, 30/11/2026)', () => {
+  assert.deepEqual(tipos(avaliarColeta('A', [col(), col()], col({ n: 6541, cat: { alimenticios: 4900, limpeza: 468 } }))), ['categoria']);
+});
+
+test('salto de descontos e queda do total são percebidos; variação normal e mercado novo não', () => {
+  assert.deepEqual(tipos(avaliarColeta('A', [col(), col()], col({ d50: 200 }))), ['desconto']);
+  assert.deepEqual(tipos(avaliarColeta('A', [col(), col()], col({ n: 4000 }))), ['quantidade']);
+  assert.deepEqual(avaliarColeta('A', [col(), col()], col({ n: 6700, cat: { alimenticios: 4900, limpeza: 600 }, d50: 15 })), []);
+  assert.deepEqual(avaliarColeta('A', [col()], col({ n: 10 })), []);
+});
+
+test('queda em bloco: só conta o último dia', () => {
+  const ids = {};
+  for (let i = 0; i < 100; i++) ids[`atacadao:${i}`] = [[308, 10], [331, i < 60 ? 3 : 9.5]];
+  assert.deepEqual(tipos(quedasEmBloco({ last: 331, ids })), ['queda-em-bloco']);
+  assert.deepEqual(quedasEmBloco({ last: 332, ids }), []);
+});
+
+test('conferência: 30% de uma vez ou mais de 10% duas vezes seguidas', () => {
+  assert.equal(avaliarConferencia([{ pct: { A: 33 } }]).length, 1);
+  assert.equal(avaliarConferencia([{ pct: { A: 13 } }, { pct: { A: 20 } }]).length, 1);
+  assert.equal(avaliarConferencia([{ pct: { A: 0 } }, { pct: { A: 20 } }]).length, 0);
+  assert.deepEqual(avaliarConferencia([]), []);
+});
+
+test('execução que falhou pede outra, uma vez a cada 20 h e nunca com uma rodando', () => {
+  const falha = [run('failure', '2026-11-30T09:00:00Z'), run('success', '2026-11-29T09:00:00Z')];
+  assert.equal(avaliarExecucoes('a', falha, undefined, AGORA).redisparar, true);
+  assert.equal(avaliarExecucoes('a', falha, '2026-11-30T02:00:00Z', AGORA).redisparar, false);
+  assert.equal(avaliarExecucoes('a', falha, '2026-11-29T02:00:00Z', AGORA).redisparar, true);
+  assert.equal(avaliarExecucoes('a', [run(null, '', 'in_progress'), ...falha], undefined, AGORA).redisparar, false);
+});
+
+test('agendador parado é percebido; cancelada não conta como falha', () => {
+  const parado = avaliarExecucoes('a', [run('success', '2026-11-29T05:00:00Z')], undefined, AGORA);
+  assert.deepEqual([tipos(parado.problemas), parado.redisparar], [['execucao'], true]);
+  const ok = avaliarExecucoes('a', [run('cancelled', '2026-11-30T11:00:00Z'), run('success', '2026-11-30T09:00:00Z')], undefined, AGORA);
+  assert.deepEqual(ok, { problemas: [], redisparar: false });
+});
+
+test('alerta fica guardado 14 dias, sem repetir quando só o número muda', () => {
+  const p = (n) => [{ tipo: 'desconto', texto: `Atacadão: ${n} itens com desconto` }];
+  const a = lembrarAlertas([], p(303), '2026-11-28T10:00:00Z');
+  const b = lembrarAlertas(a, p(300), '2026-11-29T10:00:00Z');
+  assert.equal(b.length, 1);
+  assert.deepEqual([b[0].primeiro, b[0].ultimo], ['2026-11-28T10:00:00Z', '2026-11-29T10:00:00Z']);
+  assert.equal(lembrarAlertas(b, [], '2026-12-10T10:00:00Z').length, 1);
+  assert.equal(lembrarAlertas(b, [], '2026-12-14T10:00:00Z').length, 0);
+});

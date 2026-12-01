@@ -15,6 +15,10 @@ Site público de preços de mercados, farmácias e comércio de bairro de Mauá 
 - `app/`: React + Vite + Tailwind, estático, busca no navegador.
 - `.github/workflows/atualizar.yml`: todo dia às 01h30 (Brasília) coleta os catálogos e lê os encartes, confere uma amostra de preços com as lojas (`tools/conferir-precos.mjs`) e publica no Cloudflare Pages.
 
+## Vigia (rodar sempre que o Rafael perguntar do projeto)
+- Na nuvem: `.github/workflows/vigia.yml` roda depois de cada coleta e uma vez por dia. Refaz coleta que falhou ou não rodou (no máximo uma a cada 20 h por workflow), grava `server/data/vigia.json` e deixa a execução vermelha se houver problema. Não altera código.
+- Na conversa: `git pull`, depois `node tools/vigia.mjs` em `server/`. Corrigir o que aparecer sem esperar pedido, conferir a causa dos alertas dos últimos 14 dias e só então responder. Falha que ele não pegou vira verificação nova, com teste em `server/vigia.test.mjs`.
+
 ## Regras
 - Sem servidor nem banco em produção. Nada pode depender de um computador pessoal.
 - Segredos só como GitHub Secrets (`GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY`); nunca no código.
