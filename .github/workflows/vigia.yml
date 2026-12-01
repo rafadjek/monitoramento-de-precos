@@ -55,7 +55,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           LISTA: ${{ steps.vigia.outputs.redisparar }}
         run: |
-          for wf in $LISTA; do gh workflow run "$wf" -R "$GITHUB_REPOSITORY" --ref main; done
+          for wf in $LISTA; do
+            gh workflow run "$wf" -R "$GITHUB_REPOSITORY" --ref main || echo "::error::$wf: não foi possível pedir nova execução"
+          done
 
       - name: Avisar (execução vermelha) se houver problema
         if: steps.vigia.outputs.problemas != '0'

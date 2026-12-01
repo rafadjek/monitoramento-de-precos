@@ -3,7 +3,7 @@ main = "worker.js"
 compatibility_date = "2026-10-01"
 workers_dev = false
 
-# 04:30 UTC = 01:30 de Brasília (coleta). 08:10 UTC = 05:10 (farmácias, ~55 min). 09:30 UTC = 06:30 (fichas e, em seguida, a 2ª coleta:
-# depois que o Atacadão troca os preços, entre 05h15 e 06h10, e com as farmácias do dia já lidas). A coleta leva cerca de 1h35, então o site fica atualizado antes das 04h.
+# 05:30 UTC = 02:30 de Brasília (coleta, depois da troca de preços da Coop). 08:10 UTC = 05:10 (farmácias, ~55 min). 09:30 UTC = 06:30 (fichas e, em seguida, a 2ª coleta:
+# depois que o Atacadão troca os preços, entre 05h15 e 06h10, e com as farmácias do dia já lidas). A coleta costuma levar cerca de 1h, então o site fica atualizado antes das 04h.
 [triggers]
-crons = ["30 4 * * *", "10 8 * * *", "30 9 * * *"]
+crons = ["30 5 * * *", "10 8 * * *", "30 9 * * *"]

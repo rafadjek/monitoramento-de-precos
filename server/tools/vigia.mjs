@@ -58,6 +58,7 @@ export function avaliarColeta(mercado, antes, agora) {
   if (base >= 50 && agora.n < base * 0.8) out.push({ tipo: 'quantidade', mercado, texto: `${mercado}: ${agora.n} produtos, o normal é ${base}` });
   else {
     for (const c of new Set(antes.flatMap((a) => Object.keys(a.cat)))) {
+      if (c === 'outros') continue; // pet, bazar e sazonal entram e saem com as promoções (Nagumo, 20/11 e 01/12/2026)
       const b = mediana(antes.map((a) => a.cat[c] || 0));
       const n = agora.cat[c] || 0;
       if (b >= 100 && n < b * 0.8) out.push({ tipo: 'categoria', mercado, texto: `${mercado}, ${c}: ${n} produtos, o normal é ${b}` });
@@ -83,26 +84,48 @@ export function quedasEmBloco(h) {
 }
 
 // conf = [{ em, pct: { mercado: 0..100 } }], da mais antiga para a mais nova
+// Vale a última conferência que funcionou em cada mercado: uma que falhou não apaga o problema nem quebra a sequência.
 export function avaliarConferencia(conf) {
-  const [penult, ult] = conf.length > 1 ? conf.slice(-2) : [null, conf[0]];
-  if (!ult) return [];
-  return Object.entries(ult.pct).flatMap(([m, p]) => {
-    const antes = penult?.pct[m] ?? 0;
+  const mercados = new Set(conf.flatMap((c) => Object.keys(c.pct)));
+  return [...mercados].flatMap((m) => {
+    const [p, antes = 0] = conf.map((c) => c.pct[m]).filter((x) => x !== undefined).reverse();
     if (p >= 30) return [{ tipo: 'conferencia', mercado: m, texto: `${m}: ${p}% da amostra não bate com a loja` }];
     if (p > 10 && antes > 10) return [{ tipo: 'conferencia', mercado: m, texto: `${m}: mais de 10% da amostra não bate com a loja em duas conferências seguidas (${antes}% e ${p}%)` }];
     return [];
   });
 }
 
-// runs: execuções do workflow, da mais nova para a mais antiga. Cancelada não conta.
+// conferencia.json -> { em, pct, falhas }: mercado bloqueado, com erro ou com menos de 10 conferidos vai para falhas
+export function resumirConferencia(c) {
+  const pct = {}, falhas = {};
+  for (const [m, x] of Object.entries(c.mercados || {})) {
+    if (x.bloqueado || x.erro || !(x.conferidos >= 10)) falhas[m] = `${x.conferidos || 0} conferidos${x.bloqueado ? ', loja bloqueou' : ''}${x.erro ? `, ${x.erro.slice(0, 80)}` : ''}`;
+    else pct[m] = Math.round((x.divergentes / x.conferidos) * 100);
+  }
+  return { em: c.geradoEm, pct, falhas };
+}
+
+// Falha isolada (site lento, bloqueio passageiro) fica como "não conferido"; duas seguidas no mesmo mercado viram problema.
+export function conferenciasQueFalharam(conf) {
+  const [ult, penult] = [...conf].reverse();
+  const out = { problemas: [], naoConferido: [] };
+  for (const [m, motivo] of Object.entries(ult?.falhas || {})) {
+    if (penult?.falhas?.[m]) out.problemas.push({ tipo: 'sem-conferencia', mercado: m, texto: `${m}: conferência com a loja falhou duas vezes seguidas (${motivo})` });
+    else out.naoConferido.push(`${m}: conferência com a loja falhou (${motivo})`);
+  }
+  return out;
+}
+
+// runs: execuções do workflow, da mais nova para a mais antiga. Cancelada não conta. Execução por push também não:
+// ela publica a tela sem coletar os catálogos, então não prova que a coleta funciona nem justifica gastar cota com outra.
 export function avaliarExecucoes(wf, runs, redisparoEm, agora) {
-  const prontas = runs.filter((r) => r.status === 'completed' && !['cancelled', 'skipped'].includes(r.conclusion));
+  const prontas = runs.filter((r) => r.event !== 'push' && r.status === 'completed' && !['cancelled', 'skipped'].includes(r.conclusion));
   const rodando = runs.some((r) => r.status !== 'completed');
   const boa = prontas.find((r) => r.conclusion === 'success');
   const horas = boa ? Math.round((agora - Date.parse(boa.updated_at)) / HORA) : null;
   let texto = null;
   if (prontas[0] && prontas[0].conclusion !== 'success') texto = `${wf}: a última execução terminou com ${prontas[0].conclusion} (${prontas[0].html_url})`;
-  else if (horas === null || horas > 26) texto = `${wf}: ${horas === null ? 'nenhuma execução boa encontrada' : `última execução boa há ${horas} h`}; conferir o Worker bate-ofertas-disparo`;
+  else if (horas === null || !(horas <= 26)) texto = `${wf}: ${horas === null ? 'nenhuma execução boa encontrada' : `última execução boa há ${horas} h`}; conferir o Worker bate-ofertas-disparo`;
   if (!texto) return { problemas: [], redisparar: false };
   const podeTentar = !redisparoEm || agora - Date.parse(redisparoEm) > 20 * HORA;
   return { problemas: [{ tipo: 'execucao', mercado: null, texto }], redisparar: !rodando && podeTentar };
@@ -166,7 +189,7 @@ async function main() {
     // a própria coleta de agora não entra na conta do "normal"
     problemas.push(...avaliarColeta(mercado, lista.filter((x) => x.em < r.em), r));
     const horas = Math.round((agora - Date.parse(r.em)) / HORA);
-    if (horas > 30) problemas.push({ tipo: 'idade', mercado, texto: `${mercado}: dados coletados há ${horas} h` });
+    if (!(horas <= 30)) problemas.push({ tipo: 'idade', mercado, texto: `${mercado}: dados coletados há ${horas} h` });
     if (lista.at(-1)?.em !== r.em) lista.push(r);
     estado.coletas[arq] = lista.slice(-GUARDAR);
   }
@@ -175,11 +198,14 @@ async function main() {
 
   const c = lerJson(path.join(IN, 'conferencia.json'), null);
   if (c?.geradoEm && estado.conferencias.at(-1)?.em !== c.geradoEm) {
-    const pct = {};
-    for (const [m, x] of Object.entries(c.mercados || {})) if (x.conferidos >= 10) pct[m] = Math.round((x.divergentes / x.conferidos) * 100);
-    estado.conferencias = [...estado.conferencias, { em: c.geradoEm, pct }].slice(-GUARDAR);
+    estado.conferencias = [...estado.conferencias, resumirConferencia(c)].slice(-GUARDAR);
   }
   problemas.push(...avaliarConferencia(estado.conferencias));
+  const falhas = conferenciasQueFalharam(estado.conferencias);
+  problemas.push(...falhas.problemas);
+  naoConferido.push(...falhas.naoConferido);
+  const horasConf = Math.round((agora - Date.parse(c?.geradoEm)) / HORA);
+  if (!(horasConf <= 30)) problemas.push({ tipo: 'sem-conferencia', mercado: null, texto: `conferência com as lojas sem resultado novo há ${horasConf} h` });
 
   try {
     const idx = await buscar(`${SITE}?t=${agora}`);
@@ -190,7 +216,7 @@ async function main() {
   const auth = process.env.GH_TOKEN ? { Authorization: `Bearer ${process.env.GH_TOKEN}` } : {};
   for (const wf of WORKFLOWS) {
     try {
-      const j = await buscar(`https://api.github.com/repos/${REPO}/actions/workflows/${wf}/runs?branch=main&per_page=20`, auth);
+      const j = await buscar(`https://api.github.com/repos/${REPO}/actions/workflows/${wf}/runs?branch=main&per_page=50`, auth);
       const r = avaliarExecucoes(wf, j.workflow_runs, estado.redisparos[wf], agora);
       problemas.push(...r.problemas);
       if (r.redisparar) redisparar.push(wf);

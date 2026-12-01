@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { avaliarColeta, avaliarConferencia, avaliarExecucoes, lembrarAlertas, quedasEmBloco, resumir } from './tools/vigia.mjs';
+import { avaliarColeta, avaliarConferencia, avaliarExecucoes, conferenciasQueFalharam, lembrarAlertas, quedasEmBloco, resumir, resumirConferencia } from './tools/vigia.mjs';
 
 const col = (over = {}) => ({ em: '2026-11-29', n: 6794, cat: { alimenticios: 5000, limpeza: 624 }, d50: 0, ...over });
 const tipos = (l) => l.map((p) => p.tipo);
@@ -39,6 +39,41 @@ test('conferência: 30% de uma vez ou mais de 10% duas vezes seguidas', () => {
   assert.equal(avaliarConferencia([{ pct: { A: 13 } }, { pct: { A: 20 } }]).length, 1);
   assert.equal(avaliarConferencia([{ pct: { A: 0 } }, { pct: { A: 20 } }]).length, 0);
   assert.deepEqual(avaliarConferencia([]), []);
+});
+
+test('conferência que falhou não apaga o problema nem quebra a sequência', () => {
+  assert.equal(avaliarConferencia([{ pct: { A: 33 } }, { pct: {} }]).length, 1);
+  assert.equal(avaliarConferencia([{ pct: { A: 20 } }, { pct: {} }, { pct: { A: 20 } }]).length, 1);
+  assert.equal(avaliarConferencia([{ pct: { A: 33 } }, { pct: { A: 0 } }]).length, 0);
+});
+
+test('conferência sem resultado nunca fica em silêncio (Atacadão e Drogaria São Paulo, 30/11/2026)', () => {
+  const c = resumirConferencia({ geradoEm: 'x', mercados: {
+    A: { conferidos: 0, divergentes: 0, erro: 'Timeout 10000ms' }, B: { conferidos: 12, divergentes: 0, bloqueado: true }, C: { conferidos: 15, divergentes: 3 },
+  } });
+  assert.deepEqual(c.pct, { C: 20 });
+  assert.deepEqual(Object.keys(c.falhas), ['A', 'B']);
+  const uma = conferenciasQueFalharam([{ pct: {} }, c]);
+  assert.deepEqual([uma.problemas.length, uma.naoConferido.length], [0, 2]);
+  assert.deepEqual(tipos(conferenciasQueFalharam([c, c]).problemas), ['sem-conferencia', 'sem-conferencia']);
+  assert.deepEqual(conferenciasQueFalharam([]), { problemas: [], naoConferido: [] });
+});
+
+test('categoria "outros" (pet, bazar, sazonal) não gera alerta, mas o total continua conferido', () => {
+  const a = col({ cat: { outros: 250 } });
+  assert.deepEqual(avaliarColeta('N', [a, a], col({ cat: { outros: 163 } })), []);
+});
+
+test('execução por push (só a tela) não prova que a coleta funciona nem pede outra', () => {
+  const push = (c) => ({ ...run(c, '2026-11-30T11:00:00Z'), event: 'push' });
+  const velha = run('success', '2026-11-29T05:00:00Z');
+  const boa = run('success', '2026-11-30T09:00:00Z');
+  assert.equal(avaliarExecucoes('a', [push('success'), velha], undefined, AGORA).problemas.length, 1);
+  assert.deepEqual(avaliarExecucoes('a', [push('failure'), boa], undefined, AGORA), { problemas: [], redisparar: false });
+});
+
+test('data inválida conta como problema, não como "tudo certo"', () => {
+  assert.equal(avaliarExecucoes('a', [run('success', 'data ruim')], undefined, AGORA).problemas.length, 1);
 });
 
 test('execução que falhou pede outra, uma vez a cada 20 h e nunca com uma rodando', () => {

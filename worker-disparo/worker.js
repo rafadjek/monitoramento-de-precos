@@ -5,7 +5,7 @@
 const REPO = 'rafadjek/monitoramento-de-precos';
 // cron (UTC) -> workflow
 const POR_CRON = {
-  '30 4 * * *': 'atualizar.yml', // 01h30 de Brasília: coleta diária
+  '30 5 * * *': 'atualizar.yml', // 02h30 de Brasília: 1ª coleta, depois da troca de preços da Coop (vista entre 01h46 e 02h30)
   '10 8 * * *': 'farmacias.yml', // 05h10 de Brasília: ~55 min; termina antes da 2ª coleta, que publica esses preços
   '30 9 * * *': 'fichas.yml', // 06h30 de Brasília: depois da troca de preços do Atacadão (entre 05h15 e 06h10 em 30/11/2026) e da cota do Gemini renovar (08h UTC); no fim, o fichas.yml dispara a coleta
 };

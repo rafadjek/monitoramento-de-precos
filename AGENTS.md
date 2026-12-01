@@ -13,7 +13,7 @@ Site público de preços de mercados, farmácias e comércio de bairro de Mauá 
 - `server/build-site.mjs`: gera `app/public/data` e as miniaturas.
 - `server/group.mjs` + `server/ean.mjs`: agrupa o mesmo produto entre mercados. EAN primeiro (descarta código interno de loja, prefixo 2, e EAN com tamanho e preço muito diferentes); regra por nome só sem EAN em conflito. Embeddings grátis do Cloudflare Workers AI foram testados em 2026-11-08 e descartados: confundem marcas e o EAN já cobre ~96% dos produtos.
 - `app/`: React + Vite + Tailwind, estático, busca no navegador.
-- `.github/workflows/atualizar.yml`: todo dia às 01h30 (Brasília) coleta os catálogos e lê os encartes, confere uma amostra de preços com as lojas (`tools/conferir-precos.mjs`) e publica no Cloudflare Pages.
+- `.github/workflows/atualizar.yml`: todo dia às 02h30 (Brasília) coleta os catálogos e lê os encartes, confere uma amostra de preços com as lojas (`tools/conferir-precos.mjs`) e publica no Cloudflare Pages.
 
 ## Vigia (rodar sempre que o Rafael perguntar do projeto)
 - Na nuvem: `.github/workflows/vigia.yml` roda depois de cada coleta e uma vez por dia. Refaz coleta que falhou ou não rodou (no máximo uma a cada 20 h por workflow), grava `server/data/vigia.json` e deixa a execução vermelha se houver problema. Não altera código.
