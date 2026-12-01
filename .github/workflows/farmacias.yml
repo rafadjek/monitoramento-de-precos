@@ -4,9 +4,8 @@ name: Coletar farmácias e açougue
 # (atualizar.yml já leva ~3 h). Este workflow só coleta e grava os JSON em server/data/extraido;
 # a publicação diária normal (atualizar.yml) é que leva esses preços ao site.
 on:
-  schedule:
-    # todo dia, 22h47 de Brasília: termina antes da coleta principal das 01h17
-    - cron: '47 1 * * *'
+  # Disparado pelo Worker `bate-ofertas-disparo` às 05h10 de Brasília. O schedule do GitHub (22h47) rodava só perto das
+  # 07h, depois das duas coletas, e os preços chegavam ao site com quase um dia de atraso.
   workflow_dispatch:
 
 permissions:

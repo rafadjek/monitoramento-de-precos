@@ -108,6 +108,12 @@ export function toRecord(node, scope, collectedAt, fromPage) {
   };
 }
 
+// A página de um departamento pode vir filtrada por uma seleção da loja (30/11/2026: limpeza com productClusterIds=202
+// mostrava 468 de 609 produtos). No departamento o filtro sai; em Super Ofertas (catalogo) ele é a própria lista e fica.
+export function facetasDaLista(facets, fromPage) {
+  return fromPage === 'catalogo' ? facets : facets.filter((f) => f.key.toLowerCase() !== 'productclusterids');
+}
+
 async function collectPath(page, path, scope, collectedAt, store, fromPage) {
   const firstResp = page.waitForResponse(
     (r) => { const u = decodeURIComponent(r.url()); return u.includes('ProductsQuery') && u.includes('"after":"0"') && !u.includes('sku.id') && u.includes('atacadaobr') && !u.includes('"channel","value":""'); },
@@ -120,6 +126,7 @@ async function collectPath(page, path, scope, collectedAt, store, fromPage) {
   const url0 = new URL(fr.url());
   const vars = JSON.parse(url0.searchParams.get('variables'));
   vars.first = 40;
+  vars.selectedFacets = facetasDaLista(vars.selectedFacets || [], fromPage);
   let total = null, got = 0, note = '';
   const limit = (sort, maxItems) => runPass(sort, maxItems);
   const first = await limit('name_asc', Infinity);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { toRecord } from './collectors/atacadao.mjs';
+import { facetasDaLista, toRecord } from './collectors/atacadao.mjs';
 
 const rec = (offer, over = {}) => toRecord({
   sku: '1', name: 'Bisteca Suína Frimesa Congelada Preço por quilo no pacote', slug: 'x', measurementUnit: 'kg', unitMultiplier: 0.3,
@@ -27,4 +27,10 @@ test('promoção de verdade fica como veio (por peso e por unidade)', () => {
   assert.deepEqual([kg.price, kg.listPrice], [14.9, 16.5]);
   const un = rec({ price: 3, listPrice: 10 }, { measurementUnit: 'un' });
   assert.deepEqual([un.price, un.listPrice], [3, 10]);
+});
+
+test('filtro de seleção da loja sai do departamento e fica em Super Ofertas', () => {
+  const f = [{ key: 'category-1', value: 'limpeza' }, { key: 'productClusterIds', value: '202' }, { key: 'region-id', value: 'x' }];
+  assert.deepEqual(facetasDaLista(f, 'limpeza').map((x) => x.key), ['category-1', 'region-id']);
+  assert.equal(facetasDaLista(f, 'catalogo').length, 3);
 });

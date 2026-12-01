@@ -195,8 +195,8 @@ const LEITORES = {
     await poupar(s.page);
     return {
       metodo: 'página do produto',
-      async ler(o) {
-        const { txt } = await abrirPagina(s.page, o.productUrl, /C[óo]digo:|indispon|n[ãa]o encontrad/, 1500);
+      async ler(o, assentarMs = 1500) {
+        const { txt } = await abrirPagina(s.page, o.productUrl, /C[óo]digo:|indispon|n[ãa]o encontrad/, assentarMs);
         const bloco = recorte(txt, /C[óo]digo:/, ['Produtos Similares', 'Produtos Sugeridos', 'Descrição do produto']);
         if (bloco === null) return /n[ãa]o encontrad|p[áa]gina n[ãa]o/i.test(txt) ? { sumiu: 'página do produto não existe mais' } : { inconclusivo: 'bloco do produto não encontrado na página' };
         if (/indispon[ií]vel|esgotad|avise-me|produto sem estoque/i.test(bloco)) return { sumiu: 'página mostra o produto indisponível/esgotado' };
@@ -212,7 +212,10 @@ const LEITORES = {
         if (pesoPeca && precos.length) {
           const kg = parseFloat(pesoPeca[1].replace(',', '.')) / (pesoPeca[2].toLowerCase() === 'g' ? 1000 : 1);
           const peca = precos[0].valor;
-          const valor = Math.abs(o.price * kg - peca) <= 0.0101 ? o.price : Math.round((peca / kg) * 100) / 100;
+          const bate = Math.abs(o.price * kg - peca) <= 0.0101;
+          // o valor da peça às vezes demora a aparecer: antes de acusar diferença, lê de novo com mais espera
+          if (!bate && assentarMs < 5000) { await sleep(PAUSA_MS); return this.ler(o, 5000); }
+          const valor = bate ? o.price : Math.round((peca / kg) * 100) / 100;
           return { precos: [{ valor, rotulo: `preço do quilo (${brl(peca)} a peça de ${pesoPeca[1]}${pesoPeca[2]})`, peso: false, cartao: false, cooperado: false }], loja: s.storeName };
         }
         return { precos, loja: s.storeName };
