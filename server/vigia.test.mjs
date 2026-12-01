@@ -49,9 +49,9 @@ test('conferência que falhou não apaga o problema nem quebra a sequência', ()
 
 test('conferência sem resultado nunca fica em silêncio (Atacadão e Drogaria São Paulo, 30/11/2026)', () => {
   const c = resumirConferencia({ geradoEm: 'x', mercados: {
-    A: { conferidos: 0, divergentes: 0, erro: 'Timeout 10000ms' }, B: { conferidos: 12, divergentes: 0, bloqueado: true }, C: { conferidos: 15, divergentes: 3 },
+    A: { conferidos: 0, divergentes: 0, erro: 'Timeout 10000ms' }, B: { conferidos: 12, divergentes: 6, bloqueado: true }, C: { conferidos: 15, divergentes: 3 },
   } });
-  assert.deepEqual(c.pct, { C: 20 });
+  assert.deepEqual(c.pct, { B: 50, C: 20 });
   assert.deepEqual(Object.keys(c.falhas), ['A', 'B']);
   const uma = conferenciasQueFalharam([{ pct: {} }, c]);
   assert.deepEqual([uma.problemas.length, uma.naoConferido.length], [0, 2]);

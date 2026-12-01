@@ -99,8 +99,9 @@ export function avaliarConferencia(conf) {
 export function resumirConferencia(c) {
   const pct = {}, falhas = {};
   for (const [m, x] of Object.entries(c.mercados || {})) {
-    if (x.bloqueado || x.erro || !(x.conferidos >= 10)) falhas[m] = `${x.conferidos || 0} conferidos${x.bloqueado ? ', loja bloqueou' : ''}${x.erro ? `, ${x.erro.slice(0, 80)}` : ''}`;
-    else pct[m] = Math.round((x.divergentes / x.conferidos) * 100);
+    if (x.bloqueado || x.erro || !(x.conferidos >= 10)) falhas[m] = `${x.conferidos || 0} conferidos${x.bloqueado ? ', loja bloqueou' : ''}${x.erro ? `, ${String(x.erro).slice(0, 80)}` : ''}`;
+    // interrompida no meio, mas com 10 ou mais conferidos: a falha aparece e as divergências achadas também contam
+    if (x.conferidos >= 10) pct[m] = Math.round((x.divergentes / x.conferidos) * 100);
   }
   return { em: c.geradoEm, pct, falhas };
 }
