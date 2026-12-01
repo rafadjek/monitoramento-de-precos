@@ -245,3 +245,18 @@ jobs:
           git add -A
           git commit -q -m "Site de ${{ github.run_id }}"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
+
+  # A 2ª coleta é disparada pelo fichas.yml com o token do próprio GitHub, e o fim dela não aciona o vigia
+  # (workflow_run não dispara nesse caso; visto em 01/12/2026). Aqui ela chama o vigia diretamente.
+  chamar-vigia:
+    needs: publicar
+    if: always() && github.actor == 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Chamar o vigia
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run vigia.yml -R "$GITHUB_REPOSITORY" --ref main -f apos="$GITHUB_RUN_ID"

@@ -12,6 +12,11 @@ on:
   schedule:
     - cron: '0 15 * * *'
   workflow_dispatch:
+    inputs:
+      apos:
+        description: Número da execução que deve terminar antes de conferir (opcional; a 2ª coleta preenche)
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -26,6 +31,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # Chamado pela 2ª coleta ainda no finzinho dela: espera ela terminar, senão uma falha dela passaria despercebida.
+      - name: Esperar a coleta terminar
+        if: inputs.apos != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APOS: ${{ inputs.apos }}
+        run: |
+          for i in $(seq 1 18); do
+            st=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$APOS" -q .status || echo erro)
+            echo "execução $APOS: $st"
+            [ "$st" = completed ] && break
+            sleep 10
+          done
+
       - uses: actions/checkout@v4
         with:
           ref: main
