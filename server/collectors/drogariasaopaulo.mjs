@@ -6,15 +6,19 @@
 //  1. Catálogo (/api/catalog_system/pub/products/search): no máximo 50 itens por chamada e _from até 2500. Para passar
 //     desse limite o coletor fatia o catálogo por faixa de preço (fq=P:[a TO b]), dividindo a faixa ao meio quando ela
 //     ainda tem mais de 2500 itens. Começa em R$ 0,01: item de preço 0 no catálogo é cadastro sem venda (~40 mil).
-//  2. Disponibilidade e preço vêm da simulação de pedido (orderForms/simulation), nunca do catálogo. Simula-se o vendedor
-//     "1" (site) com o CEP 09400110 (Ribeirão Pires): a resposta traz, por item, as opções de retirada (pickup-in-point)
-//     das lojas que têm o item. Item só entra se alguma loja de Mauá ou Ribeirão Pires aparecer entre elas.
-//     Verificado em 19/11/2026 (amostra de 200 itens): o CEP de Mauá (09310000) acrescentava só 2 itens e perdia 43.
-//     O preço é igual entre as lojas. Várias unidades por chamada (100).
+//     Lê até R$ 29,99 (DSP_MAX_PRECO sobrescreve): é até onde a coleta chegava na prática. Acima disso há ~44 mil itens.
+//  2. Disponibilidade e preço vêm da simulação de pedido (orderForms/simulation), nunca do catálogo (o estoque do
+//     catálogo aparece cheio para quase tudo e o filtro isAvailablePerSalesChannel é ignorado; medido em 01/12/2026).
+//     Cada filial da região é consultada à parte, como vendedor. NÃO usar o vendedor "1" com vários itens: a loja
+//     escolhe uma filial só para o pedido inteiro e esconde a retirada nas outras (os mesmos 100 itens davam 0, 30 ou
+//     46 com retirada conforme o tamanho do lote). Conferido em 01/12/2026: filial a filial, em lote de 100, deu as
+//     mesmas filiais e os mesmos preços da consulta item a item em 100 de 100 itens; lote de 300 = lote de 50 em 299
+//     de 300. Item só entra se puder ser retirado em alguma loja de Mauá ou Ribeirão Pires.
 //  3. Não usa o campo "Valor Promocional" do catálogo. rx e genérico saem só dos campos da ficha.
 //
 // Regras do projeto: pausa de 1 s antes de cada requisição, sem login, sem burlar bloqueio (403/429 para a coleta).
 import fs from 'node:fs';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const OUT_DIR = fileURLToPath(new URL('../data/extraido/', import.meta.url));
@@ -24,24 +28,25 @@ const STORE_SCOPE = 'Drogaria São Paulo (preço do site, com retirada nas lojas
 const UA = 'Mozilla/5.0 (compatible; BateOfertasColetor/1.0)';
 const CEP = process.env.DSP_CEP || '09400110';
 const PAUSE_MS = 1000;
-const SIM_BATCH = Number(process.env.DSP_SIM_BATCH) > 0 ? Number(process.env.DSP_SIM_BATCH) : 100;
+const SIM_BATCH = Number(process.env.DSP_SIM_BATCH) > 0 ? Number(process.env.DSP_SIM_BATCH) : 300;
 // teto de tempo da coleta (o workflow de farmácias tem ~60 min); DSP_MAX_MIN sobrescreve (teste de medição)
 const MAX_MIN = Number(process.env.DSP_MAX_MIN) > 0 ? Number(process.env.DSP_MAX_MIN) : 55;
 // teste: para depois de N páginas de catálogo
 const MAX_PAGES = Number(process.env.DSP_MAX_PAGES) > 0 ? Number(process.env.DSP_MAX_PAGES) : Infinity;
+// maior preço lido, em centavos
+export const MAX_CENTS = Number(process.env.DSP_MAX_PRECO) > 0 ? Math.round(Number(process.env.DSP_MAX_PRECO) * 100) : 2999;
 const OUT_NAME = process.env.DSP_OUT || 'drogariasaopaulo';
 const LIMIT_FROM = 2500; // a API não entrega itens além de _from=2500 numa consulta
 
-// pontos de retirada da região (id da simulação -> rótulo curto). O de Mauá Centro (drogariaspmaua_26) não tem
-// rótulo fixo: usa o bairro que a própria simulação informa.
-const LOCAL = {
-  drogariaspmaua_26: null,
-  drogariasaopaulobmaua_211: 'Mauá Barão de Mauá',
-  drogariaspjardimzaira_629: 'Mauá Jardim Zaira',
-  drogariasaopaulovassis_758: 'Mauá Vila Assis',
-  drogariasaopauloribeiraopires_927: 'RP Centro',
-  drogariaspfranciscomonteiro_2385: 'RP Francisco Monteiro',
-};
+// filiais da região: vendedor na simulação, ponto de retirada e rótulo no site
+export const FILIAIS = [
+  { seller: 'drogariaspmaua', ponto: 'drogariaspmaua_26', nome: 'Mauá Centro' },
+  { seller: 'drogariasaopaulobmaua', ponto: 'drogariasaopaulobmaua_211', nome: 'Mauá Barão de Mauá' },
+  { seller: 'drogariaspjardimzaira', ponto: 'drogariaspjardimzaira_629', nome: 'Mauá Jardim Zaira' },
+  { seller: 'drogariasaopaulovassis', ponto: 'drogariasaopaulovassis_758', nome: 'Mauá Vila Assis' },
+  { seller: 'drogariasaopauloribeiraopires', ponto: 'drogariasaopauloribeiraopires_927', nome: 'RP Centro' },
+  { seller: 'drogariaspfranciscomonteiro', ponto: 'drogariaspfranciscomonteiro_2385', nome: 'RP Francisco Monteiro' },
+];
 
 // Departamentos que não interessam ao site (pets e serviços de balcão). O resto entra: comida, bebida, higiene e
 // beleza vendidas em farmácia são onde há comparação com os mercados.
@@ -98,7 +103,7 @@ async function catalog(loC, hiC, from) {
 }
 
 // Faixas de preço iniciais (em centavos); cada uma é dividida ao meio se passar do limite da API.
-const EDGES = [1, 200, 400, 600, 800, 1000, 1200, 1500, 1800, 2100, 2500, 3000, 3500, 4000, 5000, 6000, 7000, 8000, 10000, 12500, 15000, 20000, 30000, 50000, 10000000];
+export const EDGES = [1, 200, 400, 600, 800, 1000, 1200, 1500, 1800, 2100, 2500, 3000, 3500, 4000, 5000, 6000, 7000, 8000, 10000, 12500, 15000, 20000, 30000, 50000, 10000000].filter((c) => c <= MAX_CENTS).concat(MAX_CENTS + 1);
 const stats = { leaves: 0, truncated: [], pages: 0 };
 
 async function* walk(loC, hiC) {
@@ -122,37 +127,46 @@ async function* walk(loC, hiC) {
 }
 
 // ---------- simulação ----------
-const labels = { ...LOCAL };
-async function simulate(ids) {
+async function simulate(ids, seller) {
   const r = await http('/api/checkout/pub/orderForms/simulation?sc=1', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ items: ids.map((id) => ({ id, quantity: 1, seller: '1' })), country: 'BRA', postalCode: CEP }),
+    body: JSON.stringify({ items: ids.map((id) => ({ id, quantity: 1, seller })), country: 'BRA', postalCode: CEP }),
   }, 'sim');
   if (r.status >= 300) return null;
   try { return JSON.parse(r.body); } catch { return null; }
 }
 
-// Devolve Map(itemId -> {price, listPrice, stores[], status}). Se a chamada falha (5xx), divide o lote ao meio.
-async function simBatch(ids, out, fails) {
-  const j = await simulate(ids);
+// Soma em out (Map itemId -> {status, price, listPrice, stores[]}) a resposta de UMA filial.
+export function somarFilial(out, ids, j, filial) {
+  ids.forEach((id, i) => {
+    const it = j.items.find((x) => x.requestIndex === i);
+    const status = it && String(it.id) === String(id) ? it.availability : 'ausente';
+    const li = j.logisticsInfo.find((x) => x.itemIndex === i);
+    const retira = status === 'available' && it.price > 0
+      && (li?.slas || []).some((s) => s.deliveryChannel === 'pickup-in-point' && s.pickupPointId === filial.ponto);
+    const cur = out.get(id) ?? { status, stores: [] };
+    if (status === 'available') cur.status = 'available';
+    if (retira) {
+      const price = it.price / 100;
+      if (!cur.stores.length || price < cur.price) { cur.price = price; cur.listPrice = it.listPrice / 100; }
+      cur.stores.push(filial.nome);
+    }
+    out.set(id, cur);
+  });
+}
+
+// Consulta uma filial. Se a chamada falha (5xx), divide o lote ao meio.
+async function simBatch(ids, filial, out, fails) {
+  const j = await simulate(ids, filial.seller);
   if (!j || !Array.isArray(j.items) || !Array.isArray(j.logisticsInfo)) {
     if (ids.length === 1) { fails.sim++; return; }
     const h = ids.length >> 1;
-    await simBatch(ids.slice(0, h), out, fails);
-    await simBatch(ids.slice(h), out, fails);
+    await simBatch(ids.slice(0, h), filial, out, fails);
+    await simBatch(ids.slice(h), filial, out, fails);
     return;
   }
-  for (const pp of j.pickupPoints || []) {
-    if (pp.id in LOCAL && !labels[pp.id]) labels[pp.id] = `${/Mau/.test(pp.address?.city) ? 'Mauá' : 'RP'} ${pp.address?.neighborhood || pp.friendlyName}`.trim();
-  }
-  ids.forEach((id, i) => {
-    const it = j.items.find((x) => x.requestIndex === i);
-    if (!it || String(it.id) !== String(id)) { out.set(id, { status: 'ausente' }); return; }
-    const li = j.logisticsInfo.find((x) => x.itemIndex === i) ?? j.logisticsInfo[i];
-    const stores = [...new Set((li?.slas || []).filter((s) => s.deliveryChannel === 'pickup-in-point' && s.pickupPointId in LOCAL).map((s) => s.pickupPointId))];
-    out.set(id, { status: it.availability, price: it.price / 100, listPrice: it.listPrice / 100, stores });
-  });
+  somarFilial(out, ids, j, filial);
 }
 
 // ---------- linha ----------
@@ -200,7 +214,7 @@ function toRow(p, it, sim, collectedAt) {
     categoryRaw: (p.categories?.[0] ?? '').replace(/^\/|\/$/g, '').replace(/\//g, ' > ') || null,
     ...(rx ? { rx: true } : {}),
     ...(genericOf(p) ? { generic: true } : {}),
-    stores: sim.stores.map((id) => labels[id] || id),
+    stores: sim.stores,
     imageUrl: it.images?.[0]?.imageUrl ?? null,
     productUrl: p.link ?? null,
     validFrom: null,
@@ -219,7 +233,7 @@ async function main() {
   const rows = [];
   const seen = new Set();
   const byDept = {};
-  const drop = { departamentoIgnorado: 0, repetido: 0, semNomeOuEan: 0, semRetiradaLocal: 0, simFalhou: 0, outros: {} };
+  const drop = { departamentoIgnorado: 0, repetido: 0, semNomeOuEan: 0, semRetiradaLocal: 0, simFalhou: 0, consultasSemResposta: 0, outros: {} };
   const fails = { sim: 0 };
   const fichas = { prescricao: {}, classificacao: {}, tipo: {} };
   let rawItems = 0, multiItem = 0, rxSemFicha = 0, medSemFicha = 0, simulados = 0;
@@ -232,10 +246,8 @@ async function main() {
     const work = buf;
     buf = [];
     const out = new Map();
-    await simBatch(work.map((w) => String(w.it.itemId)), out, fails);
-    // "maxNumberOfSellersReached": a simulação desistiu por excesso de lojas no carrinho; repete em lotes pequenos
-    const retry = work.filter((w) => out.get(String(w.it.itemId))?.status === 'maxNumberOfSellersReached');
-    for (let k = 0; k < retry.length; k += 10) await simBatch(retry.slice(k, k + 10).map((w) => String(w.it.itemId)), out, fails);
+    const ids = work.map((w) => String(w.it.itemId));
+    for (const filial of FILIAIS) await simBatch(ids, filial, out, fails);
     const collectedAt = new Date().toISOString();
     for (const { p, it } of work) {
       const s = out.get(String(it.itemId));
@@ -245,7 +257,6 @@ async function main() {
       simulados++;
       if (!s) { drop.simFalhou++; continue; }
       if (s.status !== 'available') { bump(drop.outros, s.status); continue; }
-      if (!(s.price > 0)) { bump(drop.outros, 'preco-invalido'); continue; }
       if (!s.stores.length) { drop.semRetiradaLocal++; continue; }
       const row = toRow(p, it, s, collectedAt);
       bump(fichas.prescricao, field(p, 'Prescrição Médica') || '(sem campo)');
@@ -259,8 +270,7 @@ async function main() {
 
   try {
     for (let i = 0; i < EDGES.length - 1; i++) {
-      const hi = i === EDGES.length - 2 ? EDGES[i + 1] : EDGES[i + 1] - 1;
-      for await (const products of walk(EDGES[i], hi)) await consume(products);
+      for await (const products of walk(EDGES[i], EDGES[i + 1] - 1)) await consume(products);
     }
     await flush();
   } catch (e) {
@@ -291,6 +301,9 @@ async function main() {
 
   const finishedAt = new Date().toISOString();
   if (!rows.length) { console.error('nenhum produto coletado; mantendo arquivos anteriores'); process.exit(1); }
+  drop.consultasSemResposta = fails.sim;
+  // Coleta cortada no meio não substitui a completa: sai com erro e o run-all mantém os preços anteriores.
+  if (stopped && !/limite de páginas/.test(stopped)) { console.error(`coleta incompleta (${stopped}) com ${rows.length} produtos; mantendo os arquivos anteriores`); process.exit(1); }
   const byCat = rows.reduce((a, r) => ((a[r.category] = (a[r.category] || 0) + 1), a), {});
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const tmp = `${OUT_DIR}${OUT_NAME}.json.tmp`;
@@ -304,13 +317,14 @@ async function main() {
     porCategoria: byCat, rx: rows.filter((r) => r.rx).length, generico: rows.filter((r) => r.generic).length,
     comEan: rows.filter((r) => r.ean).length, comImagem: rows.filter((r) => r.imageUrl).length,
     comPrecoDe: rows.filter((r) => r.listPrice).length, medicamentosSemFicha: medSemFicha,
-    lojasEncontradas: Object.fromEntries(Object.entries(LOCAL).map(([id]) => [labels[id] || id, rows.filter((r) => r.stores.includes(labels[id] || id)).length])),
+    lojasEncontradas: Object.fromEntries(FILIAIS.map((f) => [f.nome, rows.filter((r) => r.stores.includes(f.nome)).length])),
     fichas, porDepartamento: Object.fromEntries(Object.entries(byDept).sort((a, b) => b[1].vistos - a[1].vistos)),
     stopped, storeScope: STORE_SCOPE,
   };
   fs.writeFileSync(`${OUT_DIR}${OUT_NAME}.meta.json`, JSON.stringify(meta, null, 2));
   console.log(`${OUT_NAME}: ${rows.length} produtos`, JSON.stringify(byCat), `rx ${meta.rx}, EAN ${meta.comEan} (${requests} requisições, ${meta.minutes} min)`);
-  if (stopped && !/limite de páginas/.test(stopped) && rows.length < 500) process.exit(1);
 }
 
-main().catch((e) => { console.error(e.message); process.exit(1); });
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((e) => { console.error(e.message); process.exit(1); });
+}
