@@ -3,6 +3,7 @@
 // para retirada em pelo menos uma das lojas configuradas; o preço é o da simulação (menor entre as lojas).
 // rx e generic vêm só da ficha do produto (funções isRx/isGeneric de cada farmácia), nunca do nome.
 import fs from 'node:fs';
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const OUT_DIR = fileURLToPath(new URL('../data/extraido/', import.meta.url));
@@ -62,30 +63,42 @@ export async function coletarFarmaciaVtex(cfg) {
   }
 
   // ---------- catálogo, fatiado por faixa de preço ----------
-  const catUrl = (a, b, from) =>
-    `${base}/api/catalog_system/pub/products/search?fq=${encodeURIComponent(`P:[${a} TO ${b}]`)}&_from=${from}&_to=${from + PAGE - 1}`;
+  const catUrl = (a, b, from, cat = '') =>
+    `${base}/api/catalog_system/pub/products/search?fq=${encodeURIComponent(`P:[${a} TO ${b}]`)}${cat ? `&fq=${encodeURIComponent(`C:${cat}`)}` : ''}&_from=${from}&_to=${from + PAGE - 1}`;
   const products = new Map(); // productId -> produto
   let capped = 0;
+  let tree = null; // árvore de categorias, só lida se uma faixa de 1 centavo passar do teto
 
-  async function slice(a, b) {
+  // Lê a faixa de preço (e categoria, se houver) página a página. Faixa acima do teto: divide por preço e,
+  // quando não dá mais (ex.: preço 0, que na Coop Drogaria tem ~3,9 mil itens e 60-70% estão à venda nas lojas), por categoria.
+  async function slice(a, b, cat = '', children = null) {
     if (limit && products.size >= limit) return;
-    const r = await http(catUrl(a, b, 0));
+    const r = await http(catUrl(a, b, 0, cat));
     const total = Number((r.headers.get('resources') || '').split('/')[1]) || 0;
     if (!total) return;
-    if (total > FROM_CAP + PAGE && b - a > 0.011) {
+    if (total > FROM_CAP + PAGE && !cat && b - a > 0.011) {
       const mid = Math.floor(((a + b) / 2) * 100) / 100;
       await slice(a, mid);
       await slice(Math.round((mid + 0.01) * 100) / 100, b);
       return;
     }
-    if (total > FROM_CAP + PAGE) { capped++; console.warn(`faixa R$ ${a} (${total} itens) acima do teto do catálogo; pode perder itens`); }
+    if (total > FROM_CAP + PAGE) {
+      if (!cat) tree ??= await (await http(`${base}/api/catalog_system/pub/category/tree/3`)).json();
+      const subs = cat ? children : tree;
+      if (subs?.length) {
+        for (const c of subs) await slice(a, b, `${cat || '/'}${c.id}/`, c.children);
+        return;
+      }
+      capped++;
+      console.warn(`faixa R$ ${a}${cat ? ` categoria ${cat}` : ''} (${total} itens) acima do teto do catálogo; pode perder itens`);
+    }
     let from = 0;
     let data = await r.json();
     for (;;) {
       for (const p of data) if (!products.has(p.productId)) products.set(p.productId, p);
       from += PAGE;
       if (data.length < PAGE || from > FROM_CAP || from >= total || (limit && products.size >= limit)) break;
-      data = await (await http(catUrl(a, b, from))).json();
+      data = await (await http(catUrl(a, b, from, cat))).json();
     }
   }
 
@@ -175,8 +188,11 @@ export async function coletarFarmaciaVtex(cfg) {
   const collectedAt = new Date().toISOString();
   const rows = [...products.values()].flatMap((p) => toRows(p, offers, collectedAt));
   if (!rows.length) { console.error('nenhum produto coletado; mantendo arquivo anterior'); process.exit(1); }
-  fs.mkdirSync(OUT_DIR, { recursive: true });
-  fs.writeFileSync(`${OUT_DIR}${outName}.json`, JSON.stringify(rows));
+  // amostra (limit) nunca grava por cima do arquivo de verdade: em 02/12 uma amostra de 50 itens foi ao GitHub pelo auto-sync
+  const dir = limit ? `${os.tmpdir()}/` : OUT_DIR;
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(`${dir}${outName}.json`, JSON.stringify(rows));
+  if (limit) console.log(`amostra gravada em ${dir}${outName}.json`);
   const porLoja = Object.fromEntries(stores.map((s) => [s.name, rows.filter((r) => r.stores.includes(s.name)).length]));
   console.log(`${outName}: ${rows.length} itens | rx ${rows.filter((r) => r.rx).length} | genéricos ${rows.filter((r) => r.generic).length} | com EAN ${rows.filter((r) => r.ean).length} | por loja ${JSON.stringify(porLoja)} | ${requests} requisições | ${Math.round((Date.now() - started) / 6000) / 10} min | faixas acima do teto: ${capped}`);
 }
