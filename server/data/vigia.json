@@ -1,7 +1,10 @@
 {
- "verificadoEm": "2026-12-01T23:23:56.210Z",
+ "verificadoEm": "2026-12-02T06:33:40.427Z",
  "problemas": [],
- "naoConferido": [],
+ "naoConferido": [
+  "Spani: conferência com a loja falhou (0 conferidos, loja errada na página do Spani (lida: nenhuma))",
+  "farmacias.yml: GitHub não respondeu (HTTP 502)"
+ ],
  "alertas": [
   {
    "chave": "conferencia|Atacadão: # da amostra não bate com a loja",
@@ -30,17 +33,6 @@
  ],
  "coletas": {
   "atacadao": [
-   {
-    "em": "2026-11-29T08:15:50.875Z",
-    "n": 6566,
-    "cat": {
-     "higiene": 1115,
-     "alimenticios": 4780,
-     "limpeza": 623,
-     "outros": 48
-    },
-    "d50": 0
-   },
    {
     "em": "2026-11-29T12:09:11.706Z",
     "n": 6794,
@@ -117,19 +109,20 @@
      "outros": 47
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-02T05:35:38.278Z",
+    "n": 6681,
+    "cat": {
+     "higiene": 1115,
+     "alimenticios": 4910,
+     "limpeza": 610,
+     "outros": 46
+    },
+    "d50": 0
    }
   ],
   "spani": [
-   {
-    "em": "2026-11-29T08:14:33.085Z",
-    "n": 3332,
-    "cat": {
-     "alimenticios": 2368,
-     "higiene": 597,
-     "limpeza": 367
-    },
-    "d50": 8
-   },
    {
     "em": "2026-11-29T12:07:54.735Z",
     "n": 3332,
@@ -199,19 +192,19 @@
      "limpeza": 371
     },
     "d50": 5
+   },
+   {
+    "em": "2026-12-02T05:34:23.555Z",
+    "n": 3333,
+    "cat": {
+     "alimenticios": 2366,
+     "higiene": 596,
+     "limpeza": 371
+    },
+    "d50": 0
    }
   ],
   "coop": [
-   {
-    "em": "2026-11-29T08:28:18.021Z",
-    "n": 4550,
-    "cat": {
-     "alimenticios": 3551,
-     "higiene": 521,
-     "limpeza": 478
-    },
-    "d50": 3
-   },
    {
     "em": "2026-11-29T12:21:53.966Z",
     "n": 4557,
@@ -281,20 +274,19 @@
      "higiene": 521
     },
     "d50": 1
+   },
+   {
+    "em": "2026-12-02T05:46:55.639Z",
+    "n": 4416,
+    "cat": {
+     "alimenticios": 3430,
+     "limpeza": 474,
+     "higiene": 512
+    },
+    "d50": 1
    }
   ],
   "nagumo": [
-   {
-    "em": "2026-11-29T08:12:43.545Z",
-    "n": 8722,
-    "cat": {
-     "alimenticios": 6033,
-     "higiene": 1572,
-     "limpeza": 868,
-     "outros": 249
-    },
-    "d50": 27
-   },
    {
     "em": "2026-11-29T12:06:02.245Z",
     "n": 8741,
@@ -371,20 +363,20 @@
      "higiene": 1573
     },
     "d50": 9
+   },
+   {
+    "em": "2026-12-02T05:32:05.966Z",
+    "n": 8563,
+    "cat": {
+     "outros": 181,
+     "alimenticios": 5966,
+     "limpeza": 852,
+     "higiene": 1564
+    },
+    "d50": 7
    }
   ],
   "semar": [
-   {
-    "em": "2026-11-29T08:12:07.173Z",
-    "n": 9837,
-    "cat": {
-     "outros": 1831,
-     "alimenticios": 5804,
-     "higiene": 1230,
-     "limpeza": 972
-    },
-    "d50": 17
-   },
    {
     "em": "2026-11-29T12:05:27.268Z",
     "n": 9838,
@@ -461,19 +453,20 @@
      "limpeza": 958
     },
     "d50": 8
+   },
+   {
+    "em": "2026-12-02T05:31:36.754Z",
+    "n": 9799,
+    "cat": {
+     "outros": 1860,
+     "alimenticios": 5782,
+     "higiene": 1205,
+     "limpeza": 952
+    },
+    "d50": 8
    }
   ],
   "extra": [
-   {
-    "em": "2026-11-29T08:11:51.726Z",
-    "n": 6100,
-    "cat": {
-     "alimenticios": 4494,
-     "limpeza": 901,
-     "higiene": 705
-    },
-    "d50": 145
-   },
    {
     "em": "2026-11-29T12:05:11.674Z",
     "n": 6087,
@@ -543,6 +536,16 @@
      "higiene": 702
     },
     "d50": 32
+   },
+   {
+    "em": "2026-12-02T05:31:30.806Z",
+    "n": 6163,
+    "cat": {
+     "alimenticios": 4550,
+     "limpeza": 903,
+     "higiene": 710
+    },
+    "d50": 31
    }
   ],
   "drogariasaopaulo": [
@@ -815,6 +818,14 @@
      "alimenticios": 950
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-02T06:14:47.211Z",
+    "n": 952,
+    "cat": {
+     "alimenticios": 952
+    },
+    "d50": 0
    }
   ]
  },
@@ -858,6 +869,21 @@
     "Farma Conde": 7
    },
    "falhas": {}
+  },
+  {
+   "em": "2026-12-02T06:18:11.477Z",
+   "pct": {
+    "Atacadão": 0,
+    "Coop": 0,
+    "Nagumo": 0,
+    "Semar": 0,
+    "Extra": 0,
+    "Drogaria São Paulo": 7,
+    "Farma Conde": 0
+   },
+   "falhas": {
+    "Spani": "0 conferidos, loja errada na página do Spani (lida: nenhuma)"
+   }
   }
  ],
  "redisparos": {}
