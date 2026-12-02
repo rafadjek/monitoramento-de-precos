@@ -52,6 +52,9 @@ const MARKETS = {
   'Casa do Norte Abençoado': { ig: 'casadonorteabencoado', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true }, // R. Havana, 14
   'Cerealista Oliveira': { ig: 'oliveiracerealista', fb: null, daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'], teste: true }, // Av. Francisco Monteiro, 145
   'Empório FHG': { ig: 'emporio_fhg', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true }, // empório de carnes
+  // Farmácia: o site da Campeã responde com desafio do Cloudflare a robôs (02/12), então só o Instagram (loja Av. Barão de Mauá, 244)
+  // segment 'bairro' só para passar pela pré-checagem grátis (sem post novo, não gasta crédito); ao aprovar, tratar como farmácia
+  'Drogarias Campeã': { ig: 'drogariascampea', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true },
   // Açougues Grupo Parati (Ribeirão Pires, só Facebook): a URL da página não consta na pesquisa em D:\Temp\pesquisa-14.
   // Preencher fb com a URL confirmada e descomentar.
   // 'Açougues Grupo Parati': { ig: null, fb: 'https://www.facebook.com/<página>/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'], teste: true },

@@ -34,7 +34,7 @@ jobs:
       - name: Coletar farmácias e açougue
         working-directory: server
         env:
-          COLLECTORS: drogariasaopaulo,farmaconde,coopdrogaria,campea,tonybrj
+          COLLECTORS: drogariasaopaulo,farmaconde,coopdrogaria,tonybrj
         run: node run-all.mjs
 
       - name: Guardar dados coletados

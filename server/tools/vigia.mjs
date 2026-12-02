@@ -31,7 +31,7 @@ const SITE = 'https://bate-ofertas.pages.dev/data/index.json';
 // arquivo -> mercado (só catálogos: encarte e Instagram variam muito de um dia para o outro)
 export const CATALOGOS = {
   atacadao: 'Atacadão', spani: 'Spani', coop: 'Coop', nagumo: 'Nagumo', semar: 'Semar', extra: 'Extra',
-  drogariasaopaulo: 'Drogaria São Paulo', farmaconde: 'Farma Conde', coopdrogaria: 'Coop Drogaria', campea: 'Drogarias Campeã', tonybrj: 'Tony BRJ Carnes', swift: 'Swift',
+  drogariasaopaulo: 'Drogaria São Paulo', farmaconde: 'Farma Conde', coopdrogaria: 'Coop Drogaria', tonybrj: 'Tony BRJ Carnes', swift: 'Swift',
 };
 const WORKFLOWS = ['atualizar.yml', 'farmacias.yml'];
 const GUARDAR = 8; // coletas lembradas por mercado

@@ -1,7 +1,8 @@
 // Coop Drogaria (coopdrogaria.com.br, VTEX): rede da Coop com 3 lojas em Mauá e 2 em Ribeirão Pires.
 // Uso: node collectors/coopdrogaria.mjs (a partir de server/). Grava data/extraido/coopdrogaria.json.
 // Cada loja é um vendedor próprio no VTEX; a simulação usa o CEP da própria loja (com outro CEP volta "cannotBeDelivered").
-// Receita pela ficha: "RECEITA MÉDICA" (retenção) ou "Receita Obrigatória". A ficha não tem campo de genérico.
+// Receita: a ficha da Coop marca "retenção de receita" até em Vick Drops e dipirona (conferido em 02/12), então vale a ficha da
+// Drogaria São Paulo ou da Farma Conde pelo mesmo EAN; sem o EAN lá, a da Coop (do lado seguro). A ficha não tem campo de genérico.
 import { coletarFarmaciaVtex } from './vtex-farmacia.mjs';
 
 coletarFarmaciaVtex({
@@ -21,4 +22,6 @@ coletarFarmaciaVtex({
   simBatch: 100,
   maxReq: 2000,
   limit: Number(process.env.CD_LIMIT) || 0,
+  rxDe: ['drogariasaopaulo', 'farmaconde'],
+  nomeDoProduto: true,
 }).catch((e) => { console.error(e.message); process.exit(1); });

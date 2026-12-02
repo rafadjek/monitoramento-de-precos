@@ -62,7 +62,6 @@ const LOGOS: Record<string, { src?: string; bg?: string; word?: string; wordCls?
   'Drogaria São Paulo': { src: 'logos/drogaria-sao-paulo.png', k: 1.35 },
   'Farma Conde': { src: 'logos/farma-conde.png', k: 1.35 },
   'Coop Drogaria': { word: 'Coop Drogaria', bg: '#E30613', wordCls: 'font-display text-sm font-extrabold tracking-tight text-white' },
-  'Drogarias Campeã': { word: 'Campeã', bg: '#1F3F8F', wordCls: 'font-display text-base font-extrabold italic tracking-wide text-[#FFD200]' },
   'Tony BRJ Carnes': { src: 'logos/tony-brj.png', bg: '#000000', k: 1.5 },
   Swift: { word: 'Swift', bg: '#C8102E', wordCls: 'font-display text-lg font-extrabold italic tracking-wide text-white' },
 };

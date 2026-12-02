@@ -20,13 +20,22 @@ const categorize = (raw) => (HIGIENE.test(strip(raw)) ? 'higiene' : 'outros');
 
 /**
  * cfg: { base, market, outName, scope, stores: [{seller, cep, name}], isRx(p), isGeneric(p),
- *        simBatch = 50, maxReq = 1800, limit = 0 }
+ *        simBatch = 50, maxReq = 1800, limit = 0, rxDe: [], nomeDoProduto = false }
+ * nomeDoProduto: usa o nome do produto quando há um item só (na Coop o nome completo repete o produto e o item).
+ * rxDe: arquivos de outras farmácias (ex.: ['drogariasaopaulo']) cuja ficha de receita vale mais que a desta,
+ *       pelo mesmo EAN; sem o EAN lá, vale isRx(p).
  */
 export async function coletarFarmaciaVtex(cfg) {
   const { base, market, outName, scope, stores, isRx, isGeneric } = cfg;
   const simBatch = cfg.simBatch || 50;
   const maxReq = cfg.maxReq || 1800;
   const limit = cfg.limit || 0; // teste: para depois de N produtos do catálogo
+  const rxOutra = new Map(); // ean -> rx pela ficha de outra farmácia
+  for (const f of cfg.rxDe || []) {
+    const p = `${OUT_DIR}${f}.json`;
+    if (!fs.existsSync(p)) continue;
+    for (const r of JSON.parse(fs.readFileSync(p, 'utf8'))) if (r.ean) rxOutra.set(r.ean, Boolean(r.rx) || rxOutra.get(r.ean) === true);
+  }
 
   let requests = 0;
   async function http(url, init = {}) {
@@ -101,7 +110,7 @@ export async function coletarFarmaciaVtex(cfg) {
   // ---------- montagem das linhas ----------
   function toRows(p, offers, collectedAt) {
     const rows = [];
-    const rx = isRx(p);
+    const rxProprio = isRx(p);
     const generic = isGeneric(p);
     const categoryRaw = (p.categories?.[0] ?? '').replace(/^\/|\/$/g, '').replace(/\//g, ' > ') || null;
     for (const it of p.items || []) {
@@ -109,7 +118,9 @@ export async function coletarFarmaciaVtex(cfg) {
       if (!o?.length) continue;
       const price = Math.min(...o.map((x) => x.price));
       const list = Math.max(...o.filter((x) => x.price === price).map((x) => x.listPrice));
-      const name = it.nameComplete || it.name || p.productName;
+      const name = String((cfg.nomeDoProduto && p.items.length === 1 && p.productName) || it.nameComplete || it.name || p.productName).replace(/\s+/g, ' ').trim();
+      const ean = it.ean ? String(it.ean).trim() || null : null;
+      const rx = ean && rxOutra.has(ean) ? rxOutra.get(ean) : rxProprio;
       const sizeM = [...String(name).matchAll(/(\d+(?:[.,]\d+)?)\s?(kg|g|mg|ml|l|un)\b/gi)].pop();
       rows.push({
         market,
@@ -117,7 +128,7 @@ export async function coletarFarmaciaVtex(cfg) {
         externalId: String(it.itemId),
         name,
         brand: p.brand || null,
-        ean: it.ean ? String(it.ean).trim() || null : null,
+        ean,
         size: sizeM ? `${sizeM[1].replace(',', '.')}${sizeM[2].toLowerCase()}` : null,
         price,
         listPrice: list > price ? list : null,
