@@ -1,15 +1,30 @@
 {
- "geradoEm": "2026-12-01T10:25:15.855Z",
- "semente": 824386962,
+ "geradoEm": "2026-12-02T06:18:11.477Z",
+ "semente": 895962585,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3335,
-   "coletadoEm": "2026-12-01T09:34:16.424Z",
-   "loja": "Av. Barão de Mauá, 2005",
+   "produtosNoSite": 3333,
+   "coletadoEm": "2026-12-02T05:34:23.555Z",
+   "loja": null,
+   "conferidos": 0,
+   "batem": 0,
+   "divergentes": 0,
+   "inconclusivos": 0,
+   "bloqueado": false,
+   "erro": "loja errada na página do Spani (lida: nenhuma)",
+   "divergencias": [],
+   "inconclusivosLista": []
+  },
+  "Atacadão": {
+   "metodo": "página do produto",
+   "noSite": true,
+   "produtosNoSite": 6881,
+   "coletadoEm": "2026-12-02T05:37:43.269Z",
+   "loja": "Mauá Itapark",
    "conferidos": 15,
    "batem": 15,
    "divergentes": 0,
@@ -19,34 +34,11 @@
    "divergencias": [],
    "inconclusivosLista": []
   },
-  "Atacadão": {
-   "metodo": "página do produto",
-   "noSite": true,
-   "produtosNoSite": 6634,
-   "coletadoEm": "2026-12-01T09:38:12.054Z",
-   "loja": "Mauá Itapark",
-   "conferidos": 14,
-   "batem": 14,
-   "divergentes": 0,
-   "inconclusivos": 1,
-   "bloqueado": false,
-   "erro": null,
-   "divergencias": [],
-   "inconclusivosLista": [
-    {
-     "id": "atacadao:6f1881f31132",
-     "nome": "Empanado de Frango Seara Chicken Supreme Caixeta com 300g",
-     "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1jzuBHtoqd1Sf4FHjnE2p3NRcMmQ8AZHy",
-     "nossoPreco": 8.4,
-     "motivo": "erro na leitura: page.goto: Download is starting"
-    }
-   ]
-  },
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4498,
-   "coletadoEm": "2026-12-01T09:47:13.043Z",
+   "produtosNoSite": 4416,
+   "coletadoEm": "2026-12-02T05:46:55.639Z",
    "loja": "Barão de Mauá",
    "conferidos": 15,
    "batem": 15,
@@ -60,8 +52,8 @@
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8577,
-   "coletadoEm": "2026-12-01T09:31:53.981Z",
+   "produtosNoSite": 8563,
+   "coletadoEm": "2026-12-02T05:32:05.966Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -75,8 +67,8 @@
   "Semar": {
    "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
    "noSite": true,
-   "produtosNoSite": 9782,
-   "coletadoEm": "2026-12-01T09:31:28.417Z",
+   "produtosNoSite": 9799,
+   "coletadoEm": "2026-12-02T05:31:36.754Z",
    "loja": "loja 1705 (06 Mauá)",
    "conferidos": 15,
    "batem": 15,
@@ -90,8 +82,8 @@
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6025,
-   "coletadoEm": "2026-12-01T09:31:22.175Z",
+   "produtosNoSite": 6163,
+   "coletadoEm": "2026-12-02T05:31:30.806Z",
    "loja": "loja 1643",
    "conferidos": 15,
    "batem": 15,
@@ -105,79 +97,9 @@
   "Drogaria São Paulo": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 3458,
-   "coletadoEm": "2026-12-01T09:01:26.528Z",
+   "produtosNoSite": 5785,
+   "coletadoEm": "2026-12-01T23:15:02.169Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
-   "conferidos": 15,
-   "batem": 12,
-   "divergentes": 3,
-   "inconclusivos": 0,
-   "bloqueado": false,
-   "erro": null,
-   "divergencias": [
-    {
-     "id": "drogaria-sao-paulo:126985",
-     "nome": "Sabonete Neutrogena Deep Clean 80g",
-     "url": "https://www.drogariasaopaulo.com.br/sabonete-neutrogena-deep-clean-80g/p",
-     "nossoPreco": 17.48,
-     "listPrice": 21.99,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 16.87,
-       "rotulo": "preço (Drogaria São Paulo)"
-      }
-     ],
-     "menorNaLoja": 16.87,
-     "diferencaPct": 3.6,
-     "motivo": "a loja não mostra R$ 17,48; o menor que ela mostra é R$ 16,87"
-    },
-    {
-     "id": "drogaria-sao-paulo:356239",
-     "nome": "Antigripal, Analgésico, Antitérmico e Antialérgico Benegrip 500mg + 30mg + 2mg 20 Comprimidos Revestidos",
-     "url": "https://www.drogariasaopaulo.com.br/benegrip-20-comprimidos/p",
-     "nossoPreco": 30.8,
-     "listPrice": 47.49,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 32.34,
-       "rotulo": "preço (Drogaria São Paulo)"
-      }
-     ],
-     "menorNaLoja": 32.34,
-     "diferencaPct": -4.8,
-     "motivo": "a loja não mostra R$ 30,80; o menor que ela mostra é R$ 32,34"
-    },
-    {
-     "id": "drogaria-sao-paulo:218871",
-     "nome": "Shampoo Anticaspa Clear Men Queda Control 400ml",
-     "url": "https://www.drogariasaopaulo.com.br/shampoo-clear-men-queda-control-400ml/p",
-     "nossoPreco": 28.66,
-     "listPrice": 39.9,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 36.59,
-       "rotulo": "preço (Drogaria São Paulo)"
-      }
-     ],
-     "menorNaLoja": 36.59,
-     "diferencaPct": -21.7,
-     "motivo": "a loja não mostra R$ 28,66; o menor que ela mostra é R$ 36,59"
-    }
-   ],
-   "inconclusivosLista": []
-  },
-  "Farma Conde": {
-   "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
-   "noSite": true,
-   "produtosNoSite": 6188,
-   "coletadoEm": "2026-12-01T08:36:04.530Z",
-   "loja": "site (retirada nas lojas de Mauá)",
    "conferidos": 15,
    "batem": 14,
    "divergentes": 1,
@@ -186,24 +108,39 @@
    "erro": null,
    "divergencias": [
     {
-     "id": "farma-conde:247437",
-     "nome": "Curativos Band-Aid Ultra Protection Super Resistente 15 Unidades",
-     "url": "https://www.farmaconde.com.br/curativos-band-aid-ultra-protection-super-resistente-15-unidades/p",
-     "nossoPreco": 14.39,
-     "listPrice": 17.99,
+     "id": "drogaria-sao-paulo:74128",
+     "nome": "Aradois Losartana Potássica 50mg 30 Comprimidos",
+     "url": "https://www.drogariasaopaulo.com.br/aradois-50mg-biolab-30-comprimidos/p",
+     "nossoPreco": 13.41,
+     "listPrice": 58.37,
      "condicao": null,
      "tipo": "preco-diferente",
      "precosNaLoja": [
       {
-       "valor": 16.69,
-       "rotulo": "preço (Farma Conde)"
+       "valor": 13.99,
+       "rotulo": "preço (Drogaria São Paulo)"
       }
      ],
-     "menorNaLoja": 16.69,
-     "diferencaPct": -13.8,
-     "motivo": "a loja não mostra R$ 14,39; o menor que ela mostra é R$ 16,69"
+     "menorNaLoja": 13.99,
+     "diferencaPct": -4.1,
+     "motivo": "a loja não mostra R$ 13,41; o menor que ela mostra é R$ 13,99"
     }
    ],
+   "inconclusivosLista": []
+  },
+  "Farma Conde": {
+   "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
+   "noSite": true,
+   "produtosNoSite": 6115,
+   "coletadoEm": "2026-12-01T23:23:36.718Z",
+   "loja": "site (retirada nas lojas de Mauá)",
+   "conferidos": 15,
+   "batem": 15,
+   "divergentes": 0,
+   "inconclusivos": 0,
+   "bloqueado": false,
+   "erro": null,
+   "divergencias": [],
    "inconclusivosLista": []
   }
  }
