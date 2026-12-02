@@ -43,6 +43,15 @@ const MARKETS = {
   // Em teste (saem à parte, não vão para o site):
   'Sacolão São Jorge': { ig: 'sacolaosaojorge', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true }, // Guapituba
   'Consulado do Churrasco': { ig: 'consuladodochurrascopremium', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true },
+  // 02/12: empórios, adegas e casas do norte com post no Instagram nos últimos 30 dias (pré-checagem do kit). Em teste até
+  // conferir se as artes trazem preço legível.
+  'Hammel Distribuidora': { ig: 'hammel.distribuidora', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true }, // bebidas, Av. Ayrton Senna da Silva, 541
+  'Santa Adega': { ig: 'santa.adegaa', fb: 'https://www.facebook.com/santaadega.rp/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'], teste: true },
+  'Cheirin Bão Mauá': { ig: 'cheirinbaomaua', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true }, // empório mineiro
+  'Cheirin Bão Ribeirão Pires': { ig: 'cheirinbaoribeiraopires', fb: null, daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'], teste: true },
+  'Casa do Norte Abençoado': { ig: 'casadonorteabencoado', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true }, // R. Havana, 14
+  'Cerealista Oliveira': { ig: 'oliveiracerealista', fb: null, daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'], teste: true }, // Av. Francisco Monteiro, 145
+  'Empório FHG': { ig: 'emporio_fhg', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true }, // empório de carnes
   // Açougues Grupo Parati (Ribeirão Pires, só Facebook): a URL da página não consta na pesquisa em D:\Temp\pesquisa-14.
   // Preencher fb com a URL confirmada e descomentar.
   // 'Açougues Grupo Parati': { ig: null, fb: 'https://www.facebook.com/<página>/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'], teste: true },
