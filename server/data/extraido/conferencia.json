@@ -1,6 +1,6 @@
 {
- "geradoEm": "2026-12-02T06:18:11.477Z",
- "semente": 895962585,
+ "geradoEm": "2026-12-02T11:36:37.158Z",
+ "semente": 915068265,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
@@ -8,22 +8,22 @@
    "metodo": "página do produto",
    "noSite": true,
    "produtosNoSite": 3333,
-   "coletadoEm": "2026-12-02T05:34:23.555Z",
-   "loja": null,
-   "conferidos": 0,
-   "batem": 0,
+   "coletadoEm": "2026-12-02T10:44:28.160Z",
+   "loja": "Av. Barão de Mauá, 2005",
+   "conferidos": 15,
+   "batem": 15,
    "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
-   "erro": "loja errada na página do Spani (lida: nenhuma)",
+   "erro": null,
    "divergencias": [],
    "inconclusivosLista": []
   },
   "Atacadão": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 6881,
-   "coletadoEm": "2026-12-02T05:37:43.269Z",
+   "produtosNoSite": 6885,
+   "coletadoEm": "2026-12-02T10:51:12.363Z",
    "loja": "Mauá Itapark",
    "conferidos": 15,
    "batem": 15,
@@ -37,8 +37,8 @@
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4416,
-   "coletadoEm": "2026-12-02T05:46:55.639Z",
+   "produtosNoSite": 4464,
+   "coletadoEm": "2026-12-02T10:58:55.123Z",
    "loja": "Barão de Mauá",
    "conferidos": 15,
    "batem": 15,
@@ -52,8 +52,8 @@
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8563,
-   "coletadoEm": "2026-12-02T05:32:05.966Z",
+   "produtosNoSite": 8580,
+   "coletadoEm": "2026-12-02T10:42:15.412Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -67,8 +67,8 @@
   "Semar": {
    "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
    "noSite": true,
-   "produtosNoSite": 9799,
-   "coletadoEm": "2026-12-02T05:31:36.754Z",
+   "produtosNoSite": 9810,
+   "coletadoEm": "2026-12-02T10:41:44.184Z",
    "loja": "loja 1705 (06 Mauá)",
    "conferidos": 15,
    "batem": 15,
@@ -82,8 +82,8 @@
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6163,
-   "coletadoEm": "2026-12-02T05:31:30.806Z",
+   "produtosNoSite": 6160,
+   "coletadoEm": "2026-12-02T10:41:37.370Z",
    "loja": "loja 1643",
    "conferidos": 15,
    "batem": 15,
@@ -97,42 +97,23 @@
   "Drogaria São Paulo": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 5785,
-   "coletadoEm": "2026-12-01T23:15:02.169Z",
+   "produtosNoSite": 5842,
+   "coletadoEm": "2026-12-02T09:47:13.837Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "drogaria-sao-paulo:74128",
-     "nome": "Aradois Losartana Potássica 50mg 30 Comprimidos",
-     "url": "https://www.drogariasaopaulo.com.br/aradois-50mg-biolab-30-comprimidos/p",
-     "nossoPreco": 13.41,
-     "listPrice": 58.37,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 13.99,
-       "rotulo": "preço (Drogaria São Paulo)"
-      }
-     ],
-     "menorNaLoja": 13.99,
-     "diferencaPct": -4.1,
-     "motivo": "a loja não mostra R$ 13,41; o menor que ela mostra é R$ 13,99"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   },
   "Farma Conde": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 6115,
-   "coletadoEm": "2026-12-01T23:23:36.718Z",
+   "produtosNoSite": 6074,
+   "coletadoEm": "2026-12-02T09:52:47.306Z",
    "loja": "site (retirada nas lojas de Mauá)",
    "conferidos": 15,
    "batem": 15,
