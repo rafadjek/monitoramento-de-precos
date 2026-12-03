@@ -1,8 +1,8 @@
 {
   "stats": {
     "ofertas-dia": {
-      "siteCount": 1481,
-      "lidos": 1481
+      "siteCount": 1812,
+      "lidos": 1812
     },
     "peixaria": {
       "siteCount": 679,
@@ -32,6 +32,10 @@
       "siteCount": 5512,
       "lidos": 1500
     },
+    "frios-e-laticinios": {
+      "siteCount": 7136,
+      "lidos": 1500
+    },
     "bebidas": {
       "siteCount": 4883,
       "lidos": 1400
@@ -40,19 +44,15 @@
       "siteCount": 2951,
       "lidos": 1200
     },
-    "frios-e-laticinios": {
-      "siteCount": 7136,
-      "lidos": 1500
-    },
     "higiene-e-perfumaria": {
       "siteCount": 6092,
       "lidos": 1900
     }
   },
-  "requests": 143,
+  "requests": 147,
   "aborted": null,
-  "seconds": 503,
-  "ofertaDia": 1481,
-  "precoBaixou": 1063,
-  "produtos": 8563
+  "seconds": 524,
+  "ofertaDia": 1812,
+  "precoBaixou": 1077,
+  "produtos": 8573
 }
