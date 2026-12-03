@@ -34,6 +34,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { openSession as abrirSessaoAtacadao } from '../collectors/atacadao.mjs';
+import { LOJAS as LOJAS_COOP_DROGARIA } from '../collectors/coopdrogaria.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DADOS = path.join(ROOT, '../app/public/data');
@@ -136,11 +137,35 @@ async function abrirPagina(page, url, esperaRe, assentarMs) {
 
 // Farmácias VTEX (Fase 14): o coletor usa o preço da simulação com retirada; a API pública do catálogo, pelo SKU,
 // traz o mesmo preço que a página do produto mostra (conferido em 19/11 em 8 itens da DSP e 10 da Conde).
-function leitorVtex(base, rotuloLoja) {
+// Com `lojas` (Coop Drogaria): cada loja é um vendedor próprio que o catálogo não mostra (só o vendedor 1, da venda
+// online, muitas vezes sem estoque), então o preço é o da simulação de retirada em cada loja, como o cliente vê ao
+// escolher a loja. Em 03/12 os 13 "sem estoque no site" de duas conferências eram isso (Dprev: R$ 50,80 na Barão de Mauá).
+async function precosNaRetirada(base, lojas, sku) {
+  const precos = [];
+  for (const loja of lojas) {
+    await sleep(PAUSA_MS);
+    const r = await fetch(`${base}/api/checkout/pub/orderForms/simulation?sc=1`, {
+      method: 'POST', headers: { 'User-Agent': UA_BASE(130), 'content-type': 'application/json' }, signal: AbortSignal.timeout(30000),
+      body: JSON.stringify({ items: [{ id: sku, quantity: 1, seller: loja.seller }], country: 'BRA', postalCode: loja.cep }),
+    });
+    if ([403, 429].includes(r.status)) throw new Bloqueado(`HTTP ${r.status}`);
+    if (!r.ok) return { inconclusivo: `simulação respondeu HTTP ${r.status} (${loja.name})` };
+    const j = await r.json();
+    const it = (j.items || [])[0];
+    if (!it || it.availability !== 'available' || !(it.price > 0)) continue;
+    const slas = j.logisticsInfo?.[it.requestIndex]?.slas || [];
+    if (!slas.some((x) => x.deliveryChannel === 'pickup-in-point' && String(x.pickupPointId || '').startsWith(loja.seller))) continue;
+    precos.push({ valor: it.price / 100, rotulo: `retirada em ${loja.name}`, peso: false, cartao: false, cooperado: false });
+  }
+  return precos.length ? { precos } : { sumiu: 'sem retirada em nenhuma das lojas' };
+}
+
+function leitorVtex(base, rotuloLoja, lojas = null) {
   return {
-    metodo: 'API pública do catálogo (preço do SKU, o mesmo da página do produto)',
+    metodo: lojas ? 'simulação de retirada em cada loja (preço que o site mostra ao escolher a loja)' : 'API pública do catálogo (preço do SKU, o mesmo da página do produto)',
     async ler(o) {
       const sku = o.id.split(':').pop();
+      if (lojas) return precosNaRetirada(base, lojas, sku);
       const r = await fetch(`${base}/api/catalog_system/pub/products/search?fq=skuId:${sku}`, { headers: { 'User-Agent': UA_BASE(130), Accept: 'application/json' }, signal: AbortSignal.timeout(30000) });
       if ([403, 429].includes(r.status)) throw new Bloqueado(`HTTP ${r.status}`);
       if (!r.ok) return { inconclusivo: `API respondeu HTTP ${r.status}` };
@@ -163,7 +188,7 @@ function leitorVtex(base, rotuloLoja) {
 const LEITORES = {
   async 'Drogaria São Paulo'() { return leitorVtex('https://www.drogariasaopaulo.com.br', 'site (retirada nas lojas de Mauá e Ribeirão Pires)'); },
   async 'Farma Conde'() { return leitorVtex('https://www.farmaconde.com.br', 'site (retirada nas lojas de Mauá)'); },
-  async 'Coop Drogaria'() { return leitorVtex('https://www.coopdrogaria.com.br', 'site (retirada nas lojas de Mauá e Ribeirão Pires)'); },
+  async 'Coop Drogaria'() { return leitorVtex('https://www.coopdrogaria.com.br', 'site (retirada nas lojas de Mauá e Ribeirão Pires)', LOJAS_COOP_DROGARIA); },
   // Spani (VipCommerce): loja de retirada Mauá 1 (centro de distribuição 17), escolhida como o site faz, pelo localStorage.
   async Spani(ctxNav) {
     let cd = 17;

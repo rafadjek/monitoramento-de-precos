@@ -34,3 +34,16 @@ test('filtro de seleção da loja sai do departamento e fica em Super Ofertas', 
   assert.deepEqual(facetasDaLista(f, 'limpeza').map((x) => x.key), ['category-1', 'region-id']);
   assert.equal(facetasDaLista(f, 'catalogo').length, 3);
 });
+
+test('departamento que parou por erro deixa a coleta incompleta; leitura em ordem inversa não', async () => {
+  const { incompletosDoLog } = await import('./collectors/atacadao.mjs');
+  const log = [
+    { path: 'catalogo', total: 1193, got: 1193, note: '', label: 'Super Ofertas' },
+    { path: 'mercearia', total: 2169, got: 80, note: 'HTTP 503' },
+    { path: 'bebidas', total: 715, got: 400, note: 'resposta sem products' },
+    { path: 'frios', total: 2300, got: 2300, note: 'lista acima de 2000: final lido em ordem inversa (300 itens esperados fora da 1ª leitura)' },
+    { path: 'ean', found: 10, missing: 5 },
+  ];
+  assert.deepEqual(incompletosDoLog(log), ['mercearia: HTTP 503 (80/2169)', 'bebidas: resposta sem products (400/715)']);
+  assert.deepEqual(incompletosDoLog(log.filter((l) => !l.note || /inversa/.test(l.note))), []);
+});

@@ -11,6 +11,8 @@ const CEP = process.env.ATACADAO_CEP || '09310-000';
 const MARKET = 'Atacadão';
 const MAX_REQUESTS = 600;
 const PAUSE_MS = 1100;
+const RETRIES = Number(process.env.ATACADAO_RETRIES ?? 3);
+const RETRY_MS = Number(process.env.ATACADAO_RETRY_MS ?? 5000); // 5 s, 15 s, 45 s
 
 const DEPARTMENTS = [
   ['mercearia', 'alimenticios'], ['padaria-e-matinais', 'alimenticios'], ['bebidas', 'alimenticios'],
@@ -148,21 +150,33 @@ async function collectPath(page, path, scope, collectedAt, store, fromPage) {
     if (after >= maxItems) break;
     vars.after = String(after);
     const u = `${BASE}/api/graphql?operationName=ProductsQuery&variables=${encodeURIComponent(JSON.stringify(vars))}`;
-    await sleep(PAUSE_MS);
-    requests++;
-    const res = await page.evaluate(async (url) => {
-      const r = await fetch(url, { credentials: 'include' });
-      const t = await r.text();
-      return { status: r.status, text: t.slice(0, 5_000_000) };
-    }, u);
-    if (res.status === 403 || res.status === 429 || /captcha|challenge/i.test(res.text.slice(0, 500))) {
-      blocked = `HTTP ${res.status} em ${path} (after=${after})`;
-      return { stop: 'BLOQUEIO: ' + blocked };
+    // Falha passageira (HTTP 5xx ou resposta sem products) é repetida até 3 vezes, com espera crescente.
+    // Sem isso o departamento parava no meio e a coleta era publicada sem o resto dele (03/12: mercearia com
+    // HTTP 503 em 80 de 2.169; antes, 4 vezes "resposta sem products" em catalogo, padaria, bebidas e carnes).
+    let prods = null, falha = null;
+    for (let t = 0; t <= RETRIES; t++) {
+      if (t) { console.warn(`  ${path}: ${falha} (after=${after}), tentando de novo (${t}/${RETRIES})`); await sleep(RETRY_MS * 3 ** (t - 1)); }
+      if (requests >= MAX_REQUESTS) return { stop: 'teto de requisições atingido' };
+      await sleep(PAUSE_MS);
+      requests++;
+      const res = await page.evaluate(async (url) => {
+        const r = await fetch(url, { credentials: 'include' });
+        const t = await r.text();
+        return { status: r.status, text: t.slice(0, 5_000_000) };
+      }, u);
+      if (res.status === 403 || res.status === 429 || /captcha|challenge/i.test(res.text.slice(0, 500))) {
+        blocked = `HTTP ${res.status} em ${path} (after=${after})`;
+        return { stop: 'BLOQUEIO: ' + blocked };
+      }
+      if (res.status !== 200) { falha = `HTTP ${res.status}`; if (res.status >= 500) continue; return { stop: falha }; }
+      let j = null;
+      try { j = JSON.parse(res.text); } catch { /* resposta cortada: conta como falha passageira */ }
+      prods = j?.data?.search?.products;
+      if (prods) break;
+      if (after >= 2000) return { capped: true };
+      falha = 'resposta sem products';
     }
-    if (res.status !== 200) return { stop: `HTTP ${res.status}` };
-    const j = JSON.parse(res.text);
-    const prods = j.data?.search?.products;
-    if (!prods) return after >= 2000 ? { capped: true } : { stop: 'resposta sem products' };
+    if (!prods) return { stop: falha };
     total = prods.pageInfo?.totalCount ?? total;
     const edges = prods.edges || [];
     if (!edges.length) break;
@@ -179,6 +193,11 @@ async function collectPath(page, path, scope, collectedAt, store, fromPage) {
   }
   return {};
   }
+}
+
+// Partes do log que pararam por erro (não as que terminaram, nem a leitura em ordem inversa acima de 2000).
+export function incompletosDoLog(log) {
+  return log.filter((l) => l.path !== 'ean' && l.note && !/ordem inversa/.test(l.note)).map((l) => `${l.path}: ${l.note} (${l.got}/${l.total ?? '?'})`);
 }
 
 async function main() {
@@ -203,7 +222,16 @@ async function main() {
     console.log(path, r, 'acumulado', store.size);
   }
   await s.browser.close();
+  // Departamento que parou no meio por erro = coleta incompleta: sai com erro e o run-all mantém os preços anteriores,
+  // em vez de publicar o site sem parte do catálogo (o mesmo vale para bloqueio). O meta fica gravado para o diagnóstico.
+  const incompletos = incompletosDoLog(log);
   const rows = [...store.values()];
+  if (blocked || incompletos.length) {
+    fs.mkdirSync(OUT_DIR, { recursive: true });
+    fs.writeFileSync(OUT_DIR + 'atacadao.meta.json', JSON.stringify({ scope, log, requests, blocked, incompletos, seconds: Math.round((Date.now() - t0) / 1000) }, null, 1));
+    console.error(`coleta incompleta (${blocked ? 'BLOQUEADO: ' + blocked : incompletos.join(', ')}); ${rows.length} produtos lidos não serão publicados, mantendo o arquivo anterior`);
+    process.exit(1);
+  }
   const ean = blocked ? null : await fillEans(rows).catch((e) => ({ stop: e.message }));
   log.push({ path: 'ean', ...ean });
   fs.mkdirSync(OUT_DIR, { recursive: true });
