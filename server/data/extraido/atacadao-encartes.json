@@ -2,23 +2,23 @@
   {
     "market": "Atacadão",
     "arquivo": "atacadao-folheto",
-    "offerId": "1NJe8k6x9WAa-46ZGjyp9hj6NQx9xSbvv",
-    "validFrom": "2026-12-02T03:00:00.000Z",
-    "validUntil": "2026-12-03T02:59:59.000Z",
+    "offerId": "1_g7xqPGrVzmdAOD_tqWXVyLWpmiXzv6J",
+    "validFrom": "2026-12-03T03:00:00.000Z",
+    "validUntil": "2026-12-04T02:59:59.000Z",
     "validityNote": "folheto do Atacadão",
     "stores": [
-      "Mauá João Ramalho",
-      "Mauá Itapark"
+      "Mauá Itapark",
+      "Mauá João Ramalho"
     ],
-    "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
+    "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
     "referer": "https://www.atacadao.com.br/institucional/nossas-lojas",
     "images": [
-      "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1NJe8k6x9WAa-46ZGjyp9hj6NQx9xSbvv"
+      "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1_g7xqPGrVzmdAOD_tqWXVyLWpmiXzv6J"
     ],
     "imageKeys": [
-      "atacadao:1NJe8k6x9WAa-46ZGjyp9hj6NQx9xSbvv"
+      "atacadao:1_g7xqPGrVzmdAOD_tqWXVyLWpmiXzv6J"
     ],
-    "collectedAt": "2026-12-02T20:34:40.089Z"
+    "collectedAt": "2026-12-03T05:43:32.524Z"
   },
   {
     "market": "Atacadão",
@@ -28,10 +28,10 @@
     "validUntil": "2026-12-08T02:59:59.000Z",
     "validityNote": "folheto do Atacadão",
     "stores": [
-      "Mauá João Ramalho",
-      "Mauá Itapark"
+      "Mauá Itapark",
+      "Mauá João Ramalho"
     ],
-    "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
+    "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
     "referer": "https://www.atacadao.com.br/institucional/nossas-lojas",
     "images": [
       "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1jzuBHtoqd1Sf4FHjnE2p3NRcMmQ8AZHy"
@@ -39,6 +39,48 @@
     "imageKeys": [
       "atacadao:1jzuBHtoqd1Sf4FHjnE2p3NRcMmQ8AZHy"
     ],
-    "collectedAt": "2026-12-02T20:34:40.089Z"
+    "collectedAt": "2026-12-03T05:43:32.524Z"
+  },
+  {
+    "market": "Atacadão",
+    "arquivo": "atacadao-folheto",
+    "offerId": "1FDXCNN1YUajWZ3qGZuLNm-W-eHwfmzJe",
+    "validFrom": "2026-12-03T03:00:00.000Z",
+    "validUntil": "2026-12-04T02:59:59.000Z",
+    "validityNote": "folheto do Atacadão",
+    "stores": [
+      "Mauá Itapark",
+      "Mauá João Ramalho"
+    ],
+    "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+    "referer": "https://www.atacadao.com.br/institucional/nossas-lojas",
+    "images": [
+      "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1FDXCNN1YUajWZ3qGZuLNm-W-eHwfmzJe"
+    ],
+    "imageKeys": [
+      "atacadao:1FDXCNN1YUajWZ3qGZuLNm-W-eHwfmzJe"
+    ],
+    "collectedAt": "2026-12-03T05:43:32.524Z"
+  },
+  {
+    "market": "Atacadão",
+    "arquivo": "atacadao-folheto",
+    "offerId": "1eYX0tnDOQfPWdlo-RqN3jh49-vCQO98F",
+    "validFrom": "2026-12-03T03:00:00.000Z",
+    "validUntil": "2026-12-07T02:59:59.000Z",
+    "validityNote": "folheto do Atacadão",
+    "stores": [
+      "Mauá Itapark",
+      "Mauá João Ramalho"
+    ],
+    "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+    "referer": "https://www.atacadao.com.br/institucional/nossas-lojas",
+    "images": [
+      "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1eYX0tnDOQfPWdlo-RqN3jh49-vCQO98F"
+    ],
+    "imageKeys": [
+      "atacadao:1eYX0tnDOQfPWdlo-RqN3jh49-vCQO98F"
+    ],
+    "collectedAt": "2026-12-03T05:43:32.524Z"
   }
 ]

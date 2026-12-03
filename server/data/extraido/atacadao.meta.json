@@ -3,21 +3,21 @@
  "log": [
   {
    "path": "catalogo",
-   "total": 1196,
-   "got": 1196,
+   "total": 1202,
+   "got": 1202,
    "note": "",
    "label": "Super Ofertas"
   },
   {
    "path": "mercearia",
-   "total": 2138,
+   "total": 2141,
    "got": 2280,
-   "note": "lista acima de 2000: final lido em ordem inversa (138 itens esperados fora da 1ª leitura)"
+   "note": "lista acima de 2000: final lido em ordem inversa (141 itens esperados fora da 1ª leitura)"
   },
   {
    "path": "padaria-e-matinais",
-   "total": 340,
-   "got": 340,
+   "total": 347,
+   "got": 347,
    "note": ""
   },
   {
@@ -28,20 +28,20 @@
   },
   {
    "path": "frios-e-congelados",
-   "total": 1177,
-   "got": 1177,
+   "total": 1183,
+   "got": 1183,
    "note": ""
   },
   {
    "path": "carnes-aves-e-peixes",
-   "total": 422,
-   "got": 422,
+   "total": 415,
+   "got": 415,
    "note": ""
   },
   {
    "path": "hortifruti",
-   "total": 130,
-   "got": 130,
+   "total": 148,
+   "got": 148,
    "note": ""
   },
   {
@@ -52,8 +52,8 @@
   },
   {
    "path": "higiene-e-perfumaria",
-   "total": 1124,
-   "got": 1124,
+   "total": 1130,
+   "got": 1130,
    "note": ""
   },
   {
@@ -64,13 +64,13 @@
   },
   {
    "path": "ean",
-   "found": 6685,
-   "missing": 6685,
-   "requests": 134,
+   "found": 6618,
+   "missing": 6716,
+   "requests": 135,
    "stop": null
   }
  ],
- "requests": 216,
+ "requests": 217,
  "blocked": null,
- "seconds": 697
+ "seconds": 685
 }
