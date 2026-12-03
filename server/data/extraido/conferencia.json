@@ -1,6 +1,6 @@
 {
- "geradoEm": "2026-12-03T06:50:02.353Z",
- "semente": 984273461,
+ "geradoEm": "2026-12-03T11:36:59.436Z",
+ "semente": 1001490544,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
@@ -8,22 +8,22 @@
    "metodo": "página do produto",
    "noSite": true,
    "produtosNoSite": 3328,
-   "coletadoEm": "2026-12-03T05:34:15.399Z",
-   "loja": null,
-   "conferidos": 0,
-   "batem": 0,
+   "coletadoEm": "2026-12-03T10:44:38.527Z",
+   "loja": "Av. Barão de Mauá, 2005",
+   "conferidos": 15,
+   "batem": 15,
    "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
-   "erro": "loja errada na página do Spani (lida: nenhuma)",
+   "erro": null,
    "divergencias": [],
    "inconclusivosLista": []
   },
   "Atacadão": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 6952,
-   "coletadoEm": "2026-12-03T05:43:32.596Z",
+   "produtosNoSite": 5335,
+   "coletadoEm": "2026-12-03T10:48:07.371Z",
    "loja": "Mauá Itapark",
    "conferidos": 15,
    "batem": 15,
@@ -37,8 +37,8 @@
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4432,
-   "coletadoEm": "2026-12-03T05:47:28.078Z",
+   "produtosNoSite": 4447,
+   "coletadoEm": "2026-12-03T10:59:56.956Z",
    "loja": "Barão de Mauá",
    "conferidos": 15,
    "batem": 15,
@@ -52,8 +52,8 @@
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8563,
-   "coletadoEm": "2026-12-03T05:32:17.275Z",
+   "produtosNoSite": 8573,
+   "coletadoEm": "2026-12-03T10:42:23.717Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -67,9 +67,32 @@
   "Semar": {
    "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
    "noSite": true,
-   "produtosNoSite": 9829,
-   "coletadoEm": "2026-12-03T05:31:45.825Z",
+   "produtosNoSite": 9841,
+   "coletadoEm": "2026-12-03T10:41:53.335Z",
    "loja": "loja 1705 (06 Mauá)",
+   "conferidos": 14,
+   "batem": 14,
+   "divergentes": 0,
+   "inconclusivos": 1,
+   "bloqueado": false,
+   "erro": null,
+   "divergencias": [],
+   "inconclusivosLista": [
+    {
+     "id": "semar:7995007",
+     "nome": "Shampoo Seda 2% Babosa Prebiotic Oil Forca & Crescimento 300ml",
+     "url": "https://www.semarentrega.com.br/loja-06-maua/produto/shampoo-seda-2-babosa-prebiotic-oil-forca-crescimento-300ml",
+     "nossoPreco": 7.99,
+     "motivo": "busca da API falhou"
+    }
+   ]
+  },
+  "Extra": {
+   "metodo": "API da loja (bestPrices, loja 1643)",
+   "noSite": true,
+   "produtosNoSite": 6212,
+   "coletadoEm": "2026-12-03T10:41:45.869Z",
+   "loja": "loja 1643",
    "conferidos": 15,
    "batem": 15,
    "divergentes": 0,
@@ -79,53 +102,11 @@
    "divergencias": [],
    "inconclusivosLista": []
   },
-  "Extra": {
-   "metodo": "API da loja (bestPrices, loja 1643)",
-   "noSite": true,
-   "produtosNoSite": 6213,
-   "coletadoEm": "2026-12-03T05:31:27.043Z",
-   "loja": "loja 1643",
-   "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
-   "inconclusivos": 0,
-   "bloqueado": false,
-   "erro": null,
-   "divergencias": [
-    {
-     "id": "extra:1664945",
-     "nome": "Desodorante Aerossol Pêssego & Leite de Arroz Dove Fresh Care Spray 150ml",
-     "url": "https://www.extramercado.com.br/produto/1664945/desodorante-aerossol-pessego-leite-de-arroz-dove-fresh-care-spray-150ml",
-     "nossoPreco": 13.33,
-     "listPrice": 20,
-     "condicao": "cada levando 3 (leve 3 pague 2)",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 20,
-       "rotulo": "preço da loja"
-      },
-      {
-       "valor": 20.99,
-       "rotulo": "preço de venda"
-      },
-      {
-       "valor": 13.99,
-       "rotulo": "leve 3 pague 2 (preço de cada)"
-      }
-     ],
-     "menorNaLoja": 13.99,
-     "diferencaPct": -4.7,
-     "motivo": "a loja não mostra R$ 13,33; o menor que ela mostra é R$ 13,99"
-    }
-   ],
-   "inconclusivosLista": []
-  },
   "Drogaria São Paulo": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 5842,
-   "coletadoEm": "2026-12-02T09:47:13.837Z",
+   "produtosNoSite": 5836,
+   "coletadoEm": "2026-12-03T09:47:56.497Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
    "batem": 15,
@@ -139,8 +120,8 @@
   "Farma Conde": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 6074,
-   "coletadoEm": "2026-12-02T09:52:47.306Z",
+   "produtosNoSite": 6131,
+   "coletadoEm": "2026-12-03T09:54:57.271Z",
    "loja": "site (retirada nas lojas de Mauá)",
    "conferidos": 15,
    "batem": 15,
@@ -154,102 +135,39 @@
   "Coop Drogaria": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 50,
-   "coletadoEm": "2026-12-02T20:24:33.932Z",
+   "produtosNoSite": 8319,
+   "coletadoEm": "2026-12-03T10:02:09.384Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
-   "batem": 5,
-   "divergentes": 10,
+   "batem": 12,
+   "divergentes": 3,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
    "divergencias": [
     {
-     "id": "coop-drogaria:40928446",
-     "nome": "Mirtazapina 45Mg 30 Comprimido",
-     "url": "https://www.coopdrogaria.com.br/mirtazapina-45mg-30-comprimidos/p",
-     "nossoPreco": 88.6,
+     "id": "coop-drogaria:40921735",
+     "nome": "Dprev Myralis 4000UI | Com 30 Comprimidos",
+     "url": "https://www.coopdrogaria.com.br/dprev-myralis-4000ui-com-30-comprimidos/p",
+     "nossoPreco": 50.8,
      "tipo": "sumiu",
      "precosNaLoja": [],
      "motivo": "sem estoque no site"
     },
     {
-     "id": "coop-drogaria:2642",
-     "nome": "Orli tate Genérico EMS 120mg | Com 84 Comprimido",
-     "url": "https://www.coopdrogaria.com.br/inibidor-de-apetite-orlistate-ems-12omg--com-84-comprimidos/p",
-     "nossoPreco": 122.59,
+     "id": "coop-drogaria:40930192",
+     "nome": "Desodorante Antitranspirante Maxx Extreme Invisible Black 72H Above Men 250Ml",
+     "url": "https://www.coopdrogaria.com.br/desodorante-antitranspirante-maxx-extreme-invisible-black-72h-above-men-250ml/p",
+     "nossoPreco": 14.6,
      "tipo": "sumiu",
      "precosNaLoja": [],
      "motivo": "sem estoque no site"
     },
     {
-     "id": "coop-drogaria:831",
-     "nome": "Qlaira Bayer com 28 Comprimido",
-     "url": "https://www.coopdrogaria.com.br/reuquinol-apsen-400mg--com-6-comprimidos/p",
-     "nossoPreco": 63.5,
-     "tipo": "sumiu",
-     "precosNaLoja": [],
-     "motivo": "sem estoque no site"
-    },
-    {
-     "id": "coop-drogaria:2027",
-     "nome": "Cloridrato de Ambroxol Genérico Cimed Adulto 120ml",
-     "url": "https://www.coopdrogaria.com.br/xarope-cloridrato-de-ambroxol-cimed-adulto-12oml/p",
-     "nossoPreco": 10.99,
-     "tipo": "sumiu",
-     "precosNaLoja": [],
-     "motivo": "sem estoque no site"
-    },
-    {
-     "id": "coop-drogaria:2045",
-     "nome": "Cloridrato de Tramadol  EMS 50mg Com 10 Cáp ula",
-     "url": "https://www.coopdrogaria.com.br/cloridrato-de-tramadol-generico-ems-50mg--com-10-capsulas/p",
-     "nossoPreco": 6,
-     "tipo": "sumiu",
-     "precosNaLoja": [],
-     "motivo": "sem estoque no site"
-    },
-    {
-     "id": "coop-drogaria:2341",
-     "nome": "Lamotrigina  Eurofarma 100mg Com 30 Comprimido",
-     "url": "https://www.coopdrogaria.com.br/lamotrigina-generico-eurofarma-100mg--com-30-comprimidos/p",
-     "nossoPreco": 13.3,
-     "tipo": "sumiu",
-     "precosNaLoja": [],
-     "motivo": "sem estoque no site"
-    },
-    {
-     "id": "coop-drogaria:5115",
-     "nome": "Puran T4 Sanofi 62,5mcg | Com 30 Comprimido",
-     "url": "https://www.coopdrogaria.com.br/puran-t4-sanofi-375mcg--com-30-comprimidos/p",
-     "nossoPreco": 14.75,
-     "tipo": "sumiu",
-     "precosNaLoja": [],
-     "motivo": "sem estoque no site"
-    },
-    {
-     "id": "coop-drogaria:6315",
-     "nome": "Na oar Refil Com 30 Envelope",
-     "url": "https://www.coopdrogaria.com.br/nasoar-refil--com-30-envelopes/p",
-     "nossoPreco": 30.45,
-     "tipo": "sumiu",
-     "precosNaLoja": [],
-     "motivo": "sem estoque no site"
-    },
-    {
-     "id": "coop-drogaria:6140",
-     "nome": "Luvi  Gold União Química | Com 60 Cáp ula  Mole",
-     "url": "https://www.coopdrogaria.com.br/luvis-gold-uniao-quimica--com-60-capsulas-moles/p",
-     "nossoPreco": 142.4,
-     "tipo": "sumiu",
-     "precosNaLoja": [],
-     "motivo": "sem estoque no site"
-    },
-    {
-     "id": "coop-drogaria:40927635",
-     "nome": "Fórmula Infantil Aptamil Profutura Gold 2 de 6 a 12 Me e  800g",
-     "url": "https://www.coopdrogaria.com.br/formula-infantil-aptamil-profutura-gold-2-de-6-a-12-meses-800g/p",
-     "nossoPreco": 114.8,
+     "id": "coop-drogaria:40934863",
+     "nome": "Barra De Proteína Bold Crunch Sabor Doce De Leite 60G",
+     "url": "https://www.coopdrogaria.com.br/barra-de-proteina-bold-crunch-sabor-doce-de-leite-60g/p",
+     "nossoPreco": 16.99,
      "tipo": "sumiu",
      "precosNaLoja": [],
      "motivo": "sem estoque no site"
