@@ -1,15 +1,18 @@
 {
- "verificadoEm": "2026-12-03T10:02:39.022Z",
+ "verificadoEm": "2026-12-03T11:54:02.066Z",
  "problemas": [
+  {
+   "tipo": "quantidade",
+   "mercado": "Atacadão",
+   "texto": "Atacadão: 5099 produtos, o normal é 6682"
+  },
   {
    "tipo": "conferencia",
    "mercado": "Coop Drogaria",
-   "texto": "Coop Drogaria: 67% da amostra não bate com a loja"
+   "texto": "Coop Drogaria: mais de 10% da amostra não bate com a loja em duas conferências seguidas (67% e 20%)"
   }
  ],
- "naoConferido": [
-  "Spani: conferência com a loja falhou (0 conferidos, loja errada na página do Spani (lida: nenhuma))"
- ],
+ "naoConferido": [],
  "alertas": [
   {
    "chave": "conferencia|Atacadão: # da amostra não bate com a loja",
@@ -40,21 +43,22 @@
    "primeiro": "2026-12-03T07:05:53.576Z",
    "ultimo": "2026-12-03T10:02:39.022Z",
    "texto": "Coop Drogaria: 67% da amostra não bate com a loja"
+  },
+  {
+   "chave": "quantidade|Atacadão: # produtos, o normal é #",
+   "primeiro": "2026-12-03T11:54:02.066Z",
+   "ultimo": "2026-12-03T11:54:02.066Z",
+   "texto": "Atacadão: 5099 produtos, o normal é 6682"
+  },
+  {
+   "chave": "conferencia|Coop Drogaria: mais de # da amostra não bate com a loja em duas conferências seguidas (# e #)",
+   "primeiro": "2026-12-03T11:54:02.066Z",
+   "ultimo": "2026-12-03T11:54:02.066Z",
+   "texto": "Coop Drogaria: mais de 10% da amostra não bate com a loja em duas conferências seguidas (67% e 20%)"
   }
  ],
  "coletas": {
   "atacadao": [
-   {
-    "em": "2026-11-30T04:35:40.266Z",
-    "n": 6794,
-    "cat": {
-     "higiene": 1121,
-     "alimenticios": 5002,
-     "limpeza": 624,
-     "outros": 47
-    },
-    "d50": 0
-   },
    {
     "em": "2026-11-30T08:15:52.806Z",
     "n": 6794,
@@ -131,19 +135,20 @@
      "outros": 47
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-03T10:46:19.829Z",
+    "n": 5099,
+    "cat": {
+     "higiene": 1129,
+     "alimenticios": 3321,
+     "limpeza": 603,
+     "outros": 46
+    },
+    "d50": 0
    }
   ],
   "spani": [
-   {
-    "em": "2026-11-30T04:34:07.720Z",
-    "n": 3328,
-    "cat": {
-     "alimenticios": 2364,
-     "higiene": 597,
-     "limpeza": 367
-    },
-    "d50": 0
-   },
    {
     "em": "2026-11-30T08:14:33.619Z",
     "n": 3329,
@@ -213,19 +218,19 @@
      "limpeza": 369
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-03T10:44:38.527Z",
+    "n": 3328,
+    "cat": {
+     "alimenticios": 2363,
+     "higiene": 596,
+     "limpeza": 369
+    },
+    "d50": 5
    }
   ],
   "coop": [
-   {
-    "em": "2026-11-30T04:47:52.342Z",
-    "n": 4506,
-    "cat": {
-     "alimenticios": 3513,
-     "higiene": 518,
-     "limpeza": 475
-    },
-    "d50": 2
-   },
    {
     "em": "2026-11-30T08:27:18.432Z",
     "n": 4493,
@@ -295,20 +300,19 @@
      "higiene": 520
     },
     "d50": 1
+   },
+   {
+    "em": "2026-12-03T10:59:56.956Z",
+    "n": 4447,
+    "cat": {
+     "alimenticios": 3448,
+     "limpeza": 480,
+     "higiene": 519
+    },
+    "d50": 1
    }
   ],
   "nagumo": [
-   {
-    "em": "2026-11-30T04:31:52.842Z",
-    "n": 8615,
-    "cat": {
-     "alimenticios": 5980,
-     "higiene": 1560,
-     "limpeza": 865,
-     "outros": 210
-    },
-    "d50": 18
-   },
    {
     "em": "2026-11-30T08:12:25.905Z",
     "n": 8614,
@@ -385,20 +389,20 @@
      "outros": 180
     },
     "d50": 7
+   },
+   {
+    "em": "2026-12-03T10:42:23.717Z",
+    "n": 8573,
+    "cat": {
+     "alimenticios": 5974,
+     "higiene": 1555,
+     "limpeza": 847,
+     "outros": 197
+    },
+    "d50": 7
    }
   ],
   "semar": [
-   {
-    "em": "2026-11-30T04:31:21.206Z",
-    "n": 9784,
-    "cat": {
-     "outros": 1830,
-     "alimenticios": 5766,
-     "higiene": 1220,
-     "limpeza": 968
-    },
-    "d50": 9
-   },
    {
     "em": "2026-11-30T08:11:53.151Z",
     "n": 9784,
@@ -475,19 +479,20 @@
      "limpeza": 959
     },
     "d50": 2
+   },
+   {
+    "em": "2026-12-03T10:41:53.335Z",
+    "n": 9841,
+    "cat": {
+     "outros": 1859,
+     "alimenticios": 5804,
+     "higiene": 1219,
+     "limpeza": 959
+    },
+    "d50": 2
    }
   ],
   "extra": [
-   {
-    "em": "2026-11-30T04:31:07.577Z",
-    "n": 5944,
-    "cat": {
-     "alimenticios": 4359,
-     "limpeza": 887,
-     "higiene": 698
-    },
-    "d50": 51
-   },
    {
     "em": "2026-11-30T08:11:46.707Z",
     "n": 5944,
@@ -553,6 +558,16 @@
     "n": 6213,
     "cat": {
      "alimenticios": 4615,
+     "limpeza": 890,
+     "higiene": 708
+    },
+    "d50": 29
+   },
+   {
+    "em": "2026-12-03T10:41:45.869Z",
+    "n": 6212,
+    "cat": {
+     "alimenticios": 4614,
      "limpeza": 890,
      "higiene": 708
     },
@@ -783,14 +798,6 @@
   ],
   "swift": [
    {
-    "em": "2026-11-30T05:16:39.438Z",
-    "n": 949,
-    "cat": {
-     "alimenticios": 949
-    },
-    "d50": 0
-   },
-   {
     "em": "2026-11-30T08:54:45.281Z",
     "n": 949,
     "cat": {
@@ -840,6 +847,14 @@
    },
    {
     "em": "2026-12-03T06:44:11.813Z",
+    "n": 949,
+    "cat": {
+     "alimenticios": 949
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-03T11:25:14.946Z",
     "n": 949,
     "cat": {
      "alimenticios": 949
@@ -953,6 +968,21 @@
    "falhas": {
     "Spani": "0 conferidos, loja errada na página do Spani (lida: nenhuma)"
    }
+  },
+  {
+   "em": "2026-12-03T11:36:59.436Z",
+   "pct": {
+    "Spani": 0,
+    "Atacadão": 0,
+    "Coop": 0,
+    "Nagumo": 0,
+    "Semar": 0,
+    "Extra": 0,
+    "Drogaria São Paulo": 0,
+    "Farma Conde": 0,
+    "Coop Drogaria": 20
+   },
+   "falhas": {}
   }
  ],
  "redisparos": {}
