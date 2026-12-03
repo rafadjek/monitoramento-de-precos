@@ -11,8 +11,8 @@ const CEP = process.env.ATACADAO_CEP || '09310-000';
 const MARKET = 'Atacadão';
 const MAX_REQUESTS = 600;
 const PAUSE_MS = 1100;
-const RETRIES = Number(process.env.ATACADAO_RETRIES ?? 3);
-const RETRY_MS = Number(process.env.ATACADAO_RETRY_MS ?? 5000); // 5 s, 15 s, 45 s
+const RETRIES = Number(process.env.ATACADAO_RETRIES) || 3;
+const RETRY_MS = Number(process.env.ATACADAO_RETRY_MS) || 5000; // 5 s, 15 s, 45 s
 
 const DEPARTMENTS = [
   ['mercearia', 'alimenticios'], ['padaria-e-matinais', 'alimenticios'], ['bebidas', 'alimenticios'],
@@ -200,6 +200,19 @@ export function incompletosDoLog(log) {
   return log.filter((l) => l.path !== 'ean' && l.note && !/ordem inversa/.test(l.note)).map((l) => `${l.path}: ${l.note} (${l.got}/${l.total ?? '?'})`);
 }
 
+// Departamento que parou por erro (página que não carregou a lista em 40 s, 5xx repetido) é lido de novo do começo,
+// até 2 vezes; os itens já lidos não se repetem (mapa por id). Em 03/12, no PC, a mercearia não carregou a lista
+// uma vez e abriu normal minutos depois.
+async function collectComRepeticao(page, path, scope, collectedAt, store, fromPage) {
+  let r;
+  for (let t = 0; t <= 2; t++) {
+    if (t) { console.warn(`  ${path}: ${r.note}; lendo o departamento de novo (${t}/2)`); await sleep(RETRY_MS * 3); }
+    r = await collectPath(page, path, scope, collectedAt, store, fromPage);
+    if (blocked || !incompletosDoLog([r]).length) break;
+  }
+  return r;
+}
+
 async function main() {
   const t0 = Date.now();
   const collectedAt = new Date().toISOString();
@@ -210,14 +223,14 @@ async function main() {
   const log = [];
   // Super Ofertas primeiro (marca os itens), depois os departamentos
   for (const [path, label] of EXTRA_PAGES) {
-    const r = await collectPath(s.page, path, scope, collectedAt, store, 'catalogo');
+    const r = await collectComRepeticao(s.page, path, scope, collectedAt, store, 'catalogo');
     log.push({ ...r, label });
     console.log(label, r);
     if (blocked) break;
   }
   for (const [path] of DEPARTMENTS) {
     if (blocked) break;
-    const r = await collectPath(s.page, path, scope, collectedAt, store, path);
+    const r = await collectComRepeticao(s.page, path, scope, collectedAt, store, path);
     log.push(r);
     console.log(path, r, 'acumulado', store.size);
   }
