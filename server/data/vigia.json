@@ -1,6 +1,12 @@
 {
- "verificadoEm": "2026-12-04T07:40:38.051Z",
- "problemas": [],
+ "verificadoEm": "2026-12-04T10:02:28.958Z",
+ "problemas": [
+  {
+   "tipo": "desconto",
+   "mercado": "Coop Drogaria",
+   "texto": "Coop Drogaria: 500 itens com 50% ou mais de desconto, o normal é 18"
+  }
+ ],
  "naoConferido": [],
  "alertas": [
   {
@@ -44,6 +50,12 @@
    "primeiro": "2026-12-03T11:54:02.066Z",
    "ultimo": "2026-12-03T16:57:57.452Z",
    "texto": "Coop Drogaria: mais de 10% da amostra não bate com a loja em duas conferências seguidas (67% e 20%)"
+  },
+  {
+   "chave": "desconto|Coop Drogaria: # itens com # ou mais de desconto, o normal é #",
+   "primeiro": "2026-12-04T10:02:28.958Z",
+   "ultimo": "2026-12-04T10:02:28.958Z",
+   "texto": "Coop Drogaria: 500 itens com 50% ou mais de desconto, o normal é 18"
   }
  ],
  "coletas": {
@@ -565,16 +577,6 @@
   ],
   "drogariasaopaulo": [
    {
-    "em": "2026-11-28T10:16:48.794Z",
-    "n": 4389,
-    "cat": {
-     "farmacia": 1748,
-     "higiene": 1894,
-     "outros": 747
-    },
-    "d50": 332
-   },
-   {
     "em": "2026-11-29T10:24:51.179Z",
     "n": 4605,
     "cat": {
@@ -643,18 +645,19 @@
      "outros": 1043
     },
     "d50": 340
+   },
+   {
+    "em": "2026-12-04T09:49:22.990Z",
+    "n": 5778,
+    "cat": {
+     "farmacia": 2196,
+     "higiene": 2547,
+     "outros": 1035
+    },
+    "d50": 336
    }
   ],
   "farmaconde": [
-   {
-    "em": "2026-11-28T09:52:16.186Z",
-    "n": 6249,
-    "cat": {
-     "outros": 4604,
-     "higiene": 1645
-    },
-    "d50": 438
-   },
    {
     "em": "2026-11-29T09:51:29.453Z",
     "n": 6201,
@@ -717,17 +720,18 @@
      "higiene": 1646
     },
     "d50": 417
+   },
+   {
+    "em": "2026-12-04T09:56:14.261Z",
+    "n": 6053,
+    "cat": {
+     "outros": 4442,
+     "higiene": 1611
+    },
+    "d50": 409
    }
   ],
   "tonybrj": [
-   {
-    "em": "2026-11-28T09:29:35.245Z",
-    "n": 176,
-    "cat": {
-     "alimenticios": 176
-    },
-    "d50": 0
-   },
    {
     "em": "2026-11-29T09:30:02.515Z",
     "n": 176,
@@ -778,6 +782,14 @@
    },
    {
     "em": "2026-12-03T09:47:57.824Z",
+    "n": 176,
+    "cat": {
+     "alimenticios": 176
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-04T09:49:24.451Z",
     "n": 176,
     "cat": {
      "alimenticios": 176
@@ -869,6 +881,15 @@
      "higiene": 2653
     },
     "d50": 499
+   },
+   {
+    "em": "2026-12-04T10:02:03.171Z",
+    "n": 8610,
+    "cat": {
+     "outros": 5890,
+     "higiene": 2720
+    },
+    "d50": 500
    }
   ]
  },
