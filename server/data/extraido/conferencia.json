@@ -1,14 +1,14 @@
 {
- "geradoEm": "2026-12-04T01:23:47.740Z",
- "semente": 1051098848,
+ "geradoEm": "2026-12-04T12:06:33.900Z",
+ "semente": 1089665008,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3340,
-   "coletadoEm": "2026-12-04T00:02:31.248Z",
+   "produtosNoSite": 3339,
+   "coletadoEm": "2026-12-04T10:44:33.353Z",
    "loja": "Av. Barão de Mauá, 2005",
    "conferidos": 15,
    "batem": 15,
@@ -22,23 +22,31 @@
   "Atacadão": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 6997,
-   "coletadoEm": "2026-12-04T00:03:49.964Z",
+   "produtosNoSite": 7137,
+   "coletadoEm": "2026-12-04T10:46:14.195Z",
    "loja": "Mauá Itapark",
-   "conferidos": 15,
-   "batem": 15,
+   "conferidos": 14,
+   "batem": 14,
    "divergentes": 0,
-   "inconclusivos": 0,
+   "inconclusivos": 1,
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": []
+   "inconclusivosLista": [
+    {
+     "id": "atacadao:958e6331392b",
+     "nome": "Desodorante Aerossol Rexona Vários tipos",
+     "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1VypVoVrlN_DQNNsRnSci3RWB6jOnSn3J",
+     "nossoPreco": 14.9,
+     "motivo": "erro na leitura: page.goto: Download is starting"
+    }
+   ]
   },
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4384,
-   "coletadoEm": "2026-12-04T00:16:58.761Z",
+   "produtosNoSite": 4443,
+   "coletadoEm": "2026-12-04T10:59:16.879Z",
    "loja": "Barão de Mauá",
    "conferidos": 15,
    "batem": 15,
@@ -52,38 +60,78 @@
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8566,
-   "coletadoEm": "2026-12-04T00:00:15.680Z",
+   "produtosNoSite": 8641,
+   "coletadoEm": "2026-12-04T10:42:34.583Z",
    "loja": "038-MAUA",
    "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
+   "batem": 14,
+   "divergentes": 1,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
+   "divergencias": [
+    {
+     "id": "nagumo:264509",
+     "nome": "Maca Gala Import.Direta",
+     "url": "https://www.nagumo.com.br/categoria/departamentos/hortifruti/frutas/fruta-citrica/maca-gala-import.direta-264509.html",
+     "nossoPreco": 9.98,
+     "listPrice": 12.98,
+     "condicao": null,
+     "tipo": "menor-preco-nao-usado",
+     "precosNaLoja": [
+      {
+       "valor": 12.98,
+       "rotulo": "Preço baixou! De R$ 12,98"
+      },
+      {
+       "valor": 9.98,
+       "rotulo": "Por: R$ 9,98"
+      },
+      {
+       "valor": 3.45,
+       "rotulo": "Peso médio por unidade 346g R$ 3,45"
+      },
+      {
+       "valor": 9.98,
+       "rotulo": "R$ 3,45 R$ 9,98/kg",
+       "porPeso": true
+      }
+     ],
+     "menorNaLoja": 3.45,
+     "diferencaPct": 189.3,
+     "motivo": "a loja mostra R$ 3,45 (Peso médio por unidade 346g R$ 3,45) e o site publica R$ 9,98"
+    }
+   ],
    "inconclusivosLista": []
   },
   "Semar": {
    "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
    "noSite": true,
-   "produtosNoSite": 9877,
-   "coletadoEm": "2026-12-03T23:59:46.929Z",
+   "produtosNoSite": 9841,
+   "coletadoEm": "2026-12-04T10:41:56.936Z",
    "loja": "loja 1705 (06 Mauá)",
-   "conferidos": 15,
-   "batem": 15,
+   "conferidos": 14,
+   "batem": 14,
    "divergentes": 0,
-   "inconclusivos": 0,
+   "inconclusivos": 1,
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": []
+   "inconclusivosLista": [
+    {
+     "id": "semar:8263718",
+     "nome": "CREME PARA PENTEAR SEDA MEGA CRESCIMENTO COMPLEX 7% 900g",
+     "url": "https://www.semarentrega.com.br/loja-06-maua/produto/creme-para-pentear-seda-mega-crescimento-complex-7-900g",
+     "nossoPreco": 20.99,
+     "motivo": "busca da API falhou"
+    }
+   ]
   },
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6149,
-   "coletadoEm": "2026-12-03T23:59:40.639Z",
+   "produtosNoSite": 6143,
+   "coletadoEm": "2026-12-04T10:41:40.974Z",
    "loja": "loja 1643",
    "conferidos": 15,
    "batem": 15,
@@ -97,8 +145,8 @@
   "Drogaria São Paulo": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 5836,
-   "coletadoEm": "2026-12-03T09:47:56.497Z",
+   "produtosNoSite": 5778,
+   "coletadoEm": "2026-12-04T09:49:22.990Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
    "batem": 15,
@@ -112,8 +160,8 @@
   "Farma Conde": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 6131,
-   "coletadoEm": "2026-12-03T09:54:57.271Z",
+   "produtosNoSite": 6053,
+   "coletadoEm": "2026-12-04T09:56:14.261Z",
    "loja": "site (retirada nas lojas de Mauá)",
    "conferidos": 15,
    "batem": 15,
@@ -127,8 +175,8 @@
   "Coop Drogaria": {
    "metodo": "simulação de retirada em cada loja (preço que o site mostra ao escolher a loja)",
    "noSite": true,
-   "produtosNoSite": 8319,
-   "coletadoEm": "2026-12-03T10:02:09.384Z",
+   "produtosNoSite": 8610,
+   "coletadoEm": "2026-12-04T10:02:03.171Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
    "batem": 15,
