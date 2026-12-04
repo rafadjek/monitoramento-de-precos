@@ -1,14 +1,14 @@
 {
- "geradoEm": "2026-12-03T11:36:59.436Z",
- "semente": 1001490544,
+ "geradoEm": "2026-12-04T01:23:47.740Z",
+ "semente": 1051098848,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3328,
-   "coletadoEm": "2026-12-03T10:44:38.527Z",
+   "produtosNoSite": 3340,
+   "coletadoEm": "2026-12-04T00:02:31.248Z",
    "loja": "Av. Barão de Mauá, 2005",
    "conferidos": 15,
    "batem": 15,
@@ -22,8 +22,8 @@
   "Atacadão": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 5335,
-   "coletadoEm": "2026-12-03T10:48:07.371Z",
+   "produtosNoSite": 6997,
+   "coletadoEm": "2026-12-04T00:03:49.964Z",
    "loja": "Mauá Itapark",
    "conferidos": 15,
    "batem": 15,
@@ -37,8 +37,8 @@
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4447,
-   "coletadoEm": "2026-12-03T10:59:56.956Z",
+   "produtosNoSite": 4384,
+   "coletadoEm": "2026-12-04T00:16:58.761Z",
    "loja": "Barão de Mauá",
    "conferidos": 15,
    "batem": 15,
@@ -52,8 +52,8 @@
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8573,
-   "coletadoEm": "2026-12-03T10:42:23.717Z",
+   "produtosNoSite": 8566,
+   "coletadoEm": "2026-12-04T00:00:15.680Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -67,31 +67,23 @@
   "Semar": {
    "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
    "noSite": true,
-   "produtosNoSite": 9841,
-   "coletadoEm": "2026-12-03T10:41:53.335Z",
+   "produtosNoSite": 9877,
+   "coletadoEm": "2026-12-03T23:59:46.929Z",
    "loja": "loja 1705 (06 Mauá)",
-   "conferidos": 14,
-   "batem": 14,
+   "conferidos": 15,
+   "batem": 15,
    "divergentes": 0,
-   "inconclusivos": 1,
+   "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": [
-    {
-     "id": "semar:7995007",
-     "nome": "Shampoo Seda 2% Babosa Prebiotic Oil Forca & Crescimento 300ml",
-     "url": "https://www.semarentrega.com.br/loja-06-maua/produto/shampoo-seda-2-babosa-prebiotic-oil-forca-crescimento-300ml",
-     "nossoPreco": 7.99,
-     "motivo": "busca da API falhou"
-    }
-   ]
+   "inconclusivosLista": []
   },
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6212,
-   "coletadoEm": "2026-12-03T10:41:45.869Z",
+   "produtosNoSite": 6149,
+   "coletadoEm": "2026-12-03T23:59:40.639Z",
    "loja": "loja 1643",
    "conferidos": 15,
    "batem": 15,
@@ -133,46 +125,18 @@
    "inconclusivosLista": []
   },
   "Coop Drogaria": {
-   "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
+   "metodo": "simulação de retirada em cada loja (preço que o site mostra ao escolher a loja)",
    "noSite": true,
    "produtosNoSite": 8319,
    "coletadoEm": "2026-12-03T10:02:09.384Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
-   "batem": 12,
-   "divergentes": 3,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "coop-drogaria:40921735",
-     "nome": "Dprev Myralis 4000UI | Com 30 Comprimidos",
-     "url": "https://www.coopdrogaria.com.br/dprev-myralis-4000ui-com-30-comprimidos/p",
-     "nossoPreco": 50.8,
-     "tipo": "sumiu",
-     "precosNaLoja": [],
-     "motivo": "sem estoque no site"
-    },
-    {
-     "id": "coop-drogaria:40930192",
-     "nome": "Desodorante Antitranspirante Maxx Extreme Invisible Black 72H Above Men 250Ml",
-     "url": "https://www.coopdrogaria.com.br/desodorante-antitranspirante-maxx-extreme-invisible-black-72h-above-men-250ml/p",
-     "nossoPreco": 14.6,
-     "tipo": "sumiu",
-     "precosNaLoja": [],
-     "motivo": "sem estoque no site"
-    },
-    {
-     "id": "coop-drogaria:40934863",
-     "nome": "Barra De Proteína Bold Crunch Sabor Doce De Leite 60G",
-     "url": "https://www.coopdrogaria.com.br/barra-de-proteina-bold-crunch-sabor-doce-de-leite-60g/p",
-     "nossoPreco": 16.99,
-     "tipo": "sumiu",
-     "precosNaLoja": [],
-     "motivo": "sem estoque no site"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   }
  }
