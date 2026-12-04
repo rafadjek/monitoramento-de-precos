@@ -65,7 +65,9 @@ export function avaliarColeta(mercado, antes, agora) {
       if (b >= 100 && n < b * 0.8) out.push({ tipo: 'categoria', mercado, texto: `${mercado}, ${c}: ${n} produtos, o normal é ${b}` });
     }
   }
-  const d = mediana(antes.map((a) => a.d50));
+  // proporção, não número: uma coleta de teste de 50 itens enviada pelo auto-sync (02/12/2026) virou a
+  // referência da Coop Drogaria e acusou 500 descontos de genérico (o normal de farmácia) contra "18"
+  const d = Math.round(mediana(antes.map((a) => (a.n ? a.d50 / a.n : 0))) * agora.n);
   if (agora.d50 >= 30 && agora.d50 >= d * 3 + 20) out.push({ tipo: 'desconto', mercado, texto: `${mercado}: ${agora.d50} itens com 50% ou mais de desconto, o normal é ${d}` });
   return out;
 }

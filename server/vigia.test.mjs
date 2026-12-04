@@ -25,6 +25,10 @@ test('salto de descontos e queda do total são percebidos; variação normal e m
   assert.deepEqual(tipos(avaliarColeta('A', [col(), col()], col({ n: 4000 }))), ['quantidade']);
   assert.deepEqual(avaliarColeta('A', [col(), col()], col({ n: 6700, cat: { alimenticios: 4900, limpeza: 600 }, d50: 15 })), []);
   assert.deepEqual(avaliarColeta('A', [col()], col({ n: 10 })), []);
+  // coleta de teste pequena entre as anteriores não vira referência de desconto (Coop Drogaria, 04/12/2026)
+  const teste = col({ n: 50, cat: { outros: 50 }, d50: 18 });
+  assert.deepEqual(avaliarColeta('C', [teste, col({ n: 8319, d50: 499 })], col({ n: 8610, d50: 500 })), []);
+  assert.deepEqual(tipos(avaliarColeta('C', [teste, col({ n: 8319, d50: 499 })], col({ n: 8610, d50: 2000 }))), ['desconto']);
 });
 
 test('queda em bloco: só conta o último dia', () => {
