@@ -14,9 +14,11 @@ type Props = {
 
 // Botão em forma de etiqueta da barra de filtros e o painel que abre embaixo. O painel fica preso à barra
 // (o contêiner da barra é o `relative`), para não sair da tela no celular.
-export const CHIP = 'inline-flex h-11 w-full min-w-0 items-center gap-1.5 rounded-full border border-edge bg-panel2/60 pl-3 pr-2 text-[0.82rem] font-bold text-ink hover:border-sky/60 sm:w-auto sm:gap-2 sm:pl-3.5 sm:pr-2.5 sm:text-sm';
-// cada etiqueta divide a largura no celular (as duas numa linha só)
-export const CHIP_ROOT = 'min-w-0 flex-1 sm:flex-none';
+export const CHIP = 'inline-flex h-11 w-full min-w-0 items-center gap-1 rounded-full border border-edge bg-panel2/60 pl-2.5 pr-1.5 text-[0.82rem] font-bold text-ink hover:border-sky/60 fila:gap-2 fila:pl-3.5 fila:pr-2.5 fila:text-sm lado:w-auto';
+export const CHIP_ICON = 'h-4 w-4 shrink-0 text-sky fila:h-[1.1rem] fila:w-[1.1rem]';
+export const CHIP_CHEV = 'h-4 w-4 shrink-0 text-ink/70 transition-transform fila:h-5 fila:w-5';
+// cada etiqueta divide a largura quando os filtros ocupam uma linha só (celular e lista estreita)
+export const CHIP_ROOT = 'min-w-0 flex-1 lado:flex-none';
 export const PANEL = 'absolute top-full z-40 mt-2 max-w-[calc(100vw-2rem)] rounded-2xl border border-edge bg-panel p-2 shadow-[0_18px_40px_rgba(0,0,0,.55)]';
 
 /** Botão "Minha região" com painel de caixinhas. null = todas; lista vazia = nenhuma. */
@@ -49,9 +51,9 @@ export function CityPicker({ available, selected, onChange, className = '', alig
         aria-label={`Minha região: ${cityLabel(selected, available.length)}`}
         className={`${CHIP} ${open ? 'border-sky/70 bg-sky/10' : ''}`}
       >
-        <Icon name="pin" className="h-[1.1rem] w-[1.1rem] shrink-0 text-sky" />
-        <span className="min-w-0 flex-1 truncate text-left">{cityLabel(selected, available.length) === 'Todas as cidades' ? <><span className="sm:hidden">Cidades</span><span className="hidden sm:inline">{cityLabel(selected, available.length)}</span></> : cityLabel(selected, available.length)}</span>
-        <Icon name="chev" className={`h-5 w-5 shrink-0 text-ink/70 transition-transform ${open ? 'rotate-180' : ''}`} />
+        <Icon name="pin" className={CHIP_ICON} />
+        <span className="min-w-0 flex-1 truncate text-left">{cityLabel(selected, available.length) === 'Todas as cidades' ? 'Cidades' : cityLabel(selected, available.length)}</span>
+        <Icon name="chev" className={`${CHIP_CHEV} ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
         <div

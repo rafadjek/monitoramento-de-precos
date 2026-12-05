@@ -1,9 +1,9 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Icon, MarketThumb } from './Parts';
-import { CHIP, CHIP_ROOT, CityPicker, PANEL } from './CityPicker';
+import { CHIP, CHIP_CHEV, CHIP_ICON, CHIP_ROOT, CityPicker, PANEL } from './CityPicker';
 import type { Sel } from '../cities';
 
-// Barra de filtros acima das categorias: duas etiquetas lado a lado (região e mercados), cada uma abre um painel.
+// Barra de filtros na linha do título da lista: duas etiquetas lado a lado (região e mercados), cada uma abre um painel.
 // Mercados com caixinha: nenhuma marcada = todos. A lista começa curta (os maiores) e "Ver mais" mostra o resto;
 // mercado marcado aparece sempre, mesmo com a lista curta. No fim do painel, o anúncio para donos de mercado.
 type Group = { id: string; title: string; names: string[] };
@@ -14,11 +14,13 @@ type Props = {
   onChange: (sel: string[]) => void;
   cities: { available: string[]; selected: Sel; onChange: (c: Sel) => void };
   className?: string;
+  /** o controle de ordem, no fim da mesma linha */
+  children?: ReactNode;
 };
 
 const CURTA = 5;
 
-function MarketPicker({ groups, products, selected, onChange }: Omit<Props, 'cities' | 'className'>) {
+function MarketPicker({ groups, products, selected, onChange }: Omit<Props, 'cities' | 'className' | 'children'>) {
   const [open, setOpen] = useState(false);
   const [all, setAll] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -38,20 +40,20 @@ function MarketPicker({ groups, products, selected, onChange }: Omit<Props, 'cit
   let vistos = 0; // lista curta: os primeiros CURTA na ordem dos grupos (cada grupo já vem do maior para o menor) + os marcados
   const visiveis = groups.map((g) => ({ ...g, names: g.names.filter((n) => all || vistos++ < CURTA || sel.has(n)) })).filter((g) => g.names.length);
   const toggle = (m: string) => onChange(sel.has(m) ? selected.filter((x) => x !== m) : [...selected, m]);
-  const label = !selected.length ? 'Todos' : selected.length === 1 ? selected[0] : `${selected.length} escolhidos`;
+  const label = !selected.length ? 'Todos os mercados' : selected.length === 1 ? selected[0] : `${selected.length} escolhidos`;
   const row = 'flex min-h-[2.75rem] cursor-pointer items-center gap-3 rounded-lg px-2.5 py-1 text-sm hover:bg-sky/10 has-[:focus-visible]:bg-sky/10';
   const box = 'h-[1.15rem] w-[1.15rem] shrink-0 cursor-pointer accent-gold';
 
   return (
-    <div ref={root} className={`${CHIP_ROOT} sm:relative`}>
-      <button ref={btn} type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={id}
+    <div ref={root} className={`${CHIP_ROOT} lado:relative`}>
+      <button ref={btn} type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={id} aria-label={`Mercados: ${label}`}
         className={`${CHIP} ${open ? 'border-sky/70 bg-sky/10' : selected.length ? 'border-gold/60' : ''}`}>
-        <Icon name="store" className="h-[1.1rem] w-[1.1rem] shrink-0 text-sky" />
-        <span className="min-w-0 flex-1 truncate text-left">{selected.length ? <><span className="hidden font-normal text-ink/70 sm:inline">Mercados: </span>{label}</> : <><span className="sm:hidden">Mercados</span><span className="hidden sm:inline"><span className="font-normal text-ink/70">Mercados:</span> Todos</span></>}</span>
-        <Icon name="chev" className={`h-5 w-5 shrink-0 text-ink/70 transition-transform ${open ? 'rotate-180' : ''}`} />
+        <Icon name="store" className={CHIP_ICON} />
+        <span className="min-w-0 flex-1 truncate text-left">{selected.length ? label : 'Mercados'}</span>
+        <Icon name="chev" className={`${CHIP_CHEV} ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
-        <div id={id} role="group" aria-label="Escolha os mercados" className={`${PANEL} left-0 flex max-h-[min(34rem,70vh)] w-[23rem] flex-col`}>
+        <div id={id} role="group" aria-label="Escolha os mercados" className={`${PANEL} left-0 flex max-h-[min(34rem,70vh)] w-[23rem] lado:left-auto lado:right-0 flex-col`}>
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
             <label className={`${row} font-bold`}>
               <input type="checkbox" className={box} checked={selected.length === 0} onChange={() => onChange([])} />
@@ -95,11 +97,12 @@ function MarketPicker({ groups, products, selected, onChange }: Omit<Props, 'cit
   );
 }
 
-export function FilterBar({ cities, className = '', ...markets }: Props) {
+export function FilterBar({ cities, className = '', children, ...markets }: Props) {
   return (
     <div role="group" aria-label="Filtros" className={`relative flex items-center gap-2 ${className}`}>
       <CityPicker available={cities.available} selected={cities.selected} onChange={cities.onChange} />
       <MarketPicker {...markets} />
+      {children}
     </div>
   );
 }

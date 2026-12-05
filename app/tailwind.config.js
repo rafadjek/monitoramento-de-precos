@@ -1,3 +1,5 @@
+import plugin from 'tailwindcss/plugin';
+
 /** @type {import('tailwindcss').Config} */
 // Tema "Bate Ofertas": escuro com neon (modelo enviado pelo Rafael em 10/11/2026).
 export default {
@@ -27,5 +29,10 @@ export default {
       },
     },
   },
-  plugins: [],
+  // linha do título da lista (contêiner "topo"): fila = filtros numa linha inteira com os nomes; lado = filtros ao lado
+  // do título. Vale a largura da lista, não a da tela (a lista estreita quando entram as colunas laterais).
+  plugins: [plugin(({ addVariant }) => {
+    addVariant('fila', '@container topo (min-width: 480px)');
+    addVariant('lado', '@container topo (min-width: 680px)');
+  })],
 };

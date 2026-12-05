@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { bestPair, buildPlan, encodeCart, keyOf, rankMarkets, semFixos, shareText, type CartItem } from '../cart';
 import { brl, type Group } from '../lib';
 import { Icon, MarketLogo } from './Parts';
@@ -9,32 +9,13 @@ import { Star, conditionText, ehPorKg } from './ProductList';
 type Props = { cart: CartItem[]; setCart: (c: CartItem[]) => void; groups: Map<string, Group>; markets: string[]; open: boolean; onToggle: () => void };
 type View = 'lista' | 'um' | 'dois';
 
-// um resumo: título, detalhe curto, total e a seta; abre/fecha o detalhe logo abaixo dele
-function Row({ id, title, sub, total, view, setView, cheapest, children }: {
-  id: View; title: string; sub: ReactNode; total: number | null; view: View | null; setView: (v: View | null) => void; cheapest: View | null; children: ReactNode;
-}) {
-  const on = view === id;
-  return (
-    <li className={`rounded-xl border transition-colors ${on ? 'border-edge bg-panel2/60' : 'border-edge/70 hover:border-edge'}`}>
-      <button type="button" onClick={() => setView(on ? null : id)} aria-expanded={on} aria-controls={`cart-${id}`}
-        className="flex min-h-[3.25rem] w-full items-center gap-2 px-3 py-2 text-left">
-        <span className="min-w-0 flex-1 leading-tight">
-          <span className="block text-sm font-bold">{title}</span>
-          <span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-muted">{sub}</span>
-        </span>
-        {total !== null && <span className={`num shrink-0 font-display text-xl font-bold ${cheapest === id ? 'text-neon' : 'text-ink'}`}>{brl(total)}</span>}
-        <Icon name="chev" className={`h-5 w-5 shrink-0 text-muted transition-transform ${on ? 'rotate-180' : ''}`} />
-      </button>
-      {on && <div id={`cart-${id}`} className="border-t border-edge/70 px-3 pb-3 pt-2">{children}</div>}
-    </li>
-  );
-}
-
-// Carrinho em três resumos de uma linha (sua lista, tudo em 1 mercado, dividido em 2); um clique abre o detalhe de um
-// deles por vez. Só o menor dos três totais fica verde (o verde do site é só do menor preço).
+// Carrinho em três abas (sua lista, tudo em 1 mercado, dividida em 2), cada uma com o total à vista; o conteúdo da
+// aba escolhida fica logo abaixo, sem caixas dentro de caixas. Só o menor dos totais fica verde (o verde do site é só
+// do menor preço).
 export function CartPanel({ cart, setCart, groups, markets, open, onToggle }: Props) {
   const [copied, setCopied] = useState(false);
-  const [view, setView] = useState<View | null>('lista');
+  const [view, setView] = useState<View>('lista');
+  const tabsRef = useRef<HTMLDivElement>(null);
   const items = cart.filter((c) => groups.has(c.g));
   const key = items.map((c) => keyOf(c) + c.qty).join();
   // ranking e divisão em 2 olham a lista toda como se nada estivesse fixo ("e se eu comprasse tudo lá?"): assim nunca somem
@@ -54,7 +35,17 @@ export function CartPanel({ cart, setCart, groups, markets, open, onToggle }: Pr
   if (best) totals.push(['um', best.total]);
   if (showPair && pair) totals.push(['dois', pair.total]);
   const cheapest = totals.length > 1 ? totals.reduce((a, b) => (b[1] < a[1] - 0.009 ? b : a))[0] : null;
-  const rp = { view, setView, cheapest };
+  // abas que existem agora (a de 2 mercados só quando compensa); aba que sumiu volta para "Sua lista"
+  const tabs: { id: View; label: string; total: number | null }[] = [{ id: 'lista', label: 'Sua lista', total: plan?.total ?? null }];
+  if (rank.length > 0) tabs.push({ id: 'um', label: '1 mercado', total: best?.total ?? null });
+  if (showPair && pair) tabs.push({ id: 'dois', label: '2 mercados', total: pair.total });
+  const aba: View = tabs.some((t) => t.id === view) ? view : 'lista';
+  // setas do teclado andam entre as abas
+  const onTabKey = (e: KeyboardEvent) => {
+    const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!k) return;
+    const i = (tabs.findIndex((t) => t.id === aba) + k + tabs.length) % tabs.length;
+    setView(tabs[i].id); requestAnimationFrame(() => tabsRef.current?.querySelector<HTMLElement>(`#cart-tab-${tabs[i].id}`)?.focus());
+  };
   const economia = plan && cheapest && cheapest !== 'lista' ? plan.total - totals.find((t) => t[0] === cheapest)![1] : 0;
 
   // abre o WhatsApp direto com a lista pronta (o "Compartilhar" do Windows não mostra o WhatsApp);
@@ -98,10 +89,27 @@ export function CartPanel({ cart, setCart, groups, markets, open, onToggle }: Pr
         </p>
       ) : (
         <>
-          <ul className="space-y-2">
+          {/* abas: o total de cada caminho à vista, sem precisar abrir nada */}
+          <div ref={tabsRef} role="tablist" aria-label="Como comprar a lista" onKeyDown={onTabKey}
+            className="grid gap-1 rounded-xl border border-edge/80 bg-night/70 p-1" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
+            {tabs.map((t) => {
+              const on = t.id === aba;
+              return (
+                <button key={t.id} type="button" role="tab" id={`cart-tab-${t.id}`} aria-selected={on} aria-controls="cart-aba" tabIndex={on ? 0 : -1}
+                  onClick={() => setView(t.id)}
+                  className={`min-w-0 rounded-lg px-1.5 py-1.5 text-center leading-tight transition-colors ${on ? 'bg-panel2 shadow-[0_1px_0_rgba(255,255,255,.06)_inset,0_2px_8px_rgba(0,0,0,.35)] ring-1 ring-sky/45' : 'hover:bg-panel2/50'}`}>
+                  <span className={`block truncate text-[0.72rem] font-bold ${on ? 'text-ink' : 'text-muted'}`}>{t.label}</span>
+                  <span className={`num mt-0.5 block font-display text-[1.15rem] font-bold ${cheapest === t.id ? 'text-neon' : on ? 'text-ink' : 'text-ink/75'}`}>
+                    {t.total !== null ? brl(t.total) : <span className="text-sm text-muted">falta item</span>}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div id="cart-aba" role="tabpanel" aria-labelledby={`cart-tab-${aba}`} className="mt-2">
             {/* 1. a lista como a pessoa montou (cada item no mercado escolhido ou no mais barato) */}
-            <Row {...rp} id="lista" title="Sua lista" total={plan?.total ?? null}
-              sub={<>{items.length} {items.length === 1 ? 'item' : 'itens'}{plan?.split ? ' · em mais de um mercado' : ''}</>}>
+            {aba === 'lista' && (
               <ul className="divide-y divide-edge/60">
                 {items.map((c) => {
                   const line = plan?.lines.find((l) => l.key === keyOf(c));
@@ -109,70 +117,70 @@ export function CartPanel({ cart, setCart, groups, markets, open, onToggle }: Pr
                   const it = line && g.items.find((i) => i.market === line.market);
                   const cond = it ? conditionText(it, g) : null;
                   return (
-                    <li key={keyOf(c)} className="py-2 text-sm first:pt-0.5 last:pb-0">
-                      <div className="flex items-center gap-1.5">
-                        <span className="min-w-0 flex-1 truncate font-bold" title={g.name}>{g.name}</span>
-                        <button onClick={() => setQty(keyOf(c), c.qty - 1)} aria-label={`Menos ${g.name}`} className="grid h-7 w-7 place-items-center rounded-md text-muted hover:bg-edge hover:text-ink"><Icon name="minus" className="h-3.5 w-3.5" /></button>
-                        <span className="num w-5 text-center font-bold">{c.qty}</span>
-                        <button onClick={() => setQty(keyOf(c), c.qty + 1)} aria-label={`Mais ${g.name}`} className="grid h-7 w-7 place-items-center rounded-md text-muted hover:bg-edge hover:text-ink"><Icon name="plus" className="h-3.5 w-3.5" /></button>
-                        <button onClick={() => setQty(keyOf(c), 0)} aria-label={`Tirar ${g.name} da lista`} className="grid h-7 w-7 place-items-center rounded-md text-muted hover:bg-signal/10 hover:text-signal"><Icon name="x" className="h-4 w-4" /></button>
+                    <li key={keyOf(c)} className="py-2.5 text-sm">
+                      <div className="flex items-start gap-2">
+                        <span className="line-clamp-2 min-w-0 flex-1 font-bold leading-snug" title={g.name}>{g.name}</span>
+                        {line && <span className="num inline-flex shrink-0 items-center font-bold">{brl(line.total)}{it && ehPorKg(it) && <span className="ml-1 text-[0.8rem] font-bold text-gold">/kg</span>}{cond && <Star text={cond} />}</span>}
                       </div>
-                      {line ? (
-                        <div className="mt-1 flex items-center gap-2 text-xs text-muted">
-                          <MarketLogo name={line.market} h="h-5" />
-                          {line.pinned && <span title="Você escolheu este mercado para este item" className="inline-flex items-center gap-1"><Icon name="pin" className="h-3.5 w-3.5" />escolhido</span>}
-                          <span className="num ml-auto inline-flex items-center font-bold text-ink">{brl(line.total)}{it && ehPorKg(it) && <span className="ml-1 text-[0.8rem] font-bold text-gold">/kg</span>}{cond && <Star text={cond} />}</span>
-                        </div>
-                      ) : <p className="mt-1 text-xs text-gold">nenhum mercado da lista tem este item</p>}
+                      <div className="mt-1.5 flex items-center gap-2 text-xs text-muted">
+                        {line ? <MarketLogo name={line.market} h="h-5" /> : <span className="text-gold">nenhum mercado tem este item</span>}
+                        {line?.pinned && <span title="Você escolheu este mercado para este item" className="inline-flex shrink-0 items-center"><Icon name="pin" className="h-3.5 w-3.5" /><span className="sr-only">escolhido</span></span>}
+                        <span className="ml-auto inline-flex items-center rounded-lg border border-edge/80">
+                          <button onClick={() => setQty(keyOf(c), c.qty - 1)} aria-label={`Menos ${g.name}`} className="grid h-8 w-8 place-items-center rounded-l-lg text-muted hover:bg-edge hover:text-ink"><Icon name="minus" className="h-3.5 w-3.5" /></button>
+                          <span className="num w-6 text-center text-sm font-bold text-ink">{c.qty}</span>
+                          <button onClick={() => setQty(keyOf(c), c.qty + 1)} aria-label={`Mais ${g.name}`} className="grid h-8 w-8 place-items-center rounded-r-lg text-muted hover:bg-edge hover:text-ink"><Icon name="plus" className="h-3.5 w-3.5" /></button>
+                        </span>
+                        <button onClick={() => setQty(keyOf(c), 0)} aria-label={`Tirar ${g.name} da lista`} className="grid h-8 w-8 place-items-center rounded-lg text-muted hover:bg-signal/10 hover:text-signal"><Icon name="x" className="h-4 w-4" /></button>
+                      </div>
                     </li>
                   );
                 })}
               </ul>
-            </Row>
+            )}
 
             {/* 2. tudo num mercado só: o ranking dos 5 melhores */}
-            {rank.length > 0 && (
-              <Row {...rp} id="um" title="Tudo em 1 mercado" total={best?.total ?? null}
-                sub={best ? <>melhor: <b className="truncate text-ink">{best.market}</b></> : 'nenhum tem a lista inteira'}>
+            {aba === 'um' && (
+              <>
+                <p className="px-0.5 pb-1.5 pt-1 text-xs text-muted">{best ? 'A lista inteira em um mercado só:' : 'Nenhum mercado tem a lista inteira. Os que têm mais itens:'}</p>
                 <ol className="space-y-1">
                   {rank.slice(0, 5).map((r, i) => (
-                    <li key={r.market} className="flex min-h-[2.25rem] items-center gap-2.5">
+                    <li key={r.market} className={`flex min-h-[2.75rem] items-center gap-2.5 rounded-lg px-2 ${r === best ? 'bg-panel2' : ''}`}>
                       <span className={`num grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold ${r === best ? 'bg-ink text-night' : 'border border-edge text-muted'}`}>{i + 1}</span>
                       <MarketLogo name={r.market} h="h-6" />
                       <span className="ml-auto text-right leading-tight">
-                        <span className="num block font-bold">{brl(r.total)}</span>
+                        <span className={`num block font-bold ${r === best && cheapest === 'um' ? 'text-neon' : ''}`}>{brl(r.total)}</span>
                         {r.missing.length > 0 && <span className="block text-[0.7rem] text-gold">tem {r.have} de {items.length}</span>}
                       </span>
                     </li>
                   ))}
                 </ol>
-              </Row>
+              </>
             )}
 
             {/* 3. dividida em 2 mercados (só quando compensa) */}
-            {showPair && pair && (
-              <Row {...rp} id="dois" title="Dividida em 2 mercados" total={pair.total}
-                sub={<span className="truncate">{pair.a} + {pair.b}</span>}>
-                <div className="space-y-2">
-                  {[pair.a, pair.b].map((m) => {
-                    const ls = pair.picks.filter((p) => p.market === m);
-                    return (
-                      <div key={m}>
-                        <div className="flex items-center"><MarketLogo name={m} h="h-5" /><span className="num ml-auto text-sm font-bold">{brl(ls.reduce((s, p) => s + p.cost, 0))}</span></div>
-                        <ul className="mt-1 text-xs text-muted">{ls.map((p) => <li key={p.key} className="truncate">{name(p.g)}</li>)}</ul>
-                      </div>
-                    );
-                  })}
-                </div>
-              </Row>
+            {aba === 'dois' && pair && (
+              <div className="divide-y divide-edge/60">
+                {[pair.a, pair.b].map((m) => {
+                  const ls = pair.picks.filter((p) => p.market === m);
+                  return (
+                    <div key={m} className="py-2.5 first:pt-1">
+                      <div className="flex items-center gap-2"><MarketLogo name={m} h="h-6" /><span className="text-xs text-muted">{ls.length} {ls.length === 1 ? 'item' : 'itens'}</span><span className="num ml-auto font-bold">{brl(ls.reduce((s, p) => s + p.cost, 0))}</span></div>
+                      <ul className="mt-1.5 space-y-0.5 text-sm text-ink/80">
+                        {ls.map((p) => <li key={p.key} className="flex gap-2"><span className="min-w-0 flex-1 truncate">{name(p.g)}</span><span className="num shrink-0 text-ink/70">{brl(p.cost)}</span></li>)}
+                      </ul>
+                    </div>
+                  );
+                })}
+              </div>
             )}
-          </ul>
+          </div>
 
           {economia > 0.009 && (
-            <p className="mt-3 flex items-start gap-2 text-xs text-ink/85">
-              <Icon name="bolt" className="mt-px h-4 w-4 shrink-0 text-gold" />
-              <span>Economize <b className="num text-neon">{brl(economia)}</b> {cheapest === 'um' ? <>comprando tudo no <b>{best!.market}</b></> : <>dividindo entre <b>{pair!.a}</b> e <b>{pair!.b}</b></>}.</span>
-            </p>
+            <button type="button" onClick={() => setView(cheapest!)} disabled={aba === cheapest}
+              className="mt-3 flex w-full items-start gap-2.5 rounded-xl border border-edge bg-panel2/70 px-3 py-2.5 text-left text-sm text-ink/90 enabled:hover:border-sky/50">
+              <Icon name="bolt" className="mt-0.5 h-4 w-4 shrink-0 text-gold" fill />
+              <span>Economize <b className="num text-neon">{brl(economia)}</b> {cheapest === 'um' ? <>comprando tudo no <b className="text-ink">{best!.market}</b></> : <>dividindo entre <b className="text-ink">{pair!.a}</b> e <b className="text-ink">{pair!.b}</b></>}{aba !== cheapest && <span className="text-sky"> · ver</span>}</span>
+            </button>
           )}
 
           <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">

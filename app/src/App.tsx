@@ -265,8 +265,8 @@ function Comparador() {
   return (
     <div className="min-h-screen" style={{ background: `linear-gradient(180deg, rgba(6,11,26,.2) 0, rgba(6,11,26,.75) 300px, #060b1a 560px), url(${BASE}fundo.webp) top center / max(1500px, 100%) auto no-repeat, #060b1a` }}>
       <header ref={hdr} className="sticky top-0 z-30 border-b border-edge/80 bg-night shadow-[0_8px_24px_rgba(0,0,0,.45)]">
-        <div className="mx-auto flex max-w-[1920px] items-center gap-3 px-4 py-2">
-          <Logo compact />
+        <div className="mx-auto flex max-w-[1920px] items-center gap-2 px-4 py-2 sm:gap-3">
+          <div className="shrink-0"><Logo compact /></div>
           {/* o título fica no cabeçalho (no celular só para leitor de tela), para os produtos subirem */}
           <div className={app ? 'sr-only' : 'sr-only min-w-0 md:not-sr-only md:border-l md:border-edge md:pl-4'}>
             <h1 id="comparador-h1" tabIndex={-1} className="flex items-center gap-1.5 font-display text-[1.7rem] font-extrabold italic uppercase leading-none tracking-tight outline-none">
@@ -274,13 +274,14 @@ function Comparador() {
             </h1>
             <p className="mt-1 hidden truncate text-xs font-bold uppercase tracking-wide text-ink/75 xl:block">Todos supermercados num duelo pelo menor preço: e quem ganha é você!</p>
           </div>
-          <nav className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-3">
+          <nav className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
             <a href="#ofertas" onClick={verOfertas} className={`${app ? 'flex' : 'hidden sm:flex'} flex-col items-center px-2 text-xs text-muted hover:text-ink`}><Icon name="flame" className="h-6 w-6 text-fire" fill />Ofertas</a>
-            {!app && <CityAdChip className="sm:hidden" />}
-            <button onClick={() => setOnlyFavs(!onlyFavs)} aria-pressed={onlyFavs} aria-label="Favoritos" className={`flex flex-col items-center px-1.5 text-xs sm:px-2 ${onlyFavs ? 'text-signal' : 'text-muted hover:text-ink'}`}>
+            {/* celular estreito (menos de 390 px): o anúncio fica só no fim da página, para não cobrir o logo */}
+            {!app && <CityAdChip className="max-[389px]:hidden sm:hidden" />}
+            <button onClick={() => setOnlyFavs(!onlyFavs)} aria-pressed={onlyFavs} aria-label="Favoritos" className={`flex flex-col items-center px-1 text-xs sm:px-2 ${onlyFavs ? 'text-signal' : 'text-muted hover:text-ink'}`}>
               <Icon name="heart" className="h-6 w-6" fill={onlyFavs} /><span className={app ? '' : 'hidden sm:inline'}>Favoritos</span>
             </button>
-            <a href="#carrinho" onClick={() => setCartOpen(true)} className="relative flex items-center gap-2 rounded-xl border border-gold/70 px-3 py-2 font-bold hover:bg-gold/10">
+            <a href="#carrinho" onClick={() => setCartOpen(true)} className="relative flex items-center gap-1.5 rounded-xl border border-gold/70 px-2.5 py-2 font-bold hover:bg-gold/10 sm:gap-2 sm:px-3">
               <Icon name="cart" className="h-5 w-5 text-gold" /><span className="hidden sm:inline">Minha lista</span>
               {cart.length > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[0.7rem] font-bold text-night">{cart.length}</span>}
             </a>
@@ -324,10 +325,7 @@ function Comparador() {
 
         <main className="min-w-0 lg:col-start-1 lg:row-start-2 xl:col-start-2">
           <div ref={results} className="rounded-2xl border border-edge bg-panel lg:rounded-t-none lg:border-t-0">
-            {/* filtros lado a lado (região e mercados), depois as prateleiras */}
-            <FilterBar className="px-3 pt-3 sm:px-4" groups={colGroups} products={productsOf} selected={sel} onChange={setSel}
-              cities={{ available: cityList, selected: cities, onChange: setCities }} />
-            <div role="group" aria-label="Categorias" className="scroll-hide mt-2 flex gap-1 overflow-x-auto border-b border-edge/70 px-2 pb-2 sm:px-3">
+            <div role="group" aria-label="Categorias" className="scroll-hide flex gap-1 overflow-x-auto border-b border-edge/70 px-2 pb-2 pt-2 sm:px-3 lg:pt-1">
               {CATEGORIES.map((c) => (
                 <button key={c.id} onClick={() => setCategory(c.id)} aria-pressed={category === c.id}
                   className={`relative flex min-w-[4.15rem] flex-1 shrink-0 flex-col items-center gap-1 rounded-xl px-1 py-2 text-[0.78rem] font-bold leading-none transition-colors lg:min-w-[3.85rem] lg:text-[0.74rem] xl:min-w-[4.15rem] xl:text-[0.78rem] ${
@@ -338,20 +336,26 @@ function Comparador() {
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 pb-3 pt-3.5 sm:px-4">
-              <h2 className="min-w-0 font-display text-2xl font-bold leading-none">
-                {dq ? <>Resultados para <span className="text-gold">“{dq}”</span></> : onlyFavs ? 'Seus favoritos' : category ? CATEGORIES.find((c) => c.id === category)?.label : 'Todos os produtos'}
-              </h2>
-              {pronto && <span className="num text-sm text-muted">{list.length.toLocaleString('pt-BR')} {list.length === 1 ? 'produto' : 'produtos'}</span>}
-              {/* ordenar no canto oposto ao título */}
-              <label className="relative ml-auto inline-flex h-10 items-center rounded-full border border-edge bg-panel2/60 text-sm hover:border-sky/60 has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-gold">
-                <Icon name="sort" className="pointer-events-none absolute left-3 h-4 w-4 text-muted" />
-                <span className="sr-only">Ordenar por</span>
-                <select value={sort} onChange={(e) => setSort(e.target.value)} className="h-full cursor-pointer appearance-none rounded-full bg-transparent pl-9 pr-9 font-bold text-ink outline-none">
-                  {SORTS.map((o) => <option key={o.id} value={o.id} className="bg-panel">{o.label}</option>)}
-                </select>
-                <Icon name="chev" className="pointer-events-none absolute right-2.5 h-5 w-5 text-ink/70" />
-              </label>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 pb-3 pt-3.5 [container:topo_/_inline-size] sm:px-4">
+              {/* título com a contagem embaixo (no celular, ao lado), para os filtros caberem na mesma linha */}
+              <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 lado:block">
+                <h2 className="min-w-0 font-display text-2xl font-bold leading-none">
+                  {dq ? <>Resultados para <span className="text-gold">“{dq}”</span></> : onlyFavs ? 'Seus favoritos' : category ? CATEGORIES.find((c) => c.id === category)?.label : 'Todos os produtos'}
+                </h2>
+                {pronto && <span className="num text-sm text-muted lado:mt-1 lado:block">{list.length.toLocaleString('pt-BR')} {list.length === 1 ? 'produto' : 'produtos'}</span>}
+              </div>
+              {/* região, mercados e ordem juntos no canto oposto ao título; no celular, uma linha só abaixo dele */}
+              <FilterBar className="w-full lado:ml-auto lado:w-auto" groups={colGroups} products={productsOf} selected={sel} onChange={setSel}
+                cities={{ available: cityList, selected: cities, onChange: setCities }}>
+                <label title="Ordenar" className={`relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border bg-panel2/60 text-sm hover:border-sky/60 has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-gold fila:w-auto ${sort === 'auto' ? 'border-edge' : 'border-gold/60'}`}>
+                  <Icon name="sort" className="pointer-events-none absolute left-1/2 h-[1.1rem] w-[1.1rem] -translate-x-1/2 text-sky fila:left-3 fila:translate-x-0" />
+                  <span className="sr-only">Ordenar por</span>
+                  <select value={sort} onChange={(e) => setSort(e.target.value)} className="absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-full bg-transparent font-bold text-ink opacity-0 outline-none fila:static fila:w-auto fila:pl-9 fila:pr-9 fila:opacity-100">
+                    {SORTS.map((o) => <option key={o.id} value={o.id} className="bg-panel">{o.label}</option>)}
+                  </select>
+                  <Icon name="chev" className="pointer-events-none absolute right-2.5 hidden h-5 w-5 text-ink/70 fila:block" />
+                </label>
+              </FilterBar>
             </div>
 
             {(sel.length > 0 || onlyFavs) && (
@@ -377,7 +381,7 @@ function Comparador() {
             )}
             {status === 'ok' && none && (
               <div role="status" className="mx-3 mb-3 rounded-xl border border-gold/60 p-6 text-center sm:mx-4">
-                <p className="font-bold">Nenhuma cidade selecionada. Marque uma cidade no filtro de região, acima das categorias, para ver os preços.</p>
+                <p className="font-bold">Nenhuma cidade selecionada. Marque uma cidade no filtro de região, ao lado do título da lista, para ver os preços.</p>
                 <button onClick={() => setCities(null)} className="mt-3 rounded-xl bg-gold px-4 py-2 font-bold text-night hover:brightness-110">Marcar todas</button>
               </div>
             )}
