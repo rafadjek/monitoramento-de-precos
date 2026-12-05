@@ -422,6 +422,17 @@ for (const p of [...igPosts, ...(await collect('fb'))]) {
   }
   if (mantidos) console.log(`  ${mantidos} posts de coletas anteriores mantidos`);
 }
+// Post do Facebook publicado no mesmo minuto que um do Instagram do mesmo mercado é a cópia automática da Meta
+// (conferido em 04/12: Nevada, Lourencini, Mercado Capital e Parceiro). Fica só o do Instagram, que vem em
+// resolução maior e com todas as fotos do carrossel; o do Facebook seria lido de novo à toa.
+for (const lista of [manifest, manifestTeste]) {
+  const ig = lista.filter((e) => e.offerId.startsWith('ig-') && e.postedAt);
+  const copia = (e) => e.offerId.startsWith('fb-') && e.postedAt
+    && ig.some((i) => i.market === e.market && Math.abs(Date.parse(i.postedAt) - Date.parse(e.postedAt)) <= 3 * 60e3);
+  const antes = lista.length;
+  lista.splice(0, lista.length, ...lista.filter((e) => !copia(e)));
+  if (antes > lista.length) console.log(`  ${antes - lista.length} posts do Facebook iguais aos do Instagram (mesmo minuto), descartados`);
+}
 // Guarda o que a pré-checagem viu, só dos perfis que o serviço consultou nesta rodada com resposta, ou dos que não tinham novidade
 if (igPosts.length || MOCK) {
   for (const h of calledIg) if (calledNow.has(h) && PRE[h]?.ok) vistos[h] = { latest: PRE[h].latest, codes: PRE[h].posts.map((x) => x.code), checkedAt: new Date().toISOString() };

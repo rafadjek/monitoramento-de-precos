@@ -271,7 +271,17 @@ export class OcrFalhou extends Error {} // motivo vira "motivoGemini"
 
 // Devolve { validFrom, validUntil, products (com imageBox), model: 'ocr+<modelo>', reader }.
 // deps (para teste): ocr(buf) -> páginas; provedores -> lista; sleepFn.
-export async function lerPorOcr(buf, promptBase, { blockRule = '', ocr = ocrPaginas, provedores = provedoresTexto(), log = console.warn } = {}) {
+// Os provedores são criados uma vez por execução: o estado deles (janela de tokens por minuto, "desligado" por cota do dia)
+// precisa valer de uma página para a outra. Antes (até 04/12) eram recriados a cada página: o modelo sem cota era tentado
+// de novo em toda página, com esperas de até 90 s, e a janela de tokens zerava, provocando 429. Leitura levava 2 a 5 min.
+let PROVEDORES = null;
+const provedoresDaExecucao = () => (PROVEDORES ??= provedoresTexto());
+// Há espaço agora na janela de tokens do provedor? (para escolher o mais livre quando várias páginas são lidas juntas)
+export const temEspaco = (prov, tokens, agora = Date.now()) => {
+  const usado = (prov.janela ?? []).filter((x) => agora - x.t < 60000).reduce((s, x) => s + x.tokens, 0);
+  return !prov.janela?.length || usado + tokens <= prov.tpm;
+};
+export async function lerPorOcr(buf, promptBase, { blockRule = '', ocr = ocrPaginas, provedores = provedoresDaExecucao(), log = console.warn } = {}) {
   if (!provedores.length) throw new OcrFalhou('sem chave de modelo de texto (GEMINI_API_KEY, GROQ_API_KEY ou OPENROUTER_API_KEY)');
   let pags;
   try { pags = await ocr(buf); } catch (e) { throw new OcrFalhou(e.message); }
@@ -286,7 +296,9 @@ export async function lerPorOcr(buf, promptBase, { blockRule = '', ocr = ocrPagi
     const tokens = estimarTokens(prompt);
     const motivos = [];
     let res = null;
-    for (const prov of provedores) {
+    // na ordem do plano, mas quem tem espaço na janela agora vai na frente (sort é estável)
+    const ordem = [...provedores].sort((a, b) => Number(temEspaco(b, tokens)) - Number(temEspaco(a, tokens)));
+    for (const prov of ordem) {
       if (prov.off) { motivos.push(`${prov.nome}: desligado`); continue; }
       if (tokens > prov.maxEntrada) { motivos.push(`${prov.nome}: página de ~${tokens} tokens passa do limite (${prov.maxEntrada})`); continue; }
       let falhou = null, indisponivel = false;

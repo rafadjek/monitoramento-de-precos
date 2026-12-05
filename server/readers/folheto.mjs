@@ -22,6 +22,11 @@ const OUT = path.join(ROOT, 'data/extraido');
 const MODELS = (process.env.GEMINI_MODEL || 'gemini-flash-latest,gemini-3.8-flash,gemini-2.5-flash,gemini-flash-lite-latest,gemini-3.5-flash-lite').split(',');
 const GAP_MS = Number(process.env.READER_GAP_MS || 7000); // ~8 pedidos/min, abaixo do limite gratuito
 const MAX_NEW = Number(process.env.READER_MAX_NEW || 60);
+// 04/12: páginas novas são lidas várias ao mesmo tempo (OCR + modelos de texto grátis, cada um com a sua cota por minuto);
+// o Gemini (visão) continua um pedido por vez, com o intervalo GAP_MS, numa fila própria.
+const CONCORRENCIA = Math.max(1, Number(process.env.READER_CONCORRENCIA || 3));
+let filaGemini = Promise.resolve();
+const naFilaDoGemini = (fn) => { const r = filaGemini.then(fn); filaGemini = r.then(() => sleep(GAP_MS), () => sleep(GAP_MS)); return r; };
 // prazo da rodada: depois dele não começa imagem nova (grava o que leu; o resto fica para a próxima rodada).
 // Sem isso o passo do GitHub era interrompido no limite de tempo e nada era gravado.
 const DEADLINE = Date.now() + Number(process.env.READER_BUDGET_MIN || 40) * 60e3; // teto de páginas novas por execução; o resto fica para a próxima
@@ -232,14 +237,14 @@ async function readPage(url, referer, key = url, blockValidity = false) {
   const blockRule = blockValidity ? BLOCK_RULE : '';
   // Cada leitor devolve a página lida ou lança erro; o motivo da troca fica registrado em motivoGemini
   const porOcr = async () => ({ ...(await lerPorOcr(buf, PROMPT, { blockRule })) });
-  const porGemini = async () => {
+  const porGemini = () => naFilaDoGemini(async () => {
     try { return { ...(await askGemini(buf, mime, prompt)), reader: 'gemini' }; }
     catch (e) {
       console.warn('  gemini falhou:', e.message);
       try { const r = await askOpenRouter(buf, mime, prompt); return { ...r, reader: 'openrouter:' + r.model }; }
       catch (e2) { throw new Error(`${e.message} | reserva: ${e2.message}`); }
     }
-  };
+  });
   let res, motivoGemini = null;
   if (READER_MODE === 'so-gemini') { res = await porGemini(); motivoGemini = 'READER_MODE=so-gemini'; }
   else if (READER_MODE === 'gemini-primeiro') {
@@ -328,9 +333,33 @@ export const bestCond = (it) => {
 };
 const ok = (it) => it && typeof it.name === 'string' && it.name.trim().length > 2 && typeof it.price === 'number' && it.price > 0 && it.price < 10000;
 
+// Uma leitura por página (a mesma promessa serve a leitura antecipada e o laço principal)
+const LIDAS = new Map();
+function lerPagina(url, referer, key, blockValidity) {
+  const k = `${key}|${blockValidity}`;
+  if (!LIDAS.has(k)) LIDAS.set(k, readPage(url, referer, key, blockValidity));
+  return LIDAS.get(k);
+}
+// Lê antes, CONCORRENCIA páginas por vez, na ordem dos manifestos (o folheto do Atacadão continua por último)
+async function lerAntes(now) {
+  const tarefas = [];
+  for (const mf of manifests) {
+    if (!fs.existsSync(mf)) continue;
+    for (const enc of JSON.parse(fs.readFileSync(mf, 'utf8'))) {
+      if (enc.validUntil && new Date(enc.validUntil) < now) continue;
+      if (enc.validFrom && new Date(enc.validFrom) > now) continue;
+      enc.images.forEach((url, i) => tarefas.push(() => lerPagina(url, enc.referer, enc.imageKeys?.[i] ?? url, !!enc.blockValidity).catch(() => {})));
+    }
+  }
+  console.log(`leitura: ${tarefas.length} páginas, ${CONCORRENCIA} por vez`);
+  let i = 0;
+  await Promise.all(Array.from({ length: CONCORRENCIA }, async () => { while (i < tarefas.length) await tarefas[i++](); }));
+}
+
 async function main() {
   if (!manifests.length) throw new Error('uso: node readers/folheto.mjs <manifesto.json> [...] [--dry]');
   const now = new Date();
+  if (!DRY) await lerAntes(now);
   const rows = {};
   const report = { startedAt: now.toISOString(), pages: [], porMercado: {} }; // porMercado: o vigia lê
   for (const mf of manifests) {
@@ -346,13 +375,12 @@ async function main() {
         console.log(`${enc.market} ${enc.offerId} página ${i + 1}/${enc.images.length}`);
         if (DRY) continue;
         try {
-          const p = await readPage(url, enc.referer, enc.imageKeys?.[i] ?? url, !!enc.blockValidity);
+          const p = await lerPagina(url, enc.referer, enc.imageKeys?.[i] ?? url, !!enc.blockValidity);
           pages.push({ url, ...p });
           // leitura antiga (sem "reader"): foi o Gemini, ou o OpenRouter se o modelo começa assim
           const reader = p.reader ?? (String(p.model).startsWith('openrouter') ? 'openrouter:' + p.model : 'gemini');
           report.pages.push({ market: enc.market, ...(enc.arquivo ? { arquivo: enc.arquivo } : {}), offerId: enc.offerId, url, ok: true, cached: p.cached, products: p.products.length, model: p.model, reader, ...(p.motivoGemini ? { motivoGemini: p.motivoGemini } : {}) });
           console.log(`  ${p.products.length} produtos${p.cached ? ' (cache)' : ` (${reader})`}`);
-          if (!p.cached && !reader.startsWith('ocr+')) await sleep(GAP_MS); // o intervalo é por causa da cota do Gemini; o OCR tem o seu controle de tokens
         } catch (e) {
           console.warn('  erro:', e.message);
           report.pages.push({ market: enc.market, ...(enc.arquivo ? { arquivo: enc.arquivo } : {}), offerId: enc.offerId, url, ok: false, error: e.message });

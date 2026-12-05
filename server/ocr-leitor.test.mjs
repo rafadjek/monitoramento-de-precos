@@ -1,7 +1,7 @@
 // Testes do leitor OCR (sem rede e sem Python): conferência contra o OCR, caixa da foto e o fluxo com modelo de texto simulado.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizarLinhas, conferir, precosDoOcr, imageBoxDe, lerPorOcr, lerJson, OcrFalhou, Indisponivel, promptOcr } from './readers/ocr-leitor.mjs';
+import { normalizarLinhas, conferir, precosDoOcr, imageBoxDe, lerPorOcr, lerJson, OcrFalhou, Indisponivel, promptOcr, temEspaco } from './readers/ocr-leitor.mjs';
 
 // página 1000x1000 px: as caixas já estão em "0 a 1000"
 const L = (t, x0, y0, x1, y1) => ({ t, box: [x0, y0, x1, y1] });
@@ -104,4 +104,15 @@ test('lerPorOcr: todos indisponíveis, página grande demais e sem chave viram O
 test('lerPorOcr: Python indisponível vira OcrFalhou com o motivo', async () => {
   await assert.rejects(lerPorOcr(Buffer.from('x'), 'p', { ocr: async () => { throw new Error('ocr indisponível: Python não encontrado'); }, provedores: [falso([])], log: null }),
     (e) => e instanceof OcrFalhou && /Python/.test(e.message));
+});
+
+test('lerPorOcr: modelo com a janela de tokens cheia passa a vez para o que tem espaço', async () => {
+  const cheio = falso([resposta([arroz, feijao])], 'cheio');
+  cheio.tpm = 1000; cheio.janela = [{ t: Date.now(), tokens: 1000 }];
+  const livre = falso([resposta([arroz, feijao])], 'livre');
+  assert.equal(temEspaco(cheio, 10), false);
+  assert.equal(temEspaco(livre, 10), true);
+  const r = await lerCom([cheio, livre]);
+  assert.equal(r.reader, 'ocr+livre');
+  assert.equal(cheio.chamadas.length, 0);
 });
