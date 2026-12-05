@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
 const SECAO_FORA = /tabac|cigarr|cop[aã]o|combo|caixa|narguil/i;
-const NOME_FORA = /cigarr|\bseda\b|ess[eê]ncia|narguil|isqueiro|piteira|tabaco|carv[aã]o de narguil|rosh|papel de enrolar/i;
+const NOME_FORA = /\bcombo|\bkit\b|cigarr|\bseda\b|ess[eê]ncia|narguil|isqueiro|piteira|tabaco|carv[aã]o de narguil|rosh|papel de enrolar/i;
 
 const limpa = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 const sem = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();

@@ -35,12 +35,12 @@ export function Filters({ groups, products, selected, onChange, sort, sorts, onS
 
   return (
     <section aria-labelledby={`${idPrefix}-t`} className={className}>
-      <h2 id={`${idPrefix}-t`} className="flex items-center gap-2 px-1 font-display text-xl font-bold leading-none">
-        <Icon name="filter" className="h-5 w-5 text-gold" />Filtros
+      <div className="flex items-center gap-2 px-1">
+        <h2 id={`${idPrefix}-t`} className="flex items-center gap-2 font-display text-xl font-bold leading-none"><Icon name="filter" className="h-5 w-5 text-gold" />Filtros</h2>
         {selected.length > 0 && (
-          <button type="button" onClick={() => onChange([])} className="ml-auto rounded-md px-1.5 py-1 font-sans text-xs font-bold text-sky hover:bg-sky/10">Limpar</button>
+          <button type="button" onClick={() => onChange([])} className="ml-auto rounded-md px-1.5 py-1 text-xs font-bold text-sky hover:bg-sky/10">Limpar mercados</button>
         )}
-      </h2>
+      </div>
 
       <CityPicker available={cities.available} selected={cities.selected} onChange={cities.onChange} className="mt-3" />
 

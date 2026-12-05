@@ -235,11 +235,22 @@ function Comparador() {
     if (el && el.getBoundingClientRect().top < h) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - h });
   }, [dq]); // eslint-disable-line react-hooks/exhaustive-deps
   const clear = () => { setQ(''); setCategory(''); setSel([]); setOnlyFavs(false); };
+  // "Ofertas" do cabeçalho: a faixa só existe sem busca nem filtro; limpa tudo e rola até ela depois de redesenhar
+  const irOfertas = useRef(false);
+  const verOfertas = (e: { preventDefault: () => void }) => {
+    if (document.getElementById('ofertas')) return;
+    e.preventDefault(); irOfertas.current = true; clear();
+  };
   const app = isApp();
   const updated = generatedAt ? new Date(generatedAt).toLocaleDateString('pt-BR') : '';
   const pronto = status === 'ok' && !none;
   // Ofertas do Dia só na vitrine inicial (sem busca nem filtro), no meio da lista
   const comOfertas = pronto && !dq && !category && !sel.length && !onlyFavs && offers.length > 0;
+  useEffect(() => {
+    if (!comOfertas || !irOfertas.current) return;
+    irOfertas.current = false;
+    requestAnimationFrame(() => document.getElementById('ofertas')?.scrollIntoView({ behavior: 'smooth' }));
+  }, [comOfertas]);
   const filtros = (idPrefix: string, className?: string) => (
     <Filters idPrefix={idPrefix} className={className} groups={colGroups} products={productsOf} selected={sel} onChange={setSel}
       sort={sort} sorts={SORTS} onSort={setSort} cities={{ available: cityList, selected: cities, onChange: setCities }} />
@@ -256,10 +267,10 @@ function Comparador() {
             <h1 id="comparador-h1" tabIndex={-1} className="flex items-center gap-1.5 font-display text-[1.7rem] font-extrabold italic uppercase leading-none tracking-tight outline-none">
               <Icon name="bolt" className="h-6 w-6 shrink-0 text-fire drop-shadow-[0_0_10px_rgba(255,138,30,.7)]" fill />Combate de <span className="title-fire">preços</span>
             </h1>
-            <p className="mt-1 hidden truncate text-xs font-bold uppercase tracking-wide text-ink/75 lg:block">Todos os mercados num duelo pelo menor preço: quem ganha é você!</p>
+            <p className="mt-1 hidden truncate text-xs font-bold uppercase tracking-wide text-ink/75 lg:block">Todos supermercados num duelo pelo menor preço: e quem ganha é você!</p>
           </div>
           <nav className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
-            <a href="#ofertas" className={`${app ? 'flex' : 'hidden sm:flex'} flex-col items-center px-2 text-xs text-muted hover:text-ink`}><Icon name="flame" className="h-6 w-6 text-fire" fill />Ofertas</a>
+            <a href="#ofertas" onClick={verOfertas} className={`${app ? 'flex' : 'hidden sm:flex'} flex-col items-center px-2 text-xs text-muted hover:text-ink`}><Icon name="flame" className="h-6 w-6 text-fire" fill />Ofertas</a>
             {!app && <button onClick={() => setOnlyFavs(!onlyFavs)} aria-pressed={onlyFavs} className={`flex flex-col items-center px-2 text-xs ${onlyFavs ? 'text-signal' : 'text-muted hover:text-ink'}`}>
               <Icon name="heart" className="h-6 w-6" fill={onlyFavs} />Favoritos
             </button>}
@@ -305,12 +316,12 @@ function Comparador() {
         </aside>
 
         <main className="min-w-0 lg:col-start-1 lg:row-start-2 xl:col-start-2">
-          <div ref={results} className="scroll-mt-[calc(var(--hdr,0px)+var(--busca,0px))] overflow-hidden rounded-2xl border border-edge bg-panel lg:rounded-t-none lg:border-t-0">
+          <div ref={results} className="overflow-hidden rounded-2xl border border-edge bg-panel lg:rounded-t-none lg:border-t-0">
             {/* prateleiras: uma fileira que arrasta no celular e se estica até a borda no computador */}
-            <div role="group" aria-label="Categorias" className="scroll-hide flex gap-1.5 overflow-x-auto border-b border-edge/70 p-2 lg:border-t lg:border-t-edge/50 lg:px-4 lg:py-2.5">
+            <div role="group" aria-label="Categorias" className="scroll-hide flex gap-1.5 overflow-x-auto lg:gap-1 border-b border-edge/70 p-2 lg:border-t lg:border-t-edge/50 lg:px-4 lg:py-2.5">
               {CATEGORIES.map((c) => (
                 <button key={c.id} onClick={() => setCategory(c.id)} aria-pressed={category === c.id}
-                  className={`flex min-w-[4.15rem] flex-1 shrink-0 flex-col items-center gap-1 rounded-xl border px-1 py-2 text-[0.78rem] font-bold leading-none transition-colors ${
+                  className={`flex min-w-[4.15rem] flex-1 shrink-0 flex-col items-center gap-1 rounded-xl border px-1 py-2 text-[0.78rem] lg:min-w-[3.85rem] lg:px-0.5 lg:text-[0.74rem] xl:min-w-[4.15rem] xl:text-[0.78rem] font-bold leading-none transition-colors ${
                     category === c.id ? 'border-neon bg-neon/15 text-ink shadow-neon' : 'border-edge bg-panel2/70 text-ink/90 hover:border-sky/60'}`}>
                   {c.id ? <span className="text-[1.35rem] leading-6" aria-hidden>{c.icon}</span> : <AllIcon className="h-6 w-6 drop-shadow-[0_0_6px_rgba(255,194,26,.45)]" />}
                   {c.label}
@@ -323,7 +334,7 @@ function Comparador() {
                 {dq ? <>Resultados para <span className="text-gold">“{dq}”</span></> : onlyFavs ? 'Seus favoritos' : category ? CATEGORIES.find((c) => c.id === category)?.label : 'Todos os produtos'}
               </h2>
               {pronto && <span className="num text-sm text-muted">{list.length.toLocaleString('pt-BR')} {list.length === 1 ? 'produto' : 'produtos'}</span>}
-              <button type="button" onClick={() => setFiltersOpen(!filtersOpen)} aria-expanded={filtersOpen} aria-controls="filtros-lista"
+              <button type="button" onClick={() => setFiltersOpen(!filtersOpen)} aria-expanded={filtersOpen} aria-controls={filtersOpen ? 'filtros-lista' : undefined}
                 className={`ml-auto flex min-h-[2.5rem] items-center gap-2 rounded-xl border px-3 text-sm font-bold xl:hidden ${filtersOpen || sel.length ? 'border-gold/80 bg-gold/10 text-ink' : 'border-edge bg-panel2 text-ink/90'}`}>
                 <Icon name="filter" className="h-4 w-4 text-gold" />Filtros{sel.length > 0 && <span className="num grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[0.7rem] text-night">{sel.length}</span>}
               </button>

@@ -27,7 +27,8 @@ const txt = (s) => s.replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replac
 
 /** Lê os cartões de produto de uma página de categoria (função pura, testada). */
 export function lerPagina(html) {
-  const total = Number((html.match(/([\d.]+)\s+produtos/i) || [])[1]?.replace(/\./g, '')) || null;
+  // contador da listagem: "mostrando <span>0</span> de 1081 produtos"
+  const total = Number((html.match(/mostrando[\s\S]{0,80}?de\s+([\d.]+)\s+produtos/i) || [])[1]?.replace(/\./g, '')) || null;
   const out = [];
   const partes = html.split('<h3 class=spot__title>');
   for (let i = 1; i < partes.length; i++) {
@@ -114,7 +115,8 @@ async function main() {
         });
       }
       // página sem produto novo: acabou a categoria
-      if (daCategoria.size === antes || (total && daCategoria.size >= total)) break;
+      // (não para pelo total: a vitrine fixa entra na contagem e faria parar antes da última página)
+      if (daCategoria.size === antes) break;
     }
     const lidos = daCategoria.size;
     console.log(`polipet: ${nome}: ${lidos} produtos distintos de ${total ?? '?'} anunciados`);

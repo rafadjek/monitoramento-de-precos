@@ -9,7 +9,7 @@ export { pickOffers } from '../offers';
 export function Offers({ offers, onAdd }: { offers: Indexed[]; onAdd: (o: Indexed) => void }) {
   if (!offers.length) return null;
   return (
-    <section id="ofertas" className="scroll-mt-[calc(var(--hdr,0px)+var(--busca,0px)+12px)] border-y border-fire/30 bg-gradient-to-b from-fire/[.07] to-transparent px-3 py-4 sm:px-4" aria-labelledby="ofertas-t">
+    <section id="ofertas" className="border-y border-fire/30 bg-gradient-to-b from-fire/[.07] to-transparent px-3 py-4 sm:px-4" aria-labelledby="ofertas-t">
       <h2 id="ofertas-t" className="flex flex-wrap items-baseline gap-x-2 gap-y-1 font-display text-2xl font-bold leading-none">
         <Icon name="flame" className="h-7 w-7 self-center text-fire" fill />Ofertas do Dia
         <span className="basis-full font-sans text-xs font-normal text-muted sm:basis-auto">o que mais se compra, com desconto de verdade</span>
