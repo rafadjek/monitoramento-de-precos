@@ -1,5 +1,5 @@
 {
- "startedAt": "2026-12-05T10:45:36.987Z",
+ "startedAt": "2026-12-05T13:07:34.285Z",
  "pages": [
   {
    "market": "Assaí",
@@ -153,6 +153,16 @@
    "ok": true,
    "cached": true,
    "products": 4,
+   "model": "ocr+groq:openai/gpt-oss-120b",
+   "reader": "ocr+groq:openai/gpt-oss-120b"
+  },
+  {
+   "market": "Baronesa",
+   "offerId": "encarte-2026-12-05",
+   "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004963744.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 1,
    "model": "ocr+groq:openai/gpt-oss-120b",
    "reader": "ocr+groq:openai/gpt-oss-120b"
   },
@@ -395,7 +405,7 @@
    "offerId": "ig-DgkFvTLgUVb",
    "url": "https://instagram.fitm5-1.fna.fbcdn.net/v/t39.30808-6/930213076_1583044493851318_6293166265048776311_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTM4MzU4MjI5Njk2MDIyOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=NbcvCE62wJIQ7kNvwFJ0fiD&_nc_oc=AdpqQhSQvEiRo1vmDXoxLu1DCPkgsLz1a3hd6oUE7_1yXplCw_L0SzuLRbe5lPeUYBU&_nc_zt=23&_nc_ht=instagram.fitm5-1.fna&_nc_gid=Q9mCT-d8DB-bB5M-2Sz3Qw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXVEfus7ImEjwK_IxxNs5SGNz2daK0wO96K2qs7iS_qYA&oe=6B19CCE5",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 3,
    "model": "ocr+gemma-4-31b-it",
    "reader": "ocr+gemma-4-31b-it"
@@ -405,7 +415,7 @@
    "offerId": "ig-DgkFvTLgUVb",
    "url": "https://instagram.fitm1-1.fna.fbcdn.net/v/t39.30808-6/934107363_1583044503851317_3698814764384751242_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTM4MzU4MjY3NDQ0ODUxOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=TQRs2nyq4EcQ7kNvwHZ-jZ8&_nc_oc=Adp1YL3-JSr4U_ZeeQUC3o782nBS4sZYIyCqcjM5r6bbW10L42nAB0KSsGrqBLxO3EE&_nc_zt=23&_nc_ht=instagram.fitm1-1.fna&_nc_gid=Q9mCT-d8DB-bB5M-2Sz3Qw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXQSNLQ7qPeNT_46jJRF96BKPYXhvF2NNVPSCQ19Ip_OA&oe=6B19C876",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 3,
    "model": "ocr+groq:openai/gpt-oss-120b",
    "reader": "ocr+groq:openai/gpt-oss-120b"
@@ -415,7 +425,7 @@
    "offerId": "ig-DgkFvTLgUVb",
    "url": "https://instagram.fitm5-1.fna.fbcdn.net/v/t39.30808-6/931611726_1583044507184650_7727385089230929646_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTM4MzU4NDI4NTAxMzk2Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=4H6mpf1UUQQQ7kNvwFGTRyd&_nc_oc=AdrNYQSZ3XJRW2VK6PRl6pGJXRZ-6Lm2gNFUn70_eV68ywpEifsdNBxAPZBVxOgYhCY&_nc_zt=23&_nc_ht=instagram.fitm5-1.fna&_nc_gid=Q9mCT-d8DB-bB5M-2Sz3Qw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXzVUUoJSMbx_N7DhfR3jv9cDYaO69OqgIWanNwAliNWA&oe=6B19C860",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 4,
    "model": "gemini-flash-latest",
    "reader": "gemini",
@@ -661,26 +671,6 @@
    "products": 0,
    "model": "ocr+gemma-4-31b-it",
    "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Nevada",
-   "offerId": "ig-DgSM928Bwmx",
-   "url": "https://scontent-ham3-1.cdninstagram.com/v/t39.30808-6/929521889_1604419601728990_1331198758591198042_n.jpg?stp=c0.0.1079.1326a_dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDM0ODgzMzQ1OTUwMzA2NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5GeSJ9&_nc_ohc=KJHHWGEnXlwQ7kNvwFrlv3h&_nc_oc=Adq9tIM9TUNn_LbWCz-sfkQokazjOEPYLhHtpuNSiaXyD1Ys72ndS6ZOc40iFR_DtXE&_nc_zt=23&_nc_ht=scontent-ham3-1.cdninstagram.com&_nc_gid=VhtogVXiYuNV1R6lZMhu_w&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWxTrjyruGGXSyyQaKO8xa3ln3RGwaYUvbuGjUtF4I9nA&oe=6B192027",
-   "ok": true,
-   "cached": true,
-   "products": 0,
-   "model": "ocr+groq:openai/gpt-oss-120b",
-   "reader": "ocr+groq:openai/gpt-oss-120b"
-  },
-  {
-   "market": "Nevada",
-   "offerId": "ig-DgSM928Bwmx",
-   "url": "https://scontent-ham3-1.cdninstagram.com/v/t39.30808-6/927575516_1604419615062322_178183693864292617_n.jpg?stp=c0.1.1078.1324a_dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDM0ODgzMzYxMDcxNzk3NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA3OC5zZHIucmVndWxhcl9waG90by5DMy5GeSJ9&_nc_ohc=K2q1Mz-qVtsQ7kNvwGlFbz5&_nc_oc=AdroTg7rv_dRMenLxB0-wECz1XRQj0XwZtu9vonVuhEvArEt1L2qdkh_bbFv2gVL1y0&_nc_zt=23&_nc_ht=scontent-ham3-1.cdninstagram.com&_nc_gid=VhtogVXiYuNV1R6lZMhu_w&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQW6WShce2FcbKQ9qjZIc8zSw81A9gvmKCmcrdKgp7vHoA&oe=6B193DF7",
-   "ok": true,
-   "cached": true,
-   "products": 4,
-   "model": "ocr+groq:openai/gpt-oss-120b",
-   "reader": "ocr+groq:openai/gpt-oss-120b"
   },
   {
    "market": "Nevada",
@@ -1139,8 +1129,8 @@
    "gravados": 74
   },
   "Baronesa": {
-   "paginas": 10,
-   "lidos": 23,
+   "paginas": 11,
+   "lidos": 24,
    "vencidos": 0,
    "gravados": 23
   },
@@ -1169,9 +1159,9 @@
    "gravados": 12
   },
   "Nevada": {
-   "paginas": 19,
-   "lidos": 61,
-   "vencidos": 22,
+   "paginas": 17,
+   "lidos": 57,
+   "vencidos": 18,
    "gravados": 37
   },
   "Lourencini": {
@@ -1205,11 +1195,10 @@
    "gravados": 294
   }
  },
- "finishedAt": "2026-12-05T10:49:30.144Z",
- "newReads": 3,
+ "finishedAt": "2026-12-05T13:09:09.655Z",
+ "newReads": 1,
  "readerMode": "ocr-primeiro",
  "porLeitor": {
-  "ocr": 2,
-  "gemini": 1
+  "ocr": 1
  }
 }
