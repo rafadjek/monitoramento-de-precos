@@ -32,16 +32,19 @@ export function CartPanel({ cart, setCart, groups, markets, open, onToggle }: Pr
     try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 3000); } catch { /* sem permissão */ }
   };
 
+  // dois blocos com cor própria: o carrinho em verde (onde a lista sai mais barata) e a divisão em 2 mercados em azul
   return (
-    <section id="carrinho" className={`glass scroll-mt-20 p-3 lg:p-4 ${items.length ? 'border-neon/60 shadow-neon lg:border-edge lg:shadow-none' : ''}`} aria-label="Carrinho Inteligente">
-      <button type="button" onClick={onToggle} aria-expanded={open} aria-controls="carrinho-corpo" className="flex w-full items-center gap-3 text-left lg:pointer-events-none">
-        <span className="relative text-sky"><Icon name="cart" className="h-8 w-8" /><span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-neon text-[0.7rem] font-bold text-night">{items.length}</span></span>
+    <>
+    <section id="carrinho" className="overflow-hidden rounded-2xl border-2 border-neon/70 bg-panel shadow-[0_10px_30px_rgba(0,0,0,.45),0_0_26px_rgba(34,227,107,.22)]" aria-label="Carrinho Inteligente">
+      <button type="button" onClick={onToggle} aria-expanded={open} aria-controls="carrinho-corpo" className="flex w-full items-center gap-3 border-b border-neon/30 bg-gradient-to-r from-neon/20 to-neon/5 px-3 py-3 text-left lg:pointer-events-none lg:px-4">
+        <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-neon text-night"><Icon name="cart" className="h-6 w-6" /><span className="num absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full border-2 border-panel bg-gold px-1 text-[0.68rem] font-black text-night">{items.length}</span></span>
         <span className="min-w-0 flex-1">
-          <span className="block font-display text-2xl font-bold leading-none" role="heading" aria-level={2}>Carrinho Inteligente</span>
+          <span className="block font-display text-[1.7rem] font-extrabold uppercase italic leading-none tracking-tight text-neon" role="heading" aria-level={2}>Carrinho Inteligente</span>
+          {open && <span className="mt-0.5 hidden text-xs text-ink/80 lg:block">onde a sua lista sai mais barata</span>}
           {/* resumo de uma linha, só no celular com o painel fechado */}
           {!open && (
             <span className="mt-0.5 block truncate text-xs text-muted lg:hidden">
-              {!items.length ? 'Toque em Pôr na lista e veja onde sai mais barato'
+              {!items.length ? 'Toque no carrinho ao lado do preço e veja onde sai mais barato'
                 : best ? <>{items.length} {items.length === 1 ? 'item' : 'itens'} · melhor no <b className="text-neon">{best.market}</b> <b className="num text-ink">{brl(best.total)}</b></>
                 : plan ? <>{items.length} {items.length === 1 ? 'item' : 'itens'} · total <b className="num text-ink">{brl(plan.total)}</b></>
                 : `${items.length} itens`}
@@ -51,10 +54,10 @@ export function CartPanel({ cart, setCart, groups, markets, open, onToggle }: Pr
         <Icon name={open ? 'minus' : 'plus'} className="h-5 w-5 shrink-0 text-sky lg:hidden" />
       </button>
 
-      <div id="carrinho-corpo" className={open ? '' : 'hidden lg:block'}>
+      <div id="carrinho-corpo" className={`px-3 pb-3 lg:px-4 lg:pb-4 ${open ? '' : 'hidden lg:block'}`}>
       {!items.length ? (
         <p className="mt-3 rounded-xl border border-dashed border-edge p-4 text-sm text-muted">
-          Marque produtos ou toque em <b className="text-ink">Pôr na lista</b>. Aqui aparece onde a sua lista sai mais barata.
+          Toque no <span className="inline-grid h-6 w-6 place-items-center rounded-md bg-neon align-middle text-night"><Icon name="cartPlus" className="h-4 w-4" /></span> ao lado do preço. Aqui aparece o mercado onde a sua lista inteira sai mais barata.
         </p>
       ) : (
         <>
@@ -113,24 +116,6 @@ export function CartPanel({ cart, setCart, groups, markets, open, onToggle }: Pr
           </ol>
           {!best && <p className="mt-2 text-xs text-gold">Nenhum mercado tem a lista inteira.</p>}</>}
 
-          {/* 3. divisão em 2 mercados, separada */}
-          {showPair && pair && (
-            <div className="mt-4 rounded-xl border border-sky/60 bg-sky/5 p-3">
-              <h3 className="font-display text-lg font-bold">Ou divida em 2 mercados</h3>
-              <p className="mt-0.5 text-xs text-muted">{best ? <>Sai <b className="text-neon">{brl(pairGain)}</b> mais barato que o melhor mercado sozinho.</> : 'Assim a lista inteira fica coberta.'}</p>
-              {[pair.a, pair.b].map((m) => {
-                const ls = pair.picks.filter((p) => p.market === m);
-                return (
-                  <div key={m} className="mt-2 rounded-lg bg-panel2/70 p-2">
-                    <div className="flex items-center"><MarketLogo name={m} h="h-6" /><span className="num ml-auto font-bold">{brl(ls.reduce((s, p) => s + p.cost, 0))}</span></div>
-                    <ul className="mt-1 text-xs text-muted">{ls.map((p) => <li key={p.key} className="truncate">• {name(p.g)}</li>)}</ul>
-                  </div>
-                );
-              })}
-              <p className="mt-2 flex items-center justify-between font-bold"><span>Total</span><span className="num font-display text-xl text-sky">{brl(pair.total)}</span></p>
-            </div>
-          )}
-
           <div className="mt-4 grid grid-cols-[1fr_auto] gap-2">
             <button onClick={share} disabled={!plan} className="inline-flex items-center justify-center gap-2 rounded-xl bg-neon px-3 py-2.5 font-bold text-night hover:brightness-110 disabled:opacity-50">
               <Icon name="share" className="h-4 w-4" />{copied ? 'Abrindo o WhatsApp…' : isNative() ? 'Compartilhar a lista' : 'Mandar no WhatsApp'}
@@ -141,6 +126,36 @@ export function CartPanel({ cart, setCart, groups, markets, open, onToggle }: Pr
       )}
       </div>
     </section>
+
+    {/* divisão em 2 mercados: bloco à parte, em azul, para não se confundir com o carrinho */}
+    {!isApp() && (
+      <section aria-labelledby="dois-t" className={`overflow-hidden rounded-2xl border-2 border-sky/70 bg-panel shadow-[0_10px_30px_rgba(0,0,0,.45),0_0_24px_rgba(47,139,255,.22)] ${open ? '' : 'hidden lg:block'}`}>
+        <div className="flex items-center gap-3 border-b border-sky/30 bg-gradient-to-r from-sky/20 to-sky/5 px-3 py-2.5 lg:px-4">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-sky text-night"><Icon name="split" className="h-6 w-6" /></span>
+          <span className="min-w-0 flex-1">
+            <span id="dois-t" className="block font-display text-[1.45rem] font-extrabold uppercase italic leading-none tracking-tight text-sky" role="heading" aria-level={2}>Divida em 2 mercados</span>
+            <span className="mt-0.5 block text-xs text-ink/80">{showPair && pair ? (best ? <>sai <b className="num text-neon">{brl(pairGain)}</b> mais barato que um mercado só</> : 'assim a lista inteira fica coberta') : 'quando comprar em dois lugares compensa'}</span>
+          </span>
+        </div>
+        <div className="px-3 pb-3 pt-1 lg:px-4 lg:pb-4">
+          {showPair && pair ? (<>
+            {[pair.a, pair.b].map((m) => {
+              const ls = pair.picks.filter((p) => p.market === m);
+              return (
+                <div key={m} className="mt-2 rounded-lg bg-panel2/80 p-2">
+                  <div className="flex items-center"><MarketLogo name={m} h="h-6" /><span className="num ml-auto font-bold">{brl(ls.reduce((s, p) => s + p.cost, 0))}</span></div>
+                  <ul className="mt-1 text-xs text-muted">{ls.map((p) => <li key={p.key} className="truncate">• {name(p.g)}</li>)}</ul>
+                </div>
+              );
+            })}
+            <p className="mt-2 flex items-center justify-between font-bold"><span>Total nos 2</span><span className="num font-display text-2xl text-sky">{brl(pair.total)}</span></p>
+          </>) : (
+            <p className="mt-2 text-sm text-muted">{items.length < 2 ? 'Com 2 ou mais itens na lista, eu mostro se dividir a compra entre dois mercados sai mais barato.' : 'Para esta lista, um mercado só já sai mais barato.'}</p>
+          )}
+        </div>
+      </section>
+    )}
+    </>
   );
 }
 

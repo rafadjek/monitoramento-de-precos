@@ -44,3 +44,27 @@
 .tag-sway { transform-origin: 50% 0; animation: tag-sway 2.4s ease-out 1 both; }
 @keyframes tag-sway { 0% { transform: rotate(-7deg); } 25% { transform: rotate(5deg); } 50% { transform: rotate(-3deg); } 75% { transform: rotate(1.5deg); } 100% { transform: rotate(0); } }
 @media (prefers-reduced-motion: reduce) { .tag-sway { animation: none; } }
+
+/* busca do cabeçalho: o primeiro lugar onde o olho bate (borda dourada -> laranja, brilho quente) */
+.search-box {
+  background: linear-gradient(#0c1530, #0c1530) padding-box, linear-gradient(90deg, #ffc21a, #ff8a1e 55%, #ff5a1e) border-box;
+  border: 2px solid transparent;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 26px rgba(255, 162, 30, 0.28);
+  transition: box-shadow 0.2s ease-out;
+}
+.search-box:focus-within { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(255, 194, 26, 0.35), 0 0 34px rgba(255, 162, 30, 0.45); }
+.search-box input::selection { background: rgba(255, 194, 26, 0.4); }
+
+/* coluna do carrinho no computador: desce junto com a página, logo abaixo do cabeçalho fixo; rola sozinha se a lista crescer */
+@media (min-width: 1024px) {
+  .side-col {
+    top: calc(var(--hdr, 96px) + 16px);
+    max-height: calc(100vh - var(--hdr, 96px) - 32px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #2a3c72 transparent;
+    padding-right: 2px;
+  }
+}
+html { scroll-padding-top: calc(var(--hdr, 0px) + 12px); }

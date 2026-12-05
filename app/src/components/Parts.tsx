@@ -106,6 +106,9 @@ const P: Record<string, string> = {
   external: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
   chart: 'M4 4v16h16M7 15l4-4 3 3 5-6',
   down: 'M12 5v14m-6-6 6 6 6-6',
+  cartPlus: 'M3 4h2l2.4 11h11l2-8H6.3M9 20a1 1 0 1 0 0 .01M18 20a1 1 0 1 0 0 .01M13 8.5v5M10.5 11h5',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  split: 'M12 21v-8.5M12 12.5 5.5 6M12 12.5 18.5 6M5.5 6v4.5M5.5 6H10M18.5 6v4.5M18.5 6H14',
 };
 export function Icon({ name, className = 'h-5 w-5', fill = false }: { name: keyof typeof P | string; className?: string; fill?: boolean }) {
   return (

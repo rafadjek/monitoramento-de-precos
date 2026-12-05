@@ -1,4 +1,5 @@
 import { brl, each, type Group, type Indexed } from '../lib';
+import { keyOf } from '../cart';
 import { Icon, MarketLogo, Price, Thumb, Validity } from './Parts';
 import { useState } from 'react';
 import { ScrollRow } from './ScrollRow';
@@ -7,12 +8,11 @@ import type { HistMeta } from '../history';
 import { isRx, RX_AVISO } from '../pharma';
 
 // Linha de produto: só os mercados que têm o produto, lado a lado, do mais barato ao mais caro.
-// Clicar numa etiqueta seleciona aquela oferta (borda amarela) e mostra o botão para pôr na lista;
-// o ícone no canto abre o produto no site do mercado.
+// Cada etiqueta tem o carrinho ao lado do preço; o ícone no canto abre o produto no site do mercado.
+// cartQty: quantidade na lista por linha (chave keyOf: grupo@mercado; sem mercado = o carrinho escolhe)
 type Props = {
   groups: Group[]; only: string; favs: Set<string>; onFav: (id: string) => void;
-  inCart: Set<string>; onAdd: (id: string, market?: string) => void;
-  selected: Record<string, string>; onSelect: (id: string, market: string) => void;
+  cartQty: Map<string, number>; onAdd: (id: string, market?: string) => void;
   hist: HistMeta | null; base: string;
 };
 
@@ -74,7 +74,7 @@ function Tag({ g, it, best, qty, onAdd }: { g: Group; it: Indexed; best: boolean
   );
 }
 
-export function ProductList({ groups, only, favs, onFav, inCart, onAdd, selected, onSelect, hist, base }: Props) {
+export function ProductList({ groups, only, favs, onFav, cartQty, onAdd, hist, base }: Props) {
   const [openHist, setOpenHist] = useState<Set<string>>(new Set());
   return (
     <ul className="divide-y divide-edge/80 overflow-hidden rounded-2xl border border-edge bg-panel">
@@ -83,12 +83,11 @@ export function ProductList({ groups, only, favs, onFav, inCart, onAdd, selected
         const alone = g.items.length === 1;
         // com um mercado escolhido, a etiqueta dele vem primeiro (as outras continuam para comparar)
         const items = only ? [...g.items.filter((i) => i.market === only), ...g.items.filter((i) => i.market !== only)] : g.items;
-        const fav = favs.has(g.id), added = inCart.has(g.id);
-        const pick = selected[g.id];
-        const pickedItem = pick ? g.items.find((i) => i.market === pick) : undefined;
-        // o mais barato (verde) não vira amarelo: tocar nele só desfaz a escolha; sem escolha ele já está destacado
+        const fav = favs.has(g.id);
         const melhor = (it: Indexed) => it === g.items[0] && !alone && !g.suspect && !g.odd.includes(it.id);
-        const toque = (it: Indexed) => { if (melhor(it)) { if (pick) onSelect(g.id, pick); } else onSelect(g.id, it.market); };
+        // o mais barato (ou o único) entra sem mercado fixo: o Carrinho Inteligente compara; os outros ficam fixos no mercado
+        const solto = (it: Indexed) => melhor(it) || alone;
+        const qtyOf = (it: Indexed) => cartQty.get(keyOf({ g: g.id, m: solto(it) ? undefined : it.market })) ?? 0;
         return (
           <li key={g.id} className="p-3 sm:flex sm:gap-4 sm:p-4">
             <div className="hidden sm:block"><Thumb src={g.image} name={g.name} size={104} /></div>
@@ -117,20 +116,11 @@ export function ProductList({ groups, only, favs, onFav, inCart, onAdd, selected
               <div className="mt-2">
                 <ScrollRow as="ul" label={`Mercados de ${g.name}`} wrapOnWide className="gap-2 pb-1 sm:pb-0">
                   {items.map((it) => (
-                    <li key={it.id} className="shrink-0 snap-start"><Tag g={g} it={it} best={melhor(it)} temEscolha={!!pick} picked={pick === it.market} onSelect={() => toque(it)} /></li>
+                    <li key={it.id} className="shrink-0 snap-start"><Tag g={g} it={it} best={melhor(it)} qty={qtyOf(it)} onAdd={() => onAdd(g.id, solto(it) ? undefined : it.market)} /></li>
                   ))}
                 </ScrollRow>
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-                {pickedItem ? (
-                  <button onClick={() => onAdd(g.id, pickedItem.market)} className="inline-flex items-center gap-1.5 rounded-lg bg-gold px-3 py-1.5 font-bold text-night hover:brightness-110">
-                    <Icon name="cart" className="h-4 w-4" />Pôr na lista: {pickedItem.market} {brl(g.perUnit ? each(pickedItem) : pickedItem.price)}
-                  </button>
-                ) : (
-                  <button onClick={() => onAdd(g.id)} className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold ${added ? 'bg-neon/15 text-neon' : 'border border-sky/70 text-sky hover:bg-sky/10'}`}>
-                    <Icon name="cart" className="h-4 w-4" />{added ? 'Na lista (+1)' : 'Pôr na lista (mais barato)'}
-                  </button>
-                )}
                 {hist && (
                   <button onClick={() => setOpenHist((s) => { const n = new Set(s); if (n.has(g.id)) n.delete(g.id); else n.add(g.id); return n; })}
                     aria-expanded={openHist.has(g.id)} className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-bold ${openHist.has(g.id) ? 'border-neon/70 text-neon' : 'border-edge text-muted hover:text-ink'}`}>
@@ -138,7 +128,7 @@ export function ProductList({ groups, only, favs, onFav, inCart, onAdd, selected
                   </button>
                 )}
                 <span className="text-muted">
-                  {pickedItem ? 'toque de novo na etiqueta para desmarcar' : best.validUntil ? <><Validity o={best} /> no {best.market}</> : 'toque numa etiqueta para escolher o mercado'}
+                  {best.validUntil ? <><Validity o={best} /> no {best.market}</> : null}
                 </span>
               </div>
               {hist && openHist.has(g.id) && <HistoryPanel g={g} meta={hist} base={base} />}

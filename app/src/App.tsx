@@ -65,9 +65,6 @@ function Comparador() {
   const [shown, setShown] = useState(PAGE);
   const [favs, setFavs] = useState<Set<string>>(() => new Set(load<string[]>('bate-favoritos', [])));
   const [onlyFavs, setOnlyFavs] = useState(false);
-  // oferta selecionada em cada produto (borda amarela): id do grupo -> mercado
-  const [selected, setSelected] = useState<Record<string, string>>({});
-  const onSelect = (id: string, m: string) => setSelected((s) => { const n = { ...s }; if (n[id] === m) delete n[id]; else n[id] = m; return n; });
   const [cart, setCartState] = useState<CartItem[]>(() => {
     // lista recebida por link (?lista=...) se junta à que já está no navegador
     const mine = load<CartItem[]>('bate-lista', []);
@@ -169,7 +166,7 @@ function Comparador() {
   const cityOffers = useMemo(() => (cities === null ? all : all.filter((o) => inCity.has(o.market))), [all, cities, inCity]);
   const groups = useMemo(() => buildGroups(cityOffers), [cityOffers]);
   const byId = useMemo(() => new Map(groups.map((g) => [g.id, g])), [groups]);
-  const offers = useMemo(() => pickOffers(cityOffers), [cityOffers]);
+  const offers = useMemo(() => pickOffers(cityOffers, 24), [cityOffers]);
   const offerById = useMemo(() => new Map(cityOffers.map((o) => [o.id, o])), [cityOffers]);
   const terms = useMemo(() => parseQuery(dq), [dq]);
   // texto de busca de cada produto preparado uma vez (sem acento, sem hífen, palavras separadas)
@@ -199,27 +196,51 @@ function Comparador() {
     const item: CartItem = m ? { g, qty: 1, m } : { g, qty: 1 };
     const k = keyOf(item);
     setCart(cart.some((c) => keyOf(c) === k) ? cart.map((c) => (keyOf(c) === k ? { ...c, qty: Math.min(99, c.qty + 1) } : c)) : [...cart, item]);
-    if (m) setSelected((s) => { const n = { ...s }; delete n[g]; return n; });
     if (isApp()) setCartOpen(true); // no app o carrinho abre ao adicionar, mostrando o ranking
   };
-  const inCart = useMemo(() => new Set(cart.map((c) => c.g)), [cart]);
+  const cartQty = useMemo(() => new Map(cart.map((c) => [keyOf(c), c.qty])), [cart]);
+  // cabeçalho fixo (com a busca): a altura dele vira --hdr, usada pela coluna do carrinho que desce junto
+  const hdr = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = hdr.current; if (!el) return;
+    const set = () => document.documentElement.style.setProperty('--hdr', `${el.offsetHeight}px`);
+    set(); const ro = new ResizeObserver(set); ro.observe(el); return () => ro.disconnect();
+  }, []);
+  // ao buscar com a página rolada para baixo, volta ao começo dos resultados
+  const results = useRef<HTMLDivElement>(null);
+  const typed = useRef(false);
+  useEffect(() => {
+    if (!typed.current) { typed.current = true; return; }
+    const el = results.current; const h = hdr.current?.offsetHeight ?? 0;
+    if (el && el.getBoundingClientRect().top < h) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - h - 12 });
+  }, [dq]);
   const clear = () => { setQ(''); setCategory(''); setMarket(''); setOnlyFavs(false); };
   const app = isApp();
   const updated = generatedAt ? new Date(generatedAt).toLocaleDateString('pt-BR') : '';
 
   return (
     <div className="min-h-screen" style={{ background: `linear-gradient(180deg, rgba(6,11,26,.2) 0, rgba(6,11,26,.75) 300px, #060b1a 560px), url(${BASE}fundo.webp) top center / max(1500px, 100%) auto no-repeat, #060b1a` }}>
-      <header className="sticky top-0 z-30 border-b border-edge/80 bg-night/95">
-        <div className="mx-auto flex max-w-[1400px] items-center gap-3 px-4 py-2">
+      <header ref={hdr} className="sticky top-0 z-30 border-b border-edge/80 bg-night/95 shadow-[0_8px_24px_rgba(0,0,0,.45)]">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2 lg:flex-nowrap">
           <Logo compact={app} />
-          <CityPicker available={cityList} selected={cities} onChange={setCities} className="ml-1 hidden w-56 sm:block" />
-          <nav className="ml-auto flex items-center gap-1 sm:gap-3">
+          <CityPicker available={cityList} selected={cities} onChange={setCities} className="ml-1 hidden w-52 shrink-0 xl:block" />
+          {/* a busca é a primeira coisa que se vê e desce junto com a página */}
+          <form role="search" onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); }} className="order-last w-full lg:order-none lg:mx-2 lg:flex-1">
+            <label className="search-box flex h-14 items-center gap-3 rounded-2xl pl-4 pr-1.5">
+              <Icon name="search" className="h-6 w-6 shrink-0 text-gold" />
+              <span className="sr-only">Buscar produto</span>
+              <input type="search" enterKeyHint="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Busque arroz, café, sabão em pó…" className="h-full min-w-0 flex-1 bg-transparent text-lg font-bold text-ink outline-none placeholder:font-normal placeholder:text-ink/55 [&::-webkit-search-cancel-button]:hidden" />
+              {q && <button type="button" onClick={() => setQ('')} aria-label="Limpar busca" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-muted hover:bg-edge hover:text-ink"><Icon name="x" className="h-5 w-5" /></button>}
+              <span aria-hidden className="hidden h-11 shrink-0 items-center rounded-xl bg-gold px-4 font-display text-lg font-bold uppercase tracking-wide text-night sm:flex">Bater preço</span>
+            </label>
+          </form>
+          <nav className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
             <a href="#ofertas" className={`${app ? 'flex' : 'hidden sm:flex'} flex-col items-center px-2 text-xs text-muted hover:text-ink`}><Icon name="flame" className="h-6 w-6 text-fire" fill />Ofertas</a>
             {!app && <button onClick={() => setOnlyFavs(!onlyFavs)} aria-pressed={onlyFavs} className={`flex flex-col items-center px-2 text-xs ${onlyFavs ? 'text-signal' : 'text-muted hover:text-ink'}`}>
               <Icon name="heart" className="h-6 w-6" fill={onlyFavs} />Favoritos
             </button>}
-            <a href="#carrinho" onClick={() => setCartOpen(true)} className="relative flex items-center gap-2 rounded-xl border border-sky/70 px-3 py-2 font-bold shadow-sky hover:bg-sky/10">
-              <Icon name="cart" className="h-5 w-5 text-sky" /><span className="hidden sm:inline">Minha lista</span>
+            <a href="#carrinho" onClick={() => setCartOpen(true)} className="relative flex items-center gap-2 rounded-xl border border-neon/70 px-3 py-2 font-bold shadow-neon hover:bg-neon/10">
+              <Icon name="cart" className="h-5 w-5 text-neon" /><span className="hidden sm:inline">Minha lista</span>
               {cart.length > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-neon px-1 text-[0.7rem] font-bold text-night">{cart.length}</span>}
             </a>
           </nav>
@@ -244,17 +265,17 @@ function Comparador() {
             Sem internet: mostrando os dados salvos{updated && <> de <b className="text-ink">{updated}</b></>}.
           </p>
         )}
-        <CityPicker available={cityList} selected={cities} onChange={setCities} className="mt-4 sm:hidden" />
+        <CityPicker available={cityList} selected={cities} onChange={setCities} className="mt-4 sm:w-72 xl:hidden" />
       </section>
 
-      {/* celular: carrinho no topo (fechado num resumo), depois a lista, depois as ofertas.
-          computador: lista à esquerda; carrinho e ofertas na coluna da direita */}
-      <div className="mx-auto grid max-w-[1400px] gap-4 px-4 pb-16 lg:grid-cols-[minmax(0,1fr)_370px] lg:grid-rows-[auto_1fr] lg:gap-5">
-        <div className="min-w-0 lg:col-start-2 lg:row-start-1">
+      {/* celular: carrinho no topo (fechado num resumo), depois as ofertas e a lista.
+          computador: lista à esquerda; carrinho, divisão em 2 mercados e anúncio na coluna da direita, descendo junto */}
+      <div className="mx-auto grid max-w-[1400px] gap-4 px-4 pb-16 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-5">
+        <aside aria-label="Sua lista" className="side-col min-w-0 space-y-4 lg:sticky lg:col-start-2 lg:row-start-1 lg:self-start">
           <CartPanel cart={cart} setCart={setCart} groups={byId} markets={columns} open={cartOpen} onToggle={() => setCartOpen(!cartOpen)} />
-          <div className="mt-4 empty:hidden"><CityAdCard /></div>
-        </div>
-        <main className="min-w-0 space-y-4 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+          <div className="empty:hidden"><CityAdCard /></div>
+        </aside>
+        <main className="min-w-0 space-y-4 lg:col-start-1 lg:row-start-1">
           <div className="glass p-2">
             <div className="flex gap-2 overflow-x-auto xl:grid xl:grid-cols-10 xl:overflow-visible">
               {CATEGORIES.map((c) => (
@@ -270,13 +291,11 @@ function Comparador() {
             </div>
           </div>
 
-          <div className="glass space-y-3 p-3">
-            <div className="flex flex-col gap-3 md:flex-row md:items-center">
-              <label className="glow-ring flex flex-1 items-center gap-2 rounded-2xl px-4">
-                <Icon name="search" className="h-5 w-5 text-muted" />
-                <span className="sr-only">Buscar produto</span>
-                <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Busque por produtos ou marcas..." className="h-12 w-full bg-transparent text-base text-ink outline-none placeholder:text-muted" />
-              </label>
+          {!dq && <Offers offers={offers} onAdd={(o) => add(o.g ?? `p:${o.id}`)} />}
+
+          <div ref={results} className="glass scroll-mt-[calc(var(--hdr,0px)+12px)] space-y-3 p-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="font-display text-2xl font-bold leading-none">{dq ? <>Resultados para <span className="text-gold">“{dq}”</span></> : 'Todos os produtos'}</h2>
               <label className="flex items-center gap-2 text-sm text-muted">
                 Ordenar por
                 <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Ordenar por" className="rounded-xl border border-edge bg-panel2 px-3 py-2.5 font-bold text-ink">
@@ -328,7 +347,89 @@ function Comparador() {
               </div>
             )}
             {status === 'ok' && !none && list.length > 0 && (
-              <ProductList groups={list.slice(0, shown)} only={market} favs={favs} onFav={toggleFav} inCart={inCart} onAdd={add} selected={selected} onSelect={onSelect} hist={hist} base={DATA_BASE} />
+              <ProductList groups={list.slice(0, shown)} only={market} favs={favs} onFav={toggleFav} cartQty={cartQty} onAdd={add} hist={hist} base={DATA_BASE} />
+            )}
+            {status === 'ok' && !none && shown < list.length && (
+              <button onClick={() => setShown((s) => s + PAGE)} className="w-full rounded-xl border border-sky/60 py-3 font-bold text-sky hover:bg-sky/10">
+                Mostrar mais ({shown} de {list.length.toLocaleString('pt-BR')})
+              </button>
+            )}
+          </div>
+        </main>
+
+        <main className="min-w-0 space-y-4 lg:col-start-1 lg:row-start-1">
+          <div className="glass p-2">
+            <div className="flex gap-2 overflow-x-auto xl:grid xl:grid-cols-10 xl:overflow-visible">
+              {CATEGORIES.map((c) => (
+                <button
+                  key={c.id}
+                  onClick={() => setCategory(c.id)}
+                  aria-pressed={category === c.id}
+                  className={`flex min-w-[5.6rem] shrink-0 flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-sm font-bold ${category === c.id ? 'border-neon bg-neon/15 text-ink shadow-neon' : 'border-edge bg-panel2/70 text-ink/90 hover:border-sky/60'}`}
+                >
+                  <span className="text-2xl leading-none" aria-hidden>{c.icon}</span>{c.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {!dq && <Offers offers={offers} onAdd={(o) => add(o.g ?? `p:${o.id}`)} />}
+
+          <div ref={results} className="glass scroll-mt-[calc(var(--hdr,0px)+12px)] space-y-3 p-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="font-display text-2xl font-bold leading-none">{dq ? <>Resultados para <span className="text-gold">“{dq}”</span></> : 'Todos os produtos'}</h2>
+              <label className="flex items-center gap-2 text-sm text-muted">
+                Ordenar por
+                <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Ordenar por" className="rounded-xl border border-edge bg-panel2 px-3 py-2.5 font-bold text-ink">
+                  {SORTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+                </select>
+              </label>
+            </div>
+
+            {/* filtro por mercado: um botão com o logotipo de cada mercado da região */}
+            <ScrollRow role="group" label="Mercado" className="gap-2 pb-1">
+              <button onClick={() => setMarket('')} aria-pressed={market === ''} className={`min-h-[2.75rem] shrink-0 rounded-xl border px-3 text-sm font-bold ${market === '' ? 'border-sky bg-sky/15 text-ink' : 'border-edge bg-panel2 text-muted'}`}>Todos</button>
+              {colGroups.map((gr) => (
+                <div key={gr.id} role="group" aria-label={gr.title} className="flex shrink-0 items-center gap-2">
+                  {colGroups.length > 1 && <span className="shrink-0 pl-1 text-[0.7rem] font-bold uppercase tracking-wide text-muted">{gr.title}</span>}
+                  {gr.names.map((m) => (
+                    <button key={m} onClick={() => setMarket(market === m ? '' : m)} aria-pressed={market === m} className={`flex min-h-[2.75rem] shrink-0 items-center rounded-xl border px-2 ${market === m ? 'border-sky bg-sky/15' : 'border-edge bg-panel2 hover:border-sky/60'}`}>
+                      <MarketLogo name={m} h="h-7" />
+                    </button>
+                  ))}
+                </div>
+              ))}
+            </ScrollRow>
+
+            {status === 'ok' && !none && (
+              <p className="text-xs text-muted">
+                {list.length.toLocaleString('pt-BR')} produtos
+                {market && <> no <b className="text-ink">{market}</b>{scopeOf.get(market) && <> ({scopeOf.get(market)})</>} · <button onClick={() => setMarket('')} className="text-sky underline">ver todos os mercados</button></>}
+                {onlyFavs && <> · só favoritos</>}
+              </p>
+            )}
+
+            {status === 'loading' && <div className="h-64 animate-pulse rounded-2xl bg-panel2" aria-label="Carregando preços" />}
+            {status === 'error' && (
+              <div role="alert" className="rounded-xl border border-signal/60 p-4">
+                <p className="font-bold">Não consegui carregar os preços.</p>
+                <button onClick={() => setAttempt((a) => a + 1)} className="mt-2 rounded-xl bg-sky px-4 py-2 font-bold text-night">Tentar de novo</button>
+              </div>
+            )}
+            {status === 'ok' && none && (
+              <div role="status" className="rounded-xl border border-gold/60 p-6 text-center">
+                <p className="font-bold">Nenhuma cidade selecionada. Marque uma cidade em Minha região para ver os preços.</p>
+                <button onClick={() => setCities(null)} className="mt-3 rounded-xl bg-neon px-4 py-2 font-bold text-night hover:brightness-110">Marcar todas</button>
+              </div>
+            )}
+            {status === 'ok' && !none && list.length === 0 && (
+              <div className="rounded-xl border border-edge p-6 text-center">
+                <p className="font-bold">{dq ? `Não achei "${dq}".` : onlyFavs ? 'Você ainda não favoritou nenhum produto.' : 'Nada por aqui com esses filtros.'}</p>
+                <button onClick={clear} className="mt-3 rounded-xl border border-sky/70 px-4 py-2 font-bold text-sky">Limpar busca e filtros</button>
+              </div>
+            )}
+            {status === 'ok' && !none && list.length > 0 && (
+              <ProductList groups={list.slice(0, shown)} only={market} favs={favs} onFav={toggleFav} cartQty={cartQty} onAdd={add} hist={hist} base={DATA_BASE} />
             )}
             {status === 'ok' && !none && shown < list.length && (
               <button onClick={() => setShown((s) => s + PAGE)} className="w-full rounded-xl border border-sky/60 py-3 font-bold text-sky hover:bg-sky/10">
