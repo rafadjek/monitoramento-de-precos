@@ -11,6 +11,13 @@
 // (texto alternativo da foto). Só chama o serviço pago se houver post novo desde a última coleta; se a pré-checagem
 // falhar (bloqueio, página mudou, sem Chrome), segue como antes e chama o serviço. Estado em data/extraido/social-vistos.json.
 // Lojas com teste: true saem em social-encartes-teste.json (o workflow não lê), até o Rafael aprovar.
+// 04/12: cada mercado é lido em TODAS as redes que tem (antes o Facebook só valia para quem não tinha Instagram).
+// Para caber nas franquias grátis com mais mercados, a coleta paga é incremental: (1) cada rede é consultada no máximo
+// a cada SOCIAL_MIN_HORAS (4 h); (2) só pede os posts desde a última coleta com resultado (menos 12 h de folga), não os
+// 7 dias inteiros; (3) os posts das coletas anteriores ficam no manifesto até 7 dias depois de publicados (o leitor
+// usa o cache e o site, as páginas já baixadas). Mercado novo na lista ou SOCIAL_FORCE=1: janela inteira de 7 dias.
+// Estado em social-status.json (campo "ultima"). Na nuvem a pré-checagem grátis do Instagram falha sempre (o
+// Instagram recusa os servidores do GitHub), então é a coleta incremental que segura o gasto.
 import { dataDoCodigo } from './instagram-data.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,6 +32,11 @@ const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Applic
 const SEM_VALIDADE_DIAS = 3; // arte de bairro sem data impressa vale até 3 dias após o post
 const DAYS = 7; // o Lourencini posta com menos frequência; com 6 posts por perfil o custo diário fica parecido com 3 dias x 12
 const SINCE = Date.now() - DAYS * 86400e3;
+const MIN_HORAS = Number(process.env.SOCIAL_MIN_HORAS || 4); // intervalo mínimo entre coletas pagas da mesma rede
+const FORCE = !!process.env.SOCIAL_FORCE;
+let JANELA = SINCE; // início da janela pedida ao serviço nesta rede (muda em collect)
+const diasJanela = () => Math.max(1, Math.ceil((Date.now() - JANELA) / 86400e3 - 0.01));
+const postsPorPerfil = () => (diasJanela() <= 2 ? 3 : 6); // serviço sem filtro de data (Bright Data): menos posts quando a janela é curta
 const KEYS = { apify: process.env.APIFY_TOKEN, brightdata: process.env.BRIGHTDATA_TOKEN, scrapecreators: process.env.SCRAPECREATORS_KEY, socialcrawl: process.env.SOCIALCRAWL_KEY, crawlbase: process.env.CRAWLBASE_TOKEN };
 // STUK: o próprio site diz que sai um jornal novo por dia, então vale no dia do post.
 const MARKETS = {
@@ -91,8 +103,8 @@ function findImages(obj, out = []) {
 async function apify(net) {
   const actor = net === 'ig' ? 'apify~instagram-post-scraper' : 'apify~facebook-posts-scraper';
   const input = net === 'ig'
-    ? { username: Object.values(TARGETS).map((m) => m.ig), resultsLimit: 6, onlyPostsNewerThan: `${DAYS} days` }
-    : { startUrls: Object.values(TARGETS).filter((m) => m.fb).map((m) => ({ url: m.fb })), resultsLimit: 6, onlyPostsNewerThan: `${DAYS} days` };
+    ? { username: Object.values(TARGETS).map((m) => m.ig), resultsLimit: 6, onlyPostsNewerThan: `${diasJanela()} days` }
+    : { startUrls: Object.values(TARGETS).filter((m) => m.fb).map((m) => ({ url: m.fb })), resultsLimit: 6, onlyPostsNewerThan: `${diasJanela()} days` };
   const r = await fetch(`https://api.apify.com/v2/acts/${actor}/run-sync-get-dataset-items?token=${KEYS.apify}&timeout=280`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input), signal: AbortSignal.timeout(320000),
   });
@@ -122,7 +134,7 @@ async function brightdata(net) {
   let r;
   if (net === 'ig') {
     r = await fetch(`https://api.brightdata.com/datasets/v3/trigger?dataset_id=${ds}&notify=false&include_errors=true&type=discover_new&discover_by=url`, {
-      method: 'POST', headers: H, body: JSON.stringify({ input: urls.map((url) => ({ url, num_of_posts: 6 })), limit_per_input: null }), signal: AbortSignal.timeout(60000),
+      method: 'POST', headers: H, body: JSON.stringify({ input: urls.map((url) => ({ url, num_of_posts: postsPorPerfil() })), limit_per_input: null }), signal: AbortSignal.timeout(60000),
     });
     if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).slice(0, 160)}`);
     const idIg = (await r.json()).snapshot_id;
@@ -130,7 +142,7 @@ async function brightdata(net) {
     r = { status: 202, json: async () => ({ snapshot_id: idIg }) };
   } else {
     r = await fetch(`https://api.brightdata.com/datasets/v3/scrape?dataset_id=${ds}&format=json&include_errors=true`, {
-      method: 'POST', headers: H, body: JSON.stringify(urls.map((url) => ({ url, num_of_posts: 6 }))), signal: AbortSignal.timeout(180000),
+      method: 'POST', headers: H, body: JSON.stringify(urls.map((url) => ({ url, num_of_posts: postsPorPerfil() }))), signal: AbortSignal.timeout(180000),
     });
   }
   if (r.status === 202) {
@@ -298,18 +310,41 @@ const SERVICES = [['apify', apify], ['brightdata', brightdata], ['scrapecreators
 // SOCIAL_SKIP=apify,brightdata pula serviços (para testar as reservas)
 const STATUS = { em: new Date().toISOString(), servicos: [] };
 const SKIP = new Set(String(process.env.SOCIAL_SKIP || '').split(',').map((x) => x.trim()).filter(Boolean));
+// Apify e Bright Data filtram por data/quantidade: resposta sem erro e sem post é "nada novo", não passa a vez
+// (antes, 0 posts chamava o próximo serviço e gastava a franquia dele à toa).
+const CONFIAVEIS = new Set(['apify', 'brightdata']);
+const STATUS_FILE = path.join(DIR, 'social-status.json');
+const ULTIMA = readJson(STATUS_FILE, {}).ultima || {}; // { ig: { em, alvos }, fb: { em, alvos } }: última coleta com post
+const ULTIMA_NOVA = {};
+// Decide se a rede é consultada agora e desde quando
+function plano(net, alvos) {
+  const u = ULTIMA[net];
+  if (FORCE || !u?.em || alvos.some((m) => !(u.alvos || []).includes(m))) return { desde: SINCE };
+  const t = Date.parse(u.em);
+  if (Date.now() - t < MIN_HORAS * 3600e3) return { pular: true, em: u.em };
+  return { desde: Math.max(SINCE, t - 12 * 3600e3) };
+}
 async function collect(net) {
-  // perfis de bairro do Instagram só entram se a pré-checagem achou post novo
-  TARGETS = Object.fromEntries(Object.entries(MARKETS).filter(([, m]) => (net === 'ig' ? m.ig : m.fb && !m.ig) && (net !== 'ig' || m.segment !== 'bairro' || hasNew(PRE[m.ig], vistos[m.ig]))));
-  if (!Object.keys(TARGETS).length) { console.log(`  ${net === 'ig' ? 'instagram' : 'facebook'}: nenhum perfil para consultar`); return []; }
-  if (MOCK) return readJson(MOCK, []).filter((p) => p.net === net && TARGETS[p.market] && recent(p.when)).map((p) => ({ ...p, via: 'mock' }));
+  const rede = net === 'ig' ? 'instagram' : 'facebook';
+  // todos os mercados com perfil nesta rede; os de bairro no Instagram só se a pré-checagem achou post novo
+  const comPerfil = Object.entries(MARKETS).filter(([, m]) => (net === 'ig' ? m.ig : m.fb));
+  TARGETS = Object.fromEntries(comPerfil.filter(([, m]) => net !== 'ig' || m.segment !== 'bairro' || hasNew(PRE[m.ig], vistos[m.ig])));
+  if (!Object.keys(TARGETS).length) { console.log(`  ${rede}: nenhum perfil para consultar`); return []; }
+  const alvos = comPerfil.map(([k]) => k);
+  const pl = plano(net, alvos);
+  if (pl.pular) { console.log(`  ${rede}: coletado em ${pl.em}, há menos de ${MIN_HORAS} h; ficam os posts anteriores`); STATUS.servicos.push({ net, pulado: `menos de ${MIN_HORAS} h` }); TARGETS = {}; return []; }
+  JANELA = pl.desde;
+  console.log(`  ${rede}: ${Object.keys(TARGETS).length} perfis, posts desde ${new Date(JANELA).toISOString()} (${diasJanela()} dia(s))`);
+  const marcar = (n) => { if (n) ULTIMA_NOVA[net] = { em: new Date().toISOString(), alvos }; };
+  if (MOCK) { const ps = readJson(MOCK, []).filter((p) => p.net === net && TARGETS[p.market] && recent(p.when) && Date.parse(p.when) >= JANELA).map((p) => ({ ...p, via: 'mock' })); marcar(ps.length); return ps; }
   for (const [name, fn] of SERVICES) {
     if (!KEYS[name] || SKIP.has(name)) continue;
     try {
       const posts = (await fn(net)).filter((p) => p.market && recent(p.when));
-      console.log(`  ${net === 'ig' ? 'instagram' : 'facebook'}: ${name} trouxe ${posts.length} posts recentes`);
-      STATUS.servicos.push({ net, name, posts: posts.length });
-      if (posts.length) return posts.map((p) => ({ ...p, via: name }));
+      console.log(`  ${rede}: ${name} trouxe ${posts.length} posts recentes`);
+      STATUS.servicos.push({ net, name, posts: posts.length, dias: diasJanela() });
+      marcar(posts.length);
+      if (posts.length || CONFIAVEIS.has(name)) return posts.map((p) => ({ ...p, via: name }));
     } catch (e) {
       console.warn(`  ${net === 'ig' ? 'instagram' : 'facebook'}: ${name} falhou (${e.message}); tentando o próximo`);
       STATUS.servicos.push({ net, name, erro: String(e.message).slice(0, 200) });
@@ -329,7 +364,8 @@ const dailyUntil = (iso) => {
 };
 // Pré-checagem dos perfis de bairro (grátis). SOCIAL_SEM_PRECHECK=1 desliga (volta a chamar o serviço sempre).
 const bairroHandles = Object.values(MARKETS).filter((m) => m.segment === 'bairro' && m.ig).map((m) => m.ig);
-if (bairroHandles.length && !process.env.SOCIAL_SEM_PRECHECK) {
+const igPulado = plano('ig', Object.entries(MARKETS).filter(([, m]) => m.ig).map(([k]) => k)).pular;
+if (bairroHandles.length && !process.env.SOCIAL_SEM_PRECHECK && !igPulado) {
   PRE = await precheck(bairroHandles);
   for (const [market, m] of Object.entries(MARKETS)) {
     if (m.segment !== 'bairro' || !m.ig) continue;
@@ -364,9 +400,27 @@ for (const p of [...igPosts, ...(await collect('fb'))]) {
     // 29/11: posts de promoção têm faixas por dia (ex.: 'Sexta e sábado 27 e 28/11' x 'Sexta, sábado e domingo 27, 28 e 29/11'); o leitor dá a validade de cada bloco
     ...(m.daily ? {} : { blockValidity: true }),
     stores: [p.market], storeScope: `Ofertas publicadas no ${rede} ${p.owner || p.market}`,
+    postedAt: p.noDate ? null : p.when,
     via: p.via, link: p.link, images, imageKeys: images.map((_, i) => `${p.net}:${p.code}:${i}`), collectedAt: new Date().toISOString(),
   };
   (m.teste ? manifestTeste : manifest).push(entry);
+}
+// Posts das coletas anteriores que não vieram agora (coleta incremental): ficam até 7 dias depois de publicados,
+// na rede em que o mercado ainda tem perfil; teste ou site conforme a lista atual.
+{
+  const agora = new Set([...manifest, ...manifestTeste].map((e) => e.offerId));
+  let mantidos = 0;
+  for (const e of [...readJson(OUT, []), ...readJson(OUT_TESTE, [])]) {
+    const m = MARKETS[e.market];
+    const net = String(e.offerId).split('-')[0];
+    if (!m || agora.has(e.offerId) || !(net === 'ig' ? m.ig : m.fb)) continue;
+    if (!(Date.parse(e.postedAt || e.collectedAt) >= SINCE)) continue;
+    if (e.validUntil && Date.parse(e.validUntil) < Date.now()) continue;
+    agora.add(e.offerId);
+    (m.teste ? manifestTeste : manifest).push(e);
+    mantidos++;
+  }
+  if (mantidos) console.log(`  ${mantidos} posts de coletas anteriores mantidos`);
 }
 // Guarda o que a pré-checagem viu, só dos perfis que o serviço consultou nesta rodada com resposta, ou dos que não tinham novidade
 if (igPosts.length || MOCK) {
@@ -384,6 +438,7 @@ for (const name of String(process.env.SOCIAL_TEST || '').split(',').map((x) => x
   try { const ps = await fn('ig'); STATUS.servicos.push({ teste: name, net: 'ig', exemploData: ps[0]?.when ?? null, posts: ps.length, recentes: ps.filter((p) => recent(p.when)).length, comImagem: ps.filter((p) => p.images.length).length }); }
   catch (e) { STATUS.servicos.push({ teste: name, net: 'ig', erro: String(e.message).slice(0, 200) }); }
 }
-fs.writeFileSync(OUT.replace('social-encartes.json', 'social-status.json'), JSON.stringify(STATUS, null, 1));
+STATUS.ultima = { ...ULTIMA, ...ULTIMA_NOVA };
+fs.writeFileSync(STATUS_FILE, JSON.stringify(STATUS, null, 1));
 const by = manifest.reduce((acc, x) => ((acc[x.market] = (acc[x.market] || 0) + x.images.length), acc), {});
 console.log(`social: ${manifest.length} posts com imagem`, JSON.stringify(by));
