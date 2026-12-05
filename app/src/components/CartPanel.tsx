@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { bestPair, buildPlan, encodeCart, keyOf, rankMarkets, semFixos, shareText, type CartItem } from '../cart';
 import { brl, type Group } from '../lib';
 import { Icon, MarketLogo } from './Parts';
@@ -40,6 +40,8 @@ export function CartPanel({ cart, setCart, groups, markets, open, onToggle }: Pr
   if (rank.length > 0) tabs.push({ id: 'um', label: '1 mercado', total: best?.total ?? null });
   if (showPair && pair) tabs.push({ id: 'dois', label: '2 mercados', total: pair.total });
   const aba: View = tabs.some((t) => t.id === view) ? view : 'lista';
+  // a escolha guardada acompanha a tela: a aba que sumiu não volta escolhida sozinha quando reaparece
+  useEffect(() => { if (aba !== view) setView(aba); }, [aba, view]);
   // setas do teclado andam entre as abas
   const onTabKey = (e: KeyboardEvent) => {
     const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!k) return;
@@ -98,7 +100,7 @@ export function CartPanel({ cart, setCart, groups, markets, open, onToggle }: Pr
                 <button key={t.id} type="button" role="tab" id={`cart-tab-${t.id}`} aria-selected={on} aria-controls="cart-aba" tabIndex={on ? 0 : -1}
                   onClick={() => setView(t.id)}
                   className={`min-w-0 rounded-lg px-1.5 py-1.5 text-center leading-tight transition-colors ${on ? 'bg-panel2 shadow-[0_1px_0_rgba(255,255,255,.06)_inset,0_2px_8px_rgba(0,0,0,.35)] ring-1 ring-sky/45' : 'hover:bg-panel2/50'}`}>
-                  <span className={`block truncate text-[0.72rem] font-bold ${on ? 'text-ink' : 'text-muted'}`}>{t.label}</span>
+                  <span className={`block truncate text-[0.8125rem] font-bold ${on ? 'text-ink' : 'text-muted'}`}>{t.label}</span>
                   <span className={`num mt-0.5 block font-display text-[1.15rem] font-bold ${cheapest === t.id ? 'text-neon' : on ? 'text-ink' : 'text-ink/75'}`}>
                     {t.total !== null ? brl(t.total) : <span className="text-sm text-muted">falta item</span>}
                   </span>
