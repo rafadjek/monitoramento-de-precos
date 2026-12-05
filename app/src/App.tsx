@@ -11,6 +11,7 @@ import type { HistMeta } from './history';
 import { CityAdBanner, CityAdCard, CityAdChip } from './components/CityAd';
 import { FilterBar } from './components/Filters';
 import { Logo } from './components/Logo';
+import { SortMenu } from './components/SortMenu';
 import { DATA_BASE, isApp, useFromCache } from './native';
 import { groupBySegment, splitLoad, type Segment } from './pharma';
 import { effectiveCities, marketInCities, migrateCities, serializeCities, type Sel } from './cities';
@@ -268,6 +269,8 @@ function Comparador() {
       <header ref={hdr} className="sticky top-0 z-30 border-b border-edge/80 bg-night shadow-[0_8px_24px_rgba(0,0,0,.45)]">
         <div className="mx-auto flex max-w-[1920px] items-center gap-2 px-4 py-2 sm:gap-3">
           <div className="shrink-0"><Logo compact /></div>
+          {/* celular: anúncio ao lado do nome (no computador o anúncio fica no cartão da coluna) */}
+          {!app && <CityAdChip className="sm:hidden" />}
           {/* o título fica no cabeçalho (no celular só para leitor de tela), para os produtos subirem */}
           <div className={app ? 'sr-only' : 'sr-only min-w-0 md:not-sr-only md:border-l md:border-edge md:pl-4'}>
             <h1 id="comparador-h1" tabIndex={-1} className="font-display text-[1.7rem] font-extrabold italic uppercase leading-none tracking-tight outline-none">
@@ -277,8 +280,6 @@ function Comparador() {
           </div>
           <nav className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
             <a href="#ofertas" onClick={verOfertas} className={`${app ? 'flex' : 'hidden sm:flex'} flex-col items-center px-2 text-xs text-muted hover:text-ink`}><Icon name="flame" className="h-6 w-6 text-fire" fill />Ofertas</a>
-            {/* celular estreito (menos de 390 px): o anúncio fica só no fim da página, para não cobrir o logo */}
-            {!app && <CityAdChip className="max-[389px]:hidden sm:hidden" />}
             <button onClick={() => setOnlyFavs(!onlyFavs)} aria-pressed={onlyFavs} aria-label="Favoritos" className={`flex flex-col items-center px-1 text-xs sm:px-2 ${onlyFavs ? 'text-signal' : 'text-muted hover:text-ink'}`}>
               <Icon name="heart" className="h-6 w-6" fill={onlyFavs} /><span className={app ? '' : 'hidden sm:inline'}>Favoritos</span>
             </button>
@@ -348,16 +349,8 @@ function Comparador() {
               {/* região, mercados e ordem juntos no canto oposto ao título; no celular, uma linha só abaixo dele */}
               <FilterBar className="w-full lado:ml-auto lado:w-auto" groups={colGroups} products={productsOf} selected={sel} onChange={setSel}
                 cities={{ available: cityList, selected: cities, onChange: setCities }}>
-                {/* "Ordenar" escrito enquanto vale a ordem padrão; escolhida outra, aparece o nome dela (borda dourada) */}
-                <label title="Ordenar" className={`relative inline-flex h-11 shrink-0 items-center gap-1 rounded-full border bg-panel2/60 pl-2 pr-2 text-[0.82rem] font-bold fila:gap-1.5 fila:pl-3 fila:pr-2.5 fila:text-sm text-ink hover:border-sky/60 has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-gold ${sort === 'auto' ? 'border-edge' : 'border-gold/60'}`}>
-                  <Icon name="sort" className="pointer-events-none h-[1.1rem] w-[1.1rem] shrink-0 text-sky" />
-                  <span aria-hidden className="pointer-events-none whitespace-nowrap">{sort === 'auto' ? 'Ordenar' : SORTS.find((o) => o.id === sort)?.label}</span>
-                  <Icon name="chev" className="pointer-events-none hidden h-4 w-4 shrink-0 text-ink/70 fila:block" />
-                  <span className="sr-only">Ordenar por</span>
-                  <select value={sort} onChange={(e) => setSort(e.target.value)} className="absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-full opacity-0">
-                    {SORTS.map((o) => <option key={o.id} value={o.id} className="bg-panel">{o.label}</option>)}
-                  </select>
-                </label>
+                <SortMenu value={sort} onChange={setSort}
+                  options={SORTS.map((o) => (o.id === 'auto' ? { ...o, dica: terms.length ? 'Na busca, o mais barato primeiro' : 'Os que estão em mais mercados primeiro' } : o))} />
               </FilterBar>
             </div>
 

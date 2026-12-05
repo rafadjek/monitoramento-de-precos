@@ -14,3 +14,11 @@ test('dado ruim devolve null (sem chute)', () => {
   assert.equal(parseStats({ markets: [{ products: 3 }], generatedAt: 'x', groups: 1 }), null);
   assert.equal(parseStats({ markets: [{ products: 3 }], generatedAt: '2026-01-01' }), null);
 });
+test('redes em ordem de catálogo e contagem de mercados de bairro', () => {
+  const s = parseStats({ generatedAt: '2026-12-05T10:00:00Z', groups: 10, markets: [
+    { name: 'Pequeno', products: 30 }, { name: 'Grande', products: 900 }, { name: 'Zerado', products: 0 },
+    { name: 'Bairro A', products: 12, segment: 'bairro' }, { name: 'Farmácia', products: 500, segment: 'farmacia' },
+  ] });
+  assert.deepEqual(s?.redes, ['Grande', 'Pequeno']);
+  assert.equal(s?.bairro, 1);
+});

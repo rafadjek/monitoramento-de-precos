@@ -29,12 +29,12 @@ export function CityAdCard() {
   );
 }
 
-// Chamada curta no cabeçalho do celular
+// Chamada curta no cabeçalho do celular, logo ao lado do nome: megafone e "Anuncie" (abaixo de 360 px, só o megafone, para caber até em 320 px)
 export function CityAdChip({ className = '' }: { className?: string }) {
   return (
-    <a href={HREF} aria-label="Anúncio: sua cidade ou seu mercado no Bate Ofertas" className={`flex flex-col items-center rounded-lg border border-gold/50 px-1 py-1 leading-none hover:bg-gold/10 ${className}`}>
-      <span className="text-[0.62rem] font-bold uppercase tracking-wide text-gold">Anúncio</span>
-      <span className="mt-0.5 font-display text-[0.95rem] font-bold uppercase text-ink">Anuncie</span>
+    <a href={HREF} aria-label="Anuncie no Bate Ofertas: sua cidade ou seu mercado" className={`flex h-11 min-w-[2.5rem] shrink-0 flex-col items-center justify-center rounded-lg border border-gold/50 px-1.5 leading-none text-gold hover:bg-gold/10 ${className}`}>
+      <Icon name="megafone" className="h-5 w-5" />
+      <span className="mt-0.5 text-[0.8125rem] font-bold max-[359px]:hidden">Anuncie</span>
     </a>
   );
 }

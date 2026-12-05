@@ -143,6 +143,7 @@ const P: Record<string, string> = {
   chev: 'M6 9l6 6 6-6',
   store: 'M4 9l1.5-5h13L20 9M4 9h16M4 9v11h16V9M9 20v-6h6v6',
   sort: 'M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3',
+  megafone: 'M3.5 9.5h3L15 5v14l-8.5-4.5h-3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1ZM7 14.5l1.2 4.5h2.6l-1-3.6M18.5 9a3.5 3.5 0 0 1 0 6M20.5 6.5a7 7 0 0 1 0 11',
   split: 'M12 21v-8.5M12 12.5 5.5 6M12 12.5 18.5 6M5.5 6v4.5M5.5 6H10M18.5 6v4.5M18.5 6H14',
 };
 export function Icon({ name, className = 'h-5 w-5', fill = false }: { name: keyof typeof P | string; className?: string; fill?: boolean }) {

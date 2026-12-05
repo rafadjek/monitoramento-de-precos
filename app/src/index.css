@@ -45,6 +45,19 @@
 @keyframes tag-sway { 0% { transform: rotate(-7deg); } 25% { transform: rotate(5deg); } 50% { transform: rotate(-3deg); } 75% { transform: rotate(1.5deg); } 100% { transform: rotate(0); } }
 @media (prefers-reduced-motion: reduce) { .tag-sway { animation: none; } }
 
+/* página do mercado (SeuMercado.tsx): a etiqueta do "seu mercado" sai do último lugar e passa para o primeiro, acendendo
+   o verde ao chegar; as outras abrem espaço. Colunas de 1/3 com espaço de .5rem entre elas. */
+.disputa-seu { animation: disputa-sobe 1s .7s cubic-bezier(.3, .7, .2, 1) both; position: relative; z-index: 1; }
+.disputa-outro { animation: disputa-desce 1s .7s cubic-bezier(.3, .7, .2, 1) both; }
+@keyframes disputa-sobe {
+  0% { transform: translateX(calc(200% + 1rem)); border-color: #1e2c55; background-color: #101c3d; box-shadow: none; }
+  45% { transform: translateX(calc(100% + .5rem)) translateY(-10px) scale(1.04); box-shadow: 0 12px 24px rgba(0, 0, 0, .45); }
+  80% { border-color: rgba(34, 227, 107, .8); background-color: #0e2735; }
+  100% { transform: none; box-shadow: 0 4px 16px rgba(34, 227, 107, .2); }
+}
+@keyframes disputa-desce { from { transform: translateX(calc(-100% - .5rem)); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .disputa-seu, .disputa-outro { animation: none; } }
+
 /* busca do cabeçalho: o primeiro lugar onde o olho bate (borda dourada -> laranja, brilho quente) */
 .search-box {
   background: linear-gradient(#0c1530, #0c1530) padding-box, linear-gradient(90deg, #ffc21a, #ff8a1e 55%, #ff5a1e) border-box;
@@ -70,54 +83,115 @@
 /* saltos de página (#carrinho, #ofertas) param abaixo do cabeçalho e da busca fixa */
 html { scroll-padding-top: calc(var(--hdr, 0px) + var(--busca, 0px) + 12px); }
 
-/* Logo: os carrinhos se chocam ao abrir a página (uma vez). Recortes da mesma imagem: esquerda 0-49%, explosão 49-66%,
-   direita 66-100%. O choque acontece aos 45% de 1,1 s; o tremor e o brilho do texto saem dele. */
-.logo-esq { clip-path: inset(0 51% 0 0); animation: logo-esq 1.1s cubic-bezier(.55, 0, .9, .4) both; }
-.logo-dir { clip-path: inset(0 0 0 66%); animation: logo-dir 1.1s cubic-bezier(.55, 0, .9, .4) both; }
-.logo-boom { clip-path: inset(0 34% 0 49%); animation: logo-boom 1.1s ease-out both; transform-origin: 57% 50%; }
-.logo-choque { animation: logo-tremor 1.1s linear both; }
+/* Logo animado (components/Logo.tsx): 1,5 s, choque aos 40% (0,6 s). Camadas recortadas pela silhueta do desenho:
+   carrinhos (esq/dir), explosão (boom) e moedas; no fim o desenho inteiro (final) cobre tudo e as camadas saem.
+   Centro da explosão no desenho: 59,5% x 51%. */
+.logo-choque { animation: logo-tremor 1.5s linear both; }
+.logo-final { animation: logo-final 1.5s linear both; }
+.logo-esq { transform-origin: 28% 92%; animation: logo-esq 1.5s linear both; }
+.logo-dir { transform-origin: 78% 92%; animation: logo-dir 1.5s linear both; }
+.logo-boom { transform-origin: 59.5% 51%; animation: logo-boom 1.5s linear both; }
+.logo-moedas { transform-origin: 59% 88%; animation: logo-moedas 1.5s linear both; }
+.logo-flash, .logo-onda, .logo-faisca { position: absolute; left: 59.5%; top: 51%; border-radius: 9999px; pointer-events: none; }
+.logo-flash {
+  width: 56%; aspect-ratio: 1; margin: -28% 0 0 -28%;
+  background: radial-gradient(circle, #fff 0, rgba(255, 246, 200, .95) 12%, rgba(255, 194, 26, .45) 30%, rgba(255, 138, 30, .12) 50%, rgba(255, 138, 30, 0) 68%);
+  mix-blend-mode: screen; animation: logo-flash 1.5s linear both;
+}
+.logo-onda {
+  width: 40%; aspect-ratio: 1; margin: -20% 0 0 -20%;
+  border: 2px solid rgba(255, 226, 140, .95); box-shadow: 0 0 10px rgba(255, 170, 40, .8), inset 0 0 8px rgba(255, 170, 40, .6);
+  animation: logo-onda 1.5s linear both;
+}
+.logo-faisca {
+  width: 3.2%; aspect-ratio: 1; margin: -1.6% 0 0 -1.6%;
+  background: radial-gradient(circle, #fff 0 30%, #ffd23a 55%, rgba(255, 138, 30, 0) 75%);
+  opacity: 0; animation: logo-faisca .55s cubic-bezier(.15, .7, .3, 1) forwards;
+}
+/* chegada acelerando (sem freio), choque, recuo empinando a frente, volta com um quique; a velocidade borra um pouco */
 @keyframes logo-esq {
-  0% { transform: translateX(-34%); opacity: 0; }
-  20% { opacity: 1; }
-  45% { transform: translateX(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  58% { transform: translateX(-3%); }
-  75%, 100% { transform: translateX(0); opacity: 1; }
+  0% { transform: translateX(-62%) rotate(-2deg); opacity: 0; filter: blur(1.2px); animation-timing-function: cubic-bezier(.55, 0, 1, .6); }
+  12% { opacity: 1; }
+  40% { transform: translateX(0) rotate(0); filter: none; animation-timing-function: cubic-bezier(.15, .85, .35, 1); }
+  50% { transform: translateX(-8%) rotate(-6deg); animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
+  63% { transform: translateX(.8%) rotate(.8deg); animation-timing-function: ease-out; }
+  72%, 100% { transform: none; }
+  90% { opacity: 1; } 100% { opacity: 0; }
 }
 @keyframes logo-dir {
-  0% { transform: translateX(28%); opacity: 0; }
-  20% { opacity: 1; }
-  45% { transform: translateX(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
-  58% { transform: translateX(3%); }
-  75%, 100% { transform: translateX(0); opacity: 1; }
+  0% { transform: translateX(58%) rotate(2deg); opacity: 0; filter: blur(1.2px); animation-timing-function: cubic-bezier(.55, 0, 1, .6); }
+  12% { opacity: 1; }
+  40% { transform: translateX(0) rotate(0); filter: none; animation-timing-function: cubic-bezier(.15, .85, .35, 1); }
+  50% { transform: translateX(7%) rotate(6deg); animation-timing-function: cubic-bezier(.5, 0, .6, 1); }
+  63% { transform: translateX(-.8%) rotate(-.8deg); animation-timing-function: ease-out; }
+  72%, 100% { transform: none; }
+  90% { opacity: 1; } 100% { opacity: 0; }
 }
 @keyframes logo-boom {
-  0%, 42% { transform: scale(.2); opacity: 0; filter: brightness(1); }
-  52% { transform: scale(1.3); opacity: 1; filter: brightness(1.9) saturate(1.3); }
-  72% { transform: scale(.96); filter: brightness(1.15); }
-  100% { transform: scale(1); opacity: 1; filter: none; }
+  0%, 38% { transform: scale(.15); opacity: 0; filter: brightness(3); }
+  41% { transform: scale(.6); opacity: 1; filter: brightness(2.6) saturate(1.4); animation-timing-function: cubic-bezier(.1, .9, .3, 1); }
+  52% { transform: scale(1.22); filter: brightness(1.5) saturate(1.2); animation-timing-function: ease-in-out; }
+  64% { transform: scale(.97); filter: brightness(1.1); }
+  74% { transform: scale(1); filter: none; }
+  90% { opacity: 1; } 100% { transform: scale(1); opacity: 0; filter: none; }
 }
+/* moedas pulam do choque e caem quicando */
+@keyframes logo-moedas {
+  0%, 44% { transform: translateY(0) scale(.4); opacity: 0; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  46% { opacity: 1; }
+  51% { transform: translateY(-42%) scale(1.08) rotate(-4deg); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  61% { transform: translateY(0) scale(1) rotate(0); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  67% { transform: translateY(-8%); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  73%, 100% { transform: none; }
+  90% { opacity: 1; } 100% { opacity: 0; }
+}
+@keyframes logo-flash {
+  0%, 39% { transform: scale(0); opacity: 0; }
+  40.5% { transform: scale(.35); opacity: 1; animation-timing-function: cubic-bezier(.1, .8, .3, 1); }
+  44% { transform: scale(.9); opacity: .9; animation-timing-function: ease-out; }
+  56%, 100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes logo-onda {
+  0%, 40% { transform: scale(.15); opacity: 0; }
+  42% { opacity: 1; animation-timing-function: cubic-bezier(.1, .8, .3, 1); }
+  66%, 100% { transform: scale(2.6); opacity: 0; border-width: 0; }
+}
+@keyframes logo-faisca {
+  0% { transform: translate(0, 0) scale(.4); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(.3); opacity: 0; }
+}
+@keyframes logo-final { 0%, 74% { opacity: 0; } 86%, 100% { opacity: 1; } }
 @keyframes logo-tremor {
-  0%, 45% { transform: none; }
-  49% { transform: translate(1.5px, -1px) rotate(-1.2deg); }
-  53% { transform: translate(-1.5px, 1px) rotate(1deg); }
-  57% { transform: translate(1px, 0) rotate(-.5deg); }
-  62%, 100% { transform: none; }
+  0%, 40% { transform: none; }
+  43% { transform: translate(2px, -1.5px) rotate(-1.5deg); }
+  47% { transform: translate(-2px, 1px) rotate(1.2deg); }
+  51% { transform: translate(1.5px, .5px) rotate(-.7deg); }
+  55% { transform: translate(-.5px, 0) rotate(.3deg); }
+  60%, 100% { transform: none; }
+}
+/* o nome entra com o choque (o carrinho da direita chega passando pelo lugar dele) */
+[data-logo='anima'] .logo-nome { animation: logo-nome .45s .58s cubic-bezier(.2, .9, .3, 1.35) both; }
+@keyframes logo-nome {
+  from { opacity: 0; transform: translateX(-10%) scale(1.3); filter: drop-shadow(0 0 12px rgba(255, 138, 30, .9)); }
+  to { opacity: 1; transform: none; filter: none; }
 }
 /* texto depois do choque: um soco (cresce e volta) e uma faixa de luz que atravessa as letras de fogo */
-.logo-brilho, .titulo-brilho .title-fire {
+[data-logo='anima'] .logo-brilho, [data-logo='anima'] .titulo-brilho .title-fire {
   background-image: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .95) 50%, transparent 62%), linear-gradient(180deg, #ffd23a, #ff8a1e 60%, #ff5a1e);
   background-size: 250% 100%, 100% 100%;
   background-repeat: no-repeat;
   background-position: 130% 0, 0 0;
-  animation: logo-luz 1s .55s ease-out both;
+  animation: logo-luz 1s .62s ease-out both;
 }
 @keyframes logo-luz { from { background-position: 130% 0, 0 0; } to { background-position: -30% 0, 0 0; } }
-.titulo-brilho { display: inline-flex; transform-origin: 0 60%; animation: titulo-soco .5s .5s cubic-bezier(.2, .9, .3, 1.4) both; }
+.titulo-brilho { display: inline-flex; transform-origin: 0 60%; }
+[data-logo='anima'] .titulo-brilho { animation: titulo-soco .5s .6s cubic-bezier(.2, .9, .3, 1.4) both; }
 @keyframes titulo-soco {
   0% { transform: scale(1); filter: none; }
   35% { transform: scale(1.07) skewX(-4deg); filter: drop-shadow(0 0 14px rgba(255, 138, 30, .75)); }
   100% { transform: none; filter: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .logo-esq, .logo-dir, .logo-boom, .logo-choque, .logo-brilho, .titulo-brilho, .titulo-brilho .title-fire { animation: none; }
+  .logo-choque, .logo-final, [data-logo] .logo-nome, [data-logo] .logo-brilho, [data-logo] .titulo-brilho, [data-logo] .titulo-brilho .title-fire { animation: none; }
 }
