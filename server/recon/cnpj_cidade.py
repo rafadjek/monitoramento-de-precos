@@ -55,11 +55,16 @@ def baixar(mes, nome):
     print('  baixado', nome, flush=True)
     return dest
 
-def linhas(path):
+def linhas(path, trechos=None):
+    """Linhas do CSV dentro do zip. trechos: só interpreta as linhas brutas que contêm algum desses bytes (bem mais rápido)."""
     with zipfile.ZipFile(path) as z:
         with z.open(z.namelist()[0]) as f:
-            for row in csv.reader(io.TextIOWrapper(f, encoding='latin-1', newline=''), delimiter=';'):
-                yield row
+            if trechos is None:
+                yield from csv.reader(io.TextIOWrapper(f, encoding='latin-1', newline=''), delimiter=';')
+                return
+            for raw in f:
+                if any(t in raw for t in trechos):
+                    yield next(csv.reader([raw.decode('latin-1')], delimiter=';'))
 
 def main():
     ap = argparse.ArgumentParser()
@@ -92,7 +97,7 @@ def main():
 
     def filtra(nome):
         local = []
-        for r in linhas(baixar(mes, nome)):
+        for r in linhas(baixar(mes, nome), [f';"{c}";'.encode() for c in cod_alvo]):
             if len(r) < 28 or r[5] != '02' or r[11] not in TIPOS or r[20] not in cod_alvo:
                 continue
             if not any(uf == r[19] for (_, uf) in cod_alvo[r[20]]):
@@ -108,9 +113,11 @@ def main():
     basicos = {r[0] for r in achados}
     razao = {}
     def filtra_emp(nome):
-        for r in linhas(baixar(mes, nome)):
-            if r[0] in basicos:
-                razao[r[0]] = (r[1], {'00': 'não informado', '01': 'ME', '03': 'EPP', '05': 'demais'}.get(r[5], r[5]), r[4])
+        with zipfile.ZipFile(baixar(mes, nome)) as z, z.open(z.namelist()[0]) as f:
+            for raw in f:
+                if raw[1:9].decode('latin-1') in basicos:
+                    r = next(csv.reader([raw.decode('latin-1')], delimiter=';'))
+                    razao[r[0]] = (r[1], {'00': 'não informado', '01': 'ME', '03': 'EPP', '05': 'demais'}.get(r[5], r[5]), r[4])
     with ThreadPoolExecutor(3) as ex:
         list(ex.map(filtra_emp, empresas))
 

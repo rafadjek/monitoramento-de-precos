@@ -1,0 +1,49 @@
+# Cidade nova no Bate Ofertas: procedimento completo
+
+Quando o Rafael (ou um cliente) pedir uma cidade, ele informa **só o nome**. Todo o resto é meu: achar todas as lojas de todas as categorias do site, achar a fonte de preço de cada uma e pôr a cidade no ar no mesmo padrão de Mauá e Ribeirão Pires. Feito pela primeira vez em 05/12/2026 (Mauá + Ribeirão Pires); o resultado está em `docs/varredura-maua-rp.md`.
+
+Categorias do site (o que procurar): mercados e supermercados, atacarejos, minimercados, hortifrutis/sacolões, açougues e peixarias, empórios e cerealistas, farmácias, pet shops, adegas e distribuidoras de bebidas.
+
+## 1. Lista oficial de lojas (Receita Federal, 15 a 20 min)
+
+```
+python -I server/recon/cnpj_cidade.py --cidade "Cidade/UF" [--cidade "Outra/UF"] --saida D:/Temp/varredura-<cidade>/cnpj.csv
+```
+
+- Lê o cadastro aberto de CNPJ (todo mês, ~7 GB). Baixa uma vez por mês para `D:\Cache\cnpj\<AAAA-MM>`; outra cidade no mesmo mês sai do cache. Pode apagar meses antigos.
+- Filtra a atividade principal (CNAE) dos tipos de loja acima (`TIPOS` no script) e situação ativa. Traz nome fantasia, razão social, endereço, telefone, e-mail, porte (ME, EPP, demais) e quantas lojas a empresa tem na região.
+- Se a Receita mudar o endereço da pasta, achar o novo código (`RFB_SHARE_TOKEN`) em https://arquivos.receitafederal.gov.br (Dados > Cadastros > CNPJ).
+- Referência de tamanho: Mauá + RP = 2.897 estabelecimentos ativos, 2.562 microempresas.
+
+## 2. Triagem
+
+1. Agrupar por empresa (8 primeiros dígitos do CNPJ). Separar o que já está no site e o que não é loja (indústria, distribuidora que não vende ao público).
+2. **Redes** (várias lojas ou porte "demais"): conferir se a rede tem site com preço por loja (VTEX, VipCommerce, OSuper, GPA, Salesforce...) ou encarte. A maioria das redes já tem coletor no projeto: só falta acrescentar a loja da cidade (CEP, `regionId`, filial).
+3. **E-mail com domínio próprio** (fora gmail/hotmail/uol/terra/contabilidade) costuma ser o site da loja: testar.
+4. **OpenStreetMap** (Overpass, consulta em `docs/varredura-maua-rp.md`) traz site e Instagram de algumas lojas; serve de complemento, cobre pouco.
+
+## 3. Presença online de cada loja
+
+- Lojas EPP/"demais" e redes: uma busca por nome + cidade (Instagram, Facebook, site, cardápio online).
+- Microempresas: buscas de descoberta por categoria + bairro ("adega <cidade> cardápio", "site:olaclick.com <cidade>", "açougue <bairro> instagram ofertas").
+- Dá para dividir em 3 ajudantes em paralelo (mercados/atacados/hortifruti/empórios; açougues/pet/farmácias; adegas), cada um com o seu CSV, gravando `presenca-X.jsonl`.
+- Fontes **bloqueadas** (registrar, não contornar): iFood (desafio da Cloudflare), Drogasil/Raia/Onofre/Panvel/Araujo (Akamai), Petz (403 fora do navegador; ver a varredura). 99Food responde 429 com pouco uso.
+
+## 4. Reconhecimento de cada fonte
+
+`node server/recon/kit.mjs tudo <url>` (APIs, VTEX, sitemap, encartes, Instagram). Vários de uma vez: `node server/recon/varrer.mjs <alvos.json>`.
+
+| Fonte achada | Como entra |
+|---|---|
+| Site VTEX | `vtex-farmacia.mjs` (farmácias) ou coletor VTEX de mercado, com a loja/CEP da cidade |
+| Cardápio OlaClick | `collectors/olaclick.mjs` + um arquivo por loja (como `adegatrindade.mjs`) |
+| Encarte em imagem/PDF | manifesto `<loja>-encartes.json` + leitor `readers/folheto.mjs` |
+| Instagram/Facebook com arte de oferta | `MARKETS` em `collectors/social.mjs`, primeiro com `teste: true`; sobe para o site quando as artes trazem preço legível |
+| Catálogo próprio (API pública) | coletor novo, no molde de `polipet.mjs` ou `tonybrj.mjs` |
+
+## 5. No ar
+
+- Cidade no filtro fixo de `App.tsx` (`cityList`) e `cities` de cada mercado.
+- Logo de toda loja nova (`app/public/logos` + `LOGOS` em `Parts.tsx`; onde achar: memória `feedback_logo_mercado_novo`).
+- Rodar a coleta no PC, depois na nuvem; conferir no vigia e na conferência de preços.
+- Atualizar a tabela "Mercados" do README e a varredura da cidade.
