@@ -225,13 +225,13 @@ function Comparador() {
           <Logo compact={app} />
           <CityPicker available={cityList} selected={cities} onChange={setCities} className="ml-1 hidden w-52 shrink-0 xl:block" />
           {/* a busca é a primeira coisa que se vê e desce junto com a página */}
-          <form role="search" onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); }} className="order-last w-full lg:order-none lg:mx-2 lg:flex-1">
+          <form role="search" onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); results.current?.scrollIntoView({ behavior: 'smooth' }); }} className="order-last w-full lg:order-none lg:mx-2 lg:flex-1">
             <label className="search-box flex h-14 items-center gap-3 rounded-2xl pl-4 pr-1.5">
               <Icon name="search" className="h-6 w-6 shrink-0 text-gold" />
               <span className="sr-only">Buscar produto</span>
               <input type="search" enterKeyHint="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Busque arroz, café, sabão em pó…" className="h-full min-w-0 flex-1 bg-transparent text-lg font-bold text-ink outline-none placeholder:font-normal placeholder:text-ink/55 [&::-webkit-search-cancel-button]:hidden" />
               {q && <button type="button" onClick={() => setQ('')} aria-label="Limpar busca" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-muted hover:bg-edge hover:text-ink"><Icon name="x" className="h-5 w-5" /></button>}
-              <span aria-hidden className="hidden h-11 shrink-0 items-center rounded-xl bg-gold px-4 font-display text-lg font-bold uppercase tracking-wide text-night sm:flex">Bater preço</span>
+              <button type="submit" className="hidden h-11 shrink-0 items-center rounded-xl bg-gold px-4 font-display text-lg font-bold uppercase tracking-wide text-night hover:brightness-110 active:scale-[.98] sm:flex">Bater preço</button>
             </label>
           </form>
           <nav className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
@@ -356,92 +356,6 @@ function Comparador() {
             )}
           </div>
         </main>
-
-        <main className="min-w-0 space-y-4 lg:col-start-1 lg:row-start-1">
-          <div className="glass p-2">
-            <div className="flex gap-2 overflow-x-auto xl:grid xl:grid-cols-10 xl:overflow-visible">
-              {CATEGORIES.map((c) => (
-                <button
-                  key={c.id}
-                  onClick={() => setCategory(c.id)}
-                  aria-pressed={category === c.id}
-                  className={`flex min-w-[5.6rem] shrink-0 flex-col items-center gap-1 rounded-xl border px-2 py-2.5 text-sm font-bold ${category === c.id ? 'border-neon bg-neon/15 text-ink shadow-neon' : 'border-edge bg-panel2/70 text-ink/90 hover:border-sky/60'}`}
-                >
-                  <span className="text-2xl leading-none" aria-hidden>{c.icon}</span>{c.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {!dq && <Offers offers={offers} onAdd={(o) => add(o.g ?? `p:${o.id}`)} />}
-
-          <div ref={results} className="glass scroll-mt-[calc(var(--hdr,0px)+12px)] space-y-3 p-3">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="font-display text-2xl font-bold leading-none">{dq ? <>Resultados para <span className="text-gold">“{dq}”</span></> : 'Todos os produtos'}</h2>
-              <label className="flex items-center gap-2 text-sm text-muted">
-                Ordenar por
-                <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Ordenar por" className="rounded-xl border border-edge bg-panel2 px-3 py-2.5 font-bold text-ink">
-                  {SORTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
-                </select>
-              </label>
-            </div>
-
-            {/* filtro por mercado: um botão com o logotipo de cada mercado da região */}
-            <ScrollRow role="group" label="Mercado" className="gap-2 pb-1">
-              <button onClick={() => setMarket('')} aria-pressed={market === ''} className={`min-h-[2.75rem] shrink-0 rounded-xl border px-3 text-sm font-bold ${market === '' ? 'border-sky bg-sky/15 text-ink' : 'border-edge bg-panel2 text-muted'}`}>Todos</button>
-              {colGroups.map((gr) => (
-                <div key={gr.id} role="group" aria-label={gr.title} className="flex shrink-0 items-center gap-2">
-                  {colGroups.length > 1 && <span className="shrink-0 pl-1 text-[0.7rem] font-bold uppercase tracking-wide text-muted">{gr.title}</span>}
-                  {gr.names.map((m) => (
-                    <button key={m} onClick={() => setMarket(market === m ? '' : m)} aria-pressed={market === m} className={`flex min-h-[2.75rem] shrink-0 items-center rounded-xl border px-2 ${market === m ? 'border-sky bg-sky/15' : 'border-edge bg-panel2 hover:border-sky/60'}`}>
-                      <MarketLogo name={m} h="h-7" />
-                    </button>
-                  ))}
-                </div>
-              ))}
-            </ScrollRow>
-
-            {status === 'ok' && !none && (
-              <p className="text-xs text-muted">
-                {list.length.toLocaleString('pt-BR')} produtos
-                {market && <> no <b className="text-ink">{market}</b>{scopeOf.get(market) && <> ({scopeOf.get(market)})</>} · <button onClick={() => setMarket('')} className="text-sky underline">ver todos os mercados</button></>}
-                {onlyFavs && <> · só favoritos</>}
-              </p>
-            )}
-
-            {status === 'loading' && <div className="h-64 animate-pulse rounded-2xl bg-panel2" aria-label="Carregando preços" />}
-            {status === 'error' && (
-              <div role="alert" className="rounded-xl border border-signal/60 p-4">
-                <p className="font-bold">Não consegui carregar os preços.</p>
-                <button onClick={() => setAttempt((a) => a + 1)} className="mt-2 rounded-xl bg-sky px-4 py-2 font-bold text-night">Tentar de novo</button>
-              </div>
-            )}
-            {status === 'ok' && none && (
-              <div role="status" className="rounded-xl border border-gold/60 p-6 text-center">
-                <p className="font-bold">Nenhuma cidade selecionada. Marque uma cidade em Minha região para ver os preços.</p>
-                <button onClick={() => setCities(null)} className="mt-3 rounded-xl bg-neon px-4 py-2 font-bold text-night hover:brightness-110">Marcar todas</button>
-              </div>
-            )}
-            {status === 'ok' && !none && list.length === 0 && (
-              <div className="rounded-xl border border-edge p-6 text-center">
-                <p className="font-bold">{dq ? `Não achei "${dq}".` : onlyFavs ? 'Você ainda não favoritou nenhum produto.' : 'Nada por aqui com esses filtros.'}</p>
-                <button onClick={clear} className="mt-3 rounded-xl border border-sky/70 px-4 py-2 font-bold text-sky">Limpar busca e filtros</button>
-              </div>
-            )}
-            {status === 'ok' && !none && list.length > 0 && (
-              <ProductList groups={list.slice(0, shown)} only={market} favs={favs} onFav={toggleFav} cartQty={cartQty} onAdd={add} hist={hist} base={DATA_BASE} />
-            )}
-            {status === 'ok' && !none && shown < list.length && (
-              <button onClick={() => setShown((s) => s + PAGE)} className="w-full rounded-xl border border-sky/60 py-3 font-bold text-sky hover:bg-sky/10">
-                Mostrar mais ({shown} de {list.length.toLocaleString('pt-BR')})
-              </button>
-            )}
-          </div>
-        </main>
-
-        <aside className="min-w-0 space-y-5 lg:col-start-2 lg:row-start-2">
-          <Offers offers={offers} onAdd={(o) => add(o.g ?? `p:${o.id}`)} />
-        </aside>
       </div>
 
       <CityAdBanner />
