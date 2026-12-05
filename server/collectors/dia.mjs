@@ -11,8 +11,18 @@ const PAGE = 'https://www.tiendeo.com.br/maua/supermercado-dia';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
 const DIA_ID = '179'; // retailer_id do Dia no Tiendeo
 
+// Desde 10/11 o Tiendeo não traz folheto do Dia (na nuvem dá 403) e o site do Dia mostra "nenhuma oferta encontrada"
+// em todas as lojas (conferido em 05/12). O site guarda as ofertas da loja como imagens em page-data (campo tabloide);
+// quando ele voltar a ter ofertas, o aviso abaixo aparece no Actions para ligar essa fonte (imagens -> leitor de encartes).
+async function avisoSiteDoDia() {
+  const u = 'https://www.dia.com.br/page-data/lojas/sp-maua-matriz-avenida-dom-jose-gaspar-1016/page-data.json';
+  const j = await fetch(u, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30000) }).then((x) => x.json()).catch(() => null);
+  const n = j?.result?.data?.tabloide?.offer?.length ?? 0;
+  if (n) console.log(`::warning::Dia: o site do Dia voltou a publicar ${n} ofertas da loja de Mauá (${u}); ligar essa fonte no coletor`);
+  else console.error('dia: site do Dia sem ofertas publicadas para a loja de Mauá');
+}
 const r = await fetch(PAGE, { headers: { 'User-Agent': UA, 'Accept-Language': 'pt-BR' }, signal: AbortSignal.timeout(45000) });
-if (!r.ok) { console.error(`dia: HTTP ${r.status}`); process.exit(1); }
+if (!r.ok) { console.error(`dia: HTTP ${r.status}`); await avisoSiteDoDia(); process.exit(1); }
 const html = (await r.text()).replace(/\\"/g, '"').replace(/\\u0026/g, '&');
 
 // folhetos do Dia na página (id -> validade)
@@ -21,7 +31,7 @@ for (const m of html.matchAll(/\{"id":"(\d+)","retailer_id":"(\d+)","title":"([^
   if (m[2] !== DIA_ID) continue;
   flyers.set(m[1], { title: m[3], until: new Date(m[6]).toISOString() });
 }
-if (!flyers.size) { console.error('dia: nenhum folheto do Dia na página'); process.exit(1); }
+if (!flyers.size) { console.error('dia: nenhum folheto do Dia no Tiendeo'); await avisoSiteDoDia(); process.exit(1); }
 
 const num = (s) => { const v = parseFloat(String(s ?? '').replace(',', '.')); return v > 0 ? v : null; };
 const SIZE = /(\d+(?:[.,]\d+)?)\s?(kg|g|ml|l|lt|litros?|un\.?|unidades|rolos|m)\b/i;
@@ -45,7 +55,8 @@ for (const m of html.matchAll(/\{"id":"([0-9a-f-]{36})","type":"crop","flyer_id"
   const condition = /desconto na|leve|pague|a partir/i.test(vision) ? 'condição especial: confira no folheto' : null;
   rows.set(id, {
     market: 'Dia', externalId: id, name, brand: brand || null, ean: null, size,
-    price, listPrice: de && de > price && de < price * 2.5 ? de : null, // "De" absurdo é ruído do OCR unitPrice: null,
+    price, listPrice: de && de > price && de < price * 2.5 ? de : null, // "De" absurdo é ruído do OCR
+    unitPrice: null,
     category: 'alimenticios', categoryRaw: (body.match(/"shared_category":"([^"]*)"/) || [])[1] || null,
     imageUrl: img, productUrl: PAGE, source: 'encarte', condition,
     validFrom: null, validUntil: fl.until,
