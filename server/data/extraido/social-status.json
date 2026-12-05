@@ -1,26 +1,27 @@
 {
- "em": "2026-12-05T19:01:55.689Z",
+ "em": "2026-12-05T19:30:30.296Z",
  "servicos": [
   {
    "net": "ig",
-   "pulado": "menos de 4 h"
+   "name": "apify",
+   "posts": 10,
+   "dias": 1
   },
   {
    "net": "fb",
-   "pulado": "menos de 4 h"
+   "name": "apify",
+   "posts": 5,
+   "dias": 1
   },
   {
    "teste": "socialcrawl",
    "net": "ig",
-   "exemploData": null,
-   "posts": 0,
-   "recentes": 0,
-   "comImagem": 0
+   "erro": "HTTP 402 {\"success\":false,\"error\":{\"type\":\"INSUFFICIENT_CREDITS\",\"message\":\"Your account has 0 credits remaining. This endpoint requires 1 credits (under 1p at the Growt"
   }
  ],
  "ultima": {
   "ig": {
-   "em": "2026-12-05T15:08:25.517Z",
+   "em": "2026-12-05T19:34:12.631Z",
    "alvos": [
     "Nevada",
     "STUK",
@@ -43,7 +44,7 @@
    ]
   },
   "fb": {
-   "em": "2026-12-05T15:08:33.992Z",
+   "em": "2026-12-05T19:34:19.215Z",
    "alvos": [
     "Nevada",
     "STUK",
