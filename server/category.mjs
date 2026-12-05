@@ -1,4 +1,4 @@
-// Categoria fina do site: hortifruti, carnes, laticinios, bebidas, mercearia, limpeza, higiene, farmacia, outros.
+// Categoria fina do site: hortifruti, carnes, laticinios, bebidas, mercearia, limpeza, higiene, farmacia, pet, outros.
 // Usa o departamento que o próprio mercado informa (categoryRaw) e, sem ele (encartes, Extra), o nome do produto.
 const strip = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 // departamento de remédio e saúde (farmácias de rede e seção de farmácia dos mercados que detalham assim)
@@ -40,7 +40,9 @@ const dept = /^(busca:|campanhas|ofertas)/i.test(o.categoryRaw ?? '') || o.secti
   if (dept) for (const [c, re] of DEPT) if (re.test(dept)) return c;
   // não é comida nem higiene/limpeza, mesmo com "carne", "laranja" ou "pão" no nome (ração, vela, semente, utensílio)
   // ("copo", "pote", "garrafa" e "prato" ficam de fora: são embalagem de comida ou marca, como Prato Fino)
-  if (/\b(p\/? ?(caes|gatos?|cao)|para (caes|gatos?|cao)|caes|gatos|racao|petiscos?|bifinhos?|velas?|sementes? (feltrin|isla|topseed)|forma para|assadeira|frigideira|tigela|vasilha|caneca|espuma para|tacas?|colher|faca|espatula|espremedor|triturador|decanter|brinquedo|bolha de sabao|saboneteira)\b/.test(name)) return 'outros';
+  // ração, petisco e areia de gato vão para o chip Pet (comparam a Polipet com a prateleira pet dos mercados)
+  if (/\b(p\/? ?(caes|gatos?|cao)|para (caes|gatos?|cao)|caes|gatos|racao|petiscos?|bifinhos?|areia (sanitaria|higienica))\b/.test(name)) return 'pet';
+  if (/\b(velas?|sementes? (feltrin|isla|topseed)|forma para|assadeira|frigideira|tigela|vasilha|caneca|espuma para|tacas?|colher|faca|espatula|espremedor|triturador|decanter|brinquedo|bolha de sabao|saboneteira)\b/.test(name)) return 'outros';
   // farmácia de rede: a folha do departamento ("Antihipertensivo") nem sempre diz que é remédio. O nome só tira do
   // chip Farmácia o que é claramente higiene, limpeza ou bebida (as regras de comida pegariam "Sal de Fruta", "Alho
   // em cápsulas"); Conveniência é a prateleira de comida; o resto é remédio ou saúde.

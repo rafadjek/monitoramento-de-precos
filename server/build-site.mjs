@@ -17,7 +17,7 @@ const index = { generatedAt: new Date().toISOString(), markets: [], retired: [] 
 // Trava contra preço velho: mercado de catálogo (coletado do site, sem validade por oferta) cuja coleta
 // mais recente passou do limite sai da comparação, em vez de mostrar preço antigo como se fosse de hoje.
 // Encarte e Instagram já saem pela validade de cada oferta. Limite em horas; MAX_AGE_HOURS sobrescreve (teste).
-const CATALOG_MARKETS = new Set(['Atacadão', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Tony BRJ Carnes', 'Swift']);
+const CATALOG_MARKETS = new Set(['Atacadão', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Tony BRJ Carnes', 'Swift', 'Adega Trindade', 'Adega Dublin', 'Polipet']);
 const MAX_AGE_HOURS = Number(process.env.MAX_AGE_HOURS) > 0 ? Number(process.env.MAX_AGE_HOURS) : 48;
 const brDate = (t) => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
 
@@ -79,6 +79,10 @@ const STORE_LABEL = {
   'Coop Drogaria': 'preço do site com retirada nas lojas de Mauá (Av. Barão de Mauá, 1473, Mauá Plaza Shopping e Itapark) e Ribeirão Pires (R. Humberto de Campos, 3499 e Av. Santo André, 735)',
   'Tony BRJ Carnes': 'catálogo online do açougue da Vila Assis, Mauá',
   Swift: 'loja online da Swift, entrega em Mauá (CEP 09361-040); carnes e alimentos, preço do kg nas peças de peso variável',
+  // adegas (cardápio OlaClick) e pet shop (site da Polipet), desde 05/12/2026
+  'Adega Trindade': 'cardápio online da adega (R. Evaristo Basso, 30, Jd. Itapark Velho, Mauá)',
+  'Adega Dublin': 'cardápio online da adega (Av. Barão de Mauá, 2266 A, Jd. Maringá, Mauá)',
+  Polipet: 'preço do site; a loja de Mauá (Av. Barão de Mauá, 3243) pode cobrar outro',
   'Família Lima': 'ofertas do Instagram (@supermercadofamilialima)',
   'Mercado Capital': 'ofertas do Instagram (@mercadocapitalmaua)',
   'Mercadinho Parceiro': 'ofertas do Instagram (@mercadinhoparceiro)',
@@ -98,6 +102,7 @@ const CITIES = {
   'Família Lima': ['Mauá', 'Ribeirão Pires'], 'Mercado Capital': ['Mauá'], 'Mercadinho Parceiro': ['Mauá'],
   'Mercado Baratinho': ['Mauá'], 'Carnes Santana': ['Mauá'],
   'Mercado Tudo Bom': ['Mauá'], 'Max Carnes Oratório': ['Mauá'],
+  'Adega Trindade': ['Mauá'], 'Adega Dublin': ['Mauá'], Polipet: ['Mauá'],
 };
 // Mercados sem fonte coletável: aparecem no site só com o caminho para as ofertas.
 index.infoOnly = [{

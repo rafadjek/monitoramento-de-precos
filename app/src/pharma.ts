@@ -1,6 +1,6 @@
 // Regras de farmácia e comércio de bairro (lógica pura, sem React; testada em pharma.test.ts).
 
-export type Segment = 'farmacia' | 'bairro';
+export type Segment = 'farmacia' | 'bairro' | 'pet';
 export type SegInfo = { name: string; segment?: Segment };
 
 export const RX_AVISO = 'Venda sob prescrição médica';
@@ -20,9 +20,10 @@ const GROUPS: { id: string; title: string; segment?: Segment }[] = [
   { id: 'mercado', title: 'Supermercados' },
   { id: 'farmacia', title: 'Farmácias', segment: 'farmacia' },
   { id: 'bairro', title: 'Comércio de bairro', segment: 'bairro' },
+  { id: 'pet', title: 'Pet shop', segment: 'pet' },
 ];
 
-/** Agrupa nomes de mercado (já ordenados) por segmento, na ordem: supermercados, farmácias, comércio de bairro. Grupo vazio some. */
+/** Agrupa nomes de mercado (já ordenados) por segmento, na ordem: supermercados, farmácias, comércio de bairro, pet shop. Grupo vazio some. */
 export function groupBySegment(names: string[], markets: SegInfo[]): { id: string; title: string; names: string[] }[] {
   const seg = new Map(markets.map((m) => [m.name, m.segment]));
   return GROUPS.map((g) => ({ id: g.id, title: g.title, names: names.filter((n) => seg.get(n) === g.segment) })).filter((g) => g.names.length > 0);

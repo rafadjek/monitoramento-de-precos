@@ -5,13 +5,12 @@ import { decodeCart, keyOf, type CartItem } from './cart';
 import { ProductList } from './components/ProductList';
 import { CartPanel } from './components/CartPanel';
 import { Offers, pickOffers } from './components/Offers';
-import { Icon, MarketLogo } from './components/Parts';
+import { AllIcon, Icon } from './components/Parts';
 import { haystack, match, parseQuery } from './search';
 import type { HistMeta } from './history';
 import { CityAdBanner, CityAdCard } from './components/CityAd';
-import { CityPicker } from './components/CityPicker';
+import { Filters } from './components/Filters';
 import { Logo } from './components/Logo';
-import { ScrollRow } from './components/ScrollRow';
 import { DATA_BASE, isApp, useFromCache } from './native';
 import { groupBySegment, splitLoad, type Segment } from './pharma';
 import { effectiveCities, marketInCities, migrateCities, serializeCities, type Sel } from './cities';
@@ -23,7 +22,7 @@ const PAGE = 30;
 type MarketInfo = { name: string; file: string; products: number; storeScope: string | null; collectedAt: string; cities?: string[]; source?: 'site' | 'encarte'; segment?: Segment };
 
 const CATEGORIES = [
-  { id: '', label: 'Todos', icon: '▦' },
+  { id: '', label: 'Todos', icon: '' }, // ícone próprio (AllIcon), desenhado nas cores da marca
   { id: 'hortifruti', label: 'Hortifruti', icon: '🍎' },
   { id: 'carnes', label: 'Carnes', icon: '🥩' },
   { id: 'laticinios', label: 'Laticínios', icon: '🥛' },
@@ -32,7 +31,10 @@ const CATEGORIES = [
   { id: 'limpeza', label: 'Limpeza', icon: '🧴' },
   { id: 'higiene', label: 'Higiene', icon: '🧻' },
   { id: 'farmacia', label: 'Farmácia', icon: '💊' },
+  { id: 'pet', label: 'Pet', icon: '🐾' },
 ];
+// Ofertas do Dia entram na lista depois destes primeiros produtos (os produtos aparecem logo ao abrir o site)
+const OFERTAS_APOS = 4;
 const SORTS = [
   { id: 'preco', label: 'Menor preço' },
   { id: 'preco-desc', label: 'Maior preço' },
@@ -60,7 +62,9 @@ function Comparador() {
     try { return migrateCities(localStorage.getItem('bate-cidades2'), localStorage.getItem('bate-cidades'), localStorage.getItem('bate-cidade')); } catch { return null; }
   });
   const [category, setCategory] = useState('');
-  const [market, setMarket] = useState('');
+  // mercados marcados no filtro (nenhum = todos)
+  const [sel, setSel] = useState<string[]>([]);
+  const [filtersOpen, setFiltersOpen] = useState(false); // celular e telas médias: painel de filtros acima da lista
   const [sort, setSort] = useState('preco');
   const [shown, setShown] = useState(PAGE);
   const [favs, setFavs] = useState<Set<string>>(() => new Set(load<string[]>('bate-favoritos', [])));
@@ -151,7 +155,7 @@ function Comparador() {
     return () => { clearInterval(t); window.removeEventListener('online', refresh); document.removeEventListener('visibilitychange', onVisible); };
   }, [offline]);
 
-  useEffect(() => setShown(PAGE), [dq, category, market, rawCities, sort, onlyFavs]);
+  useEffect(() => setShown(PAGE), [dq, category, sel, rawCities, sort, onlyFavs]);
   const cityList = useMemo(() => [...new Set(markets.flatMap((m) => m.cities ?? []))].filter((c) => c === 'Mauá' || c === 'Ribeirão Pires').sort((a, b) => a.localeCompare(b, 'pt-BR')), [markets]);
   // cidades marcadas que existem de verdade (todas marcadas = sem filtro)
   const cities = useMemo(() => effectiveCities(rawCities, cityList), [rawCities, cityList]);

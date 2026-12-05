@@ -8,12 +8,13 @@ import type { HistMeta } from '../history';
 import { isRx, RX_AVISO } from '../pharma';
 
 // Linha de produto: só os mercados que têm o produto, lado a lado, do mais barato ao mais caro.
-// Cada etiqueta tem o carrinho ao lado do preço; o ícone no canto abre o produto no site do mercado.
+// Cada etiqueta tem o carrinho ao lado do preço, e tocar em qualquer ponto dela faz o mesmo; o ícone no canto abre o
+// produto no site do mercado. Etiqueta já na lista fica marcada (verde no mais barato, dourada nas outras).
 // cartQty: quantidade na lista por linha (chave keyOf: grupo@mercado; sem mercado = o carrinho escolhe)
 type Props = {
-  groups: Group[]; only: string; favs: Set<string>; onFav: (id: string) => void;
+  groups: Group[]; only: string[]; favs: Set<string>; onFav: (id: string) => void;
   cartQty: Map<string, number>; onAdd: (id: string, market?: string) => void;
-  hist: HistMeta | null; base: string;
+  hist: HistMeta | null; base: string; className?: string;
 };
 
 // peça de peso variável (carne da Swift, Tony BRJ...): o preço mostrado é o do kg, não o da peça
@@ -41,12 +42,16 @@ function Tag({ g, it, best, qty, onAdd }: { g: Group; it: Indexed; best: boolean
   const value = g.perUnit ? each(it) : it.price;
   const strike = !isRx(it) && it.listPrice && it.listPrice > it.price && !byQty(it) && !(g.perUnit && (it._u ?? 1) > 1) ? it.listPrice : null;
   const cond = conditionText(it, g);
-  const cls = best ? 'border-neon/80 bg-neon/10 shadow-neon' : odd ? 'border-dashed border-signal/70 opacity-80' : 'border-edge bg-panel2';
+  const cls = best ? 'border-neon/80 bg-neon/10 shadow-neon'
+    : qty ? 'border-gold bg-gold/10 shadow-[0_0_0_1px_rgba(255,194,26,.55),0_0_16px_rgba(255,194,26,.25)]'
+    : odd ? 'border-dashed border-signal/70 opacity-80 hover:opacity-100' : 'border-edge bg-panel2 hover:border-sky/70 hover:bg-sky/5';
   // carrinho ao lado do preço: o do mais barato deixa o Carrinho Inteligente comparar os mercados;
   // o de outra etiqueta fixa o item naquele mercado
   const label = best ? `Pôr na lista (mais barato: ${it.market} ${brl(value)})` : `Pôr na lista: ${it.market} ${brl(value)}`;
   return (
-    <div className={`relative min-w-[8.75rem] rounded-xl border px-3 py-2 ${cls}`}>
+    // tocar no corpo da etiqueta põe na lista (o botão segue como o controle do teclado e do leitor de tela)
+    <div onClick={(e) => { if (!(e.target as HTMLElement).closest('a,button,[tabindex]')) onAdd(); }}
+      className={`relative min-w-[8.75rem] cursor-pointer select-none rounded-xl border px-3 py-2 transition-colors ${cls}`}>
       <div className="pr-8"><MarketLogo name={it.market} h="h-7" /></div>
       {it.productUrl && (
         <a href={it.productUrl} target="_blank" rel="noopener noreferrer" aria-label={`Ver no site do ${it.market}`} title={`Ver no site do ${it.market}`}
@@ -62,27 +67,27 @@ function Tag({ g, it, best, qty, onAdd }: { g: Group; it: Indexed; best: boolean
         </span>
         <button type="button" data-add onClick={onAdd} aria-label={qty ? `${label}. Já tem ${qty} na lista` : label} title={label}
           className={`relative ml-auto grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-[filter,transform] active:scale-95 ${
-            qty ? 'bg-neon text-night' : best ? 'bg-neon text-night hover:brightness-110' : 'border border-sky/70 bg-sky/10 text-sky hover:bg-sky hover:text-night'}`}>
+            qty ? (best ? 'bg-neon text-night' : 'bg-gold text-night') : best ? 'bg-neon text-night hover:brightness-110' : 'border border-sky/70 bg-sky/10 text-sky hover:bg-sky hover:text-night'}`}>
           <Icon name={qty ? 'check' : 'cartPlus'} className="h-5 w-5" />
           {qty > 0 && <span className="num absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full border-2 border-night bg-gold px-1 text-[0.65rem] font-black text-night">{qty}</span>}
         </button>
       </div>
       <span className={`mt-0.5 block min-h-[1rem] text-[0.72rem] ${best ? 'font-bold text-neon' : 'text-muted'}`}>
-        {odd ? <b className="text-signal">preço fora do padrão</b> : ehPorKg(it) ? <b className="text-[0.82rem] text-gold">preço do kg</b> : best ? 'mais barato' : ''}
+        {odd ? <b className="text-signal">preço fora do padrão</b> : ehPorKg(it) ? <b className="text-[0.82rem] text-gold">preço do kg</b> : best ? 'mais barato' : qty ? <b className="text-gold">na sua lista</b> : ''}
       </span>
     </div>
   );
 }
 
-export function ProductList({ groups, only, favs, onFav, cartQty, onAdd, hist, base }: Props) {
+export function ProductList({ groups, only, favs, onFav, cartQty, onAdd, hist, base, className = '' }: Props) {
   const [openHist, setOpenHist] = useState<Set<string>>(new Set());
   return (
-    <ul className="divide-y divide-edge/80 overflow-hidden rounded-2xl border border-edge bg-panel">
+    <ul className={`divide-y divide-edge/80 ${className}`}>
       {groups.map((g) => {
         const best = g.items[0];
         const alone = g.items.length === 1;
-        // com um mercado escolhido, a etiqueta dele vem primeiro (as outras continuam para comparar)
-        const items = only ? [...g.items.filter((i) => i.market === only), ...g.items.filter((i) => i.market !== only)] : g.items;
+        // com mercados marcados no filtro, as etiquetas deles vêm primeiro (as outras continuam para comparar)
+        const items = only.length ? [...g.items.filter((i) => only.includes(i.market)), ...g.items.filter((i) => !only.includes(i.market))] : g.items;
         const fav = favs.has(g.id);
         const melhor = (it: Indexed) => it === g.items[0] && !alone && !g.suspect && !g.odd.includes(it.id);
         // o mais barato (ou o único) entra sem mercado fixo: o Carrinho Inteligente compara; os outros ficam fixos no mercado

@@ -16,7 +16,7 @@ export type Offer = {
   g?: string;
   rx?: number; // remédio de venda sob prescrição
   generic?: number; // medicamento genérico
-  segment?: 'farmacia' | 'bairro';
+  segment?: 'farmacia' | 'bairro' | 'pet';
 };
 
 // _u: unidades que valem na comparação (decidido no grupo; o nome do produto sozinho não basta)

@@ -63,6 +63,13 @@ const LOGOS: Record<string, { src?: string; bg?: string; word?: string; wordCls?
   'Farma Conde': { src: 'logos/farma-conde.png', k: 1.35 },
   'Coop Drogaria': { src: 'logos/coop-drogaria.png', bg: '#162943', k: 1.3 }, // logo enviado pelo Rafael em 05/12
   'Tony BRJ Carnes': { src: 'logos/tony-brj.png', bg: '#000000', k: 1.5 },
+  // Facebook (desde 04/12): foto de perfil da própria página, recortada
+  'Mercado Tudo Bom': { src: 'logos/mercado-tudo-bom.png', k: 1.5 },
+  'Max Carnes Oratório': { src: 'logos/max-carnes.png', bg: '#B5060C', k: 1.2 },
+  // Adegas (cardápio OlaClick) e pet shop, desde 05/12/2026: logos do próprio cardápio e do site da Polipet
+  'Adega Trindade': { src: 'logos/adega-trindade.png', k: 1.6 },
+  'Adega Dublin': { src: 'logos/adega-dublin.png', bg: '#211d1e', k: 1.25 },
+  Polipet: { src: 'logos/polipet.svg', k: 1.1 },
   Swift: { word: 'Swift', bg: '#C8102E', wordCls: 'font-display text-lg font-extrabold italic tracking-wide text-white' },
 };
 
@@ -87,6 +94,29 @@ export function MarketLogo({ name, h = 'h-8' }: { name: string; h?: string }) {
   );
 }
 
+// Miniatura do logo em caixa de tamanho fixo (lista de mercados do filtro): todas alinhadas, qualquer formato de logo.
+export function MarketThumb({ name }: { name: string }) {
+  const l = LOGOS[name];
+  return (
+    <span aria-hidden className="grid h-7 w-[3.75rem] shrink-0 place-items-center overflow-hidden rounded-md px-1" style={{ background: l?.bg ?? '#ffffff' }}>
+      {l?.src ? <img src={imgSrc(l.src)} alt="" className="max-h-6 max-w-full object-contain" />
+        : <span className={`truncate leading-none ${l?.wordCls ?? 'font-bold text-night'}`} style={{ fontSize: '0.78rem' }}>{l?.word ?? name}</span>}
+    </span>
+  );
+}
+
+// "Todos" das categorias: quatro quadrados nas cores da marca (vale por todas as prateleiras juntas)
+export function AllIcon({ className = 'h-6 w-6' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden>
+      <rect x="2.5" y="2.5" width="8.5" height="8.5" rx="2.4" fill="#ffc21a" />
+      <rect x="13" y="2.5" width="8.5" height="8.5" rx="2.4" fill="#22e36b" />
+      <rect x="2.5" y="13" width="8.5" height="8.5" rx="2.4" fill="#2f8bff" />
+      <rect x="13" y="13" width="8.5" height="8.5" rx="2.4" fill="#ff8a1e" />
+    </svg>
+  );
+}
+
 // Ícones simples (traço), herdam a cor do texto.
 const P: Record<string, string> = {
   search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4.3-4.3',
@@ -108,6 +138,7 @@ const P: Record<string, string> = {
   down: 'M12 5v14m-6-6 6 6 6-6',
   cartPlus: 'M3 4h2l2.4 11h11l2-8H6.3M9 20a1 1 0 1 0 0 .01M18 20a1 1 0 1 0 0 .01M13 8.5v5M10.5 11h5',
   check: 'M5 12.5l4.5 4.5L19 7.5',
+  filter: 'M3 4.5h18l-7 8.2V19l-4 2v-8.3L3 4.5Z',
   split: 'M12 21v-8.5M12 12.5 5.5 6M12 12.5 18.5 6M5.5 6v4.5M5.5 6H10M18.5 6v4.5M18.5 6H14',
 };
 export function Icon({ name, className = 'h-5 w-5', fill = false }: { name: keyof typeof P | string; className?: string; fill?: boolean }) {
