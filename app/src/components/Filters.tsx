@@ -5,7 +5,7 @@ import type { Sel } from '../cities';
 
 // Barra de filtros na linha do título da lista: duas etiquetas lado a lado (região e mercados), cada uma abre um painel.
 // Mercados com caixinha: nenhuma marcada = todos. A lista começa curta (os maiores) e "Ver mais" mostra o resto;
-// mercado marcado aparece sempre, mesmo com a lista curta. No fim do painel, o anúncio para donos de mercado.
+// mercado marcado aparece sempre, mesmo com a lista curta. (O anúncio para donos de mercado foi para o cartão único de anúncio.)
 type Group = { id: string; title: string; names: string[] };
 type Props = {
   groups: Group[];
@@ -78,16 +78,6 @@ function MarketPicker({ groups, products, selected, onChange }: Omit<Props, 'cit
               </button>
             )}
           </div>
-          {/* anúncio para quem tem mercado: leva à página própria (#/seu-mercado) */}
-          <a href="#/seu-mercado" onClick={() => setOpen(false)} className="mt-2 flex shrink-0 items-center gap-3 rounded-xl border border-dashed border-gold/50 px-3 py-2.5 hover:bg-gold/[.06]">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-gold/15 text-gold"><Icon name="store" className="h-5 w-5" /></span>
-            <span className="min-w-0 flex-1 leading-tight">
-              <span className="block text-[0.68rem] font-bold uppercase tracking-wide text-muted">Anúncio</span>
-              <span className="block text-sm font-bold">Seu mercado aqui</span>
-              <span className="block text-xs text-ink/70">Apareça para quem compara preço na cidade</span>
-            </span>
-            <Icon name="arrow" className="h-4 w-4 shrink-0 text-gold" />
-          </a>
           {selected.length > 0 && (
             <button type="button" onClick={() => onChange([])} className="mt-1 min-h-[2.5rem] shrink-0 rounded-lg text-sm font-bold text-sky hover:bg-sky/10">Limpar mercados</button>
           )}

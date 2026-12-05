@@ -21,7 +21,7 @@ export function loadShard(base: string, n: number): Promise<Record<string, Serie
 const priceAt = (s: Series, day: number) => { let p: number | null = null; for (const [d, v] of s) { if (d > day) break; p = v; } return p; };
 
 export type Point = { day: number; price: number; market: string };
-export type Trend = { points: Point[]; min: number; max: number; isLow: boolean; change7: number | null; changed: boolean; since: number };
+export type Trend = { points: Point[]; min: number; max: number; avg: number; isLow: boolean; change7: number | null; changed: boolean; since: number; first: number };
 
 // pontos dos últimos `days` dias: em cada dia, o menor preço (por unidade, se o grupo compara assim) e de qual mercado
 export function groupTrend(g: Group, series: Record<string, Series>, today: number, days = 30): Trend {
@@ -49,7 +49,8 @@ export function groupTrend(g: Group, series: Record<string, Series>, today: numb
   const cur = prices[prices.length - 1];
   const week = points.find((p) => p.day === today - 7);
   return {
-    points, min, max,
+    points, min, max, first,
+    avg: Math.round((prices.reduce((a, b) => a + b, 0) / (prices.length || 1)) * 100) / 100,
     changed: max - min > 0.004,
     isLow: max - min > 0.004 && cur <= min + 0.004,
     change7: week && Math.abs(cur / week.price - 1) >= 0.03 ? cur / week.price - 1 : null,

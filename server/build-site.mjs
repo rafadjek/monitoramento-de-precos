@@ -246,7 +246,7 @@ const aliases = {};
 index.aliases = aliases;
 for (const o of flat) delete o.ean; // só serve para agrupar; o site não usa
 
-// Histórico (historico.mjs): o site baixa só o pedaço do produto aberto (data/hist/NN.json, 30 dias)
+// Histórico (historico.mjs): o site baixa só o pedaço do produto aberto (data/hist/NN.json, 90 dias: botões 7d, 30d e 90d)
 // e o "Baixou hoje" compara o preço de hoje com o da coleta anterior.
 {
   const h = loadHist();
@@ -258,7 +258,7 @@ for (const o of flat) delete o.ean; // só serve para agrupar; o site não usa
     const s = h.ids[o.id];
     if (!s || s.length < 2) continue; // preço que nunca mudou: o site diz "sem mudança" sem baixar nada
     let i = 0;
-    while (i + 1 < s.length && s[i + 1][0] <= today - 30) i++;
+    while (i + 1 < s.length && s[i + 1][0] <= today - 90) i++;
     shards[histShard(o.id)][o.id] = s.slice(i);
   }
   shards.forEach((ids, n) => fs.writeFileSync(path.join(HIST, `${n}.json`), JSON.stringify(ids)));

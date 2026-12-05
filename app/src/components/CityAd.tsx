@@ -3,7 +3,7 @@ import { Icon } from './Parts';
 import { activeEvent, endLabel } from '../pages/sua-cidade/content';
 
 const KEY = 'bo:cityad-fechado';
-const HREF = '#/sua-cidade';
+const HREF = '#/anuncie'; // escolha entre as duas propostas (cidade ou mercado)
 const TAPE = 'repeating-linear-gradient(-45deg, #ffc21a 0 14px, #060b1a 14px 28px)';
 
 function wasClosed() { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } }
@@ -15,12 +15,12 @@ export function CityAdCard() {
   const ev = activeEvent();
   const close = () => { setClosed(true); try { localStorage.setItem(KEY, '1'); } catch { /* sem armazenamento: some só nesta visita */ } };
   return (
-    <aside aria-label="Anúncio: Bate Ofertas para a sua cidade" className="relative rounded-2xl border border-edge bg-panel p-4 pr-10">
+    <aside aria-label="Anúncio: Bate Ofertas para a sua cidade ou o seu mercado" className="relative rounded-2xl border border-edge bg-panel p-4 pr-10">
       <p className="text-[0.68rem] font-bold uppercase tracking-wider text-muted">Anúncio{ev && <span className="text-fire"> · {ev.nome} até {endLabel(ev)}</span>}</p>
-      <p className="mt-1 font-display text-xl font-bold uppercase leading-tight text-ink">Sua cidade não está aqui?</p>
-      <p className="mt-1 text-sm text-ink/75">Tenha seu próprio comparador de preços, com a sua marca e os mercados da sua cidade.{ev && <b className="text-fire"> Planos com preço de {ev.nome} a partir de R$ {ev.precos.start.setup}, até {endLabel(ev)}.</b>}</p>
+      <p className="mt-1 font-display text-xl font-bold uppercase leading-tight text-ink">Sua cidade ou seu mercado não está aqui?</p>
+      <p className="mt-1 text-sm text-ink/75">Leve o Bate Ofertas para a sua cidade ou coloque as ofertas da sua loja na comparação.{ev && <b className="text-fire"> Planos de {ev.nome} a partir de R$ {ev.precos.start.setup}, até {endLabel(ev)}.</b>}</p>
       <a href={HREF} className="mt-3 inline-flex min-h-[2.5rem] items-center gap-1.5 rounded-xl border border-gold/60 px-3 text-sm font-bold text-gold hover:bg-gold/10">
-        Quero na minha cidade<Icon name="arrow" className="h-4 w-4" />
+        Ver as propostas<Icon name="arrow" className="h-4 w-4" />
       </a>
       <button type="button" onClick={close} aria-label="Fechar anúncio" className="absolute right-1 top-1 grid h-10 w-10 place-items-center rounded-lg text-muted hover:text-ink">
         <Icon name="x" className="h-4 w-4" />
@@ -32,9 +32,9 @@ export function CityAdCard() {
 // Chamada curta no cabeçalho do celular
 export function CityAdChip({ className = '' }: { className?: string }) {
   return (
-    <a href={HREF} aria-label="Anúncio: leve o Bate Ofertas para a sua cidade" className={`flex flex-col items-center rounded-lg border border-gold/50 px-1 py-1 leading-none hover:bg-gold/10 ${className}`}>
+    <a href={HREF} aria-label="Anúncio: sua cidade ou seu mercado no Bate Ofertas" className={`flex flex-col items-center rounded-lg border border-gold/50 px-1 py-1 leading-none hover:bg-gold/10 ${className}`}>
       <span className="text-[0.62rem] font-bold uppercase tracking-wide text-gold">Anúncio</span>
-      <span className="mt-0.5 font-display text-[0.95rem] font-bold uppercase text-ink">Sua cidade?</span>
+      <span className="mt-0.5 font-display text-[0.95rem] font-bold uppercase text-ink">Anuncie</span>
     </a>
   );
 }
@@ -48,25 +48,31 @@ export function CityAdBanner() {
       <div className="border-b border-edge bg-panel/95">
         <div className="mx-auto grid max-w-[1400px] items-center gap-6 px-4 py-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:py-14">
           <div>
-            <p className="inline-block rounded-full border border-gold/60 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-gold">Anúncio · para empreendedores</p>
+            <p className="inline-block rounded-full border border-gold/60 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-gold">Anúncio</p>
             <h2 id="cityad-t" className="mt-3 font-display text-[2.4rem] font-extrabold italic uppercase leading-[0.9] tracking-tight sm:text-6xl">
-              Sua cidade <span className="title-fire">não está aqui?</span>
+              Sua cidade ou seu mercado <span className="title-fire">não está aqui?</span>
             </h2>
-            <p className="mt-4 max-w-xl text-lg text-ink/90">Leve o Bate Ofertas para ela: um comparador de preços com a sua marca, prazo estimado a partir de 2 semanas.</p>
+            <p className="mt-4 max-w-xl text-lg text-ink/90">Escolha o seu caminho: um comparador de preços seu, na sua cidade, ou as ofertas da sua loja aqui, lado a lado com as outras.</p>
             {ev && <p className="mt-3 inline-block rounded-full bg-fire px-3 py-1 text-sm font-bold text-night">🔥 {ev.nome}: planos a partir de R$ {ev.precos.start.setup}, oferta até {endLabel(ev)}</p>}
             <a href={HREF} className="mt-6 inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl bg-gold px-6 text-lg font-bold text-night hover:brightness-110">
-              Ver como funciona <Icon name="arrow" className="h-5 w-5" />
+              Ver as propostas <Icon name="arrow" className="h-5 w-5" />
             </a>
           </div>
-          <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-1">
-            <li className="border-l-4 border-gold pl-4">
-              <p className="font-display text-2xl font-extrabold italic uppercase leading-none text-neon">Negócio digital local</p>
-              <p className="mt-1 text-sm text-ink/85">Um site seu, com a sua marca, que vira o lugar onde a cidade confere preço.</p>
-            </li>
-            <li className="border-l-4 border-gold pl-4">
-              <p className="font-display text-2xl font-extrabold italic uppercase leading-none text-neon">Mercados parceiros</p>
-              <p className="mt-1 text-sm text-ink/85">Os mercados da sua cidade entram na comparação e podem ganhar clientes novos.</p>
-            </li>
+          <ul className="grid gap-3 sm:grid-cols-2 md:grid-cols-1">
+            {[
+              { href: '#/sua-cidade', t: 'Para a sua cidade', d: 'Um site seu, com a sua marca, que vira o lugar onde a cidade confere preço.' },
+              { href: '#/seu-mercado', t: 'Para o seu mercado', d: 'As ofertas da sua loja na comparação, para quem procura antes de sair de casa.' },
+            ].map((o) => (
+              <li key={o.href}>
+                <a href={o.href} className="group flex items-center gap-4 rounded-xl border border-edge bg-night/40 p-4 transition-colors hover:border-gold">
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-display text-2xl font-extrabold italic uppercase leading-none text-ink">{o.t}</span>
+                    <span className="mt-1 block text-sm text-ink/80">{o.d}</span>
+                  </span>
+                  <Icon name="arrow" className="h-5 w-5 shrink-0 text-gold transition-transform group-hover:translate-x-1" />
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

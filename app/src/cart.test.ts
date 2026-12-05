@@ -89,3 +89,20 @@ test('lista antiga com o mesmo produto em 2 mercados fica com uma linha; ranking
   assert.deepEqual(umPorProduto([{ g: 'a', qty: 1, m: 'X' }, { g: 'a', qty: 2, m: 'Y' }, { g: 'b', qty: 1 }]), [{ g: 'a', qty: 1, m: 'X' }, { g: 'b', qty: 1 }]);
   assert.deepEqual(semFixos([{ g: 'a', qty: 2, m: 'X' }]), [{ g: 'a', qty: 2 }]);
 });
+
+test('WhatsApp segue a aba: 1 mercado e 2 mercados', async () => {
+  const { planInMarket, planFromPair, shareText } = await import('./cart.ts');
+  const um = planInMarket(groups, cart, 'B');
+  assert.equal(um.total, 97);
+  assert.deepEqual(um.lines.map((l) => [l.g, l.market, l.total]), [['arroz', 'B', 25], ['cafe', 'B', 48], ['leite', 'B', 24]]);
+  const c = planInMarket(groups, cart, 'C');
+  assert.deepEqual([c.total, c.missing], [74, ['leite']]);
+  const tc = shareText(c, (g) => g, new Date(2026, 10, 10));
+  assert.match(tc, /Não tem neste mercado:\*\n• leite/);
+  const dois = planFromPair(bestPair(groups, cart, ['A', 'B', 'C'])!, cart);
+  assert.equal(dois.total, 92);
+  assert.deepEqual(dois.lines.map((l) => [l.g, l.market, l.qty, l.unit]), [['arroz', 'A', 1, 20], ['cafe', 'B', 2, 24], ['leite', 'B', 6, 4]]);
+  const t = shareText(dois, (g) => g);
+  assert.match(t, /\*A\*[\s\S]*\*B\*/);
+  assert.match(t, /Total: R\$ 92,00/);
+});

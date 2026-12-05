@@ -136,9 +136,32 @@ export function buildPlan(groups: Map<string, Group>, cart: CartItem[], markets:
   return { lines, total: Math.round(lines.reduce((s, l) => s + l.total, 0) * 100) / 100, split: !!usePair };
 }
 
+// Aba "1 mercado" do carrinho: a lista toda (sem mercados fixos) num mercado só; o que ele não tem vai em `missing`.
+export function planInMarket(groups: Map<string, Group>, cart: CartItem[], market: string): { lines: PlanLine[]; total: number; missing: string[] } {
+  const lines: PlanLine[] = [];
+  const missing: string[] = [];
+  for (const c of cart) {
+    const g = groups.get(c.g);
+    const p = g && priceIn(g, market);
+    if (!p) { missing.push(c.g); continue; }
+    lines.push({ key: keyOf({ g: c.g }), g: c.g, qty: c.qty, market, unit: p.cost, total: Math.round(p.cost * c.qty * 100) / 100, pinned: false });
+  }
+  return { lines, total: Math.round(lines.reduce((s, l) => s + l.total, 0) * 100) / 100, missing };
+}
+
+// Aba "2 mercados": cada item no mercado da dupla que o bestPair escolheu.
+export function planFromPair(pair: Pair, cart: CartItem[]): { lines: PlanLine[]; total: number } {
+  const lines = pair.picks.map((p) => {
+    const qty = cart.find((c) => keyOf(c) === p.key)?.qty ?? 1;
+    return { key: p.key, g: p.g, qty, market: p.market, unit: Math.round((p.cost / qty) * 100) / 100, total: Math.round(p.cost * 100) / 100, pinned: false };
+  });
+  return { lines, total: pair.total };
+}
+
 // Texto da lista para mandar no WhatsApp: itens agrupados por mercado, com preço e total.
+// missing: produtos que ficaram de fora (aba "1 mercado" quando nenhum mercado tem a lista inteira)
 const money = (n: number) => 'R$ ' + n.toFixed(2).replace('.', ',');
-export function shareText(plan: { lines: PlanLine[]; total: number }, nameOf: (g: string) => string, date = new Date()): string {
+export function shareText(plan: { lines: PlanLine[]; total: number; missing?: string[] }, nameOf: (g: string) => string, date = new Date()): string {
   const byMarket = new Map<string, PlanLine[]>();
   for (const l of plan.lines) (byMarket.get(l.market) ?? byMarket.set(l.market, []).get(l.market)!).push(l);
   const out = ['🛒 *Minha lista – Bate Ofertas*', ''];
@@ -147,6 +170,7 @@ export function shareText(plan: { lines: PlanLine[]; total: number }, nameOf: (g
     for (const l of ls) out.push(`• ${l.qty > 1 ? l.qty + 'x ' : ''}${nameOf(l.g)} — ${money(l.total)}`);
     out.push(`Subtotal: ${money(ls.reduce((s, l) => s + l.total, 0))}`, '');
   }
+  if (plan.missing?.length) out.push('⚠️ *Não tem neste mercado:*', ...plan.missing.map((g) => `• ${nameOf(g)}`), '');
   out.push(`💰 *Total: ${money(plan.total)}*`);
   out.push(`_Preços de ${date.toLocaleDateString('pt-BR')}; confira na loja._`);
   return out.join('\n');

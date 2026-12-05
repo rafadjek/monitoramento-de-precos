@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Icon } from '../components/Parts';
 import { Logo } from '../components/Logo';
+import { TrocaProposta } from './sua-cidade/Propostas';
 import { loadStats, type SiteStats } from './stats';
 import { EMAIL, WHATSAPP_TEXT, waLink } from './sua-cidade/contact';
 import { DATA_BASE } from '../native';
@@ -59,6 +60,7 @@ export default function SeuMercado() {
           </a>
         </div>
       </header>
+      <TrocaProposta atual="mercado" />
 
       <main>
         <section className="mx-auto max-w-5xl px-4 pb-10 pt-8 sm:pt-14">

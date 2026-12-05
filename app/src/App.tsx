@@ -17,6 +17,7 @@ import { effectiveCities, marketInCities, migrateCities, serializeCities, type S
 
 const SuaCidade = lazy(() => import('./pages/SuaCidade'));
 const SeuMercado = lazy(() => import('./pages/SeuMercado'));
+const Anuncie = lazy(() => import('./pages/Anuncie'));
 const BASE = import.meta.env.BASE_URL;
 const PAGE = 30;
 
@@ -269,8 +270,8 @@ function Comparador() {
           <div className="shrink-0"><Logo compact /></div>
           {/* o título fica no cabeçalho (no celular só para leitor de tela), para os produtos subirem */}
           <div className={app ? 'sr-only' : 'sr-only min-w-0 md:not-sr-only md:border-l md:border-edge md:pl-4'}>
-            <h1 id="comparador-h1" tabIndex={-1} className="flex items-center gap-1.5 font-display text-[1.7rem] font-extrabold italic uppercase leading-none tracking-tight outline-none">
-              <Icon name="bolt" className="h-6 w-6 shrink-0 text-fire drop-shadow-[0_0_10px_rgba(255,138,30,.7)]" fill />Combate de <span className="title-fire">preços</span>
+            <h1 id="comparador-h1" tabIndex={-1} className="font-display text-[1.7rem] font-extrabold italic uppercase leading-none tracking-tight outline-none">
+              <span className="titulo-brilho items-center gap-1.5"><Icon name="bolt" className="h-6 w-6 shrink-0 text-fire drop-shadow-[0_0_10px_rgba(255,138,30,.7)]" fill />Combate de&nbsp;<span className="title-fire">preços</span></span>
             </h1>
             <p className="mt-1 hidden truncate text-xs font-bold uppercase tracking-wide text-ink/75 xl:block">Todos supermercados num duelo pelo menor preço: e quem ganha é você!</p>
           </div>
@@ -347,13 +348,15 @@ function Comparador() {
               {/* região, mercados e ordem juntos no canto oposto ao título; no celular, uma linha só abaixo dele */}
               <FilterBar className="w-full lado:ml-auto lado:w-auto" groups={colGroups} products={productsOf} selected={sel} onChange={setSel}
                 cities={{ available: cityList, selected: cities, onChange: setCities }}>
-                <label title="Ordenar" className={`relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border bg-panel2/60 text-sm hover:border-sky/60 has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-gold fila:w-auto ${sort === 'auto' ? 'border-edge' : 'border-gold/60'}`}>
-                  <Icon name="sort" className="pointer-events-none absolute left-1/2 h-[1.1rem] w-[1.1rem] -translate-x-1/2 text-sky fila:left-3 fila:translate-x-0" />
+                {/* "Ordenar" escrito enquanto vale a ordem padrão; escolhida outra, aparece o nome dela (borda dourada) */}
+                <label title="Ordenar" className={`relative inline-flex h-11 shrink-0 items-center gap-1 rounded-full border bg-panel2/60 pl-2.5 pr-2 text-[0.82rem] font-bold fila:gap-1.5 fila:pl-3 fila:pr-2.5 fila:text-sm text-ink hover:border-sky/60 has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-gold ${sort === 'auto' ? 'border-edge' : 'border-gold/60'}`}>
+                  <Icon name="sort" className="pointer-events-none h-[1.1rem] w-[1.1rem] shrink-0 text-sky" />
+                  <span aria-hidden className="pointer-events-none whitespace-nowrap">{sort === 'auto' ? 'Ordenar' : SORTS.find((o) => o.id === sort)?.label}</span>
+                  <Icon name="chev" className="pointer-events-none h-4 w-4 shrink-0 text-ink/70" />
                   <span className="sr-only">Ordenar por</span>
-                  <select value={sort} onChange={(e) => setSort(e.target.value)} className="absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-full bg-transparent font-bold text-ink opacity-0 outline-none fila:static fila:w-auto fila:pl-9 fila:pr-9 fila:opacity-100">
+                  <select value={sort} onChange={(e) => setSort(e.target.value)} className="absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-full opacity-0">
                     {SORTS.map((o) => <option key={o.id} value={o.id} className="bg-panel">{o.label}</option>)}
                   </select>
-                  <Icon name="chev" className="pointer-events-none absolute right-2.5 hidden h-5 w-5 text-ink/70 fila:block" />
                 </label>
               </FilterBar>
             </div>
@@ -415,7 +418,7 @@ function Comparador() {
   );
 }
 
-// Rota por hash, sem biblioteca: "#/sua-cidade" abre a página de venda (carregada só quando pedida).
+// Rota por hash, sem biblioteca: "#/anuncie" abre a escolha entre as duas propostas, "#/sua-cidade" a página de venda (carregada só quando pedida).
 // O comparador fica montado (escondido) para não perder busca, filtros nem rolagem ao voltar.
 export default function App() {
   const [hash, setHash] = useState(() => location.hash);
@@ -427,7 +430,7 @@ export default function App() {
   }, []);
   // baixa a página de venda em segundo plano (o service worker guarda, e ela abre sem internet)
   useEffect(() => { const t = setTimeout(() => { import('./pages/SuaCidade'); }, 4000); return () => clearTimeout(t); }, []);
-  const sale = hash === '#/sua-cidade' || hash === '#/seu-mercado';
+  const sale = hash === '#/sua-cidade' || hash === '#/seu-mercado' || hash === '#/anuncie';
   const was = useRef(false);
   useEffect(() => {
     const focusH1 = (id: string) => requestAnimationFrame(() => document.getElementById(id)?.focus({ preventScroll: true }));
@@ -440,7 +443,7 @@ export default function App() {
       <div hidden={sale}><Comparador /></div>
       {sale && (
         <Suspense fallback={<div className="grid min-h-screen place-items-center bg-night text-muted" role="status">Carregando...</div>}>
-          {hash === '#/seu-mercado' ? <SeuMercado /> : <SuaCidade />}
+          {hash === '#/seu-mercado' ? <SeuMercado /> : hash === '#/anuncie' ? <Anuncie /> : <SuaCidade />}
         </Suspense>
       )}
     </>

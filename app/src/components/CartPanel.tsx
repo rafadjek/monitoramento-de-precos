@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { bestPair, buildPlan, encodeCart, keyOf, rankMarkets, semFixos, shareText, type CartItem } from '../cart';
+import { bestPair, buildPlan, encodeCart, keyOf, planFromPair, planInMarket, rankMarkets, semFixos, shareText, type CartItem } from '../cart';
 import { brl, type Group } from '../lib';
 import { Icon, MarketLogo } from './Parts';
 import { isApp, isNative, nativeShare } from '../native';
@@ -48,15 +48,21 @@ export function CartPanel({ cart, setCart, groups, markets, open, onToggle }: Pr
     const i = (tabs.findIndex((t) => t.id === aba) + k + tabs.length) % tabs.length;
     setView(tabs[i].id); requestAnimationFrame(() => tabsRef.current?.querySelector<HTMLElement>(`#cart-tab-${tabs[i].id}`)?.focus());
   };
-  const economia = plan && cheapest && cheapest !== 'lista' ? plan.total - totals.find((t) => t[0] === cheapest)![1] : 0;
+  // o que vai no WhatsApp é a aba escolhida: a lista como está, tudo num mercado, ou dividida em 2
+  const enviar = useMemo(() => {
+    if (aba === 'um' && rank[0]) { const r = best ?? rank[0]; return { plan: planInMarket(groups, semFixos(items), r.market), resumo: `tudo no ${r.market}` }; }
+    if (aba === 'dois' && pair) return { plan: planFromPair(pair, semFixos(items)), resumo: `${pair.a} + ${pair.b}` };
+    return plan ? { plan, resumo: 'sua lista como está' } : null;
+  }, [aba, rank, best, pair, plan, groups, key]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // abre o WhatsApp direto com a lista pronta (o "Compartilhar" do Windows não mostra o WhatsApp);
   // no celular abre o app, no computador o WhatsApp Web ou o app instalado. O texto também vai para a área de transferência.
   const share = async () => {
-    if (!plan) return;
-    const text = shareText(plan, name);
-    // dentro do app: menu nativo de compartilhar, com o link da lista (abre no site com a mesma lista)
-    if (await nativeShare({ title: 'Minha lista de compras', text, url: `https://bate-ofertas.pages.dev/?lista=${encodeCart(items)}` })) return;
+    if (!enviar) return;
+    const text = shareText(enviar.plan, name);
+    // dentro do app: menu nativo de compartilhar, com o link da lista (abre no site com a mesma lista, cada item no mercado da aba)
+    const lista = aba === 'lista' ? items : enviar.plan.lines.map((l) => ({ g: l.g, qty: l.qty, m: l.market }));
+    if (await nativeShare({ title: 'Minha lista de compras', text, url: `https://bate-ofertas.pages.dev/?lista=${encodeCart(lista)}` })) return;
     window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(text), '_blank', 'noopener');
     try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 3000); } catch { /* sem permissão */ }
   };
@@ -65,7 +71,7 @@ export function CartPanel({ cart, setCart, groups, markets, open, onToggle }: Pr
     <section id="carrinho" className="rounded-2xl border border-edge bg-panel" aria-label="Carrinho Inteligente">
       <button type="button" onClick={onToggle} aria-expanded={open} aria-controls="carrinho-corpo" className="flex w-full items-center gap-3 px-3 py-3 text-left lg:pointer-events-none lg:px-4">
         <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gold/15 text-gold">
-          <Icon name="cart" className="h-5 w-5" />
+          <SmartCartIcon className="h-6 w-6" />
           {items.length > 0 && <span className="num absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[0.68rem] font-bold text-night">{items.length}</span>}
         </span>
         <span className="min-w-0 flex-1">
@@ -91,17 +97,24 @@ export function CartPanel({ cart, setCart, groups, markets, open, onToggle }: Pr
         </p>
       ) : (
         <>
-          {/* abas: o total de cada caminho à vista, sem precisar abrir nada */}
-          <div ref={tabsRef} role="tablist" aria-label="Como comprar a lista" onKeyDown={onTabKey}
-            className="grid gap-1 rounded-xl border border-edge/80 bg-night/70 p-1" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
+          {/* abas: o total de cada caminho à vista; cada uma é uma opção com bolinha de escolha, para ficar claro que dá para trocar */}
+          <p id="cart-abas-t" className="mb-1.5 text-xs text-muted">Escolha como comprar:</p>
+          <div ref={tabsRef} role="tablist" aria-labelledby="cart-abas-t" onKeyDown={onTabKey}
+            className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
             {tabs.map((t) => {
               const on = t.id === aba;
               return (
                 <button key={t.id} type="button" role="tab" id={`cart-tab-${t.id}`} aria-selected={on} aria-controls="cart-aba" tabIndex={on ? 0 : -1}
                   onClick={() => setView(t.id)}
-                  className={`min-w-0 rounded-lg px-1.5 py-1.5 text-center leading-tight transition-colors ${on ? 'bg-panel2 shadow-[0_1px_0_rgba(255,255,255,.06)_inset,0_2px_8px_rgba(0,0,0,.35)] ring-1 ring-sky/45' : 'hover:bg-panel2/50'}`}>
-                  <span className={`block truncate text-[0.8125rem] font-bold ${on ? 'text-ink' : 'text-muted'}`}>{t.label}</span>
-                  <span className={`num mt-0.5 block font-display text-[1.15rem] font-bold ${cheapest === t.id ? 'text-neon' : on ? 'text-ink' : 'text-ink/75'}`}>
+                  className={`group min-w-0 cursor-pointer rounded-xl border px-1.5 pb-1.5 pt-2 text-center leading-tight transition-[background-color,border-color,box-shadow,transform] duration-150 active:scale-[.97] ${
+                    on ? 'border-sky bg-sky/[.13] shadow-[0_4px_14px_rgba(47,139,255,.22)]' : 'border-edge bg-panel2/50 hover:-translate-y-px hover:border-sky/60 hover:bg-panel2 hover:shadow-[0_4px_12px_rgba(0,0,0,.35)]'}`}>
+                  <span className="flex items-center justify-center gap-1.5">
+                    <span aria-hidden className={`grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full border-2 transition-colors ${on ? 'border-sky bg-sky' : 'border-muted/70 group-hover:border-sky/80'}`}>
+                      {on && <span className="h-1.5 w-1.5 rounded-full bg-night" />}
+                    </span>
+                    <span className={`truncate text-[0.8125rem] font-bold ${on ? 'text-ink' : 'text-ink/70 group-hover:text-ink'}`}>{t.label}</span>
+                  </span>
+                  <span className={`num mt-1 block font-display text-[1.15rem] font-bold ${cheapest === t.id ? 'text-neon' : on ? 'text-ink' : 'text-ink/75'}`}>
                     {t.total !== null ? brl(t.total) : <span className="text-sm text-muted">falta item</span>}
                   </span>
                 </button>
@@ -177,23 +190,29 @@ export function CartPanel({ cart, setCart, groups, markets, open, onToggle }: Pr
             )}
           </div>
 
-          {economia > 0.009 && (
-            <button type="button" onClick={() => setView(cheapest!)} disabled={aba === cheapest}
-              className="mt-3 flex w-full items-start gap-2.5 rounded-xl border border-edge bg-panel2/70 px-3 py-2.5 text-left text-sm text-ink/90 enabled:hover:border-sky/50">
-              <Icon name="bolt" className="mt-0.5 h-4 w-4 shrink-0 text-gold" fill />
-              <span>Economize <b className="num text-neon">{brl(economia)}</b> {cheapest === 'um' ? <>comprando tudo no <b className="text-ink">{best!.market}</b></> : <>dividindo entre <b className="text-ink">{pair!.a}</b> e <b className="text-ink">{pair!.b}</b></>}{aba !== cheapest && <span className="text-sky"> · ver</span>}</span>
-            </button>
-          )}
-
           <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">
-            <button onClick={share} disabled={!plan} className="inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-xl bg-sky px-3 font-bold text-night hover:brightness-110 disabled:opacity-50">
+            <button onClick={share} disabled={!enviar} className="inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-xl bg-sky px-3 font-bold text-night hover:brightness-110 disabled:opacity-50">
               <Icon name="share" className="h-4 w-4" />{copied ? 'Abrindo o WhatsApp…' : isNative() ? 'Compartilhar a lista' : 'Mandar no WhatsApp'}
             </button>
             <button onClick={() => setCart([])} className="min-h-[2.75rem] rounded-xl border border-edge px-3 text-sm font-bold text-muted hover:text-ink">Limpar</button>
           </div>
+          {enviar && <p className="mt-1.5 text-xs text-muted" aria-live="polite">Vai a lista da aba escolhida: <b className="text-ink/90">{enviar.resumo}</b></p>}
         </>
       )}
       </div>
     </section>
+  );
+}
+
+// Ícone do Carrinho Inteligente: o carrinho com a linha do preço descendo dentro (onde a lista sai mais barata)
+// e um brilho no canto (a conta é feita sozinha).
+function SmartCartIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2.5 4h2.2l2.5 11.2h11.2l2.1-8.4H6.2" stroke="currentColor" strokeWidth={1.8} />
+      <path d="M9.2 9.3l2.4 2.2 1.9-1.3 3 2.4m0 0v-2m0 2h-2" stroke="#22E36B" strokeWidth={1.7} />
+      <path d="M9.2 20a1.1 1.1 0 1 0 0 .01M17.6 20a1.1 1.1 0 1 0 0 .01" stroke="currentColor" strokeWidth={2.2} />
+      <path d="M19.6 1.2l.55 1.35 1.35.55-1.35.55-.55 1.35-.55-1.35-1.35-.55 1.35-.55z" fill="currentColor" />
+    </svg>
   );
 }

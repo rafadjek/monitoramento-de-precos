@@ -1,7 +1,7 @@
 import { brl, each, type Group, type Indexed } from '../lib';
 import type { CartItem } from '../cart';
 import { Folheto } from './Folheto';
-import { Icon, MarketLogo, Price, Thumb, Validity } from './Parts';
+import { Icon, MarketLogo, Price, Thumb } from './Parts';
 import { useState } from 'react';
 import { ScrollRow } from './ScrollRow';
 import { HistoryPanel } from './HistoryPanel';
@@ -50,7 +50,7 @@ function Tag({ g, it, best, yellow, outra, inList, qty, onSelect, onPick, onFolh
   // o verde do mais barato some quando outra etiqueta está selecionada (só uma em destaque por vez)
   const verde = best && !outra; // outra: alguma etiqueta deste produto está amarela
   const cls = yellow ? 'border-gold/80 bg-gold/[.07]'
-    : verde ? 'border-neon/45 bg-neon/[.05]'
+    : verde ? 'border-neon/80 bg-neon/[.09] shadow-[0_4px_16px_rgba(34,227,107,.16)]'
     : odd ? 'border-dashed border-signal/60 opacity-80 hover:opacity-100' : 'border-edge/80 bg-panel2/50 hover:border-sky/50';
   const label = inList ? `Tirar da lista: ${g.name}` : best ? `Pôr na lista (mais barato: ${it.market} ${brl(value)})` : `Pôr na lista: ${it.market} ${brl(value)}`;
   const folheto = !!(it.page && it.box);
@@ -83,7 +83,7 @@ function Tag({ g, it, best, yellow, outra, inList, qty, onSelect, onPick, onFolh
           {inList && qty > 1 && <span className="num absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full border-2 border-night bg-ink px-1 text-[0.65rem] font-black text-night">{qty}</span>}
         </button>
       </div>
-      <span className={`mt-0.5 block min-h-[1rem] text-[0.72rem] ${verde ? 'font-bold text-neon' : 'text-muted'}`}>
+      <span className={`mt-0.5 block min-h-[1rem] text-[0.72rem] ${verde ? 'font-bold uppercase tracking-wide text-neon' : 'text-muted'}`}>
         {odd ? <b className="text-signal">preço fora do padrão</b> : ehPorKg(it) ? <b className="text-[0.82rem] text-gold">preço do kg</b> : inList ? <b className="text-gold">na sua lista</b> : best ? 'mais barato' : ''}
       </span>
     </div>
@@ -144,17 +144,15 @@ export function ProductList({ groups, only, favs, onFav, line, onPick, picked, o
                   ))}
                 </ScrollRow>
               </div>
-              <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-                {hist && (
+              {hist && (
+                <div className="mt-2">
                   <button onClick={() => setOpenHist((s) => { const n = new Set(s); if (n.has(g.id)) n.delete(g.id); else n.add(g.id); return n; })}
-                    aria-expanded={openHist.has(g.id)} className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-bold ${openHist.has(g.id) ? 'border-sky/70 text-sky' : 'border-edge text-muted hover:text-ink'}`}>
-                    <Icon name="chart" className="h-4 w-4" />Histórico
+                    aria-expanded={openHist.has(g.id)} className={`inline-flex min-h-[2.25rem] items-center gap-2 rounded-lg border px-3 text-[0.8125rem] font-bold transition-colors ${openHist.has(g.id) ? 'border-sky/70 bg-sky/10 text-ink' : 'border-edge text-ink/80 hover:border-sky/60 hover:text-ink'}`}>
+                    <HistIcon className="h-4 w-4" />Histórico de preços do produto
+                    <Icon name="chev" className={`h-4 w-4 text-muted transition-transform ${openHist.has(g.id) ? 'rotate-180' : ''}`} />
                   </button>
-                )}
-                <span className="text-muted">
-                  {best.validUntil ? <><Validity o={best} /> no {best.market}</> : null}
-                </span>
-              </div>
+                </div>
+              )}
               {hist && openHist.has(g.id) && <HistoryPanel g={g} meta={hist} base={base} />}
             </div>
           </li>
@@ -163,5 +161,15 @@ export function ProductList({ groups, only, favs, onFav, line, onPick, picked, o
     </ul>
     {folheto && <Folheto it={folheto.it} value={folheto.value} onClose={() => setFolheto(null)} />}
     </>
+  );
+}
+
+// eixos do gráfico na cor do texto e só a linha do preço em verde
+function HistIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}>
+      <path d="M4 4v16h16" stroke="currentColor" />
+      <path d="M7 15l4-4 3 3 5-6" stroke="#22E36B" />
+    </svg>
   );
 }

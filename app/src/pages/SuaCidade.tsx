@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Icon } from '../components/Parts';
 import { Logo } from '../components/Logo';
+import { TrocaProposta } from './sua-cidade/Propostas';
 import { loadStats, type SiteStats } from './stats';
 import { activeEvent, AUDIENCES, endLabel, FAQ, PLANS_DATA, shownPrice, STEPS, type Plan, type PromoEvent } from './sua-cidade/content';
 import { EMAIL, WHATSAPP_TEXT, waLink } from './sua-cidade/contact';
@@ -143,6 +144,7 @@ export default function SuaCidade() {
           </a>
         </div>
       </header>
+      <TrocaProposta atual="cidade" />
 
       <main>
         {/* hero curto */}
