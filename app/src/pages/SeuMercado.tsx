@@ -60,7 +60,7 @@ export default function SeuMercado() {
           </a>
         </div>
       </header>
-      <TrocaProposta atual="mercado" />
+      <TrocaProposta atual="mercado" largura="max-w-5xl" />
 
       <main>
         <section className="mx-auto max-w-5xl px-4 pb-10 pt-8 sm:pt-14">

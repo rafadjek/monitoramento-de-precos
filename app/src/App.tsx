@@ -271,7 +271,7 @@ function Comparador() {
           {/* o título fica no cabeçalho (no celular só para leitor de tela), para os produtos subirem */}
           <div className={app ? 'sr-only' : 'sr-only min-w-0 md:not-sr-only md:border-l md:border-edge md:pl-4'}>
             <h1 id="comparador-h1" tabIndex={-1} className="font-display text-[1.7rem] font-extrabold italic uppercase leading-none tracking-tight outline-none">
-              <span className="titulo-brilho items-center gap-1.5"><Icon name="bolt" className="h-6 w-6 shrink-0 text-fire drop-shadow-[0_0_10px_rgba(255,138,30,.7)]" fill />Combate de&nbsp;<span className="title-fire">preços</span></span>
+              <span className="titulo-brilho items-center"><Icon name="bolt" className="mr-1.5 h-6 w-6 shrink-0 text-fire drop-shadow-[0_0_10px_rgba(255,138,30,.7)]" fill />Combate de&nbsp;<span className="title-fire">preços</span></span>
             </h1>
             <p className="mt-1 hidden truncate text-xs font-bold uppercase tracking-wide text-ink/75 xl:block">Todos supermercados num duelo pelo menor preço: e quem ganha é você!</p>
           </div>
@@ -435,6 +435,7 @@ export default function App() {
   useEffect(() => {
     const focusH1 = (id: string) => requestAnimationFrame(() => document.getElementById(id)?.focus({ preventScroll: true }));
     if (sale && !was.current) { scrollBack.current = window.scrollY; window.scrollTo(0, 0); focusH1('venda-h1'); }
+    else if (sale && was.current) { window.scrollTo(0, 0); focusH1('venda-h1'); } // troca entre as páginas de venda: começa do topo
     else if (!sale && was.current) { const y = scrollBack.current; requestAnimationFrame(() => window.scrollTo(0, hash && hash !== '#' ? 0 : y)); focusH1('comparador-h1'); }
     was.current = sale;
   }, [sale, hash]);

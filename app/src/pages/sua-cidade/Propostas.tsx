@@ -10,10 +10,11 @@ export type PropostaId = (typeof PROPOSTAS)[number]['id'];
 
 export const CITY_ICON = 'M3 21V9l6-3v15M9 21V4l8 3v14M17 21V11l4 2v8M12 10h2M12 14h2M6 12h1M6 16h1';
 
-export function TrocaProposta({ atual }: { atual: PropostaId }) {
+// largura: a mesma do conteúdo da página (SuaCidade max-w-6xl, SeuMercado max-w-5xl), para alinhar com o logo
+export function TrocaProposta({ atual, largura = 'max-w-6xl' }: { atual: PropostaId; largura?: string }) {
   return (
     <nav aria-label="Propostas" className="border-b border-edge/80 bg-panel/80">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-1 gap-y-1 px-4 py-1.5 text-sm">
+      <div className={`mx-auto flex ${largura} flex-wrap items-center gap-x-1 gap-y-1 px-4 py-1.5 text-sm`}>
         <a href="#/anuncie" className="inline-flex min-h-[2.5rem] items-center gap-1.5 rounded-lg px-2 font-bold text-muted hover:text-ink">
           <Icon name="arrow" className="h-4 w-4 rotate-180" />Propostas
         </a>

@@ -6,7 +6,7 @@ import { dayDate, groupTrend, loadShard, shardOf, type HistMeta, type Trend } fr
 // com a régua do preço de hoje, e a curva em área verde. Tocar, passar o mouse ou usar as setas mostra o dia, o preço e
 // o mercado; sem toque, o balão fica no dia de hoje.
 const PERIODOS = [7, 30, 90] as const;
-const H = 168, PT = 14, PB = 26, PL = 60, PR = 12; // altura e margens do gráfico, em pixels
+const H = 172, PT = 14, PB = 28, PL = 66, PR = 12; // altura e margens do gráfico, em pixels
 const STEPS = [0.01, 0.02, 0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500];
 
 export function HistoryPanel({ g, meta, base }: { g: Group; meta: HistMeta; base: string }) {
@@ -72,7 +72,7 @@ function Resumo({ t, hoje }: { t: Trend; hoje: number }) {
   const span = t.max - t.min;
   const pos = (v: number) => (span > 0.004 ? ((v - t.min) / span) * 100 : 100);
   const item = (rot: string, v: number) => (
-    <div><dt className="text-[0.7rem] text-muted">{rot}</dt><dd className="num text-[0.95rem] font-bold text-ink sm:text-base">{brl(v)}</dd></div>
+    <div><dt className="text-[0.8125rem] text-muted">{rot}</dt><dd className="num text-[0.95rem] font-bold text-ink sm:text-base">{brl(v)}</dd></div>
   );
   return (
     <div className="mt-3 grid gap-3 rounded-lg border border-edge/80 bg-night/40 px-3 py-2.5 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center sm:gap-6">
@@ -142,7 +142,7 @@ function Grafico({ t, meta, w, hover, setHover }: { t: Trend; meta: HistMeta; w:
         {ticks.map((v) => (
           <g key={v}>
             <line x1={PL} x2={w - PR} y1={y(v)} y2={y(v)} stroke="#1E2C55" strokeDasharray="3 5" />
-            <text x={PL - 8} y={y(v)} dy="0.35em" textAnchor="end" className="num fill-muted text-[11px]">{brl(v)}</text>
+            <text x={PL - 8} y={y(v)} dy="0.35em" textAnchor="end" className="num fill-muted text-[13px]">{brl(v)}</text>
           </g>
         ))}
         <path d={area} fill={`url(#${id})`} />
@@ -152,7 +152,7 @@ function Grafico({ t, meta, w, hover, setHover }: { t: Trend; meta: HistMeta; w:
         <circle cx={x(sel)} cy={y(p.price)} r={9} fill="#22E36B" fillOpacity={0.18} />
         <circle cx={x(sel)} cy={y(p.price)} r={5} fill="#22E36B" stroke="#E8EEFF" strokeWidth={2} />
         {datas.map((i) => (
-          <text key={i} x={x(i)} y={H - 6} textAnchor={i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'} className="num fill-muted text-[11px]">
+          <text key={i} x={x(i)} y={H - 6} textAnchor={i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'} className="num fill-muted text-[13px]">
             {i === n - 1 ? 'Hoje' : dayDate(meta, pts[i].day)}
           </text>
         ))}
