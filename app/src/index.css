@@ -67,4 +67,5 @@
     padding-right: 2px;
   }
 }
-html { scroll-padding-top: calc(var(--hdr, 0px) + 12px); }
+/* saltos de página (#carrinho, #ofertas) param abaixo do cabeçalho e da busca fixa */
+html { scroll-padding-top: calc(var(--hdr, 0px) + var(--busca, 0px) + 12px); }

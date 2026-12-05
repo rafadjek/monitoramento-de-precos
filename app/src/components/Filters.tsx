@@ -17,11 +17,12 @@ type Props = {
   onSort: (s: string) => void;
   cities: { available: string[]; selected: Sel; onChange: (c: Sel) => void };
   idPrefix: string;
+  className?: string;
 };
 
 const CURTA = 8;
 
-export function Filters({ groups, products, selected, onChange, sort, sorts, onSort, cities, idPrefix }: Props) {
+export function Filters({ groups, products, selected, onChange, sort, sorts, onSort, cities, idPrefix, className = 'rounded-2xl border border-edge bg-panel p-3' }: Props) {
   const [all, setAll] = useState(false);
   const sel = new Set(selected);
   const total = groups.reduce((n, g) => n + g.names.length, 0);
@@ -33,7 +34,7 @@ export function Filters({ groups, products, selected, onChange, sort, sorts, onS
   const box = 'h-[1.15rem] w-[1.15rem] shrink-0 cursor-pointer accent-gold';
 
   return (
-    <section aria-labelledby={`${idPrefix}-t`} className="rounded-2xl border border-edge bg-panel p-3">
+    <section aria-labelledby={`${idPrefix}-t`} className={className}>
       <h2 id={`${idPrefix}-t`} className="flex items-center gap-2 px-1 font-display text-xl font-bold leading-none">
         <Icon name="filter" className="h-5 w-5 text-gold" />Filtros
         {selected.length > 0 && (
