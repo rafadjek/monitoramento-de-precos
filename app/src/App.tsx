@@ -248,7 +248,7 @@ function Comparador() {
 
   return (
     <div className="min-h-screen" style={{ background: `linear-gradient(180deg, rgba(6,11,26,.2) 0, rgba(6,11,26,.75) 300px, #060b1a 560px), url(${BASE}fundo.webp) top center / max(1500px, 100%) auto no-repeat, #060b1a` }}>
-      <header ref={hdr} className="sticky top-0 z-30 border-b border-edge/80 bg-night/95 shadow-[0_8px_24px_rgba(0,0,0,.45)]">
+      <header ref={hdr} className="sticky top-0 z-30 border-b border-edge/80 bg-night shadow-[0_8px_24px_rgba(0,0,0,.45)]">
         <div className="mx-auto flex max-w-[1440px] items-center gap-3 px-4 py-2">
           <Logo compact={app} />
           {/* o título fica no cabeçalho (no celular só para leitor de tela), para os produtos subirem */}
@@ -285,7 +285,7 @@ function Comparador() {
           {filtros('flt')}
         </aside>
 
-        <div ref={busca} className="sticky top-[var(--hdr,0px)] z-20 -mx-4 self-start bg-night/95 px-4 py-2 lg:col-start-1 lg:row-start-1 lg:mx-0 lg:bg-night lg:p-0 xl:col-start-2">
+        <div ref={busca} className="sticky top-[var(--hdr,0px)] z-20 -mx-4 self-start bg-night px-4 py-2 lg:col-start-1 lg:row-start-1 lg:mx-0 lg:bg-night lg:p-0 xl:col-start-2">
           <form role="search" onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); results.current?.scrollIntoView({ behavior: 'smooth' }); }}
             className="lg:rounded-t-2xl lg:border lg:border-b-0 lg:border-edge lg:bg-panel lg:px-4 lg:pb-3 lg:pt-4">
             <label className="search-box flex h-14 items-center gap-3 rounded-xl pl-4 pr-1.5">
