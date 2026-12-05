@@ -36,36 +36,40 @@ export function Star({ text }: { text: string }) {
   );
 }
 
-function Tag({ g, it, best, temEscolha, picked, onSelect }: { g: Group; it: Indexed; best: boolean; temEscolha: boolean; picked: boolean; onSelect: () => void }) {
+function Tag({ g, it, best, qty, onAdd }: { g: Group; it: Indexed; best: boolean; qty: number; onAdd: () => void }) {
   const odd = g.odd.includes(it.id);
   const value = g.perUnit ? each(it) : it.price;
-  // o verde do mais barato só aparece enquanto nenhuma etiqueta está selecionada
-  const verde = best && !temEscolha;
   const strike = !isRx(it) && it.listPrice && it.listPrice > it.price && !byQty(it) && !(g.perUnit && (it._u ?? 1) > 1) ? it.listPrice : null;
   const cond = conditionText(it, g);
-  // selecionada: borda amarela de alerta; só uma etiqueta por vez (a escolhida apaga o verde do mais barato)
-  const cls = picked ? 'border-2 border-gold bg-gold/10 shadow-[0_0_0_1px_rgba(255,194,26,.6),0_0_18px_rgba(255,194,26,.35)]'
-    : verde ? 'border-neon/80 bg-neon/10 shadow-neon' : odd ? 'border-dashed border-signal/70 opacity-80' : 'border-edge bg-panel2';
+  const cls = best ? 'border-neon/80 bg-neon/10 shadow-neon' : odd ? 'border-dashed border-signal/70 opacity-80' : 'border-edge bg-panel2';
+  // carrinho ao lado do preço: o do mais barato deixa o Carrinho Inteligente comparar os mercados;
+  // o de outra etiqueta fixa o item naquele mercado
+  const label = best ? `Pôr na lista (mais barato: ${it.market} ${brl(value)})` : `Pôr na lista: ${it.market} ${brl(value)}`;
   return (
-    <div className="relative">
-      <button type="button" onClick={onSelect} aria-pressed={picked} title={picked ? 'Selecionado' : `Selecionar a oferta do ${it.market}`}
-        className={`block min-w-[7.2rem] rounded-xl border px-3 py-2 pr-9 text-left hover:brightness-125 ${cls}`}>
-        <MarketLogo name={it.market} h="h-7" />
-        {strike && <s className="num mt-1 block text-[0.7rem] text-muted">{brl(strike)}</s>}
-        <span className={`mt-1 flex items-start ${picked ? 'text-gold' : verde ? 'text-neon' : 'text-ink'}`}>
-          <Price value={value} size={best ? 'lg' : 'md'} />
-          {cond && <Star text={cond} />}
-        </span>
-        <span className={`mt-0.5 block text-[0.72rem] ${verde ? 'font-bold text-neon' : 'text-muted'}`}>
-          {odd ? <b className="text-signal">preço fora do padrão</b> : ehPorKg(it) ? <b className="text-[0.82rem] text-gold">preço do kg</b> : ''}
-        </span>
-      </button>
+    <div className={`relative min-w-[8.75rem] rounded-xl border px-3 py-2 ${cls}`}>
+      <div className="pr-8"><MarketLogo name={it.market} h="h-7" /></div>
       {it.productUrl && (
         <a href={it.productUrl} target="_blank" rel="noopener noreferrer" aria-label={`Ver no site do ${it.market}`} title={`Ver no site do ${it.market}`}
-          className="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-lg border border-sky/70 bg-night/60 text-sky hover:bg-sky hover:text-night">
+          className="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-lg text-muted hover:bg-sky/15 hover:text-sky">
           <Icon name="external" className="h-4 w-4" />
         </a>
       )}
+      {strike ? <s className="num mt-1 block text-[0.7rem] text-muted">{brl(strike)}</s> : <span className="mt-1 block h-[1.05rem]" aria-hidden />}
+      <div className="flex items-center gap-2">
+        <span className={`flex items-start ${best ? 'text-neon' : 'text-ink'}`}>
+          <Price value={value} size={best ? 'lg' : 'md'} />
+          {cond && <Star text={cond} />}
+        </span>
+        <button type="button" data-add onClick={onAdd} aria-label={qty ? `${label}. Já tem ${qty} na lista` : label} title={label}
+          className={`relative ml-auto grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-[filter,transform] active:scale-95 ${
+            qty ? 'bg-neon text-night' : best ? 'bg-neon text-night hover:brightness-110' : 'border border-sky/70 bg-sky/10 text-sky hover:bg-sky hover:text-night'}`}>
+          <Icon name={qty ? 'check' : 'cartPlus'} className="h-5 w-5" />
+          {qty > 0 && <span className="num absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full border-2 border-night bg-gold px-1 text-[0.65rem] font-black text-night">{qty}</span>}
+        </button>
+      </div>
+      <span className={`mt-0.5 block min-h-[1rem] text-[0.72rem] ${best ? 'font-bold text-neon' : 'text-muted'}`}>
+        {odd ? <b className="text-signal">preço fora do padrão</b> : ehPorKg(it) ? <b className="text-[0.82rem] text-gold">preço do kg</b> : best ? 'mais barato' : ''}
+      </span>
     </div>
   );
 }

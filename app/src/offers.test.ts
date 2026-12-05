@@ -1,7 +1,7 @@
 // Teste das Ofertas do Dia: node --test src/offers.test.ts
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DESCONTO_MAX_FARMACIA, MAX_FARMACIA, isFarmacia, pickOffers, tipoDe } from './offers.ts';
+import { DESCONTO_MAX_FARMACIA, MAX_FARMACIA, isFarmacia, isPopular, pickOffers, tipoDe } from './offers.ts';
 
 let n = 0;
 // nome único por item (a regra de "um produto só" olha marca e nome) e desconto = pct
@@ -11,7 +11,7 @@ const item = (market: string, category: string, pct: number, extra: Record<strin
   return { id: `${market}:${n}`, market, name: `${palavra} Especial${n}`, brand: null, size: null, price: +(100 * (1 - pct)).toFixed(2), listPrice: 100, category, imageUrl: 'x.jpg', productUrl: null, validUntil: null, _n: '', ...extra } as never;
 };
 
-test('farmácia não toma a lista: no máximo 4 e nunca com desconto acima de 40%', () => {
+test('farmácia não toma a lista: no máximo MAX_FARMACIA e nunca com desconto acima de 40%', () => {
   const farmacia = Array.from({ length: 30 }, (_, i) => item('Farma Conde', 'farmacia', 0.65 - i * 0.005, { segment: 'farmacia' }));
   const farmaciaOk = Array.from({ length: 30 }, (_, i) => item('Drogaria São Paulo', 'farmacia', 0.39 - i * 0.002, { segment: 'farmacia' }));
   const mercado = [
@@ -50,4 +50,13 @@ test('a ordem final é do maior desconto para o menor', () => {
   const r = pickOffers([item('Semar', 'mercearia', 0.2), item('Nagumo', 'carnes', 0.5), item('Extra', 'limpeza', 0.35)]);
   const d = r.map((o) => 1 - o.price / o.listPrice!);
   assert.deepEqual(d, [...d].sort((a, b) => b - a));
+});
+
+test('os mais comprados entram na frente, mesmo com desconto menor', () => {
+  const raros = Array.from({ length: 12 }, (_, i) => item('Semar', 'outros', 0.6 - i * 0.01, { name: `Escumadeira Modelo${i} Especial` }));
+  const cesta = [item('Nagumo', 'outros', 0.15, { name: 'Esponja Multiuso Scotch-Brite 4un' })];
+  const r = pickOffers([...raros, ...cesta], 3);
+  assert.ok(r.some((o) => /Esponja/.test(o.name)), 'a esponja (cesta do dia a dia) ficou de fora');
+  assert.ok(isPopular({ name: 'Café Pilão Tradicional 500g' }) && isPopular({ name: 'Dipirona Monoidratada 500mg' }));
+  assert.ok(!isPopular({ name: 'Agulha BD Precisionglide' }) && !isPopular({ name: 'Bisnaguinha Vitaminada' }));
 });
