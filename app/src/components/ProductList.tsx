@@ -1,5 +1,6 @@
 import { brl, each, type Group, type Indexed } from '../lib';
-import { keyOf } from '../cart';
+import type { CartItem } from '../cart';
+import { Folheto } from './Folheto';
 import { Icon, MarketLogo, Price, Thumb, Validity } from './Parts';
 import { useState } from 'react';
 import { ScrollRow } from './ScrollRow';
@@ -7,13 +8,15 @@ import { HistoryPanel } from './HistoryPanel';
 import type { HistMeta } from '../history';
 import { isRx, RX_AVISO } from '../pharma';
 
-// Linha de produto: só os mercados que têm o produto, lado a lado, do mais barato ao mais caro.
-// Cada etiqueta tem o carrinho ao lado do preço, e tocar em qualquer ponto dela faz o mesmo; o ícone no canto abre o
-// produto no site do mercado. Etiqueta já na lista fica marcada (verde no mais barato, dourada nas outras).
-// cartQty: quantidade na lista por linha (chave keyOf: grupo@mercado; sem mercado = o carrinho escolhe)
+// Linha de produto: só os mercados que têm o produto, lado a lado, do mais barato ao mais caro (rola de lado).
+// Tocar na etiqueta só seleciona (borda amarela; o verde do mais barato apaga). Quem mexe na lista é o ícone do carrinho:
+// põe 1 unidade, tira se tocar de novo, e o de outra etiqueta troca o mercado. O canto abre o folheto (oferta de folheto)
+// ou o produto no site do mercado.
+// line: a linha da lista de cada produto (um por produto); picked: etiqueta selecionada por produto ('' = nenhuma)
 type Props = {
   groups: Group[]; only: string[]; favs: Set<string>; onFav: (id: string) => void;
-  cartQty: Map<string, number>; onAdd: (id: string, market?: string) => void;
+  line: Map<string, CartItem>; onPick: (id: string, market?: string) => void;
+  picked: Record<string, string>; onSelect: (id: string, market: string) => void;
   hist: HistMeta | null; base: string; className?: string;
 };
 
@@ -37,23 +40,31 @@ export function Star({ text }: { text: string }) {
   );
 }
 
-function Tag({ g, it, best, qty, onAdd }: { g: Group; it: Indexed; best: boolean; qty: number; onAdd: () => void }) {
+function Tag({ g, it, best, yellow, inList, qty, onSelect, onPick, onFolheto }: {
+  g: Group; it: Indexed; best: boolean; yellow: boolean; inList: boolean; qty: number; onSelect: () => void; onPick: () => void; onFolheto: () => void;
+}) {
   const odd = g.odd.includes(it.id);
   const value = g.perUnit ? each(it) : it.price;
   const strike = !isRx(it) && it.listPrice && it.listPrice > it.price && !byQty(it) && !(g.perUnit && (it._u ?? 1) > 1) ? it.listPrice : null;
   const cond = conditionText(it, g);
-  const cls = best ? 'border-neon/80 bg-neon/10 shadow-neon'
-    : qty ? 'border-gold bg-gold/10 shadow-[0_0_0_1px_rgba(255,194,26,.55),0_0_16px_rgba(255,194,26,.25)]'
+  // o verde do mais barato some quando outra etiqueta está selecionada (só uma em destaque por vez)
+  const verde = best && !yellow;
+  const cls = yellow ? 'border-gold bg-gold/10 shadow-[0_0_0_1px_rgba(255,194,26,.6),0_0_16px_rgba(255,194,26,.25)]'
+    : verde ? 'border-neon/80 bg-neon/10 shadow-neon'
     : odd ? 'border-dashed border-signal/70 opacity-80 hover:opacity-100' : 'border-edge bg-panel2 hover:border-sky/70 hover:bg-sky/5';
-  // carrinho ao lado do preço: o do mais barato deixa o Carrinho Inteligente comparar os mercados;
-  // o de outra etiqueta fixa o item naquele mercado
-  const label = best ? `Pôr na lista (mais barato: ${it.market} ${brl(value)})` : `Pôr na lista: ${it.market} ${brl(value)}`;
+  const label = inList ? `Tirar da lista: ${g.name}` : best ? `Pôr na lista (mais barato: ${it.market} ${brl(value)})` : `Pôr na lista: ${it.market} ${brl(value)}`;
+  const folheto = !!(it.page && it.box);
   return (
-    // tocar no corpo da etiqueta põe na lista (o botão segue como o controle do teclado e do leitor de tela)
-    <div onClick={(e) => { if (!(e.target as HTMLElement).closest('a,button,[tabindex]')) onAdd(); }}
+    // tocar no corpo seleciona (o botão do carrinho e o link do canto fazem só o que é deles)
+    <div onClick={(e) => { if (!(e.target as HTMLElement).closest('a,button,[tabindex]')) onSelect(); }} aria-current={yellow || undefined}
       className={`relative min-w-[8.75rem] cursor-pointer select-none rounded-xl border px-3 py-2 transition-colors ${cls}`}>
       <div className="pr-8"><MarketLogo name={it.market} h="h-7" /></div>
-      {it.productUrl && (
+      {folheto ? (
+        <button type="button" onClick={onFolheto} aria-label={`Ver no folheto do ${it.market}`} title={`Ver no folheto do ${it.market}`}
+          className="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-lg text-muted hover:bg-sky/15 hover:text-sky">
+          <Icon name="flyer" className="h-4 w-4" />
+        </button>
+      ) : it.productUrl && (
         <a href={it.productUrl} target="_blank" rel="noopener noreferrer" aria-label={`Ver no site do ${it.market}`} title={`Ver no site do ${it.market}`}
           className="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-lg text-muted hover:bg-sky/15 hover:text-sky">
           <Icon name="external" className="h-4 w-4" />
@@ -61,27 +72,29 @@ function Tag({ g, it, best, qty, onAdd }: { g: Group; it: Indexed; best: boolean
       )}
       {strike ? <s className="num mt-1 block text-[0.7rem] text-muted">{brl(strike)}</s> : <span className="mt-1 block h-[1.05rem]" aria-hidden />}
       <div className="flex items-center gap-2">
-        <span className={`flex items-start ${best ? 'text-neon' : 'text-ink'}`}>
+        <span className={`flex items-start ${verde ? 'text-neon' : yellow ? 'text-gold' : 'text-ink'}`}>
           <Price value={value} size={best ? 'lg' : 'md'} />
           {cond && <Star text={cond} />}
         </span>
-        <button type="button" data-add onClick={onAdd} aria-label={qty ? `${label}. Já tem ${qty} na lista` : label} title={label}
+        <button type="button" onClick={onPick} aria-pressed={inList} aria-label={label} title={label}
           className={`relative ml-auto grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-[filter,transform] active:scale-95 ${
-            qty ? (best ? 'bg-neon text-night' : 'bg-gold text-night') : best ? 'bg-neon text-night hover:brightness-110' : 'border border-sky/70 bg-sky/10 text-sky hover:bg-sky hover:text-night'}`}>
-          <Icon name={qty ? 'check' : 'cartPlus'} className="h-5 w-5" />
-          {qty > 0 && <span className="num absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full border-2 border-night bg-gold px-1 text-[0.65rem] font-black text-night">{qty}</span>}
+            inList ? 'bg-gold text-night hover:brightness-110' : 'border border-sky/70 bg-sky/10 text-sky hover:bg-sky hover:text-night'}`}>
+          <Icon name={inList ? 'check' : 'cartPlus'} className="h-5 w-5" />
+          {inList && qty > 1 && <span className="num absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full border-2 border-night bg-ink px-1 text-[0.65rem] font-black text-night">{qty}</span>}
         </button>
       </div>
-      <span className={`mt-0.5 block min-h-[1rem] text-[0.72rem] ${best ? 'font-bold text-neon' : 'text-muted'}`}>
-        {odd ? <b className="text-signal">preço fora do padrão</b> : ehPorKg(it) ? <b className="text-[0.82rem] text-gold">preço do kg</b> : best ? 'mais barato' : qty ? <b className="text-gold">na sua lista</b> : ''}
+      <span className={`mt-0.5 block min-h-[1rem] text-[0.72rem] ${verde ? 'font-bold text-neon' : 'text-muted'}`}>
+        {odd ? <b className="text-signal">preço fora do padrão</b> : ehPorKg(it) ? <b className="text-[0.82rem] text-gold">preço do kg</b> : inList ? <b className="text-gold">na sua lista</b> : best ? 'mais barato' : ''}
       </span>
     </div>
   );
 }
 
-export function ProductList({ groups, only, favs, onFav, cartQty, onAdd, hist, base, className = '' }: Props) {
+export function ProductList({ groups, only, favs, onFav, line, onPick, picked, onSelect, hist, base, className = '' }: Props) {
   const [openHist, setOpenHist] = useState<Set<string>>(new Set());
+  const [folheto, setFolheto] = useState<{ it: Indexed; value: number } | null>(null);
   return (
+    <>
     <ul className={`divide-y divide-edge/80 ${className}`}>
       {groups.map((g) => {
         const best = g.items[0];
@@ -92,7 +105,10 @@ export function ProductList({ groups, only, favs, onFav, cartQty, onAdd, hist, b
         const melhor = (it: Indexed) => it === g.items[0] && !alone && !g.suspect && !g.odd.includes(it.id);
         // o mais barato (ou o único) entra sem mercado fixo: o Carrinho Inteligente compara; os outros ficam fixos no mercado
         const solto = (it: Indexed) => melhor(it) || alone;
-        const qtyOf = (it: Indexed) => cartQty.get(keyOf({ g: g.id, m: solto(it) ? undefined : it.market })) ?? 0;
+        const ln = line.get(g.id);
+        const naLista = (it: Indexed) => !!ln && (ln.m ? ln.m === it.market : solto(it));
+        // selecionada: a que a pessoa tocou; sem toque, a do mercado escolhido na lista
+        const sel = g.id in picked ? picked[g.id] : ln?.m ?? '';
         return (
           <li key={g.id} className="p-3 sm:flex sm:gap-4 sm:p-4">
             <div className="hidden sm:block"><Thumb src={g.image} name={g.name} size={104} /></div>
@@ -117,18 +133,21 @@ export function ProductList({ groups, only, favs, onFav, cartQty, onAdd, hist, b
                     : `Mesmo preço em ${g.items.length - g.odd.length} mercados`}
                 </p>
               )}
-              {/* no celular: etiquetas lado a lado numa linha que arrasta (a mais barata primeiro); no computador quebram linha */}
+              {/* etiquetas lado a lado numa linha que rola de lado (a mais barata primeiro), no celular e no computador */}
               <div className="mt-2">
-                <ScrollRow as="ul" label={`Mercados de ${g.name}`} wrapOnWide className="gap-2 pb-1 sm:pb-0">
+                <ScrollRow as="ul" label={`Mercados de ${g.name}`} className="gap-2 pb-1">
                   {items.map((it) => (
-                    <li key={it.id} className="shrink-0 snap-start"><Tag g={g} it={it} best={melhor(it)} qty={qtyOf(it)} onAdd={() => onAdd(g.id, solto(it) ? undefined : it.market)} /></li>
+                    <li key={it.id} className="shrink-0 snap-start"><Tag g={g} it={it} best={melhor(it)} yellow={!!sel && sel === it.market && !melhor(it)} inList={naLista(it)} qty={ln?.qty ?? 0}
+                      onSelect={() => onSelect(g.id, melhor(it) || sel === it.market ? '' : it.market)}
+                      onPick={() => onPick(g.id, solto(it) ? undefined : it.market)}
+                      onFolheto={() => setFolheto({ it, value: g.perUnit ? each(it) : it.price })} /></li>
                   ))}
                 </ScrollRow>
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
                 {hist && (
                   <button onClick={() => setOpenHist((s) => { const n = new Set(s); if (n.has(g.id)) n.delete(g.id); else n.add(g.id); return n; })}
-                    aria-expanded={openHist.has(g.id)} className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-bold ${openHist.has(g.id) ? 'border-neon/70 text-neon' : 'border-edge text-muted hover:text-ink'}`}>
+                    aria-expanded={openHist.has(g.id)} className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-bold ${openHist.has(g.id) ? 'border-sky/70 text-sky' : 'border-edge text-muted hover:text-ink'}`}>
                     <Icon name="chart" className="h-4 w-4" />Histórico
                   </button>
                 )}
@@ -142,5 +161,7 @@ export function ProductList({ groups, only, favs, onFav, cartQty, onAdd, hist, b
         );
       })}
     </ul>
+    {folheto && <Folheto it={folheto.it} value={folheto.value} onClose={() => setFolheto(null)} />}
+    </>
   );
 }

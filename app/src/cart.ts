@@ -7,6 +7,23 @@ import type { Group, Indexed } from './lib';
 export type CartItem = { g: string; qty: number; m?: string };
 // Chave de cada linha da lista: o mesmo produto pode entrar 2 vezes, uma em cada mercado escolhido.
 export const keyOf = (c: Pick<CartItem, 'g' | 'm'>) => c.g + '@' + (c.m ?? '');
+// Um item por produto (pedido do Rafael em 05/12): o ícone da etiqueta põe 1 unidade; a quantidade muda no carrinho.
+// Tocar no ícone da mesma etiqueta tira o produto; o de outra etiqueta troca o mercado escolhido (sem mudar a quantidade).
+// m: mercado escolhido; sem m, o carrinho põe onde sair mais barato.
+export function pickItem(cart: CartItem[], g: string, m?: string): CartItem[] {
+  const i = cart.findIndex((c) => c.g === g);
+  if (i < 0) return [...cart, m ? { g, qty: 1, m } : { g, qty: 1 }];
+  if ((cart[i].m ?? '') === (m ?? '')) return cart.filter((_, j) => j !== i);
+  const qty = cart[i].qty;
+  return cart.map((c, j) => (j === i ? (m ? { g, qty, m } : { g, qty }) : c));
+}
+// Listas antigas podiam ter o mesmo produto em 2 mercados: fica a primeira linha de cada produto.
+export function umPorProduto(cart: CartItem[]): CartItem[] {
+  const vistos = new Set<string>();
+  return cart.filter((c) => !vistos.has(c.g) && !!vistos.add(c.g));
+}
+// Para o ranking e a divisão em 2: a lista toda como se nada estivesse fixo ("e se eu comprasse tudo lá?").
+export const semFixos = (cart: CartItem[]): CartItem[] => cart.map((c) => ({ g: c.g, qty: c.qty }));
 export type MarketTotal = { market: string; total: number; have: number; missing: string[]; warn: number };
 export type Pair = { a: string; b: string; total: number; picks: { key: string; g: string; market: string; cost: number }[] };
 

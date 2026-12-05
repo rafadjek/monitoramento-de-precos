@@ -6,7 +6,7 @@ import { ScrollRow } from './ScrollRow';
 export { pickOffers } from '../offers';
 
 // Faixa no meio da lista (depois dos primeiros produtos): cartões lado a lado que arrastam, com o carrinho ao lado do preço.
-export function Offers({ offers, onAdd }: { offers: Indexed[]; onAdd: (o: Indexed) => void }) {
+export function Offers({ offers, onAdd, inList }: { offers: Indexed[]; onAdd: (o: Indexed) => void; inList: (o: Indexed) => boolean }) {
   if (!offers.length) return null;
   return (
     <section id="ofertas" className="border-y border-fire/30 bg-gradient-to-b from-fire/[.07] to-transparent px-3 py-4 sm:px-4" aria-labelledby="ofertas-t">
@@ -16,6 +16,7 @@ export function Offers({ offers, onAdd }: { offers: Indexed[]; onAdd: (o: Indexe
       </h2>
       <ScrollRow as="ul" label="Ofertas do Dia" className="mt-3 gap-2.5 pb-1">
         {offers.map((o) => {
+          const on = inList(o);
           const pct = Math.round((1 - o.price / o.listPrice!) * 100);
           return (
             <li key={o.id} className="relative flex w-[10.5rem] shrink-0 snap-start flex-col rounded-xl bg-white p-2 text-night">
@@ -28,9 +29,9 @@ export function Offers({ offers, onAdd }: { offers: Indexed[]; onAdd: (o: Indexe
                   <s className="num block text-[0.68rem] text-[#5f6880]">{brl(o.listPrice!)}</s>
                   <Price value={o.price} size="sm" className="text-night" />
                 </span>
-                <button type="button" onClick={() => onAdd(o)} aria-label={`Pôr na lista: ${o.name}, ${brl(o.price)} no ${o.market}`} title="Pôr na lista"
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-neon text-night hover:brightness-110 active:scale-95">
-                  <Icon name="cartPlus" className="h-5 w-5" />
+                <button type="button" onClick={() => onAdd(o)} disabled={on} aria-label={on ? `${o.name}: já está na sua lista` : `Pôr na lista: ${o.name}, ${brl(o.price)} no ${o.market}`} title={on ? 'Já está na sua lista' : 'Pôr na lista'}
+                  className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl active:scale-95 ${on ? 'bg-gold text-night' : 'bg-sky text-white hover:brightness-110'}`}>
+                  <Icon name={on ? 'check' : 'cartPlus'} className="h-5 w-5" />
                 </button>
               </div>
             </li>

@@ -139,6 +139,7 @@ const P: Record<string, string> = {
   cartPlus: 'M3 4h2l2.4 11h11l2-8H6.3M9 20a1 1 0 1 0 0 .01M18 20a1 1 0 1 0 0 .01M13 8.5v5M10.5 11h5',
   check: 'M5 12.5l4.5 4.5L19 7.5',
   filter: 'M3 4.5h18l-7 8.2V19l-4 2v-8.3L3 4.5Z',
+  flyer: 'M5 3h10l4 4v14H5V3Zm10 0v4h4M8.5 11h7M8.5 14.5h7M8.5 18h4',
   split: 'M12 21v-8.5M12 12.5 5.5 6M12 12.5 18.5 6M5.5 6v4.5M5.5 6H10M18.5 6v4.5M18.5 6H14',
 };
 export function Icon({ name, className = 'h-5 w-5', fill = false }: { name: keyof typeof P | string; className?: string; fill?: boolean }) {

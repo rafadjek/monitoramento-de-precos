@@ -1,7 +1,7 @@
 // Teste da conta do Carrinho Inteligente: node --test src/cart.test.ts (Node 22.18+ lê TypeScript direto)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bestPair, decodeCart, encodeCart, rankMarkets } from './cart.ts';
+import { bestPair, decodeCart, encodeCart, pickItem, rankMarkets, semFixos, umPorProduto } from './cart.ts';
 
 const it = (market: string, price: number, extra: object = {}) => ({ id: market + price, market, price, _n: '', name: '', brand: null, size: null, listPrice: null, category: 'mercearia', imageUrl: null, productUrl: null, validUntil: null, ...extra });
 const grp = (id: string, items: any[], extra: object = {}) => [id, { id, name: id, size: null, image: null, category: 'mercearia', items, saving: 0, savingPct: 0, perUnit: false, odd: [], suspect: false, shown: items[0].price, _n: '', ...extra }] as const;
@@ -73,4 +73,19 @@ test('mesmo produto em dois mercados escolhidos vira duas linhas', async () => {
   assert.deepEqual(p.lines.map((l) => [l.market, l.total]), [['A', 20], ['B', 50]]);
   assert.equal(p.total, 70);
   assert.notEqual(keyOf(c3[0]), keyOf(c3[1]));
+});
+
+test('ícone da etiqueta: põe 1, tira na mesma etiqueta, troca o mercado na outra', () => {
+  let c = pickItem([], 'a');
+  assert.deepEqual(c, [{ g: 'a', qty: 1 }]);
+  c = [{ g: 'a', qty: 3 }];
+  assert.deepEqual(pickItem(c, 'a', 'Extra'), [{ g: 'a', qty: 3, m: 'Extra' }]); // troca, mantém a quantidade
+  assert.deepEqual(pickItem([{ g: 'a', qty: 3, m: 'Extra' }], 'a', 'Extra'), []); // mesma etiqueta tira
+  assert.deepEqual(pickItem([{ g: 'a', qty: 2, m: 'Extra' }], 'a'), [{ g: 'a', qty: 2 }]); // volta a deixar o carrinho escolher
+  assert.deepEqual(pickItem([{ g: 'a', qty: 1 }], 'b', 'Spani'), [{ g: 'a', qty: 1 }, { g: 'b', qty: 1, m: 'Spani' }]);
+});
+
+test('lista antiga com o mesmo produto em 2 mercados fica com uma linha; ranking ignora o fixo', () => {
+  assert.deepEqual(umPorProduto([{ g: 'a', qty: 1, m: 'X' }, { g: 'a', qty: 2, m: 'Y' }, { g: 'b', qty: 1 }]), [{ g: 'a', qty: 1, m: 'X' }, { g: 'b', qty: 1 }]);
+  assert.deepEqual(semFixos([{ g: 'a', qty: 2, m: 'X' }]), [{ g: 'a', qty: 2 }]);
 });

@@ -1,15 +1,15 @@
 import { lazy, startTransition, Suspense, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { buildGroups, each, norm, type Group, type Indexed, type Offer } from './lib';
 import { migrateCart, migrateFavs, precisaMigrar, type Aliases } from './aliases';
-import { decodeCart, keyOf, type CartItem } from './cart';
+import { decodeCart, pickItem, umPorProduto, type CartItem } from './cart';
 import { ProductList } from './components/ProductList';
 import { CartPanel } from './components/CartPanel';
 import { Offers, pickOffers } from './components/Offers';
 import { AllIcon, Icon } from './components/Parts';
 import { haystack, match, parseQuery } from './search';
 import type { HistMeta } from './history';
-import { CityAdBanner, CityAdCard } from './components/CityAd';
-import { Filters } from './components/Filters';
+import { CityAdBanner, CityAdCard, CityAdChip } from './components/CityAd';
+import { Filters, FilterSheet } from './components/Filters';
 import { Logo } from './components/Logo';
 import { DATA_BASE, isApp, useFromCache } from './native';
 import { groupBySegment, splitLoad, type Segment } from './pharma';
@@ -67,7 +67,9 @@ function Comparador() {
   const [category, setCategory] = useState('');
   // mercados marcados no filtro (nenhum = todos)
   const [sel, setSel] = useState<string[]>([]);
-  const [filtersOpen, setFiltersOpen] = useState(false); // celular e telas médias: painel de filtros acima da lista
+  const [filtersOpen, setFiltersOpen] = useState(false); // celular e telas médias: filtros numa gaveta (botão ao lado da busca)
+  // etiqueta selecionada (borda amarela) por produto: só destaque, não mexe na lista; '' = nenhuma (volta o verde)
+  const [picked, setPicked] = useState<Record<string, string>>({});
   const [sort, setSort] = useState('auto');
   const [shown, setShown] = useState(PAGE);
   const [favs, setFavs] = useState<Set<string>>(() => new Set(load<string[]>('bate-favoritos', [])));
@@ -76,7 +78,8 @@ function Comparador() {
     // lista recebida por link (?lista=...) se junta à que já está no navegador
     const mine = load<CartItem[]>('bate-lista', []);
     for (const c of decodeCart(params.get('lista'))) if (!mine.some((m) => m.g === c.g)) mine.push(c);
-    return mine;
+    return umPorProduto(mine); // listas antigas podiam ter o mesmo produto em 2 mercados
+
   });
   const setCart = (c: CartItem[]) => { setCartState(c); save('bate-lista', c); };
   // no celular o carrinho abre por toque (no computador fica sempre aberto); lista recebida por link já chega aberta
@@ -204,15 +207,19 @@ function Comparador() {
   }, [groups, hays, terms, category, sel, sort, onlyFavs, favs]);
 
   const toggleFav = (id: string) => { const n = new Set(favs); if (n.has(id)) n.delete(id); else n.add(id); setFavs(n); save('bate-favoritos', [...n]); };
-  // m: mercado escolhido na etiqueta (item fica fixo nele); sem m, o carrinho escolhe o mais barato
-  // mesmo produto em mercados diferentes vira linhas diferentes; repetir o mesmo soma 1
-  const add = (g: string, m?: string) => {
-    const item: CartItem = m ? { g, qty: 1, m } : { g, qty: 1 };
-    const k = keyOf(item);
-    setCart(cart.some((c) => keyOf(c) === k) ? cart.map((c) => (keyOf(c) === k ? { ...c, qty: Math.min(99, c.qty + 1) } : c)) : [...cart, item]);
-    if (isApp()) setCartOpen(true); // no app o carrinho abre ao adicionar, mostrando o ranking
+  // ícone do carrinho na etiqueta: põe 1 unidade (m: mercado escolhido; sem m, o carrinho escolhe o mais barato),
+  // tira se for a mesma etiqueta, troca o mercado se for outra. Mais unidades: no Carrinho Inteligente.
+  const pick = (g: string, m?: string) => {
+    const was = cart.some((c) => c.g === g);
+    const next = pickItem(cart, g, m);
+    setCart(next);
+    setPicked((p) => { const n = { ...p }; delete n[g]; return n; }); // a seleção passa a seguir a lista
+    if (!was && isApp()) setCartOpen(true); // no app o carrinho abre ao adicionar, mostrando o ranking
   };
-  const cartQty = useMemo(() => new Map(cart.map((c) => [keyOf(c), c.qty])), [cart]);
+  // Ofertas do Dia: só põe (tocar de novo não tira)
+  const addOnce = (g: string) => { if (!cart.some((c) => c.g === g)) pick(g); };
+  const select = (g: string, m: string) => setPicked((p) => ({ ...p, [g]: m }));
+  const line = useMemo(() => new Map(cart.map((c) => [c.g, c])), [cart]);
   // cabeçalho fixo: a altura dele vira --hdr; a busca (fixa logo abaixo dele) vira --busca. As colunas que descem
   // junto e os saltos para #carrinho/#ofertas usam as duas para não ficarem escondidos atrás delas.
   const hdr = useRef<HTMLElement>(null);
@@ -244,6 +251,7 @@ function Comparador() {
   const app = isApp();
   const updated = generatedAt ? new Date(generatedAt).toLocaleDateString('pt-BR') : '';
   const pronto = status === 'ok' && !none;
+  const nFiltros = sel.length + (onlyFavs ? 1 : 0) + (sort !== 'auto' ? 1 : 0);
   // Ofertas do Dia só na vitrine inicial (sem busca nem filtro), no meio da lista
   const comOfertas = pronto && !dq && !category && !sel.length && !onlyFavs && offers.length > 0;
   useEffect(() => {
@@ -253,14 +261,15 @@ function Comparador() {
   }, [comOfertas]);
   const filtros = (idPrefix: string, className?: string) => (
     <Filters idPrefix={idPrefix} className={className} groups={colGroups} products={productsOf} selected={sel} onChange={setSel}
-      sort={sort} sorts={SORTS} onSort={setSort} cities={{ available: cityList, selected: cities, onChange: setCities }} />
+      sort={sort} sorts={SORTS} onSort={setSort} cities={{ available: cityList, selected: cities, onChange: setCities }}
+      favs={{ on: onlyFavs, count: favs.size, onChange: setOnlyFavs }} />
   );
-  const listProps = { only: sel, favs, onFav: toggleFav, cartQty, onAdd: add, hist, base: DATA_BASE };
+  const listProps = { only: sel, favs, onFav: toggleFav, line, onPick: pick, picked, onSelect: select, hist, base: DATA_BASE };
 
   return (
     <div className="min-h-screen" style={{ background: `linear-gradient(180deg, rgba(6,11,26,.2) 0, rgba(6,11,26,.75) 300px, #060b1a 560px), url(${BASE}fundo.webp) top center / max(1500px, 100%) auto no-repeat, #060b1a` }}>
       <header ref={hdr} className="sticky top-0 z-30 border-b border-edge/80 bg-night shadow-[0_8px_24px_rgba(0,0,0,.45)]">
-        <div className="mx-auto flex max-w-[1440px] items-center gap-3 px-4 py-2">
+        <div className="mx-auto flex max-w-[1920px] items-center gap-3 px-4 py-2">
           <Logo compact={app} />
           {/* o título fica no cabeçalho (no celular só para leitor de tela), para os produtos subirem */}
           <div className={app ? 'sr-only' : 'sr-only min-w-0 md:not-sr-only md:border-l md:border-edge md:pl-4'}>
@@ -271,19 +280,21 @@ function Comparador() {
           </div>
           <nav className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
             <a href="#ofertas" onClick={verOfertas} className={`${app ? 'flex' : 'hidden sm:flex'} flex-col items-center px-2 text-xs text-muted hover:text-ink`}><Icon name="flame" className="h-6 w-6 text-fire" fill />Ofertas</a>
-            {!app && <button onClick={() => setOnlyFavs(!onlyFavs)} aria-pressed={onlyFavs} className={`flex flex-col items-center px-2 text-xs ${onlyFavs ? 'text-signal' : 'text-muted hover:text-ink'}`}>
+            {/* no celular o lugar dos Favoritos é do anúncio (os favoritos ficam nos Filtros) */}
+            {!app && <CityAdChip className="sm:hidden" />}
+            {!app && <button onClick={() => setOnlyFavs(!onlyFavs)} aria-pressed={onlyFavs} className={`hidden flex-col items-center px-2 text-xs sm:flex ${onlyFavs ? 'text-signal' : 'text-muted hover:text-ink'}`}>
               <Icon name="heart" className="h-6 w-6" fill={onlyFavs} />Favoritos
             </button>}
-            <a href="#carrinho" onClick={() => setCartOpen(true)} className="relative flex items-center gap-2 rounded-xl border border-neon/70 px-3 py-2 font-bold shadow-neon hover:bg-neon/10">
-              <Icon name="cart" className="h-5 w-5 text-neon" /><span className="hidden sm:inline">Minha lista</span>
-              {cart.length > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-neon px-1 text-[0.7rem] font-bold text-night">{cart.length}</span>}
+            <a href="#carrinho" onClick={() => setCartOpen(true)} className="relative flex items-center gap-2 rounded-xl border border-gold/70 px-3 py-2 font-bold hover:bg-gold/10">
+              <Icon name="cart" className="h-5 w-5 text-gold" /><span className="hidden sm:inline">Minha lista</span>
+              {cart.length > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[0.7rem] font-bold text-night">{cart.length}</span>}
             </a>
           </nav>
         </div>
       </header>
 
       {offline && status === 'ok' && (
-        <p role="status" className="mx-auto mt-3 max-w-[1440px] px-4 text-xs text-muted">
+        <p role="status" className="mx-auto mt-3 max-w-[1920px] px-4 text-xs text-muted">
           <span className="block rounded-lg border border-edge bg-panel2/70 px-3 py-1.5">Sem internet: mostrando os dados salvos{updated && <> de <b className="text-ink">{updated}</b></>}.</span>
         </p>
       )}
@@ -291,21 +302,27 @@ function Comparador() {
       {/* Computador largo: filtros | busca + lista | carrinho. Telas médias: busca + lista | carrinho (filtros abrem acima
           da lista). Celular: busca (fixa), carrinho num resumo, lista. A busca é a tampa do cartão da lista: os dois
           formam um bloco só, e a busca fica presa logo abaixo do cabeçalho ao rolar. */}
-      <div className="mx-auto grid max-w-[1440px] gap-4 px-4 pb-16 pt-3 lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[auto_1fr] lg:gap-x-5 lg:gap-y-0 lg:pt-5 xl:grid-cols-[250px_minmax(0,1fr)_350px]">
+      <div className="mx-auto grid max-w-[1920px] gap-4 px-4 pb-16 pt-3 lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[auto_1fr] lg:gap-x-5 lg:gap-y-0 lg:pt-5 xl:grid-cols-[250px_minmax(0,1fr)_350px]">
         <aside aria-label="Filtros" className="side-col hidden min-w-0 xl:sticky xl:col-start-1 xl:row-span-2 xl:row-start-1 xl:block xl:self-start">
           {filtros('flt')}
         </aside>
 
         <div ref={busca} className="sticky top-[var(--hdr,0px)] z-20 -mx-4 self-start bg-night px-4 py-2 lg:col-start-1 lg:row-start-1 lg:mx-0 lg:bg-night lg:p-0 xl:col-start-2">
           <form role="search" onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); results.current?.scrollIntoView({ behavior: 'smooth' }); }}
-            className="lg:rounded-t-2xl lg:border lg:border-b-0 lg:border-edge lg:bg-panel lg:px-4 lg:pb-3 lg:pt-4">
-            <label className="search-box flex h-14 items-center gap-3 rounded-xl pl-4 pr-1.5">
+            className="flex gap-2 lg:rounded-t-2xl lg:border lg:border-b-0 lg:border-edge lg:bg-panel lg:px-4 lg:pb-3 lg:pt-4">
+            <label className="search-box flex h-14 min-w-0 flex-1 items-center gap-3 rounded-xl pl-4 pr-1.5">
               <Icon name="search" className="h-6 w-6 shrink-0 text-gold" />
               <span className="sr-only">Buscar produto</span>
               <input type="search" enterKeyHint="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Busque arroz, café, sabão em pó…" className="h-full min-w-0 flex-1 bg-transparent text-lg font-bold text-ink outline-none placeholder:font-normal placeholder:text-ink/55 [&::-webkit-search-cancel-button]:hidden" />
               {q && <button type="button" onClick={() => setQ('')} aria-label="Limpar busca" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-muted hover:bg-edge hover:text-ink"><Icon name="x" className="h-5 w-5" /></button>}
               <button type="submit" className="hidden h-11 shrink-0 items-center rounded-lg bg-gold px-4 font-display text-lg font-bold uppercase tracking-wide text-night hover:brightness-110 active:scale-[.98] sm:flex">Bater preço</button>
             </label>
+            {/* filtros sempre à mão (a busca fica fixa no topo); no computador largo eles ficam na coluna da esquerda */}
+            <button type="button" onClick={() => setFiltersOpen(true)} aria-haspopup="dialog" aria-label={`Filtros${nFiltros ? ` (${nFiltros} ligados)` : ''}`}
+              className={`relative flex h-14 w-14 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl border-2 text-[0.7rem] font-bold sm:w-auto sm:flex-row sm:gap-2 sm:px-4 sm:text-sm xl:hidden ${nFiltros ? 'border-gold bg-gold/15 text-ink' : 'border-sky/70 bg-panel2 text-ink hover:bg-sky/10'}`}>
+              <Icon name="filter" className="h-5 w-5 text-gold" />Filtros
+              {nFiltros > 0 && <span className="num absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full border-2 border-night bg-gold px-1 text-[0.68rem] text-night">{nFiltros}</span>}
+            </button>
           </form>
         </div>
 
@@ -322,7 +339,7 @@ function Comparador() {
               {CATEGORIES.map((c) => (
                 <button key={c.id} onClick={() => setCategory(c.id)} aria-pressed={category === c.id}
                   className={`flex min-w-[4.15rem] flex-1 shrink-0 flex-col items-center gap-1 rounded-xl border px-1 py-2 text-[0.78rem] lg:min-w-[3.85rem] lg:px-0.5 lg:text-[0.74rem] xl:min-w-[4.15rem] xl:text-[0.78rem] font-bold leading-none transition-colors ${
-                    category === c.id ? 'border-neon bg-neon/15 text-ink shadow-neon' : 'border-edge bg-panel2/70 text-ink/90 hover:border-sky/60'}`}>
+                    category === c.id ? 'border-sky/70 bg-sky/15 text-ink' : 'border-edge bg-panel2/70 text-ink/80 hover:border-sky/60 hover:text-ink'}`}>
                   {c.id ? <span className="text-[1.35rem] leading-6" aria-hidden>{c.icon}</span> : <AllIcon className="h-6 w-6 drop-shadow-[0_0_6px_rgba(255,194,26,.45)]" />}
                   {c.label}
                 </button>
@@ -334,10 +351,6 @@ function Comparador() {
                 {dq ? <>Resultados para <span className="text-gold">“{dq}”</span></> : onlyFavs ? 'Seus favoritos' : category ? CATEGORIES.find((c) => c.id === category)?.label : 'Todos os produtos'}
               </h2>
               {pronto && <span className="num text-sm text-muted">{list.length.toLocaleString('pt-BR')} {list.length === 1 ? 'produto' : 'produtos'}</span>}
-              <button type="button" onClick={() => setFiltersOpen(!filtersOpen)} aria-expanded={filtersOpen} aria-controls={filtersOpen ? 'filtros-lista' : undefined}
-                className={`ml-auto flex min-h-[2.5rem] items-center gap-2 rounded-xl border px-3 text-sm font-bold xl:hidden ${filtersOpen || sel.length ? 'border-gold/80 bg-gold/10 text-ink' : 'border-edge bg-panel2 text-ink/90'}`}>
-                <Icon name="filter" className="h-4 w-4 text-gold" />Filtros{sel.length > 0 && <span className="num grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[0.7rem] text-night">{sel.length}</span>}
-              </button>
             </div>
 
             {(sel.length > 0 || onlyFavs) && (
@@ -353,7 +366,6 @@ function Comparador() {
               </div>
             )}
 
-            {filtersOpen && <div id="filtros-lista" className="px-3 pb-3 sm:px-4 xl:hidden">{filtros('flt-m', 'rounded-xl border border-edge/80 bg-panel2/60 p-3')}</div>}
 
             {status === 'loading' && <div className="mx-3 mb-3 h-64 animate-pulse rounded-2xl bg-panel2 sm:mx-4" aria-label="Carregando preços" />}
             {status === 'error' && (
@@ -365,7 +377,7 @@ function Comparador() {
             {status === 'ok' && none && (
               <div role="status" className="mx-3 mb-3 rounded-xl border border-gold/60 p-6 text-center sm:mx-4">
                 <p className="font-bold">Nenhuma cidade selecionada. Marque uma cidade em Minha região, nos filtros, para ver os preços.</p>
-                <button onClick={() => setCities(null)} className="mt-3 rounded-xl bg-neon px-4 py-2 font-bold text-night hover:brightness-110">Marcar todas</button>
+                <button onClick={() => setCities(null)} className="mt-3 rounded-xl bg-gold px-4 py-2 font-bold text-night hover:brightness-110">Marcar todas</button>
               </div>
             )}
             {pronto && list.length === 0 && (
@@ -377,7 +389,7 @@ function Comparador() {
             {pronto && list.length > 0 && (
               <>
                 <ProductList groups={list.slice(0, comOfertas ? Math.min(OFERTAS_APOS, shown) : shown)} {...listProps} className="border-t border-edge/80" />
-                {comOfertas && <Offers offers={offers} onAdd={(o) => add(o.g ?? `p:${o.id}`)} />}
+                {comOfertas && <Offers offers={offers} inList={(o) => line.has(o.g ?? `p:${o.id}`)} onAdd={(o) => addOnce(o.g ?? `p:${o.id}`)} />}
                 {comOfertas && shown > OFERTAS_APOS && <ProductList groups={list.slice(OFERTAS_APOS, shown)} {...listProps} />}
               </>
             )}
@@ -392,6 +404,12 @@ function Comparador() {
           </div>
         </main>
       </div>
+
+      {filtersOpen && (
+        <FilterSheet onClose={() => setFiltersOpen(false)} result={pronto ? `Ver ${list.length.toLocaleString('pt-BR')} ${list.length === 1 ? 'produto' : 'produtos'}` : 'Ver produtos'}>
+          {filtros('flt-m', 'p-1')}
+        </FilterSheet>
+      )}
 
       <CityAdBanner />
     </div>

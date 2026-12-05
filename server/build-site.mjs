@@ -58,6 +58,22 @@ async function crop(o, id) {
   return `img/${name}`;
 }
 
+// Página inteira do folheto (reduzida), uma por imagem: o site abre ela com o produto marcado, porque o link
+// original (post do Instagram/Facebook, imagem que expira) nem sempre mostra a oferta.
+const paginasFeitas = new Map();
+function pagina(url) {
+  if (!paginasFeitas.has(url)) {
+    paginasFeitas.set(url, (async () => {
+      const pf = path.join(PAGES, crypto.createHash('sha1').update(url).digest('hex'));
+      if (!fs.existsSync(pf)) return null; // crop() já baixou; sem arquivo, não há o que mostrar
+      const name = 'p-' + crypto.createHash('sha1').update(url).digest('hex').slice(0, 16) + '.webp';
+      await sharp(pf).resize(1200, 2400, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 72 }).toFile(path.join(IMG, name));
+      return `img/${name}`;
+    })().catch(() => null));
+  }
+  return paginasFeitas.get(url);
+}
+
 const STORE_LABEL = {
   'Atacadão': 'preços da loja de Mauá (CEP 09310-000)',
   Spani: 'preços da loja Mauá 1 (Av. Barão de Mauá, 2005)',
@@ -142,8 +158,11 @@ for (const [market, rows] of porMercado) {
   for (const o of vigentes) {
     const id = `${slug(market)}:${o.externalId}`;
     let imageUrl = o.imageUrl ?? null;
+    let folheto = null;
     if (imageUrl && Array.isArray(o.imageBox)) {
       imageUrl = await crop(o, id).catch(() => null); // sem recorte, melhor sem imagem do que a página inteira
+      const pag = await pagina(o.imageUrl);
+      if (pag) folheto = { page: pag, box: o.imageBox.map((n) => Math.min(Math.max(Math.round(n), 0), 1000)) };
     }
     const best = bestPrice(o.price, o.condition);
     slim.push({
@@ -153,6 +172,7 @@ for (const [market, rows] of porMercado) {
       // caixa/fardo: quantas unidades vêm (o site compara pelo preço de cada uma)
       ...(parsePack(o.name, o.size ?? '') > 1 ? { units: parsePack(o.name, o.size ?? '') } : {}),
       ...(o.source === 'encarte' ? { source: 'encarte' } : {}),
+      ...(folheto ?? {}), // page + box (y0, x0, y1, x1 em milésimos): o site mostra a página com o produto marcado
       // farmácia: segmento, remédio de receita (aviso no site, fora de ofertas) e genérico
       ...((o.segment ?? (o.section === 'farmacia' ? 'farmacia' : null)) ? { segment: o.segment ?? 'farmacia' } : {}), // section: tabloide Drogarias Joanin
       ...(o.rx ? { rx: 1 } : {}),

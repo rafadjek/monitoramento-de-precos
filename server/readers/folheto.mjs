@@ -356,6 +356,16 @@ async function lerAntes(now) {
   await Promise.all(Array.from({ length: CONCORRENCIA }, async () => { while (i < tarefas.length) await tarefas[i++](); }));
 }
 
+// Post com várias imagens (carrossel): o link abre já na imagem onde está o produto. O Instagram aceita
+// ?img_index=N (começa em 1); no Facebook não há como apontar a imagem, então fica o post.
+export function linkDaPagina(link, idx, total) {
+  if (!link) return null;
+  if (total > 1 && Number.isInteger(idx) && /^https:\/\/www\.instagram\.com\/p\//.test(link)) {
+    const u = new URL(link); u.searchParams.set('img_index', String(idx + 1)); return u.href;
+  }
+  return link;
+}
+
 async function main() {
   if (!manifests.length) throw new Error('uso: node readers/folheto.mjs <manifesto.json> [...] [--dry]');
   const now = new Date();
@@ -376,7 +386,7 @@ async function main() {
         if (DRY) continue;
         try {
           const p = await lerPagina(url, enc.referer, enc.imageKeys?.[i] ?? url, !!enc.blockValidity);
-          pages.push({ url, ...p });
+          pages.push({ url, idx: i, ...p });
           // leitura antiga (sem "reader"): foi o Gemini, ou o OpenRouter se o modelo começa assim
           const reader = p.reader ?? (String(p.model).startsWith('openrouter') ? 'openrouter:' + p.model : 'gemini');
           report.pages.push({ market: enc.market, ...(enc.arquivo ? { arquivo: enc.arquivo } : {}), offerId: enc.offerId, url, ok: true, cached: p.cached, products: p.products.length, model: p.model, reader, ...(p.motivoGemini ? { motivoGemini: p.motivoGemini } : {}) });
@@ -422,7 +432,7 @@ async function main() {
             ...(enc.segment ? { segment: enc.segment } : {}), // 'bairro' (comércio de bairro do Instagram)
             // de PDF não dá para recortar a foto: fica sem imagem e o link abre o PDF
             imageUrl: isPdf(p.url) ? null : p.url, imageBox: !isPdf(p.url) && Array.isArray(it.box) && it.box.length === 4 ? it.box : null,
-            productUrl: enc.link ?? p.url, source: 'encarte', condition: bestCond(it),
+            productUrl: linkDaPagina(enc.link, p.idx, enc.images.length) ?? p.url, source: 'encarte', condition: bestCond(it),
             validFrom: v.validFrom, validUntil: v.validUntil,
             validityNote: usouFallback ? (enc.fallbackNote ?? null) : (enc.validityNote ?? null),
             storeScope: enc.storeScope ?? `Encarte: ${(enc.stores ?? []).join(', ') || 'lojas não informadas'}`,

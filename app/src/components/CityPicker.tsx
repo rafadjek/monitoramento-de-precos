@@ -29,7 +29,7 @@ export function CityPicker({ available, selected, onChange, className = '', alig
   }, [open]);
 
   const row = 'flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-bold hover:bg-sky/10 focus-within:bg-sky/10';
-  const box = 'h-5 w-5 shrink-0 accent-neon';
+  const box = 'h-5 w-5 shrink-0 accent-gold';
 
   return (
     <div ref={root} className={`relative ${className}`}>
@@ -69,7 +69,7 @@ export function CityPicker({ available, selected, onChange, className = '', alig
             ))}
           </div>
           <div className="my-1 h-px bg-edge" />
-          <a href="#/sua-cidade" onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2.5 text-sm font-bold text-neon hover:bg-neon/10 focus:bg-neon/10 focus:outline-none">
+          <a href="#/sua-cidade" onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2.5 text-sm font-bold text-gold hover:bg-gold/10 focus:bg-gold/10 focus:outline-none">
             📍 Quero o Bate Ofertas na minha cidade →
           </a>
         </div>

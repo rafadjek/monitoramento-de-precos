@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { percent, scrollForThumbLeft, scrollForTrackClick, thumbMetrics, type Metrics } from '../scrollbar';
 
-// Contêiner rolável na horizontal (com snap) e barra própria sempre visível: trilho azul, marcador azul→verde.
+// Contêiner rolável na horizontal (com snap) e barra própria sempre visível: trilho escuro com borda azul, marcador azul
+// claro (o verde do site fica só para o menor preço).
 // A barra só aparece quando o conteúdo não cabe. Com wrapOnWide, a partir de 640px o conteúdo quebra linha
 // (não precisa de barra). A rolagem nativa (toque, roda, teclado) continua funcionando.
 type Props = {
@@ -95,11 +96,11 @@ export function ScrollRow({ children, className = '', label, hint = 'arraste →
       {canRight && <button type="button" aria-label="Rolar para a direita" onClick={() => page(1)} className={`${arrow} right-1`}>›</button>}
       <div className={m.visible ? (wrapOnWide ? 'sm:hidden' : '') : 'hidden'}>
         <div ref={track} onPointerDown={clickTrack} data-testid="scroll-track"
-          className="relative mt-1.5 h-3.5 cursor-pointer rounded-full bg-[#101c3d] shadow-[inset_0_0_0_1.5px_#2f8bff]">
+          className="relative mt-2 h-3.5 cursor-pointer rounded-full bg-[#0a1430] shadow-[inset_0_0_0_1.5px_rgba(47,139,255,.75)] sm:h-4">
           <div role="scrollbar" aria-controls={id} aria-orientation="horizontal" aria-label={`Rolagem: ${label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent(pos, m.maxScroll)}
             tabIndex={0} onKeyDown={key} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} data-testid="scroll-thumb"
             style={{ width: m.thumbWidth, transform: `translateX(${m.thumbLeft}px)`, touchAction: 'none' }}
-            className="absolute inset-y-0 left-0 cursor-grab rounded-full bg-gradient-to-r from-[#2f8bff] to-[#22e36b] shadow-[inset_0_0_0_1.5px_#0b1430] focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold" />
+            className="absolute inset-y-0 left-0 cursor-grab rounded-full bg-gradient-to-r from-[#2f8bff] to-[#7cc4ff] shadow-[inset_0_0_0_1.5px_#0b1430,0_0_12px_rgba(47,139,255,.55)] hover:brightness-110 active:cursor-grabbing focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold" />
         </div>
         {hint && !moved && <p className="mt-0.5 text-xs font-bold text-sky sm:hidden">{hint}</p>}
       </div>

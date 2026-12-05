@@ -17,6 +17,8 @@ export type Offer = {
   rx?: number; // remédio de venda sob prescrição
   generic?: number; // medicamento genérico
   segment?: 'farmacia' | 'bairro' | 'pet';
+  page?: string; // folheto: página inteira (img/p-*.webp), aberta no site com o produto marcado
+  box?: number[]; // onde o produto está na página: y0, x0, y1, x1 em milésimos
 };
 
 // _u: unidades que valem na comparação (decidido no grupo; o nome do produto sozinho não basta)
