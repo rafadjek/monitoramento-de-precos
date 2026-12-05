@@ -83,7 +83,7 @@ export function ScrollRow({ children, className = '', label, hint = 'arraste →
 
   const Tag = as as 'div';
   const canLeft = m.visible && pos > 2, canRight = m.visible && pos < m.maxScroll - 2;
-  const arrow = 'absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-2 border-sky bg-night/90 text-2xl font-bold leading-none text-ink shadow-lg hover:bg-sky/30 sm:grid';
+  const arrow = 'hidden h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-sky bg-night text-2xl font-bold leading-none text-ink hover:bg-sky/30 disabled:cursor-default disabled:border-edge disabled:text-muted disabled:hover:bg-night sm:grid';
   const wide = wrapOnWide ? 'sm:flex-wrap sm:overflow-visible' : '';
 
   return (
@@ -92,15 +92,18 @@ export function ScrollRow({ children, className = '', label, hint = 'arraste →
         className={`scroll-hide flex snap-x overflow-x-auto ${wide} ${className}`}>
         {children}
       </Tag>
-      {canLeft && <button type="button" aria-label="Rolar para a esquerda" onClick={() => page(-1)} className={`${arrow} left-1`}>‹</button>}
-      {canRight && <button type="button" aria-label="Rolar para a direita" onClick={() => page(1)} className={`${arrow} right-1`}>›</button>}
       <div className={m.visible ? (wrapOnWide ? 'sm:hidden' : '') : 'hidden'}>
+        {/* setas nas pontas da barra (no computador): fora das etiquetas, para não tapar o carrinho de nenhuma */}
+        <div className="mt-2 flex items-center gap-2">
+        <button type="button" aria-label="Rolar para a esquerda" onClick={() => page(-1)} disabled={!canLeft} className={arrow}>‹</button>
         <div ref={track} onPointerDown={clickTrack} data-testid="scroll-track"
-          className="relative mt-2 h-3.5 cursor-pointer rounded-full bg-[#0a1430] shadow-[inset_0_0_0_1.5px_rgba(47,139,255,.75)] sm:h-4">
+          className="relative h-3.5 min-w-0 flex-1 cursor-pointer rounded-full bg-[#0a1430] shadow-[inset_0_0_0_1.5px_rgba(47,139,255,.75)] sm:h-4">
           <div role="scrollbar" aria-controls={id} aria-orientation="horizontal" aria-label={`Rolagem: ${label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent(pos, m.maxScroll)}
             tabIndex={0} onKeyDown={key} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} data-testid="scroll-thumb"
             style={{ width: m.thumbWidth, transform: `translateX(${m.thumbLeft}px)`, touchAction: 'none' }}
             className="absolute inset-y-0 left-0 cursor-grab rounded-full bg-gradient-to-r from-[#2f8bff] to-[#7cc4ff] shadow-[inset_0_0_0_1.5px_#0b1430,0_0_12px_rgba(47,139,255,.55)] hover:brightness-110 active:cursor-grabbing focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold" />
+        </div>
+        <button type="button" aria-label="Rolar para a direita" onClick={() => page(1)} disabled={!canRight} className={arrow}>›</button>
         </div>
         {hint && !moved && <p className="mt-0.5 text-xs font-bold text-sky sm:hidden">{hint}</p>}
       </div>

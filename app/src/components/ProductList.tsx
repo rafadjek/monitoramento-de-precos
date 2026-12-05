@@ -40,15 +40,15 @@ export function Star({ text }: { text: string }) {
   );
 }
 
-function Tag({ g, it, best, yellow, inList, qty, onSelect, onPick, onFolheto }: {
-  g: Group; it: Indexed; best: boolean; yellow: boolean; inList: boolean; qty: number; onSelect: () => void; onPick: () => void; onFolheto: () => void;
+function Tag({ g, it, best, yellow, outra, inList, qty, onSelect, onPick, onFolheto }: {
+  g: Group; it: Indexed; best: boolean; yellow: boolean; outra: boolean; inList: boolean; qty: number; onSelect: () => void; onPick: () => void; onFolheto: () => void;
 }) {
   const odd = g.odd.includes(it.id);
   const value = g.perUnit ? each(it) : it.price;
   const strike = !isRx(it) && it.listPrice && it.listPrice > it.price && !byQty(it) && !(g.perUnit && (it._u ?? 1) > 1) ? it.listPrice : null;
   const cond = conditionText(it, g);
   // o verde do mais barato some quando outra etiqueta está selecionada (só uma em destaque por vez)
-  const verde = best && !yellow;
+  const verde = best && !outra; // outra: alguma etiqueta deste produto está amarela
   const cls = yellow ? 'border-gold bg-gold/10 shadow-[0_0_0_1px_rgba(255,194,26,.6),0_0_16px_rgba(255,194,26,.25)]'
     : verde ? 'border-neon/80 bg-neon/10 shadow-neon'
     : odd ? 'border-dashed border-signal/70 opacity-80 hover:opacity-100' : 'border-edge bg-panel2 hover:border-sky/70 hover:bg-sky/5';
@@ -57,7 +57,7 @@ function Tag({ g, it, best, yellow, inList, qty, onSelect, onPick, onFolheto }: 
   return (
     // tocar no corpo seleciona (o botão do carrinho e o link do canto fazem só o que é deles)
     <div onClick={(e) => { if (!(e.target as HTMLElement).closest('a,button,[tabindex]')) onSelect(); }} aria-current={yellow || undefined}
-      className={`relative min-w-[8.75rem] cursor-pointer select-none rounded-xl border px-3 py-2 transition-colors ${cls}`}>
+      className={`relative h-full min-w-[8.75rem] cursor-pointer select-none rounded-xl border px-3 py-2 transition-colors ${cls}`}>
       <div className="pr-8"><MarketLogo name={it.market} h="h-7" /></div>
       {folheto ? (
         <button type="button" onClick={onFolheto} aria-label={`Ver no folheto do ${it.market}`} title={`Ver no folheto do ${it.market}`}
@@ -137,9 +137,9 @@ export function ProductList({ groups, only, favs, onFav, line, onPick, picked, o
               <div className="mt-2">
                 <ScrollRow as="ul" label={`Mercados de ${g.name}`} className="gap-2 pb-1">
                   {items.map((it) => (
-                    <li key={it.id} className="shrink-0 snap-start"><Tag g={g} it={it} best={melhor(it)} yellow={!!sel && sel === it.market && !melhor(it)} inList={naLista(it)} qty={ln?.qty ?? 0}
+                    <li key={it.id} className="shrink-0 snap-start"><Tag g={g} it={it} best={melhor(it)} yellow={!!sel && sel === it.market && !melhor(it)} outra={!!sel && items.some((x) => x.market === sel && !melhor(x))} inList={naLista(it)} qty={ln?.qty ?? 0}
                       onSelect={() => onSelect(g.id, melhor(it) || sel === it.market ? '' : it.market)}
-                      onPick={() => onPick(g.id, solto(it) ? undefined : it.market)}
+                      onPick={() => onPick(g.id, naLista(it) ? ln!.m : solto(it) ? undefined : it.market)} /* já na lista: tira (mesmo se o fixo virou o mais barato) */
                       onFolheto={() => setFolheto({ it, value: g.perUnit ? each(it) : it.price })} /></li>
                   ))}
                 </ScrollRow>

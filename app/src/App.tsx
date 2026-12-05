@@ -125,7 +125,7 @@ function Comparador() {
       const aliases: Aliases = idx.aliases ?? {};
       if (Object.keys(aliases).length) {
         setFavs((cur) => { if (!precisaMigrar([...cur], aliases)) return cur; const n = new Set(migrateFavs([...cur], aliases)); save('bate-favoritos', [...n]); return n; });
-        setCartState((cur) => { if (!precisaMigrar(cur.map((c) => c.g), aliases)) return cur; const n = migrateCart(cur, aliases); save('bate-lista', n); return n; });
+        setCartState((cur) => { if (!precisaMigrar(cur.map((c) => c.g), aliases)) return cur; const n = umPorProduto(migrateCart(cur, aliases)); save('bate-lista', n); return n; });
       }
       setAll(prepare(parts));
       setStatus('ok');
@@ -307,19 +307,19 @@ function Comparador() {
           {filtros('flt')}
         </aside>
 
-        <div ref={busca} className="sticky top-[var(--hdr,0px)] z-20 -mx-4 self-start bg-night px-4 py-2 lg:col-start-1 lg:row-start-1 lg:mx-0 lg:bg-night lg:p-0 xl:col-start-2">
+        <div ref={busca} className="sticky top-[var(--hdr,0px)] z-20 -mx-4 min-w-0 self-start bg-night px-4 py-2 lg:col-start-1 lg:row-start-1 lg:mx-0 lg:bg-night lg:p-0 xl:col-start-2">
           <form role="search" onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); results.current?.scrollIntoView({ behavior: 'smooth' }); }}
             className="flex gap-2 lg:rounded-t-2xl lg:border lg:border-b-0 lg:border-edge lg:bg-panel lg:px-4 lg:pb-3 lg:pt-4">
             <label className="search-box flex h-14 min-w-0 flex-1 items-center gap-3 rounded-xl pl-4 pr-1.5">
               <Icon name="search" className="h-6 w-6 shrink-0 text-gold" />
               <span className="sr-only">Buscar produto</span>
-              <input type="search" enterKeyHint="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Busque arroz, café, sabão em pó…" className="h-full min-w-0 flex-1 bg-transparent text-lg font-bold text-ink outline-none placeholder:font-normal placeholder:text-ink/55 [&::-webkit-search-cancel-button]:hidden" />
+              <input type="search" enterKeyHint="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Busque arroz, café, sabão em pó…" className="h-full w-0 min-w-0 flex-1 bg-transparent text-lg font-bold text-ink outline-none placeholder:font-normal placeholder:text-ink/55 [&::-webkit-search-cancel-button]:hidden" />
               {q && <button type="button" onClick={() => setQ('')} aria-label="Limpar busca" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-muted hover:bg-edge hover:text-ink"><Icon name="x" className="h-5 w-5" /></button>}
               <button type="submit" className="hidden h-11 shrink-0 items-center rounded-lg bg-gold px-4 font-display text-lg font-bold uppercase tracking-wide text-night hover:brightness-110 active:scale-[.98] sm:flex">Bater preço</button>
             </label>
             {/* filtros sempre à mão (a busca fica fixa no topo); no computador largo eles ficam na coluna da esquerda */}
             <button type="button" onClick={() => setFiltersOpen(true)} aria-haspopup="dialog" aria-label={`Filtros${nFiltros ? ` (${nFiltros} ligados)` : ''}`}
-              className={`relative flex h-14 w-14 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl border-2 text-[0.7rem] font-bold sm:w-auto sm:flex-row sm:gap-2 sm:px-4 sm:text-sm xl:hidden ${nFiltros ? 'border-gold bg-gold/15 text-ink' : 'border-sky/70 bg-panel2 text-ink hover:bg-sky/10'}`}>
+              className={`relative flex h-14 w-14 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl border-2 text-[0.8rem] font-bold sm:w-auto sm:flex-row sm:gap-2 sm:px-4 sm:text-sm xl:hidden ${nFiltros ? 'border-gold bg-gold/15 text-ink' : 'border-sky/70 bg-panel2 text-ink hover:bg-sky/10'}`}>
               <Icon name="filter" className="h-5 w-5 text-gold" />Filtros
               {nFiltros > 0 && <span className="num absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full border-2 border-night bg-gold px-1 text-[0.68rem] text-night">{nFiltros}</span>}
             </button>

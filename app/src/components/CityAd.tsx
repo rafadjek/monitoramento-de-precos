@@ -41,8 +41,8 @@ export function CityAdCard() {
 export function CityAdChip({ className = '' }: { className?: string }) {
   return (
     <a href={HREF} aria-label="Anúncio: leve o Bate Ofertas para a sua cidade" className={`flex flex-col items-center rounded-lg border border-gold/60 px-2 py-1 leading-none hover:bg-gold/10 ${className}`}>
-      <span className="text-[0.55rem] font-bold uppercase tracking-wider text-gold">Anúncio</span>
-      <span className="mt-0.5 font-display text-[0.95rem] font-extrabold uppercase italic text-ink">Sua cidade?</span>
+      <span className="text-[0.8rem] font-bold uppercase tracking-wide text-gold">Anúncio</span>
+      <span className="mt-0.5 font-display text-[1.05rem] font-extrabold uppercase italic text-ink">Sua cidade?</span>
     </a>
   );
 }
