@@ -100,27 +100,6 @@
     "collectedAt": "2026-12-05T00:51:27.419Z"
   },
   {
-    "market": "STUK",
-    "offerId": "ig-DgdOzrhP9zY",
-    "validFrom": null,
-    "validUntil": "2026-12-04T02:59:59.000Z",
-    "validityNote": "jornal de ofertas do dia",
-    "stores": [
-      "STUK"
-    ],
-    "storeScope": "Ofertas publicadas no Instagram @supermercadostuk",
-    "postedAt": "2026-12-02T18:46:43.000Z",
-    "via": "apify",
-    "link": "https://www.instagram.com/p/DgdOzrhP9zY/",
-    "images": [
-      "https://scontent-ams4-1.cdninstagram.com/v/t51.82787-15/936857564_18253847614315091_5221564451872419596_n.webp?_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MzQ1MzE2NDUyMTc3NDI5Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fMCJ9&_nc_ohc=R88GnHpo2oYQ7kNvwFZ5yhZ&_nc_oc=AdpZE4kBWFkZh3xmT6gPu2RvliJVzuwn4qPc2fy8xWa7of5T5RI95RYWKTrIhox16pSpdBlBXe54ON83_NISi4dG&_nc_zt=23&_nc_ht=scontent-ams4-1.cdninstagram.com&_nc_gid=qNKhtIJjDc-iBA929dJZMQ&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQW-NV9z8fIVXIStJ69w89YfnvHEkBNcnVyVppsTDzuJzQ&oe=6B1929E7"
-    ],
-    "imageKeys": [
-      "ig:DgdOzrhP9zY:0"
-    ],
-    "collectedAt": "2026-12-05T00:51:27.419Z"
-  },
-  {
     "market": "Família Lima",
     "offerId": "ig-DghRyftpVP1",
     "validFrom": null,
@@ -545,34 +524,6 @@
   },
   {
     "market": "Mercadinho Parceiro",
-    "offerId": "fb-122117112572357448",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post do Facebook de 03/12",
-    "fallbackUntil": "2026-12-07T02:59:59.000Z",
-    "fallbackNote": "post de 03/12, sem validade impressa",
-    "segment": "bairro",
-    "cidades": [
-      "Mauá"
-    ],
-    "blockValidity": true,
-    "stores": [
-      "Mercadinho Parceiro"
-    ],
-    "storeScope": "Ofertas publicadas no Facebook mercadinho-Parceiro",
-    "postedAt": "2026-12-03T22:20:17.000Z",
-    "via": "apify",
-    "link": "https://www.facebook.com/permalink.php?story_fbid=pfbid0SWv1pNod5UMKSXWL2NA3adAGo2XEBZSMxv9bQsaKuLDFy1TKWSZiMpRMLoC6Vzzml&id=61560723461690",
-    "images": [
-      "https://scontent-ord5-2.xx.fbcdn.net/v/t51.82787-15/942479122_18103655429389709_5754272838770477763_n.jpg?stp=dst-jpg_tt6&cstp=mx1248x1248&ctp=p526x296&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=12dSEG4tNI8Q7kNvwGoAAKv&_nc_oc=Adq8fWZ-oNImYs140ghnclhZ-0VWhDAepqShkZWX4zAxwD42u1QzBy3iAoogjENIk9x1SshSOnL9XIl74KUcGvQe&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=bymPI57PQb_gpfBbnlLylg&_nc_ss=70389&oh=00_AQXs3QTW20Jq9Vz5HFDykML2j-baUVywEyzt5_CH2wTgXQ&oe=6B194587"
-    ],
-    "imageKeys": [
-      "fb:122117112572357448:0"
-    ],
-    "collectedAt": "2026-12-05T00:51:27.420Z"
-  },
-  {
-    "market": "Mercadinho Parceiro",
     "offerId": "fb-122117041532357448",
     "validFrom": null,
     "validUntil": null,
@@ -660,52 +611,6 @@
     "collectedAt": "2026-12-05T00:51:27.420Z"
   },
   {
-    "market": "Nevada",
-    "offerId": "fb-1611297344374549",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post de ofertas (Facebook)",
-    "blockValidity": true,
-    "stores": [
-      "Nevada"
-    ],
-    "storeScope": "Ofertas publicadas no Facebook redenevada",
-    "postedAt": "2026-12-04T13:48:27.000Z",
-    "via": "apify",
-    "link": "https://www.facebook.com/redenevada/posts/pfbid025Sk5P6fcG8vfMziu1bXPpnkEot75TuWfaRKTfEn7dMV2iAfmjCbe5fcss9MDKq8yl",
-    "images": [
-      "https://scontent-phl2-1.xx.fbcdn.net/v/t39.99422-6/936184127_1336532838598425_6351159884350924178_n.png?stp=dst-jpg_tt6&cstp=mx1080x1326&ctp=s590x590&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=ZTl00hTIZ8IQ7kNvwHCVylq&_nc_oc=Adp4Td0IgyuIxK4-IODFjHkLJWYXhsQocqp895Cy4V-vywPwdppaLLERPGnMzll0RuU&_nc_zt=14&_nc_ht=scontent-phl2-1.xx&_nc_gid=BqVuqhyStZXEax05mJOxsA&_nc_ss=70389&oh=00_AQVEcAxdDSbyPM6AkSmDiozbyOmu-rBrrBs97GR52nPOvQ&oe=6B1934DE",
-      "https://scontent-phl2-1.xx.fbcdn.net/v/t39.99422-6/936247057_1148457317803189_4644356672942356079_n.png?stp=dst-jpg_tt6&cstp=mx1078x1326&ctp=s590x590&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=o1P9fShWIM8Q7kNvwGcpLzo&_nc_oc=Adrda3jAE7UybeZieGTAHjJLGNhG05J2xz13SxtlNzh7xlFiB9zNK23NWPohA4Iv2rk&_nc_zt=14&_nc_ht=scontent-phl2-1.xx&_nc_gid=BqVuqhyStZXEax05mJOxsA&_nc_ss=70389&oh=00_AQVTy7aBlhihZt2QUFiVCCljNopQ5Z9589xxKsUvwMsWLA&oe=6B192620"
-    ],
-    "imageKeys": [
-      "fb:1611297344374549:0",
-      "fb:1611297344374549:1"
-    ],
-    "collectedAt": "2026-12-05T00:51:27.420Z"
-  },
-  {
-    "market": "Nevada",
-    "offerId": "fb-1607933108044306",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post de ofertas (Facebook)",
-    "blockValidity": true,
-    "stores": [
-      "Nevada"
-    ],
-    "storeScope": "Ofertas publicadas no Facebook redenevada",
-    "postedAt": "2026-12-01T13:16:48.000Z",
-    "via": "apify",
-    "link": "https://www.facebook.com/redenevada/posts/pfbid0YN7zos1cbTE3mmefVU27M4oLqTsnqxpdQzyRgH31BHwyEVcXJqJsnGpda6thsmzPl",
-    "images": [
-      "https://scontent-phl2-1.xx.fbcdn.net/v/t51.71878-15/939571762_1175334931669739_3213066435491999518_n.png?stp=dst-jpg_tt6&cstp=mx1088x1344&ctp=s640x640&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=G_viziAc4N4Q7kNvwE6usaH&_nc_oc=AdqyBDfQvXqI5kE-JKet1DKJ4FPPWA9m-6vz1buhl104yQox6T9Oa1PSolxj_KjAwBs&_nc_zt=23&_nc_ht=scontent-phl2-1.xx&_nc_gid=BqVuqhyStZXEax05mJOxsA&_nc_ss=70389&oh=00_AQWm6dmjCa0Aw5QTs2BMAUhcdM3iBmy3lai8stqMbBSm0g&oe=6B1947E8"
-    ],
-    "imageKeys": [
-      "fb:1607933108044306:0"
-    ],
-    "collectedAt": "2026-12-05T00:51:27.420Z"
-  },
-  {
     "market": "Mercado Capital",
     "offerId": "fb-122213870264751883",
     "validFrom": null,
@@ -738,72 +643,6 @@
       "fb:122213870264751883:2",
       "fb:122213870264751883:3",
       "fb:122213870264751883:4"
-    ],
-    "collectedAt": "2026-12-05T00:51:27.420Z"
-  },
-  {
-    "market": "Mercado Capital",
-    "offerId": "fb-122213823092751883",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post do Facebook de 04/12",
-    "fallbackUntil": "2026-12-08T02:59:59.000Z",
-    "fallbackNote": "post de 04/12, sem validade impressa",
-    "segment": "bairro",
-    "cidades": [
-      "Mauá"
-    ],
-    "blockValidity": true,
-    "stores": [
-      "Mercado Capital"
-    ],
-    "storeScope": "Ofertas publicadas no Facebook Mercado-Capital-Itapark",
-    "postedAt": "2026-12-04T11:29:58.000Z",
-    "via": "apify",
-    "link": "https://www.facebook.com/permalink.php?story_fbid=pfbid0cKa85fi76bgut4WvZZb6iJBTyUfSYVhxjNfSTJgbPHAt4sHWzM35D5ozXosJgcYUl&id=61572556502031",
-    "images": [
-      "https://scontent-ord5-1.xx.fbcdn.net/v/t51.82787-15/940882134_18119453216599763_2415957328367026405_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=HHkLNNKj9UIQ7kNvwEsKBRV&_nc_oc=AdrWw0THoYuRgmj4jsTcDKgXR2aLHBQHNYJNfDPqUGVldV4V52q-pwO3GgN795zG-PB687W0oauDOTByLsMIe7ju&_nc_zt=23&_nc_ht=scontent-ord5-1.xx&_nc_gid=YQyT6rtpsPiqYcJGjU4uoA&_nc_ss=70389&oh=00_AQWcMzycR03ifyhc9IbjKuexH63epHJhlTUzW590iBrP9g&oe=6B192DB8",
-      "https://scontent-ord5-2.xx.fbcdn.net/v/t51.82787-15/940242837_18119453207599763_550889853266909640_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=gwrUT_ilLT8Q7kNvwFQlAoW&_nc_oc=AdqBYKk4kmvdbcUv83_56J1hrPJFJ159RRa3G1vuoteW-cuTVWrKF2Q-FEJhLsiiXH2Z-v3w-jAYbbOW1K56YxEz&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=YQyT6rtpsPiqYcJGjU4uoA&_nc_ss=70389&oh=00_AQUFZVPgaf3qO90yP_uv9wYcMWD5y3h8b57crgUV7aPHHw&oe=6B194602",
-      "https://scontent-ord5-1.xx.fbcdn.net/v/t51.82787-15/943637718_18119453225599763_1690048772465696165_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=PVRjsztXKekQ7kNvwE5L70Q&_nc_oc=Adot9a_Psinq57Z4aOA7u8wQXkn8fkQphl3w6_VeCbv-UAPrW1xfJZB4ER98PTGuCMJC2la_qlMT0AQT5eaOugOm&_nc_zt=23&_nc_ht=scontent-ord5-1.xx&_nc_gid=YQyT6rtpsPiqYcJGjU4uoA&_nc_ss=70389&oh=00_AQWoskeaEZ2ZumxQRPse8_s2NzmDfB-tZWHUEyfiR8hwmA&oe=6B1942B9",
-      "https://scontent-ord5-2.xx.fbcdn.net/v/t51.82787-15/942098206_18119453246599763_7292897894568902379_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=VSOuL8YxE3kQ7kNvwFyvo3P&_nc_oc=AdogTcOQXoBNWwn1DxiiOG-0FXFQ-fNLzvlvKmZCncNitM9OlHdHFsqdilFIgs79nR89OBIYsaoNthaQ49rMAUpV&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=YQyT6rtpsPiqYcJGjU4uoA&_nc_ss=70389&oh=00_AQUgep6ODHxlDdFacgpvX-92oX2IscneXAkxbCO3DG6XvQ&oe=6B192687",
-      "https://scontent.xx.fbcdn.net/v/t51.82787-15/942343885_18119453306599763_799899554049800171_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=HKKhhTcZBboQ7kNvwHrlTPF&_nc_oc=Adp8pCVtRtqei8-OSSPTzB1UEByPtcahDjK1Q2qk4wR5iwzHAjUqTJAK17qiWPtP49IZhiLhx5JTi9K_hjhqBPZF&_nc_zt=23&_nc_ht=scontent.fosu2-1.fna&_nc_gid=YQyT6rtpsPiqYcJGjU4uoA&_nc_ss=70389&oh=00_AQUbMPj-4vPtgMv5UYYlf92MvNdnmE0xiYzq5qhZ1lTNTw&oe=6B194645"
-    ],
-    "imageKeys": [
-      "fb:122213823092751883:0",
-      "fb:122213823092751883:1",
-      "fb:122213823092751883:2",
-      "fb:122213823092751883:3",
-      "fb:122213823092751883:4"
-    ],
-    "collectedAt": "2026-12-05T00:51:27.420Z"
-  },
-  {
-    "market": "Mercado Capital",
-    "offerId": "fb-122213697338751883",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post do Facebook de 03/12",
-    "fallbackUntil": "2026-12-07T02:59:59.000Z",
-    "fallbackNote": "post de 03/12, sem validade impressa",
-    "segment": "bairro",
-    "cidades": [
-      "Mauá"
-    ],
-    "blockValidity": true,
-    "stores": [
-      "Mercado Capital"
-    ],
-    "storeScope": "Ofertas publicadas no Facebook Mercado-Capital-Itapark",
-    "postedAt": "2026-12-03T13:10:37.000Z",
-    "via": "apify",
-    "link": "https://www.facebook.com/permalink.php?story_fbid=pfbid0n27WucMD8NbkYLMEikCTffKpzvQ6AicA7ShbidEEGD8w6yzs2U7JJVm5RfDNXAgRl&id=61572556502031",
-    "images": [
-      "https://scontent-ord5-1.xx.fbcdn.net/v/t51.82787-15/939084433_18119365349599763_8333804822074566079_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=rQuyUWuveWEQ7kNvwG_Fqsl&_nc_oc=AdqD3lqvGr-EfNBX0zISiNx6DjHmbu4dZSX2jhtrrjmR6MnQ7plZi0hbmv0LASbHZQDxNysF_oqhC06TqL9Y1WZW&_nc_zt=23&_nc_ht=scontent-ord5-1.xx&_nc_gid=YQyT6rtpsPiqYcJGjU4uoA&_nc_ss=70389&oh=00_AQVGZJnMA6QB5e0UEggu4N8WA09-acc-fhe8OV7E7blr9A&oe=6B193AC8",
-      "https://scontent-ord5-2.xx.fbcdn.net/v/t51.82787-15/939447244_18119365361599763_2710813136272383758_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=XfAWcOLd3ucQ7kNvwF9DJ-S&_nc_oc=AdriMbYxZy5i5KiWKqwSeKZFMPtHCK52ClfzbVPG9vLWaGS9MyRRGbxDnJiGCJyOPlScO2jo4VU4aJ7jVbz7uoXu&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=YQyT6rtpsPiqYcJGjU4uoA&_nc_ss=70389&oh=00_AQXbaN0IUDmNz51elpHHGTv8Zi5xprjjSD2f-_pWgcVT6Q&oe=6B194D50"
-    ],
-    "imageKeys": [
-      "fb:122213697338751883:0",
-      "fb:122213697338751883:1"
     ],
     "collectedAt": "2026-12-05T00:51:27.420Z"
   },
@@ -892,40 +731,6 @@
     "collectedAt": "2026-12-05T00:51:27.420Z"
   },
   {
-    "market": "Mercado Capital",
-    "offerId": "fb-122213555732751883",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post do Facebook de 02/12",
-    "fallbackUntil": "2026-12-06T02:59:59.000Z",
-    "fallbackNote": "post de 02/12, sem validade impressa",
-    "segment": "bairro",
-    "cidades": [
-      "Mauá"
-    ],
-    "blockValidity": true,
-    "stores": [
-      "Mercado Capital"
-    ],
-    "storeScope": "Ofertas publicadas no Facebook Mercado-Capital-Itapark",
-    "postedAt": "2026-12-02T11:58:32.000Z",
-    "via": "apify",
-    "link": "https://www.facebook.com/permalink.php?story_fbid=pfbid0w7GdhtTLNHnLehX6AT1gKdX28WVjN7kJLo2eoFGP4qYLKjEnXney64Z8x2kJqSBil&id=61572556502031",
-    "images": [
-      "https://scontent-lga3-1.xx.fbcdn.net/v/t51.82787-15/938870673_18119238491599763_197274009202177096_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=SQOoE8cvUuYQ7kNvwEi-AcA&_nc_oc=Adr4x6lqrwN4MBygIYv-uLMjbAews4iCqZaeQDIzbm2G7gF58ZQ1-l1rXrvhBsnoUgkfD8sUAFL3_Cz51mkvqIQ6&_nc_zt=23&_nc_ht=scontent-lga3-1.xx&_nc_gid=01MTFxhPQtRhTjGMBCwWuA&_nc_ss=70389&oh=00_AQURIf-iPita1rhyx0zafPBNaPPktRge2AQ5xleueIxRQQ&oe=6B191E03",
-      "https://scontent-lga3-1.xx.fbcdn.net/v/t51.82787-15/937672053_18119238500599763_9124767239213753200_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=Ruz7hzXiMecQ7kNvwHd456p&_nc_oc=Adr1qt72ZYdLRNljHabh7aTS4b-6ZKyBk9heH9DXw5lwMmfbezYl4d-bCeUJYuJm8Hgc6W2aqbFZnuTESDuoUHx5&_nc_zt=23&_nc_ht=scontent-lga3-1.xx&_nc_gid=01MTFxhPQtRhTjGMBCwWuA&_nc_ss=70389&oh=00_AQWA_nQFvhOFNcGEvjoXRiEsrcBqIpQ1PWH4L3BtYGKEXA&oe=6B193E08",
-      "https://scontent-lga3-1.xx.fbcdn.net/v/t51.82787-15/938936503_18119238542599763_6877227695602572576_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=40IrfNSsJI4Q7kNvwF0N06y&_nc_oc=Adplx0q2lcmsjgk6LVxImP1xfVWPNClKZNFJGHHVlYvjoKIG4PE4hDWHayb0v8k3uE7uKWLbjDNVEeEnljEhxsYW&_nc_zt=23&_nc_ht=scontent-lga3-1.xx&_nc_gid=01MTFxhPQtRhTjGMBCwWuA&_nc_ss=70389&oh=00_AQVOdpi0FFREQhWIJtA8FZPRaj1s19bcAwI6LDeQ4vD0DQ&oe=6B19312A",
-      "https://scontent-lga3-3.xx.fbcdn.net/v/t51.82787-15/935792747_18119238551599763_2842652428155238755_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=iePfaQh7djIQ7kNvwGz9SPw&_nc_oc=Adp_KGB5yyNLELXYe3E3wzI_ywPT1D5G4D_tN7Nz_TKeBmcrwM_HgplqNqNH4OSFLM8Q8NfH4n0aBrMfCYKg7NKz&_nc_zt=23&_nc_ht=scontent-lga3-3.xx&_nc_gid=01MTFxhPQtRhTjGMBCwWuA&_nc_ss=70389&oh=00_AQWDRoV-2nWHpT-3a7iXa5TLltDz-xx32xHni6FccYjQAQ&oe=6B192962"
-    ],
-    "imageKeys": [
-      "fb:122213555732751883:0",
-      "fb:122213555732751883:1",
-      "fb:122213555732751883:2",
-      "fb:122213555732751883:3"
-    ],
-    "collectedAt": "2026-12-05T00:51:27.420Z"
-  },
-  {
     "market": "Mercado Tudo Bom",
     "offerId": "fb-1786601963468457",
     "validFrom": null,
@@ -980,176 +785,6 @@
     "imageKeys": [
       "fb:1784141510381169:0",
       "fb:1784141510381169:1"
-    ],
-    "collectedAt": "2026-12-05T00:51:27.420Z"
-  },
-  {
-    "market": "Nevada",
-    "offerId": "fb-1604822475022036",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post de ofertas (Facebook)",
-    "blockValidity": true,
-    "stores": [
-      "Nevada"
-    ],
-    "storeScope": "Ofertas publicadas no Facebook redenevada",
-    "postedAt": "2026-11-28T19:47:08.000Z",
-    "via": "apify",
-    "link": "https://www.facebook.com/redenevada/posts/pfbid02SXner1akuva5VHKdYsfZ5P8n684kzT6YtkJwRp2Q2H6VbKxaLLZBDcofgxFBCKvPl",
-    "images": [
-      "https://scontent-lax3-2.xx.fbcdn.net/v/t39.99422-6/931394752_1406870491277510_8328095863040255117_n.png?stp=dst-jpg_tt6&cstp=mx1122x1402&ctp=s590x590&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=od4XNTrhlD0Q7kNvwG6bEbf&_nc_oc=Adoki6HqCeOLxSCgC7ejLtLthPKtS5tgXRf69KJq7C6Qe6WjuIejVnbLNZMg_oi2DCOqcwyA0mP0P3uZ6E3UxhzM&_nc_zt=14&_nc_ht=scontent-lax3-2.xx&_nc_gid=CCbpMoYDqcOPvQXV4fV7RA&_nc_ss=70389&oh=00_AQWwawhsk3X6Gpp1oVkz5UzihiaUF2xE4XNS-GhTm-auHw&oe=6B1942DB",
-      "https://scontent-lax3-2.xx.fbcdn.net/v/t39.99422-6/932517292_1906676087435867_6249887999900978310_n.png?stp=dst-jpg_tt6&cstp=mx1077x1350&ctp=s590x590&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=gC5J1VEP6sUQ7kNvwE9Yr-L&_nc_oc=Adq6BqPsp3lgzMjYUIhpYxkl2a5vGD3MIGRaCSIZqmA6IwMJXSTLetPZCGR7GCo8P5-yz2BSzuxUVSMIJbxXnqlC&_nc_zt=14&_nc_ht=scontent-lax3-2.xx&_nc_gid=CCbpMoYDqcOPvQXV4fV7RA&_nc_ss=70389&oh=00_AQUIuF-3evutIFRGUCN-_2Zzy799rGj88UjL3fikaM_PXg&oe=6B194B2B",
-      "https://scontent-lax7-1.xx.fbcdn.net/v/t39.99422-6/932564812_1482627627167923_5545063893461519123_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=dyDg0EP4JogQ7kNvwGk4BYf&_nc_oc=AdoHkFdkfLSkwLq3_fbKCLMxT5KZNBPoQqVj2gj254KBt1t7gnn0OCl7IC-VSklAgUF768AruNi3qlwAAguBFTAk&_nc_zt=14&_nc_ht=scontent-lax7-1.xx&_nc_gid=CCbpMoYDqcOPvQXV4fV7RA&_nc_ss=70389&oh=00_AQWu8VSMkHugA7mk2TrKkQHahjT1G1IwgmGZeMRcCX_lfQ&oe=6B194692",
-      "https://scontent-lax3-2.xx.fbcdn.net/v/t39.99422-6/931736256_4770322559960094_7729787541506379217_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=XLJc3fL0HpAQ7kNvwGgLq2D&_nc_oc=Adq6RZMQawWL67NszVt4WFZpAA7E_ao2ZV68wQS_pkX08Ur7R4Oz5l-4Ie1qp3O54_bGeyF2NOGxh9pOF8zcOrE6&_nc_zt=14&_nc_ht=scontent-lax3-2.xx&_nc_gid=CCbpMoYDqcOPvQXV4fV7RA&_nc_ss=70389&oh=00_AQXzNc8HPHaFKPbz3jAgTIPxYjdk65aNcqVoCZ8_sjxG5g&oe=6B194D18",
-      "https://scontent-lax3-2.xx.fbcdn.net/v/t39.99422-6/928081276_2604723780022569_903220650436394831_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=NOdVX3z9NJYQ7kNvwEiAyhx&_nc_oc=AdoltfdzT_nekaQNYqdLtNWtIrnRsw2sgH-sEk_Q6Nde6I9_qaObM4rSIyNtPLOM0tiYGn0zpvTXjClyqZGStSam&_nc_zt=14&_nc_ht=scontent-lax3-2.xx&_nc_gid=CCbpMoYDqcOPvQXV4fV7RA&_nc_ss=70389&oh=00_AQWPG1C87M-vCaDc4iKwoF91mOuCbc5Pikhl2gGGyPimuw&oe=6B19248E"
-    ],
-    "imageKeys": [
-      "fb:1604822475022036:0",
-      "fb:1604822475022036:1",
-      "fb:1604822475022036:2",
-      "fb:1604822475022036:3",
-      "fb:1604822475022036:4"
-    ],
-    "collectedAt": "2026-12-05T00:51:27.420Z"
-  },
-  {
-    "market": "Nevada",
-    "offerId": "fb-1604419645062319",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post de ofertas (Facebook)",
-    "blockValidity": true,
-    "stores": [
-      "Nevada"
-    ],
-    "storeScope": "Ofertas publicadas no Facebook redenevada",
-    "postedAt": "2026-11-28T11:58:54.000Z",
-    "via": "apify",
-    "link": "https://www.facebook.com/redenevada/posts/pfbid02szkATeyiLkR3cyxidrRVzftGXn59UVdxcqPSfciKrcGAnd35eVu1A4zn8rieKeywl",
-    "images": [
-      "https://scontent-lax7-1.xx.fbcdn.net/v/t39.99422-6/930679994_2398616710888783_6478562469330705337_n.png?stp=dst-jpg_tt6&cstp=mx1080x1326&ctp=s590x590&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=vju0fEmOdwQQ7kNvwFd4wmn&_nc_oc=AdqPs6MKCPbYjEs00Q48MearniB58UHCARqvjVpH8ISMCCAluXQ-X2iJpSS3c2mJcFzOwqOx65GIJFb0lZK-VbPZ&_nc_zt=14&_nc_ht=scontent-lax7-1.xx&_nc_gid=CCbpMoYDqcOPvQXV4fV7RA&_nc_ss=70389&oh=00_AQVGPvfDPQbKxo9TmYhlXXoxSRkGqD9bGUCIf_yXg4ZSvg&oe=6B193DA1",
-      "https://scontent-lax7-1.xx.fbcdn.net/v/t39.99422-6/935907657_30041600545437046_5582375994639157024_n.png?stp=dst-jpg_tt6&cstp=mx1078x1326&ctp=s590x590&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=0MtFluTgjcAQ7kNvwFkf9Qn&_nc_oc=AdruHvM4VZfOgxWAVVySN0KFXOONUgkTsMjYQwIsr_FsvTjQ63NNePmNKbvpV2oIUsu2VESb7gfoWx_XjF5R0d7z&_nc_zt=14&_nc_ht=scontent-lax7-1.xx&_nc_gid=CCbpMoYDqcOPvQXV4fV7RA&_nc_ss=70389&oh=00_AQU8e2UnutU5FYJ8yyOeSTF6U_AadGCbK29y_NWYeD_21g&oe=6B194583"
-    ],
-    "imageKeys": [
-      "fb:1604419645062319:0",
-      "fb:1604419645062319:1"
-    ],
-    "collectedAt": "2026-12-05T00:51:27.420Z"
-  },
-  {
-    "market": "Lourencini",
-    "offerId": "fb-1583041507184950",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post de ofertas (Facebook)",
-    "blockValidity": true,
-    "stores": [
-      "Lourencini"
-    ],
-    "storeScope": "Ofertas publicadas no Facebook LourenciniSupermercados",
-    "postedAt": "2026-12-04T19:37:07.000Z",
-    "via": "apify",
-    "link": "https://www.facebook.com/LourenciniSupermercados/posts/pfbid0hvgzh1ZArQfeh4Ff843heEFqakRMgLmGKXE7hrZtCGrcfc5TW26R6tuaG3WLPdg9l",
-    "images": [
-      "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/932906408_2391483521707192_6259774928011143864_n.png?stp=dst-jpg_tt6&cstp=mx900x1125&ctp=s590x590&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=aAEFMhGE5EoQ7kNvwE-U6BJ&_nc_oc=Adot_Z-uZMMg-ZBRnIf8QARQuWTYWByFg49Wz5XCjiLzscI_Zt0c6xBYstVipKDbH74&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=FBe5dAO0I_dm7Wg1IZtUbw&_nc_ss=70389&oh=00_AQVbRK9wRilX5Li6MqTL_V_DlbEAJ3bahFKdX-eGG6Li6Q&oe=6B1934AA",
-      "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/929975708_29033330333035627_8462376722672843315_n.png?stp=dst-jpg_tt6&cstp=mx900x1125&ctp=s590x590&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=yfBzwkhmqTQQ7kNvwGJuwVF&_nc_oc=AdrLtbvGO2lk-SiFCnuIONzVZxHy8DNffCAsrJ9u5D1m6yexDKXjaanc_nYy8-jymbM&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=FBe5dAO0I_dm7Wg1IZtUbw&_nc_ss=70389&oh=00_AQVYgHCKPPY-d0LSqaMH6kiQFw_UZ2oBCpO38-oq_JqNyA&oe=6B19435B",
-      "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/932564369_2232300247500089_3055077252908719239_n.png?stp=dst-jpg_tt6&cstp=mx900x1125&ctp=s590x590&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=SkphjBTT8c0Q7kNvwEacHQJ&_nc_oc=AdoXGNWHvcFY-DNMODA_85QQqQ_Oud7eZgS2OycR-yTYkhncBGNkvcvZKPPPfLXBA3o&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=FBe5dAO0I_dm7Wg1IZtUbw&_nc_ss=70389&oh=00_AQVN9jqf3bYSxRtMDVx1Ly_kXm_RYWWaKiKdHznig1zsCg&oe=6B192797",
-      "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/933845256_1810631416684365_3739842795281464414_n.png?stp=dst-jpg_tt6&cstp=mx900x1125&ctp=s590x590&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=YuhoO5d--H4Q7kNvwGCKt2d&_nc_oc=AdpYj1grgE0yA_UB9P6vFlvj2-8Bvm2QKMPS6C5H8z3jesjG0xxpD_LhKJtsLyeQFSs&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=FBe5dAO0I_dm7Wg1IZtUbw&_nc_ss=70389&oh=00_AQWUvOnCRm1hlD4tFcSum4KweRngySmvW8ndnZ37zRRDqg&oe=6B192E1D",
-      "https://scontent-atl3-2.xx.fbcdn.net/v/t39.99422-6/933166132_2383643335718761_327416139707655729_n.png?stp=dst-jpg_tt6&cstp=mx900x1125&ctp=s590x590&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=oFOvOtRScUUQ7kNvwEwulbm&_nc_oc=Adr84Cn0RcLX9gVhtvtZT50KSB0lw1Q6yaC9XB6qoTgC5UkUkLHJrREOsajoIp7au_c&_nc_zt=14&_nc_ht=scontent-atl3-2.xx&_nc_gid=FBe5dAO0I_dm7Wg1IZtUbw&_nc_ss=70389&oh=00_AQUqn6cAQj7OtfKb-zzCbGzc06GABHo_pHNQh_sIYSyZwg&oe=6B192330"
-    ],
-    "imageKeys": [
-      "fb:1583041507184950:0",
-      "fb:1583041507184950:1",
-      "fb:1583041507184950:2",
-      "fb:1583041507184950:3",
-      "fb:1583041507184950:4"
-    ],
-    "collectedAt": "2026-12-05T00:51:27.420Z"
-  },
-  {
-    "market": "Lourencini",
-    "offerId": "fb-1581952873960480",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post de ofertas (Facebook)",
-    "blockValidity": true,
-    "stores": [
-      "Lourencini"
-    ],
-    "storeScope": "Ofertas publicadas no Facebook LourenciniSupermercados",
-    "postedAt": "2026-12-03T20:33:33.000Z",
-    "via": "apify",
-    "link": "https://www.facebook.com/LourenciniSupermercados/posts/pfbid025njFsRRTzSArRegFqReGtoGu4FXgiwJ6ZZSz6pAUpFUAeQS3Ed6gLgzwvWuKmxGJl",
-    "images": [
-      "https://scontent-atl3-2.xx.fbcdn.net/v/t39.99422-6/935782036_1835153721077685_4075941773279138556_n.png?stp=dst-jpg_tt6&cstp=mx900x1125&ctp=s590x590&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=a2Gqh_EcmI4Q7kNvwEwVu_s&_nc_oc=AdpPHMIzS5nBICcSRXl7z1q4f_4TmqDeqO-vj-o0aN-qgEX1Q59Va6JGE9lV-c_RQrU&_nc_zt=14&_nc_ht=scontent-atl3-2.xx&_nc_gid=FBe5dAO0I_dm7Wg1IZtUbw&_nc_ss=70389&oh=00_AQW77maz6S6E4oe5Ol9aZPZYM8CTcTpQtxj_pBv5jEVqHw&oe=6B1927B2",
-      "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/935783214_1827468885185674_2359283324094942194_n.png?stp=dst-jpg_tt6&cstp=mx900x1125&ctp=s590x590&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=QUInq5m8tkkQ7kNvwHH23a_&_nc_oc=AdqUxCo3nHHaqcLF298dSnl4PF04tqZ8LphiNe61JbotCepLt4CYLnjMUevpONoF0do&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=FBe5dAO0I_dm7Wg1IZtUbw&_nc_ss=70389&oh=00_AQVR5C2yv9IkEK0vEIe8rauH5lYihLoJE0i0Nb5BZbKYUA&oe=6B193056",
-      "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/928147077_2666162643815763_1584703586193950348_n.png?stp=dst-jpg_tt6&cstp=mx900x1125&ctp=s590x590&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=2qVVKGIMqfwQ7kNvwHkKnU3&_nc_oc=AdrsO9oiBSlAYd1EaLMX3V3u-LDq6rPfFPNVcP36prpGmD2SkaxQtzPW7uMypfgVGRo&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=FBe5dAO0I_dm7Wg1IZtUbw&_nc_ss=70389&oh=00_AQVKcb-AeEoeW8pY2U3XFYNOf9Cp8NltI2oSwmR4pMi0MA&oe=6B191CD2"
-    ],
-    "imageKeys": [
-      "fb:1581952873960480:0",
-      "fb:1581952873960480:1",
-      "fb:1581952873960480:2"
-    ],
-    "collectedAt": "2026-12-05T00:51:27.420Z"
-  },
-  {
-    "market": "Lourencini",
-    "offerId": "fb-1581949460627488",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post de ofertas (Facebook)",
-    "blockValidity": true,
-    "stores": [
-      "Lourencini"
-    ],
-    "storeScope": "Ofertas publicadas no Facebook LourenciniSupermercados",
-    "postedAt": "2026-12-03T20:29:43.000Z",
-    "via": "apify",
-    "link": "https://www.facebook.com/LourenciniSupermercados/posts/pfbid0DeMWxwSGjxNyaLst6FYi3HhKgvHvEZK7z9vLx6QWPjTJ5LRPzFYaNqgs3hBnMYEwl",
-    "images": [
-      "https://scontent-atl3-2.xx.fbcdn.net/v/t39.99422-6/930384191_1468974414662743_7367550690301235195_n.png?stp=dst-jpg_tt6&cstp=mx720x900&ctp=s590x590&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=1Tl_bPcvFwMQ7kNvwFJ3IlN&_nc_oc=Adp5BdMeFigov-MwLNxlfivv96tZ4NDkOfxvVuAgHDuA1JiOzmiVypHPaGwZQWS_NpU&_nc_zt=14&_nc_ht=scontent-atl3-2.xx&_nc_gid=FBe5dAO0I_dm7Wg1IZtUbw&_nc_ss=70389&oh=00_AQXf6Vg_L8o8mI6UT8R6yiPUuoTCpqdA9ll69TYAvUhelg&oe=6B192DE7",
-      "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/930081961_2086586735608532_4382028964796691478_n.png?stp=dst-jpg_tt6&cstp=mx720x900&ctp=s590x590&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=fxzes0iC_yEQ7kNvwF1_I21&_nc_oc=AdojnVwmVccyexWOnaMP0y_2liFutB0CyIzZL6CiZQpo4_ZMIoXh1lFjfhhRXqzZh2g&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=FBe5dAO0I_dm7Wg1IZtUbw&_nc_ss=70389&oh=00_AQWVQcmDJLwubWlLUmG9dEF2fi_8dHG8QNvbaL9IAh7l_Q&oe=6B194623",
-      "https://scontent-atl3-2.xx.fbcdn.net/v/t39.99422-6/935740319_2853582145071540_8195936799921552360_n.png?stp=dst-jpg_tt6&cstp=mx720x900&ctp=s590x590&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=3So81iSztUkQ7kNvwEckLlR&_nc_oc=AdrrEnoKoicbrh5Z1XDrGjxZbICTy96JUOCi9ZAKHN_vhXzGGlUF1Y2_xpEMLy16150&_nc_zt=14&_nc_ht=scontent-atl3-2.xx&_nc_gid=FBe5dAO0I_dm7Wg1IZtUbw&_nc_ss=70389&oh=00_AQW0osjZucBjRsi5GHFhMY1UhhSDThSo3J0w0LnP24DA_A&oe=6B194AB0",
-      "https://scontent-atl3-2.xx.fbcdn.net/v/t39.99422-6/922868433_1924332671882312_9002654430187751951_n.png?stp=dst-jpg_tt6&cstp=mx720x900&ctp=s590x590&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=hERvwgTAUQUQ7kNvwHGC9Ht&_nc_oc=AdpvM0kvtJSMXjAIXnhL5S646WmP5aOf5rfwDahmzl-dCQg9jCTVr-zAiLAORuFOh_o&_nc_zt=14&_nc_ht=scontent-atl3-2.xx&_nc_gid=FBe5dAO0I_dm7Wg1IZtUbw&_nc_ss=70389&oh=00_AQU_w_zzfB_vh6rRk9YGPqYzeboQ1NPMzlUawHvWM2GEPw&oe=6B19206E",
-      "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/939767257_1803383104097075_2170820511115977199_n.png?stp=dst-jpg_tt6&cstp=mx720x900&ctp=s590x590&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=0RJO2APgNnQQ7kNvwHthaGD&_nc_oc=AdrYQDPl4rtREFCmsMvlLHbxSCvE_76awKRanAKiMmBb4gkc_5iPko8gpBaH-xI20Ks&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=FBe5dAO0I_dm7Wg1IZtUbw&_nc_ss=70389&oh=00_AQWD8p7UgN5CLo8CuPkUhrtXs8pRoMjiFTiB8n01mA4Gfw&oe=6B193FD3"
-    ],
-    "imageKeys": [
-      "fb:1581949460627488:0",
-      "fb:1581949460627488:1",
-      "fb:1581949460627488:2",
-      "fb:1581949460627488:3",
-      "fb:1581949460627488:4"
-    ],
-    "collectedAt": "2026-12-05T00:51:27.420Z"
-  },
-  {
-    "market": "Lourencini",
-    "offerId": "fb-1575930211229413",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post de ofertas (Facebook)",
-    "blockValidity": true,
-    "stores": [
-      "Lourencini"
-    ],
-    "storeScope": "Ofertas publicadas no Facebook LourenciniSupermercados",
-    "postedAt": "2026-11-28T09:13:03.000Z",
-    "via": "apify",
-    "link": "https://www.facebook.com/LourenciniSupermercados/posts/pfbid0Hb9dwXc7gEZjpxiksmSySH6cAZtS9ZyuCtszeGxb88xzKTTYJeoGbNfwidhtrNhSl",
-    "images": [
-      "https://scontent-ord5-2.xx.fbcdn.net/v/t39.99422-6/928229104_1503389341694724_1021292590866481625_n.png?stp=dst-jpg_tt6&cstp=mx900x1125&ctp=s590x590&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=M1vJ0OuKjAYQ7kNvwEptw1p&_nc_oc=Ado2bFpEFBK8h4zEONIv1WeWaSWZsKBHPscS8oqv-wBNctD5Mb33sd_1Rf82EM5pXR8&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=s9oqSh2begtgBTyvlWwcVg&_nc_ss=70389&oh=00_AQUz0oxWjZSxlvVcXNXBXCCdstp4zT2UJCml9y4AlGvuXQ&oe=6B192835",
-      "https://scontent-ord5-1.xx.fbcdn.net/v/t39.99422-6/932634102_1677161490803797_4103973240110039816_n.png?stp=dst-jpg_tt6&cstp=mx900x1125&ctp=s590x590&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=2axOK4i-9k4Q7kNvwGyw7bg&_nc_oc=AdrIUtkmlJjgWUWfb2rNkqLCSx3Ek9DLkUJ2GNH-9Uww_UGOWJie9Ox0OoQhpoLQwbU&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=s9oqSh2begtgBTyvlWwcVg&_nc_ss=70389&oh=00_AQWzKLUM4mKyOZKNm32KyzfE7lJBnhOrtPOjup9pxbYnqg&oe=6B192EAE",
-      "https://scontent-ord5-2.xx.fbcdn.net/v/t39.99422-6/923008251_1488073339966702_6350212577273329518_n.png?stp=dst-jpg_tt6&cstp=mx900x1125&ctp=s590x590&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=LhH-FsUveqUQ7kNvwHx_4ry&_nc_oc=AdrpRidiR4gHma23vHwkeg_tgHfgeWT6vy14e37Aq33PLdksKnP7PhXfJA08NNedSsI&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=s9oqSh2begtgBTyvlWwcVg&_nc_ss=70389&oh=00_AQWLbxb-tEgaLo2NE229R9u-oSs9atFHFucsgsqgDU_P9w&oe=6B194443",
-      "https://scontent-ord5-1.xx.fbcdn.net/v/t39.99422-6/931422013_1112022171885382_9043558758220219421_n.png?stp=dst-jpg_tt6&cstp=mx900x1125&ctp=s590x590&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=CaVZkhy0LD0Q7kNvwG0Bv3-&_nc_oc=AdpeJrpgbHZz6UiR8idUBgxbsb7Qs-9xOHOvnUi6Xjh8aSBpToC17SR8B-evJPMEg6I&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=s9oqSh2begtgBTyvlWwcVg&_nc_ss=70389&oh=00_AQV9YmSidnNw9u9RTr08ig34WdoRLG9FHluMPVKI3dZnTA&oe=6B1937A5",
-      "https://scontent-ord5-1.xx.fbcdn.net/v/t39.99422-6/927531440_4546873678918706_6221455875332016046_n.png?stp=dst-jpg_tt6&cstp=mx900x1125&ctp=s590x590&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=tlupmrkbs9UQ7kNvwEnhgs1&_nc_oc=AdqC4Oh1JHmMS7ONhDY1qvy6haojEpBzj0JAVYo5B0K2iRH4BGp-wAJhyqXn4f-HbNE&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=s9oqSh2begtgBTyvlWwcVg&_nc_ss=70389&oh=00_AQWe1NOGn32Yyqk_6XvVPutct5zqUM8BxBFgIDY410lsTw&oe=6B194963"
-    ],
-    "imageKeys": [
-      "fb:1575930211229413:0",
-      "fb:1575930211229413:1",
-      "fb:1575930211229413:2",
-      "fb:1575930211229413:3",
-      "fb:1575930211229413:4"
     ],
     "collectedAt": "2026-12-05T00:51:27.420Z"
   },
