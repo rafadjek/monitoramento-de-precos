@@ -35,7 +35,10 @@ const CATEGORIES = [
 ];
 // Ofertas do Dia entram na lista depois destes primeiros produtos (os produtos aparecem logo ao abrir o site)
 const OFERTAS_APOS = 4;
+// Recomendado: sem busca, primeiro o que está em mais mercados (vitrine de comparação, não agulha de R$ 0,30);
+// com busca, o mais barato primeiro
 const SORTS = [
+  { id: 'auto', label: 'Recomendado' },
   { id: 'preco', label: 'Menor preço' },
   { id: 'preco-desc', label: 'Maior preço' },
   { id: 'nome', label: 'Nome' },
@@ -65,7 +68,7 @@ function Comparador() {
   // mercados marcados no filtro (nenhum = todos)
   const [sel, setSel] = useState<string[]>([]);
   const [filtersOpen, setFiltersOpen] = useState(false); // celular e telas médias: painel de filtros acima da lista
-  const [sort, setSort] = useState('preco');
+  const [sort, setSort] = useState('auto');
   const [shown, setShown] = useState(PAGE);
   const [favs, setFavs] = useState<Set<string>>(() => new Set(load<string[]>('bate-favoritos', [])));
   const [onlyFavs, setOnlyFavs] = useState(false);
@@ -188,7 +191,12 @@ function Comparador() {
       if (!marcados.size) return g.shown;
       return Math.min(...g.items.filter((i) => marcados.has(i.market)).map((it) => (g.perUnit ? each(it) : it.price)));
     };
-    const by = sort === 'nome' ? (x: Group, y: Group) => x.name.localeCompare(y.name) : sort === 'preco-desc' ? (x: Group, y: Group) => price(y) - price(x) : (x: Group, y: Group) => price(x) - price(y);
+    const modo = sort === 'auto' ? (terms.length ? 'preco' : 'mercados') : sort;
+    const lojas = (g: Group) => g.items.length - g.odd.length;
+    const by = modo === 'nome' ? (x: Group, y: Group) => x.name.localeCompare(y.name)
+      : modo === 'preco-desc' ? (x: Group, y: Group) => price(y) - price(x)
+      : modo === 'mercados' ? (x: Group, y: Group) => lojas(y) - lojas(x) || price(x) - price(y)
+      : (x: Group, y: Group) => price(x) - price(y);
     // achados só com erro de digitação: entram só quando a busca exata acha pouco (menos de 5), e vão para o fim
     const exact = r.filter((g) => (lvl.get(g.id) ?? 1) === 1);
     const out = exact.length >= 5 ? exact : r;
@@ -279,7 +287,7 @@ function Comparador() {
 
         <div ref={busca} className="sticky top-[var(--hdr,0px)] z-20 -mx-4 self-start bg-night/95 px-4 py-2 lg:col-start-1 lg:row-start-1 lg:mx-0 lg:bg-night lg:p-0 xl:col-start-2">
           <form role="search" onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); results.current?.scrollIntoView({ behavior: 'smooth' }); }}
-            className="rounded-2xl border border-edge bg-panel p-2 lg:rounded-b-none lg:border-b-0 lg:px-4 lg:pb-3 lg:pt-4">
+            className="lg:rounded-t-2xl lg:border lg:border-b-0 lg:border-edge lg:bg-panel lg:px-4 lg:pb-3 lg:pt-4">
             <label className="search-box flex h-14 items-center gap-3 rounded-xl pl-4 pr-1.5">
               <Icon name="search" className="h-6 w-6 shrink-0 text-gold" />
               <span className="sr-only">Buscar produto</span>
@@ -292,7 +300,8 @@ function Comparador() {
 
         <aside aria-label="Sua lista" className="side-col min-w-0 space-y-4 lg:sticky lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start xl:col-start-3">
           <CartPanel cart={cart} setCart={setCart} groups={byId} markets={columns} open={cartOpen} onToggle={() => setCartOpen(!cartOpen)} />
-          <div className="empty:hidden"><CityAdCard /></div>
+          {/* no celular o anúncio sai do caminho dos produtos (a faixa grande no fim da página continua) */}
+          <div className="hidden lg:block lg:empty:hidden"><CityAdCard /></div>
         </aside>
 
         <main className="min-w-0 lg:col-start-1 lg:row-start-2 xl:col-start-2">
@@ -301,7 +310,7 @@ function Comparador() {
             <div role="group" aria-label="Categorias" className="scroll-hide flex gap-1.5 overflow-x-auto border-b border-edge/70 p-2 lg:border-t lg:border-t-edge/50 lg:px-4 lg:py-2.5">
               {CATEGORIES.map((c) => (
                 <button key={c.id} onClick={() => setCategory(c.id)} aria-pressed={category === c.id}
-                  className={`flex min-w-[4.6rem] flex-1 shrink-0 flex-col items-center gap-1 rounded-xl border px-1.5 py-2 text-[0.8rem] font-bold leading-none transition-colors ${
+                  className={`flex min-w-[4.15rem] flex-1 shrink-0 flex-col items-center gap-1 rounded-xl border px-1 py-2 text-[0.78rem] font-bold leading-none transition-colors ${
                     category === c.id ? 'border-neon bg-neon/15 text-ink shadow-neon' : 'border-edge bg-panel2/70 text-ink/90 hover:border-sky/60'}`}>
                   {c.id ? <span className="text-[1.35rem] leading-6" aria-hidden>{c.icon}</span> : <AllIcon className="h-6 w-6 drop-shadow-[0_0_6px_rgba(255,194,26,.45)]" />}
                   {c.label}
