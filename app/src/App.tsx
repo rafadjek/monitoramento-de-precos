@@ -31,7 +31,7 @@ const CATEGORIES = [
   { id: 'limpeza', label: 'Limpeza', icon: '🧴' },
   { id: 'higiene', label: 'Higiene', icon: '🧻' },
   { id: 'farmacia', label: 'Farmácia', icon: '💊' },
-  { id: 'pet', label: 'Pet', icon: '🐾' },
+  { id: 'pet', label: 'Pet', icon: '🐶' },
 ];
 // Ofertas do Dia entram na lista depois destes primeiros produtos (os produtos aparecem logo ao abrir o site)
 const OFERTAS_APOS = 4;
