@@ -1,5 +1,5 @@
 {
- "verificadoEm": "2026-12-05T14:01:51.064Z",
+ "verificadoEm": "2026-12-05T14:09:25.247Z",
  "problemas": [],
  "naoConferido": [],
  "alertas": [
@@ -893,6 +893,38 @@
      "higiene": 2799
     },
     "d50": 525
+   }
+  ],
+  "adegatrindade": [
+   {
+    "em": "2026-12-05T13:56:01.069Z",
+    "n": 97,
+    "cat": {
+     "alimenticios": 96,
+     "outros": 1
+    },
+    "d50": 0
+   }
+  ],
+  "adegadublin": [
+   {
+    "em": "2026-12-05T13:56:01.608Z",
+    "n": 53,
+    "cat": {
+     "alimenticios": 52,
+     "outros": 1
+    },
+    "d50": 0
+   }
+  ],
+  "polipet": [
+   {
+    "em": "2026-12-05T13:57:59.633Z",
+    "n": 2425,
+    "cat": {
+     "pet": 2425
+    },
+    "d50": 0
    }
   ]
  },
