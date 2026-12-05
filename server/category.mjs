@@ -5,6 +5,8 @@ const strip = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').to
 const FARMACIA = /medicamento|remedio|genericos?\b|similares?\b|vitamina|suplemento|primeiros socorros|curativo|ortopedi|fitoterapic|homeopat|saude|termometro|pressao arterial|nebuliza|preservativ|contracep|anticoncep|teste de gravidez|incontinencia|dor e febre|gripe e resfriado/;
 
 const DEPT = [
+  // pet antes de higiene e de mercearia: "Pet > Tapete higiênico" e "Bazar > Pet Shop" são pet
+  ['pet', /\bpet\b|petshop|pet shop|\bracao|animais de estimacao|para caes|para gatos/],
   ['higiene', /higiene|perfumaria|beleza|cuidados pessoais|farmacia|infantil > fralda|fralda|bebe e crianca/],
   ['limpeza', /limpeza|lavanderia|descartave|utilidades domesticas > limpeza/],
   ['hortifruti', /hortifruti|hortifrut|frutas|verduras|legumes|feira/],
@@ -12,7 +14,7 @@ const DEPT = [
   ['carnes', /acougue|carnes|aves|peixaria|peixes|suino|bovino|frango|linguica/],
   ['bebidas', /bebida|adega|cerveja|vinho|destilado|refrigerante|sucos|aguas|energetico|drinks/],
   ['mercearia', /mercearia|basicos|matinais|padaria|biscoito|doces|congelado|massas|graos|enlatado|conserva|tempero|molho|cereal|snack|salgadinho|chocolate|confeitaria|cafe|achocolatado|farinha|oleo|azeite|acucar|arroz|feij/],
-  ['outros', /bazar|utilidades|eletro|petshop|pet shop|textil|automotivo|papelaria|brinquedo|casa e decoracao|jardim|ferramenta/],
+  ['outros', /bazar|utilidades|eletro|textil|automotivo|papelaria|brinquedo|casa e decoracao|jardim|ferramenta/],
 ];
 const NAME = [
   ['higiene', /\b(shampoo|condicionador|sabonete|creme dental|escova dental|fio dental|desodorante|absorvente|fralda|papel higienico|protetor (solar|diario)|hidratante|enxaguante|enxaguatorio|esmalte|aparelho de barbear|lenco umedecido|algodao|hastes)\b/],
@@ -34,7 +36,7 @@ const dept = /^(busca:|campanhas|ofertas)/i.test(o.categoryRaw ?? '') || o.secti
   if (o.rx || o.category === 'farmacia') return 'farmacia';
   if (dept && FARMACIA.test(dept) && !/^(higiene|beleza|perfumaria)/.test(dept)) return 'farmacia'; // 'Higiene > Saúde Bucal' é higiene
   // higiene e limpeza que o coletor já separou continuam (os coletores acertam bem essas duas)
-  if (o.category === 'higiene' || o.category === 'limpeza') return o.category;
+  if (o.category === 'higiene' || o.category === 'limpeza' || o.category === 'pet') return o.category;
   if (dept) for (const [c, re] of DEPT) if (re.test(dept)) return c;
   // não é comida nem higiene/limpeza, mesmo com "carne", "laranja" ou "pão" no nome (ração, vela, semente, utensílio)
   // ("copo", "pote", "garrafa" e "prato" ficam de fora: são embalagem de comida ou marca, como Prato Fino)
