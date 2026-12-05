@@ -6,7 +6,7 @@ import { dayDate, groupTrend, loadShard, shardOf, type HistMeta, type Trend } fr
 // com a régua do preço de hoje, e a curva em área verde. Tocar, passar o mouse ou usar as setas mostra o dia, o preço e
 // o mercado; sem toque, o balão fica no dia de hoje.
 const PERIODOS = [7, 30, 90] as const;
-const H = 168, PT = 14, PB = 26, PL = 50, PR = 12; // altura e margens do gráfico, em pixels
+const H = 168, PT = 14, PB = 26, PL = 60, PR = 12; // altura e margens do gráfico, em pixels
 const STEPS = [0.01, 0.02, 0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500];
 
 export function HistoryPanel({ g, meta, base }: { g: Group; meta: HistMeta; base: string }) {
@@ -94,7 +94,7 @@ function Grafico({ t, meta, w, hover, setHover }: { t: Trend; meta: HistMeta; w:
   const n = pts.length;
   // escala vertical com folga e marcas "redondas" (R$ 2,20 · 2,30 · 2,40)
   const span = Math.max(t.max - t.min, t.max * 0.04, 0.03);
-  const step = STEPS.find((s) => s >= span / 3) ?? 1000;
+  const step = STEPS.find((s) => s >= span / 2) ?? 1000;
   const lo = Math.floor((t.min - span * 0.12) / step) * step, hi = Math.ceil((t.max + span * 0.12) / step) * step;
   const ticks: number[] = []; for (let v = lo; v <= hi + step / 2; v += step) ticks.push(Math.round(v * 100) / 100);
   const x = (i: number) => PL + (i / (n - 1)) * (w - PL - PR);

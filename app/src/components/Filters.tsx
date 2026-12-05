@@ -89,7 +89,7 @@ function MarketPicker({ groups, products, selected, onChange }: Omit<Props, 'cit
 
 export function FilterBar({ cities, className = '', children, ...markets }: Props) {
   return (
-    <div role="group" aria-label="Filtros" className={`relative flex items-center gap-2 ${className}`}>
+    <div role="group" aria-label="Filtros" className={`relative flex items-center gap-1.5 fila:gap-2 ${className}`}>
       <CityPicker available={cities.available} selected={cities.selected} onChange={cities.onChange} />
       <MarketPicker {...markets} />
       {children}

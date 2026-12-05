@@ -349,10 +349,10 @@ function Comparador() {
               <FilterBar className="w-full lado:ml-auto lado:w-auto" groups={colGroups} products={productsOf} selected={sel} onChange={setSel}
                 cities={{ available: cityList, selected: cities, onChange: setCities }}>
                 {/* "Ordenar" escrito enquanto vale a ordem padrão; escolhida outra, aparece o nome dela (borda dourada) */}
-                <label title="Ordenar" className={`relative inline-flex h-11 shrink-0 items-center gap-1 rounded-full border bg-panel2/60 pl-2.5 pr-2 text-[0.82rem] font-bold fila:gap-1.5 fila:pl-3 fila:pr-2.5 fila:text-sm text-ink hover:border-sky/60 has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-gold ${sort === 'auto' ? 'border-edge' : 'border-gold/60'}`}>
+                <label title="Ordenar" className={`relative inline-flex h-11 shrink-0 items-center gap-1 rounded-full border bg-panel2/60 pl-2 pr-2 text-[0.82rem] font-bold fila:gap-1.5 fila:pl-3 fila:pr-2.5 fila:text-sm text-ink hover:border-sky/60 has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-gold ${sort === 'auto' ? 'border-edge' : 'border-gold/60'}`}>
                   <Icon name="sort" className="pointer-events-none h-[1.1rem] w-[1.1rem] shrink-0 text-sky" />
                   <span aria-hidden className="pointer-events-none whitespace-nowrap">{sort === 'auto' ? 'Ordenar' : SORTS.find((o) => o.id === sort)?.label}</span>
-                  <Icon name="chev" className="pointer-events-none h-4 w-4 shrink-0 text-ink/70" />
+                  <Icon name="chev" className="pointer-events-none hidden h-4 w-4 shrink-0 text-ink/70 fila:block" />
                   <span className="sr-only">Ordenar por</span>
                   <select value={sort} onChange={(e) => setSort(e.target.value)} className="absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-full opacity-0">
                     {SORTS.map((o) => <option key={o.id} value={o.id} className="bg-panel">{o.label}</option>)}

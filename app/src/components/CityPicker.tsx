@@ -14,11 +14,11 @@ type Props = {
 
 // Botão em forma de etiqueta da barra de filtros e o painel que abre embaixo. O painel fica preso à barra
 // (o contêiner da barra é o `relative`), para não sair da tela no celular.
-export const CHIP = 'inline-flex h-11 w-full min-w-0 items-center gap-1 rounded-full border border-edge bg-panel2/60 pl-2.5 pr-1.5 text-[0.82rem] font-bold text-ink hover:border-sky/60 fila:gap-2 fila:pl-3.5 fila:pr-2.5 fila:text-sm lado:w-auto';
+export const CHIP = 'inline-flex h-11 w-full min-w-0 items-center gap-1 rounded-full border border-edge bg-panel2/60 pl-2 pr-1.5 text-[0.82rem] font-bold text-ink hover:border-sky/60 fila:gap-2 fila:pl-3.5 fila:pr-2.5 fila:text-sm lado:w-auto';
 export const CHIP_ICON = 'h-4 w-4 shrink-0 text-sky fila:h-[1.1rem] fila:w-[1.1rem]';
-export const CHIP_CHEV = 'h-4 w-4 shrink-0 text-ink/70 transition-transform fila:h-5 fila:w-5';
+export const CHIP_CHEV = 'hidden h-4 w-4 shrink-0 text-ink/70 transition-transform fila:block fila:h-5 fila:w-5'; // sem seta no celular estreito: cabem os 3 nomes
 // cada etiqueta divide a largura quando os filtros ocupam uma linha só (celular e lista estreita)
-export const CHIP_ROOT = 'min-w-0 flex-1 lado:flex-none';
+export const CHIP_ROOT = 'min-w-0 flex-auto lado:flex-none';
 export const PANEL = 'absolute top-full z-40 mt-2 max-w-[calc(100vw-2rem)] rounded-2xl border border-edge bg-panel p-2 shadow-[0_18px_40px_rgba(0,0,0,.55)]';
 
 /** Botão "Minha região" com painel de caixinhas. null = todas; lista vazia = nenhuma. */

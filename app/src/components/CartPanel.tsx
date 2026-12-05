@@ -106,13 +106,13 @@ export function CartPanel({ cart, setCart, groups, markets, open, onToggle }: Pr
               return (
                 <button key={t.id} type="button" role="tab" id={`cart-tab-${t.id}`} aria-selected={on} aria-controls="cart-aba" tabIndex={on ? 0 : -1}
                   onClick={() => setView(t.id)}
-                  className={`group min-w-0 cursor-pointer rounded-xl border px-1.5 pb-1.5 pt-2 text-center leading-tight transition-[background-color,border-color,box-shadow,transform] duration-150 active:scale-[.97] ${
+                  className={`group min-w-0 cursor-pointer rounded-xl border px-1 pb-1.5 pt-2 text-center leading-tight transition-[background-color,border-color,box-shadow,transform] duration-150 active:scale-[.97] ${
                     on ? 'border-sky bg-sky/[.13] shadow-[0_4px_14px_rgba(47,139,255,.22)]' : 'border-edge bg-panel2/50 hover:-translate-y-px hover:border-sky/60 hover:bg-panel2 hover:shadow-[0_4px_12px_rgba(0,0,0,.35)]'}`}>
-                  <span className="flex items-center justify-center gap-1.5">
-                    <span aria-hidden className={`grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full border-2 transition-colors ${on ? 'border-sky bg-sky' : 'border-muted/70 group-hover:border-sky/80'}`}>
-                      {on && <span className="h-1.5 w-1.5 rounded-full bg-night" />}
+                  <span className="flex items-center justify-center gap-1">
+                    <span aria-hidden className={`grid h-3 w-3 shrink-0 place-items-center rounded-full border-2 transition-colors ${on ? 'border-sky bg-sky' : 'border-muted/70 group-hover:border-sky/80'}`}>
+                      {on && <span className="h-1 w-1 rounded-full bg-night" />}
                     </span>
-                    <span className={`truncate text-[0.8125rem] font-bold ${on ? 'text-ink' : 'text-ink/70 group-hover:text-ink'}`}>{t.label}</span>
+                    <span className={`truncate text-[0.78rem] font-bold ${on ? 'text-ink' : 'text-ink/70 group-hover:text-ink'}`}>{t.label}</span>
                   </span>
                   <span className={`num mt-1 block font-display text-[1.15rem] font-bold ${cheapest === t.id ? 'text-neon' : on ? 'text-ink' : 'text-ink/75'}`}>
                     {t.total !== null ? brl(t.total) : <span className="text-sm text-muted">falta item</span>}

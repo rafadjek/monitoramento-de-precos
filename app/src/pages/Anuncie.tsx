@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Icon } from '../components/Parts';
 import { Logo } from '../components/Logo';
-import { activeEvent, endLabel } from './sua-cidade/content';
+import { activeEvent, endLabel, PLANS_DATA } from './sua-cidade/content';
 import { CITY_ICON, PROPOSTAS } from './sua-cidade/Propostas';
 
 // Página do anúncio unificado ("Sua cidade ou seu mercado não está aqui?"): primeiro a pessoa escolhe o que procura,
@@ -16,7 +16,7 @@ export default function Anuncie() {
     return () => { document.title = old; };
   }, []);
   const extra: Record<string, string> = {
-    cidade: ev ? `${ev.nome}: planos a partir de R$ ${ev.precos.start.setup}, até ${endLabel(ev)}` : 'Planos a partir de R$ 1.490 + mensalidade',
+    cidade: ev ? `${ev.nome}: planos a partir de R$ ${ev.precos.start.setup}, até ${endLabel(ev)}` : `Planos a partir de R$ ${PLANS_DATA[0].setup} + mensalidade`,
     mercado: 'Valores a combinar, conforme o tamanho do mercado',
   };
 
