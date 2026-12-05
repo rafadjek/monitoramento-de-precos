@@ -1,5 +1,5 @@
 {
- "startedAt": "2026-12-05T13:07:34.285Z",
+ "startedAt": "2026-12-05T13:12:21.289Z",
  "pages": [
   {
    "market": "Assaí",
@@ -161,7 +161,7 @@
    "offerId": "encarte-2026-12-05",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004963744.jpg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 1,
    "model": "ocr+groq:openai/gpt-oss-120b",
    "reader": "ocr+groq:openai/gpt-oss-120b"
@@ -1195,10 +1195,8 @@
    "gravados": 294
   }
  },
- "finishedAt": "2026-12-05T13:09:09.655Z",
- "newReads": 1,
+ "finishedAt": "2026-12-05T13:12:21.312Z",
+ "newReads": 0,
  "readerMode": "ocr-primeiro",
- "porLeitor": {
-  "ocr": 1
- }
+ "porLeitor": {}
 }
