@@ -1,22 +1,21 @@
 {
- "em": "2026-12-05T15:07:19.351Z",
+ "em": "2026-12-05T17:21:43.737Z",
  "servicos": [
   {
    "net": "ig",
-   "name": "apify",
-   "posts": 9,
-   "dias": 1
+   "pulado": "menos de 4 h"
   },
   {
    "net": "fb",
-   "name": "apify",
-   "posts": 4,
-   "dias": 1
+   "pulado": "menos de 4 h"
   },
   {
    "teste": "socialcrawl",
    "net": "ig",
-   "erro": "HTTP 402 {\"success\":false,\"error\":{\"type\":\"INSUFFICIENT_CREDITS\",\"message\":\"Your account has 0 credits remaining. This endpoint requires 1 credits (under 1p at the Growt"
+   "exemploData": null,
+   "posts": 0,
+   "recentes": 0,
+   "comImagem": 0
   }
  ],
  "ultima": {
