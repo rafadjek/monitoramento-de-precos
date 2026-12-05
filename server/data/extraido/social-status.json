@@ -1,20 +1,61 @@
 {
- "em": "2026-12-04T10:41:54.674Z",
+ "em": "2026-12-05T00:49:37.963Z",
  "servicos": [
   {
    "net": "ig",
    "name": "apify",
-   "posts": 36
+   "posts": 31,
+   "dias": 7
   },
   {
    "net": "fb",
    "name": "apify",
-   "posts": 3
+   "posts": 21,
+   "dias": 7
   },
   {
    "teste": "socialcrawl",
    "net": "ig",
    "erro": "HTTP 402 {\"success\":false,\"error\":{\"type\":\"INSUFFICIENT_CREDITS\",\"message\":\"Your account has 0 credits remaining. This endpoint requires 1 credits (under 1p at the Growt"
   }
- ]
+ ],
+ "ultima": {
+  "ig": {
+   "em": "2026-12-05T00:50:46.828Z",
+   "alvos": [
+    "Nevada",
+    "STUK",
+    "Lourencini",
+    "Família Lima",
+    "Mercado Capital",
+    "Mercadinho Parceiro",
+    "Mercado Baratinho",
+    "Carnes Santana",
+    "Sacolão São Jorge",
+    "Consulado do Churrasco",
+    "Hammel Distribuidora",
+    "Santa Adega",
+    "Cheirin Bão Mauá",
+    "Cheirin Bão Ribeirão Pires",
+    "Casa do Norte Abençoado",
+    "Cerealista Oliveira",
+    "Empório FHG",
+    "Drogarias Campeã"
+   ]
+  },
+  "fb": {
+   "em": "2026-12-05T00:51:27.419Z",
+   "alvos": [
+    "Nevada",
+    "STUK",
+    "Lourencini",
+    "Família Lima",
+    "Mercado Capital",
+    "Mercadinho Parceiro",
+    "Mercado Tudo Bom",
+    "Max Carnes Oratório",
+    "Santa Adega"
+   ]
+  }
+ }
 }
