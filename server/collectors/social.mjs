@@ -64,7 +64,10 @@ const MARKETS = {
   'Casa do Norte Abençoado': { ig: 'casadonorteabencoado', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true }, // R. Havana, 14
   'Cerealista Oliveira': { ig: 'oliveiracerealista', fb: null, daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'], teste: true }, // Av. Francisco Monteiro, 145
   'Empório FHG': { ig: 'emporio_fhg', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true }, // empório de carnes
-  // Farmácia: o site da Campeã responde com desafio do Cloudflare a robôs (02/12), então só o Instagram (loja Av. Barão de Mauá, 244)
+  // 05/12 (varredura pela base de CNPJ, docs/varredura-maua-rp.md): atacadista com 2 lojas e casa de carnes com 3, ambos em Mauá
+  'São Jorge Atacadista': { ig: 'saojorgeatacadista', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true },
+  'Super Texas Carnes': { ig: 'supertexascarnes', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true },
+  // Farmácia: o robots.txt da Campeã (plataforma Convertiez) proíbe agentes de IA e /api/; fica só o Instagram (loja Av. Barão de Mauá, 244)
   // segment 'bairro' só para passar pela pré-checagem grátis (sem post novo, não gasta crédito); ao aprovar, tratar como farmácia
   'Drogarias Campeã': { ig: 'drogariascampea', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true },
   // Açougues Grupo Parati (Ribeirão Pires, só Facebook): a URL da página não consta na pesquisa em D:\Temp\pesquisa-14.

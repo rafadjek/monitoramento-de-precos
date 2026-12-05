@@ -26,20 +26,20 @@ Procedimento em `docs/nova-cidade.md`. Dados brutos (CSV da Receita, OpenStreetM
 No site: Atacadão, Assaí, Coop, Spani, Nagumo, Semar, Extra (RP), Baronesa, Joanin, Roldão, Dia, Lourencini, Nevada, STUK, Família Lima, Mercado Capital, Mercadinho Parceiro, Mercado Baratinho, Swift, Tony BRJ Carnes, Drogaria São Paulo, Farma Conde, Coop Drogaria, Polipet, Adega Trindade, Adega Dublin. Sem oferta vigente hoje: Mercado Tudo Bom, Max Carnes Oratório, Carnes Santana.
 Em teste pelo Instagram: Sacolão São Jorge, Consulado do Churrasco, Hammel, Santa Adega, Cheirin Bão (2), Casa do Norte Abençoado, Cerealista Oliveira, Empório FHG, Drogarias Campeã.
 
-**Defeito achado:** o Dia (7 lojas nas duas cidades) está com 0 produtos desde 10/11 (Tiendeo 403).
+**Dia com 0 produtos desde 10/11 (conferido em 06/12):** não é defeito do coletor. O Tiendeo não tem folheto do Dia (e dá 403 na nuvem), e o site do Dia mostra "nenhuma oferta encontrada" em todas as lojas; o sitemap do Dia lista só 1 loja em Mauá (Av. Dom José Gaspar, 1016). O site guarda as ofertas como imagens em `page-data` (campo `tabloide`); `collectors/dia.mjs` avisa no Actions quando ele voltar a ter ofertas.
 
 ## 3. Lojas maiores fora do site, com fonte de preço (prioridade)
 
 | Loja | Lojas na região | Fonte | Situação |
 |---|---|---|---|
-| **Petz** | 2 em Mauá | catálogo da Petz (API abre no navegador, `api/v3/...`) | dá para entrar: coletor pelo navegador, no molde do Nagumo; falta ver o preço/estoque por loja |
-| **Drogarias Campeã** | 1 em Mauá | site com preço (em 05/12 respondeu sem bloqueio, 242 preços na capa) | refazer o teste; em 02/12 dava desafio da Cloudflare |
-| **Farma Ponte (Remédio Popular)** | 1 em RP | loja online (plataforma Convertiez), preço na capa e banners | dá para entrar: coletor próprio |
-| **Farmais** (Pharma Kuore, Eco Posto, Fabrifarma) | 3 em Mauá | loja virtual da rede + encarte no Tiendeo (até 18/12) | dá para entrar; preço da loja virtual pode diferir da franquia (hipótese) |
+| **Petz** | 2 em Mauá | catálogo da Petz | **fora (06/12):** bloqueio Akamai, "Access Denied" até no robots.txt; mesmo caso de Drogasil/Raia |
+| **Drogarias Campeã** | 1 em Mauá | site com preço (plataforma Convertiez) | **fora (06/12):** o robots.txt proíbe agentes de IA (Claude-User, ChatGPT-User) e `/api/`; segue só o Instagram, em teste |
+| **Farma Ponte (Remédio Popular)** | 1 em RP | loja online (plataforma Convertiez) | **fora (06/12):** mesmo robots.txt da Campeã, proíbe agentes de IA |
+| **Farmais** (Pharma Kuore, Eco Posto, Fabrifarma) | 3 em Mauá | loja virtual da rede (VTEX) + encarte no Tiendeo | **fora (06/12):** a loja virtual não tem vendedor nem retirada para o CEP de Mauá (09310-000), então o preço não vale para as franquias; o Tiendeo dá 403 na nuvem |
 | **Ultrafarma** (E+Farma Itapeva, São Francisco, Ultra Mauá, Poupe Fácil RP) | 3 Mauá + 1 RP | site nacional | adiada em 02/12 (sem retirada, 12 itens por página); as lojas físicas são franquias, preço local não confirmado |
 | **Pró Pharmacos** | 1 em Mauá (Capuava) | loja virtual com carrinho | empresa de São Mateus; preço local não confirmado |
-| **São Jorge Atacadista** | 2 em Mauá | Instagram @saojorgeatacadista | adiado em 13/11 ("só folheto"); hoje o leitor de encarte resolve: pôr em teste |
-| **Super Texas / Barão Texas Carnes** | 3 em Mauá | Instagram @supertexascarnes, site sem preço | pôr em teste |
+| **São Jorge Atacadista** | 2 em Mauá | Instagram @saojorgeatacadista | em teste desde 06/12 (`social.mjs`, fora do site) |
+| **Super Texas / Barão Texas Carnes** | 3 em Mauá | Instagram @supertexascarnes, site sem preço | em teste desde 06/12 (`social.mjs`, fora do site) |
 | **Drogasil / Raia** | 9 | site | bloqueio Akamai: fora |
 | Nipon Pet | 3 em RP | site do hospital veterinário, sem preço | sem fonte achada |
 | Drogaria Polyana | 3 (Mauá e RP) | site e Facebook, sem preço | sem fonte de preço |
