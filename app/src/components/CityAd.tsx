@@ -15,34 +15,26 @@ export function CityAdCard() {
   const ev = activeEvent();
   const close = () => { setClosed(true); try { localStorage.setItem(KEY, '1'); } catch { /* sem armazenamento: some só nesta visita */ } };
   return (
-    <aside aria-label="Anúncio: Bate Ofertas para a sua cidade" className="relative overflow-hidden rounded-2xl border border-gold/60 bg-panel2/95 shadow-[0_0_0_1px_rgba(255,194,26,.18)]">
-      <div aria-hidden className="h-1.5" style={{ background: TAPE }} />
-      <div className="flex items-center gap-3 py-2 pl-3 pr-10 lg:block lg:py-4 lg:pl-4">
-        <div className="min-w-0 flex-1">
-          <p className="text-[0.65rem] font-bold uppercase tracking-wider text-gold">Anúncio<span className="hidden lg:inline"> · para empreendedores</span>{ev && <span className="text-fire"> · 🔥 {ev.nome} até {endLabel(ev)}</span>}</p>
-          <p className="font-display text-lg font-extrabold italic uppercase leading-[1.05] text-ink lg:mt-1 lg:text-3xl lg:leading-[0.95]">
-            Sua cidade não está aqui? <span className="hidden lg:inline"><br /><span className="title-fire">Leve o Bate Ofertas para ela.</span></span>
-          </p>
-          <p className="mt-2 hidden text-sm text-ink/85 lg:block">Tenha seu próprio comparador de preços, com a sua marca e os mercados da sua cidade.{ev && <b className="text-fire"> Planos com preço de {ev.nome} a partir de R$ {ev.precos.start.setup}, até {endLabel(ev)}.</b>}</p>
-        </div>
-        <a href={HREF} className="inline-flex min-h-[2.75rem] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-gold px-3 text-sm font-bold text-night hover:brightness-110 lg:mt-3 lg:w-full lg:text-base">
-          <span className="lg:hidden">Saiba como</span><span className="hidden lg:inline">Quero na minha cidade</span>
-          <Icon name="arrow" className="h-4 w-4" />
-        </a>
-      </div>
-      <button type="button" onClick={close} aria-label="Fechar anúncio" className="absolute right-0.5 top-2 grid h-11 w-11 place-items-center rounded-lg text-lg text-muted hover:text-ink">
-        <span aria-hidden>✕</span>
+    <aside aria-label="Anúncio: Bate Ofertas para a sua cidade" className="relative rounded-2xl border border-edge bg-panel p-4 pr-10">
+      <p className="text-[0.68rem] font-bold uppercase tracking-wider text-muted">Anúncio{ev && <span className="text-fire"> · {ev.nome} até {endLabel(ev)}</span>}</p>
+      <p className="mt-1 font-display text-xl font-bold uppercase leading-tight text-ink">Sua cidade não está aqui?</p>
+      <p className="mt-1 text-sm text-ink/75">Tenha seu próprio comparador de preços, com a sua marca e os mercados da sua cidade.{ev && <b className="text-fire"> Planos com preço de {ev.nome} a partir de R$ {ev.precos.start.setup}, até {endLabel(ev)}.</b>}</p>
+      <a href={HREF} className="mt-3 inline-flex min-h-[2.5rem] items-center gap-1.5 rounded-xl border border-gold/60 px-3 text-sm font-bold text-gold hover:bg-gold/10">
+        Quero na minha cidade<Icon name="arrow" className="h-4 w-4" />
+      </a>
+      <button type="button" onClick={close} aria-label="Fechar anúncio" className="absolute right-1 top-1 grid h-10 w-10 place-items-center rounded-lg text-muted hover:text-ink">
+        <Icon name="x" className="h-4 w-4" />
       </button>
     </aside>
   );
 }
 
-// Chamada curta no cabeçalho do celular (no lugar dos Favoritos, que foram para os Filtros)
+// Chamada curta no cabeçalho do celular
 export function CityAdChip({ className = '' }: { className?: string }) {
   return (
-    <a href={HREF} aria-label="Anúncio: leve o Bate Ofertas para a sua cidade" className={`flex flex-col items-center rounded-lg border border-gold/60 px-2 py-1 leading-none hover:bg-gold/10 ${className}`}>
-      <span className="text-[0.8rem] font-bold uppercase tracking-wide text-gold">Anúncio</span>
-      <span className="mt-0.5 font-display text-[1.05rem] font-extrabold uppercase italic text-ink">Sua cidade?</span>
+    <a href={HREF} aria-label="Anúncio: leve o Bate Ofertas para a sua cidade" className={`flex flex-col items-center rounded-lg border border-gold/50 px-1.5 py-1 leading-none hover:bg-gold/10 ${className}`}>
+      <span className="text-[0.62rem] font-bold uppercase tracking-wide text-gold">Anúncio</span>
+      <span className="mt-0.5 font-display text-[0.95rem] font-bold uppercase text-ink">Sua cidade?</span>
     </a>
   );
 }

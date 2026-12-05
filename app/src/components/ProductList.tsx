@@ -49,9 +49,9 @@ function Tag({ g, it, best, yellow, outra, inList, qty, onSelect, onPick, onFolh
   const cond = conditionText(it, g);
   // o verde do mais barato some quando outra etiqueta está selecionada (só uma em destaque por vez)
   const verde = best && !outra; // outra: alguma etiqueta deste produto está amarela
-  const cls = yellow ? 'border-gold bg-gold/10 shadow-[0_0_0_1px_rgba(255,194,26,.6),0_0_16px_rgba(255,194,26,.25)]'
-    : verde ? 'border-neon/80 bg-neon/10 shadow-neon'
-    : odd ? 'border-dashed border-signal/70 opacity-80 hover:opacity-100' : 'border-edge bg-panel2 hover:border-sky/70 hover:bg-sky/5';
+  const cls = yellow ? 'border-gold/80 bg-gold/[.07]'
+    : verde ? 'border-neon/45 bg-neon/[.05]'
+    : odd ? 'border-dashed border-signal/60 opacity-80 hover:opacity-100' : 'border-edge/80 bg-panel2/50 hover:border-sky/50';
   const label = inList ? `Tirar da lista: ${g.name}` : best ? `Pôr na lista (mais barato: ${it.market} ${brl(value)})` : `Pôr na lista: ${it.market} ${brl(value)}`;
   const folheto = !!(it.page && it.box);
   return (
@@ -78,7 +78,7 @@ function Tag({ g, it, best, yellow, outra, inList, qty, onSelect, onPick, onFolh
         </span>
         <button type="button" onClick={onPick} aria-pressed={inList} aria-label={label} title={label}
           className={`relative ml-auto grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-[filter,transform] active:scale-95 ${
-            inList ? 'bg-gold text-night hover:brightness-110' : 'border border-sky/70 bg-sky/10 text-sky hover:bg-sky hover:text-night'}`}>
+            inList ? 'bg-gold text-night hover:brightness-110' : 'border border-edge text-ink/80 hover:border-sky hover:bg-sky/10 hover:text-sky'}`}>
           <Icon name={inList ? 'check' : 'cartPlus'} className="h-5 w-5" />
           {inList && qty > 1 && <span className="num absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full border-2 border-night bg-ink px-1 text-[0.65rem] font-black text-night">{qty}</span>}
         </button>

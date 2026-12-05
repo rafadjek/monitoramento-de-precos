@@ -140,6 +140,9 @@ const P: Record<string, string> = {
   check: 'M5 12.5l4.5 4.5L19 7.5',
   filter: 'M3 4.5h18l-7 8.2V19l-4 2v-8.3L3 4.5Z',
   flyer: 'M5 3h10l4 4v14H5V3Zm10 0v4h4M8.5 11h7M8.5 14.5h7M8.5 18h4',
+  chev: 'M6 9l6 6 6-6',
+  store: 'M4 9l1.5-5h13L20 9M4 9h16M4 9v11h16V9M9 20v-6h6v6',
+  sort: 'M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3',
   split: 'M12 21v-8.5M12 12.5 5.5 6M12 12.5 18.5 6M5.5 6v4.5M5.5 6H10M18.5 6v4.5M18.5 6H14',
 };
 export function Icon({ name, className = 'h-5 w-5', fill = false }: { name: keyof typeof P | string; className?: string; fill?: boolean }) {

@@ -12,6 +12,13 @@ type Props = {
   align?: 'left' | 'right';
 };
 
+// Botão em forma de etiqueta da barra de filtros e o painel que abre embaixo. O painel fica preso à barra
+// (o contêiner da barra é o `relative`), para não sair da tela no celular.
+export const CHIP = 'inline-flex h-11 w-full min-w-0 items-center gap-1.5 rounded-full border border-edge bg-panel2/60 pl-3 pr-2 text-[0.82rem] font-bold text-ink hover:border-sky/60 sm:w-auto sm:gap-2 sm:pl-3.5 sm:pr-2.5 sm:text-sm';
+// cada etiqueta divide a largura no celular (as duas numa linha só)
+export const CHIP_ROOT = 'min-w-0 flex-1 sm:flex-none';
+export const PANEL = 'absolute top-full z-40 mt-2 max-w-[calc(100vw-2rem)] rounded-2xl border border-edge bg-panel p-2 shadow-[0_18px_40px_rgba(0,0,0,.55)]';
+
 /** Botão "Minha região" com painel de caixinhas. null = todas; lista vazia = nenhuma. */
 export function CityPicker({ available, selected, onChange, className = '', align = 'left' }: Props) {
   const [open, setOpen] = useState(false);
@@ -32,28 +39,26 @@ export function CityPicker({ available, selected, onChange, className = '', alig
   const box = 'h-5 w-5 shrink-0 accent-gold';
 
   return (
-    <div ref={root} className={`relative ${className}`}>
+    <div ref={root} className={`${CHIP_ROOT} ${className}`}>
       <button
         ref={btn}
         type="button"
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls={id}
-        className="flex w-full items-center gap-2 rounded-xl border border-sky/60 bg-panel px-3 py-1.5 text-left shadow-sky hover:bg-sky/10"
+        aria-label={`Minha região: ${cityLabel(selected, available.length)}`}
+        className={`${CHIP} ${open ? 'border-sky/70 bg-sky/10' : ''}`}
       >
-        <Icon name="pin" className="h-5 w-5 shrink-0 text-sky" />
-        <span className="min-w-0 flex-1 leading-tight">
-          <span className="block text-[0.7rem] text-muted">Minha região</span>
-          <span className="block truncate text-sm font-bold">{cityLabel(selected, available.length)}</span>
-        </span>
-        <span aria-hidden className={`text-xs text-muted transition-transform ${open ? 'rotate-180' : ''}`}>▾</span>
+        <Icon name="pin" className="h-[1.1rem] w-[1.1rem] shrink-0 text-sky" />
+        <span className="min-w-0 flex-1 truncate text-left">{cityLabel(selected, available.length) === 'Todas as cidades' ? <><span className="sm:hidden">Cidades</span><span className="hidden sm:inline">{cityLabel(selected, available.length)}</span></> : cityLabel(selected, available.length)}</span>
+        <Icon name="chev" className={`h-5 w-5 shrink-0 text-ink/70 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
         <div
           id={id}
           role="group"
           aria-label="Escolha as cidades"
-          className={`absolute top-full z-40 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-sky/60 bg-panel p-2 shadow-sky ${align === 'right' ? 'right-0' : 'left-0'}`}
+          className={`${PANEL} w-72 ${align === 'right' ? 'right-0' : 'left-0'}`}
         >
           <label className={row}>
             <input type="checkbox" className={box} checked={isAll(selected, available)} onChange={() => onChange(toggleAll(selected, available))} />
@@ -70,7 +75,7 @@ export function CityPicker({ available, selected, onChange, className = '', alig
           </div>
           <div className="my-1 h-px bg-edge" />
           <a href="#/sua-cidade" onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2.5 text-sm font-bold text-gold hover:bg-gold/10 focus:bg-gold/10 focus:outline-none">
-            📍 Quero o Bate Ofertas na minha cidade →
+            Quero o Bate Ofertas na minha cidade →
           </a>
         </div>
       )}

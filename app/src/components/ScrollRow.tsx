@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { percent, scrollForThumbLeft, scrollForTrackClick, thumbMetrics, type Metrics } from '../scrollbar';
 
-// Contêiner rolável na horizontal (com snap) e barra própria sempre visível: trilho escuro com borda azul, marcador azul
-// claro (o verde do site fica só para o menor preço).
+// Contêiner rolável na horizontal (com snap) e barra própria sempre visível: trilho discreto e marcador azul
+// suave (o verde do site fica só para o menor preço).
 // A barra só aparece quando o conteúdo não cabe. Com wrapOnWide, a partir de 640px o conteúdo quebra linha
 // (não precisa de barra). A rolagem nativa (toque, roda, teclado) continua funcionando.
 type Props = {
@@ -83,7 +83,7 @@ export function ScrollRow({ children, className = '', label, hint = 'arraste →
 
   const Tag = as as 'div';
   const canLeft = m.visible && pos > 2, canRight = m.visible && pos < m.maxScroll - 2;
-  const arrow = 'hidden h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-sky bg-night text-2xl font-bold leading-none text-ink hover:bg-sky/30 disabled:cursor-default disabled:border-edge disabled:text-muted disabled:hover:bg-night sm:grid';
+  const arrow = 'hidden h-8 w-8 shrink-0 place-items-center rounded-full border border-edge bg-panel2/60 text-xl leading-none text-ink/80 hover:border-sky hover:text-ink disabled:cursor-default disabled:opacity-40 disabled:hover:border-edge sm:grid';
   const wide = wrapOnWide ? 'sm:flex-wrap sm:overflow-visible' : '';
 
   return (
@@ -97,11 +97,11 @@ export function ScrollRow({ children, className = '', label, hint = 'arraste →
         <div className="mt-2 flex items-center gap-2">
         <button type="button" aria-label="Rolar para a esquerda" onClick={() => page(-1)} disabled={!canLeft} className={arrow}>‹</button>
         <div ref={track} onPointerDown={clickTrack} data-testid="scroll-track"
-          className="relative h-3.5 min-w-0 flex-1 cursor-pointer rounded-full bg-[#0a1430] shadow-[inset_0_0_0_1.5px_rgba(47,139,255,.75)] sm:h-4">
+          className="relative h-2.5 min-w-0 flex-1 cursor-pointer rounded-full bg-edge/50">
           <div role="scrollbar" aria-controls={id} aria-orientation="horizontal" aria-label={`Rolagem: ${label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent(pos, m.maxScroll)}
             tabIndex={0} onKeyDown={key} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} data-testid="scroll-thumb"
             style={{ width: m.thumbWidth, transform: `translateX(${m.thumbLeft}px)`, touchAction: 'none' }}
-            className="absolute inset-y-0 left-0 cursor-grab rounded-full bg-gradient-to-r from-[#2f8bff] to-[#7cc4ff] shadow-[inset_0_0_0_1.5px_#0b1430,0_0_12px_rgba(47,139,255,.55)] hover:brightness-110 active:cursor-grabbing focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold" />
+            className="absolute inset-y-0 left-0 cursor-grab rounded-full bg-sky/70 hover:bg-sky active:cursor-grabbing focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold" />
         </div>
         <button type="button" aria-label="Rolar para a direita" onClick={() => page(1)} disabled={!canRight} className={arrow}>›</button>
         </div>

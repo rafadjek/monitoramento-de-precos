@@ -4,18 +4,19 @@ import { migrateCart, migrateFavs, precisaMigrar, type Aliases } from './aliases
 import { decodeCart, pickItem, umPorProduto, type CartItem } from './cart';
 import { ProductList } from './components/ProductList';
 import { CartPanel } from './components/CartPanel';
-import { Offers, pickOffers } from './components/Offers';
+import { Offers, OffersColumn, pickOffers } from './components/Offers';
 import { AllIcon, Icon } from './components/Parts';
 import { haystack, match, parseQuery } from './search';
 import type { HistMeta } from './history';
 import { CityAdBanner, CityAdCard, CityAdChip } from './components/CityAd';
-import { Filters, FilterSheet } from './components/Filters';
+import { FilterBar } from './components/Filters';
 import { Logo } from './components/Logo';
 import { DATA_BASE, isApp, useFromCache } from './native';
 import { groupBySegment, splitLoad, type Segment } from './pharma';
 import { effectiveCities, marketInCities, migrateCities, serializeCities, type Sel } from './cities';
 
 const SuaCidade = lazy(() => import('./pages/SuaCidade'));
+const SeuMercado = lazy(() => import('./pages/SeuMercado'));
 const BASE = import.meta.env.BASE_URL;
 const PAGE = 30;
 
@@ -67,7 +68,6 @@ function Comparador() {
   const [category, setCategory] = useState('');
   // mercados marcados no filtro (nenhum = todos)
   const [sel, setSel] = useState<string[]>([]);
-  const [filtersOpen, setFiltersOpen] = useState(false); // celular e telas médias: filtros numa gaveta (botão ao lado da busca)
   // etiqueta selecionada (borda amarela) por produto: só destaque, não mexe na lista; '' = nenhuma (volta o verde)
   const [picked, setPicked] = useState<Record<string, string>>({});
   const [sort, setSort] = useState('auto');
@@ -245,13 +245,14 @@ function Comparador() {
   // "Ofertas" do cabeçalho: a faixa só existe sem busca nem filtro; limpa tudo e rola até ela depois de redesenhar
   const irOfertas = useRef(false);
   const verOfertas = (e: { preventDefault: () => void }) => {
+    // computador largo: as ofertas ficam na coluna da esquerda, sempre à vista; só leva o foco até elas
+    if (window.matchMedia('(min-width: 1280px)').matches) { e.preventDefault(); document.getElementById('ofertas-col-t')?.focus(); return; }
     if (document.getElementById('ofertas')) return;
     e.preventDefault(); irOfertas.current = true; clear();
   };
   const app = isApp();
   const updated = generatedAt ? new Date(generatedAt).toLocaleDateString('pt-BR') : '';
   const pronto = status === 'ok' && !none;
-  const nFiltros = sel.length + (onlyFavs ? 1 : 0) + (sort !== 'auto' ? 1 : 0);
   // Ofertas do Dia só na vitrine inicial (sem busca nem filtro), no meio da lista
   const comOfertas = pronto && !dq && !category && !sel.length && !onlyFavs && offers.length > 0;
   useEffect(() => {
@@ -259,32 +260,26 @@ function Comparador() {
     irOfertas.current = false;
     requestAnimationFrame(() => document.getElementById('ofertas')?.scrollIntoView({ behavior: 'smooth' }));
   }, [comOfertas]);
-  const filtros = (idPrefix: string, className?: string) => (
-    <Filters idPrefix={idPrefix} className={className} groups={colGroups} products={productsOf} selected={sel} onChange={setSel}
-      sort={sort} sorts={SORTS} onSort={setSort} cities={{ available: cityList, selected: cities, onChange: setCities }}
-      favs={{ on: onlyFavs, count: favs.size, onChange: setOnlyFavs }} />
-  );
   const listProps = { only: sel, favs, onFav: toggleFav, line, onPick: pick, picked, onSelect: select, hist, base: DATA_BASE };
 
   return (
     <div className="min-h-screen" style={{ background: `linear-gradient(180deg, rgba(6,11,26,.2) 0, rgba(6,11,26,.75) 300px, #060b1a 560px), url(${BASE}fundo.webp) top center / max(1500px, 100%) auto no-repeat, #060b1a` }}>
       <header ref={hdr} className="sticky top-0 z-30 border-b border-edge/80 bg-night shadow-[0_8px_24px_rgba(0,0,0,.45)]">
         <div className="mx-auto flex max-w-[1920px] items-center gap-3 px-4 py-2">
-          <Logo compact={app} />
+          <Logo compact />
           {/* o título fica no cabeçalho (no celular só para leitor de tela), para os produtos subirem */}
           <div className={app ? 'sr-only' : 'sr-only min-w-0 md:not-sr-only md:border-l md:border-edge md:pl-4'}>
             <h1 id="comparador-h1" tabIndex={-1} className="flex items-center gap-1.5 font-display text-[1.7rem] font-extrabold italic uppercase leading-none tracking-tight outline-none">
               <Icon name="bolt" className="h-6 w-6 shrink-0 text-fire drop-shadow-[0_0_10px_rgba(255,138,30,.7)]" fill />Combate de <span className="title-fire">preços</span>
             </h1>
-            <p className="mt-1 hidden truncate text-xs font-bold uppercase tracking-wide text-ink/75 lg:block">Todos supermercados num duelo pelo menor preço: e quem ganha é você!</p>
+            <p className="mt-1 hidden truncate text-xs font-bold uppercase tracking-wide text-ink/75 xl:block">Todos supermercados num duelo pelo menor preço: e quem ganha é você!</p>
           </div>
-          <nav className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
+          <nav className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-3">
             <a href="#ofertas" onClick={verOfertas} className={`${app ? 'flex' : 'hidden sm:flex'} flex-col items-center px-2 text-xs text-muted hover:text-ink`}><Icon name="flame" className="h-6 w-6 text-fire" fill />Ofertas</a>
-            {/* no celular o lugar dos Favoritos é do anúncio (os favoritos ficam nos Filtros) */}
             {!app && <CityAdChip className="sm:hidden" />}
-            {!app && <button onClick={() => setOnlyFavs(!onlyFavs)} aria-pressed={onlyFavs} className={`hidden flex-col items-center px-2 text-xs sm:flex ${onlyFavs ? 'text-signal' : 'text-muted hover:text-ink'}`}>
-              <Icon name="heart" className="h-6 w-6" fill={onlyFavs} />Favoritos
-            </button>}
+            <button onClick={() => setOnlyFavs(!onlyFavs)} aria-pressed={onlyFavs} aria-label="Favoritos" className={`flex flex-col items-center px-1.5 text-xs sm:px-2 ${onlyFavs ? 'text-signal' : 'text-muted hover:text-ink'}`}>
+              <Icon name="heart" className="h-6 w-6" fill={onlyFavs} /><span className={app ? '' : 'hidden sm:inline'}>Favoritos</span>
+            </button>
             <a href="#carrinho" onClick={() => setCartOpen(true)} className="relative flex items-center gap-2 rounded-xl border border-gold/70 px-3 py-2 font-bold hover:bg-gold/10">
               <Icon name="cart" className="h-5 w-5 text-gold" /><span className="hidden sm:inline">Minha lista</span>
               {cart.length > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[0.7rem] font-bold text-night">{cart.length}</span>}
@@ -302,9 +297,10 @@ function Comparador() {
       {/* Computador largo: filtros | busca + lista | carrinho. Telas médias: busca + lista | carrinho (filtros abrem acima
           da lista). Celular: busca (fixa), carrinho num resumo, lista. A busca é a tampa do cartão da lista: os dois
           formam um bloco só, e a busca fica presa logo abaixo do cabeçalho ao rolar. */}
-      <div className="mx-auto grid max-w-[1920px] gap-4 px-4 pb-16 pt-3 lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[auto_1fr] lg:gap-x-5 lg:gap-y-0 lg:pt-5 xl:grid-cols-[250px_minmax(0,1fr)_350px]">
-        <aside aria-label="Filtros" className="side-col hidden min-w-0 xl:sticky xl:col-start-1 xl:row-span-2 xl:row-start-1 xl:block xl:self-start">
-          {filtros('flt')}
+      <div className="mx-auto grid max-w-[1920px] gap-4 px-4 pb-16 pt-3 lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[auto_1fr] lg:gap-x-5 lg:gap-y-0 lg:pt-5 xl:grid-cols-[264px_minmax(0,1fr)_350px]">
+        {/* computador largo: Ofertas do Dia na coluna da esquerda (em telas menores viram faixa no meio da lista) */}
+        <aside aria-label="Ofertas do Dia" className="side-col hidden min-w-0 xl:sticky xl:col-start-1 xl:row-span-2 xl:row-start-1 xl:block xl:self-start">
+          {pronto && offers.length > 0 && <OffersColumn offers={offers} inList={(o) => line.has(o.g ?? `p:${o.id}`)} onAdd={(o) => addOnce(o.g ?? `p:${o.id}`)} />}
         </aside>
 
         <div ref={busca} className="sticky top-[var(--hdr,0px)] z-20 -mx-4 min-w-0 self-start bg-night px-4 py-2 lg:col-start-1 lg:row-start-1 lg:mx-0 lg:bg-night lg:p-0 xl:col-start-2">
@@ -317,12 +313,6 @@ function Comparador() {
               {q && <button type="button" onClick={() => setQ('')} aria-label="Limpar busca" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-muted hover:bg-edge hover:text-ink"><Icon name="x" className="h-5 w-5" /></button>}
               <button type="submit" className="hidden h-11 shrink-0 items-center rounded-lg bg-gold px-4 font-display text-lg font-bold uppercase tracking-wide text-night hover:brightness-110 active:scale-[.98] sm:flex">Bater preço</button>
             </label>
-            {/* filtros sempre à mão (a busca fica fixa no topo); no computador largo eles ficam na coluna da esquerda */}
-            <button type="button" onClick={() => setFiltersOpen(true)} aria-haspopup="dialog" aria-label={`Filtros${nFiltros ? ` (${nFiltros} ligados)` : ''}`}
-              className={`relative flex h-14 w-14 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl border-2 text-[0.8rem] font-bold sm:w-auto sm:flex-row sm:gap-2 sm:px-4 sm:text-sm xl:hidden ${nFiltros ? 'border-gold bg-gold/15 text-ink' : 'border-sky/70 bg-panel2 text-ink hover:bg-sky/10'}`}>
-              <Icon name="filter" className="h-5 w-5 text-gold" />Filtros
-              {nFiltros > 0 && <span className="num absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full border-2 border-night bg-gold px-1 text-[0.68rem] text-night">{nFiltros}</span>}
-            </button>
           </form>
         </div>
 
@@ -333,14 +323,16 @@ function Comparador() {
         </aside>
 
         <main className="min-w-0 lg:col-start-1 lg:row-start-2 xl:col-start-2">
-          <div ref={results} className="overflow-hidden rounded-2xl border border-edge bg-panel lg:rounded-t-none lg:border-t-0">
-            {/* prateleiras: uma fileira que arrasta no celular e se estica até a borda no computador */}
-            <div role="group" aria-label="Categorias" className="scroll-hide flex gap-1.5 overflow-x-auto lg:gap-1 border-b border-edge/70 p-2 lg:border-t lg:border-t-edge/50 lg:px-4 lg:py-2.5">
+          <div ref={results} className="rounded-2xl border border-edge bg-panel lg:rounded-t-none lg:border-t-0">
+            {/* filtros lado a lado (região e mercados), depois as prateleiras */}
+            <FilterBar className="px-3 pt-3 sm:px-4" groups={colGroups} products={productsOf} selected={sel} onChange={setSel}
+              cities={{ available: cityList, selected: cities, onChange: setCities }} />
+            <div role="group" aria-label="Categorias" className="scroll-hide mt-2 flex gap-1 overflow-x-auto border-b border-edge/70 px-2 pb-2 sm:px-3">
               {CATEGORIES.map((c) => (
                 <button key={c.id} onClick={() => setCategory(c.id)} aria-pressed={category === c.id}
-                  className={`flex min-w-[4.15rem] flex-1 shrink-0 flex-col items-center gap-1 rounded-xl border px-1 py-2 text-[0.78rem] lg:min-w-[3.85rem] lg:px-0.5 lg:text-[0.74rem] xl:min-w-[4.15rem] xl:text-[0.78rem] font-bold leading-none transition-colors ${
-                    category === c.id ? 'border-sky/70 bg-sky/15 text-ink' : 'border-edge bg-panel2/70 text-ink/80 hover:border-sky/60 hover:text-ink'}`}>
-                  {c.id ? <span className="text-[1.35rem] leading-6" aria-hidden>{c.icon}</span> : <AllIcon className="h-6 w-6 drop-shadow-[0_0_6px_rgba(255,194,26,.45)]" />}
+                  className={`relative flex min-w-[4.15rem] flex-1 shrink-0 flex-col items-center gap-1 rounded-xl px-1 py-2 text-[0.78rem] font-bold leading-none transition-colors lg:min-w-[3.85rem] lg:text-[0.74rem] xl:min-w-[4.15rem] xl:text-[0.78rem] ${
+                    category === c.id ? 'bg-panel2 text-ink after:absolute after:inset-x-3 after:-bottom-2 after:h-0.5 after:rounded-full after:bg-sky' : 'text-ink/70 hover:bg-panel2/60 hover:text-ink'}`}>
+                  {c.id ? <span className={`text-[1.3rem] leading-6 ${category === c.id ? '' : 'opacity-80'}`} aria-hidden>{c.icon}</span> : <AllIcon className="h-6 w-6" />}
                   {c.label}
                 </button>
               ))}
@@ -351,6 +343,15 @@ function Comparador() {
                 {dq ? <>Resultados para <span className="text-gold">“{dq}”</span></> : onlyFavs ? 'Seus favoritos' : category ? CATEGORIES.find((c) => c.id === category)?.label : 'Todos os produtos'}
               </h2>
               {pronto && <span className="num text-sm text-muted">{list.length.toLocaleString('pt-BR')} {list.length === 1 ? 'produto' : 'produtos'}</span>}
+              {/* ordenar no canto oposto ao título */}
+              <label className="relative ml-auto inline-flex h-10 items-center rounded-full border border-edge bg-panel2/60 text-sm hover:border-sky/60 has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-gold">
+                <Icon name="sort" className="pointer-events-none absolute left-3 h-4 w-4 text-muted" />
+                <span className="sr-only">Ordenar por</span>
+                <select value={sort} onChange={(e) => setSort(e.target.value)} className="h-full cursor-pointer appearance-none rounded-full bg-transparent pl-9 pr-9 font-bold text-ink outline-none">
+                  {SORTS.map((o) => <option key={o.id} value={o.id} className="bg-panel">{o.label}</option>)}
+                </select>
+                <Icon name="chev" className="pointer-events-none absolute right-2.5 h-5 w-5 text-ink/70" />
+              </label>
             </div>
 
             {(sel.length > 0 || onlyFavs) && (
@@ -376,7 +377,7 @@ function Comparador() {
             )}
             {status === 'ok' && none && (
               <div role="status" className="mx-3 mb-3 rounded-xl border border-gold/60 p-6 text-center sm:mx-4">
-                <p className="font-bold">Nenhuma cidade selecionada. Marque uma cidade em Minha região, nos filtros, para ver os preços.</p>
+                <p className="font-bold">Nenhuma cidade selecionada. Marque uma cidade no filtro de região, acima das categorias, para ver os preços.</p>
                 <button onClick={() => setCities(null)} className="mt-3 rounded-xl bg-gold px-4 py-2 font-bold text-night hover:brightness-110">Marcar todas</button>
               </div>
             )}
@@ -389,8 +390,8 @@ function Comparador() {
             {pronto && list.length > 0 && (
               <>
                 <ProductList groups={list.slice(0, comOfertas ? Math.min(OFERTAS_APOS, shown) : shown)} {...listProps} className="border-t border-edge/80" />
-                {comOfertas && <Offers offers={offers} inList={(o) => line.has(o.g ?? `p:${o.id}`)} onAdd={(o) => addOnce(o.g ?? `p:${o.id}`)} />}
-                {comOfertas && shown > OFERTAS_APOS && <ProductList groups={list.slice(OFERTAS_APOS, shown)} {...listProps} />}
+                {comOfertas && <Offers className="xl:hidden" offers={offers} inList={(o) => line.has(o.g ?? `p:${o.id}`)} onAdd={(o) => addOnce(o.g ?? `p:${o.id}`)} />}
+                {comOfertas && shown > OFERTAS_APOS && <ProductList groups={list.slice(OFERTAS_APOS, shown)} {...listProps} className="xl:border-t xl:border-edge/80" />}
               </>
             )}
             {pronto && shown < list.length && (
@@ -404,12 +405,6 @@ function Comparador() {
           </div>
         </main>
       </div>
-
-      {filtersOpen && (
-        <FilterSheet onClose={() => setFiltersOpen(false)} result={pronto ? `Ver ${list.length.toLocaleString('pt-BR')} ${list.length === 1 ? 'produto' : 'produtos'}` : 'Ver produtos'}>
-          {filtros('flt-m', 'p-1')}
-        </FilterSheet>
-      )}
 
       <CityAdBanner />
     </div>
@@ -428,7 +423,7 @@ export default function App() {
   }, []);
   // baixa a página de venda em segundo plano (o service worker guarda, e ela abre sem internet)
   useEffect(() => { const t = setTimeout(() => { import('./pages/SuaCidade'); }, 4000); return () => clearTimeout(t); }, []);
-  const sale = hash === '#/sua-cidade';
+  const sale = hash === '#/sua-cidade' || hash === '#/seu-mercado';
   const was = useRef(false);
   useEffect(() => {
     const focusH1 = (id: string) => requestAnimationFrame(() => document.getElementById(id)?.focus({ preventScroll: true }));
@@ -441,7 +436,7 @@ export default function App() {
       <div hidden={sale}><Comparador /></div>
       {sale && (
         <Suspense fallback={<div className="grid min-h-screen place-items-center bg-night text-muted" role="status">Carregando...</div>}>
-          <SuaCidade />
+          {hash === '#/seu-mercado' ? <SeuMercado /> : <SuaCidade />}
         </Suspense>
       )}
     </>
