@@ -72,6 +72,7 @@ def main():
     ap.add_argument('--saida', required=True)
     ap.add_argument('--mes', help='AAAA-MM (padrão: o mais recente)')
     a = ap.parse_args()
+    os.makedirs(os.path.dirname(os.path.abspath(a.saida)), exist_ok=True)
 
     mes = a.mes or sorted(m for m in (h.rstrip('/').split('/')[-1] for h in propfind(DAV)) if re.match(r'\d{4}-\d{2}$', m))[-1]
     print('mês da base:', mes, flush=True)
@@ -139,7 +140,13 @@ def main():
                         r[0] + r[1] + r[2], 'matriz' if r[3] == '1' else 'filial', r[10], end, r[17], r[18],
                         tel(r[21], r[22]), tel(r[23], r[24]), r[27].lower(), razao.get(r[0], ('', '', ''))[1],
                         razao.get(r[0], ('', '', ''))[2], filiais[r[0]], r[12]])
-    print(f'{len(achados)} estabelecimentos -> {a.saida}')
+    por_cidade = {}
+    for r in achados:
+        c = nome_cidade.get((r[20], r[19]), r[20]); por_cidade[c] = por_cidade.get(c, 0) + 1
+    for (n, uf), original in alvo.items():
+        if not por_cidade.get(original):
+            print(f'ATENÇÃO: nenhum estabelecimento em {original}/{uf} (UF certa?)')
+    print(f'{len(achados)} estabelecimentos -> {a.saida}', por_cidade)
 
 if __name__ == '__main__':
     main()

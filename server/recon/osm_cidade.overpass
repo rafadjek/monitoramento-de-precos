@@ -1,0 +1,8 @@
+[out:json][timeout:120];
+(area["name"="CIDADE"]["admin_level"="8"];)->.a;
+(
+ nwr(area.a)["shop"~"^(supermarket|convenience|butcher|greengrocer|alcohol|beverages|pet|chemist|wholesale|deli|frozen_food|health_food|farm|general|variety_store|seafood|dairy|spices|food)$"];
+ nwr(area.a)["amenity"="pharmacy"];
+ nwr(area.a)["amenity"="marketplace"];
+);
+out center tags;

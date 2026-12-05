@@ -7,9 +7,10 @@ Categorias do site (o que procurar): mercados e supermercados, atacarejos, minim
 ## 1. Lista oficial de lojas (Receita Federal, 15 a 20 min)
 
 ```
-python -I server/recon/cnpj_cidade.py --cidade "Cidade/UF" [--cidade "Outra/UF"] --saida D:/Temp/varredura-<cidade>/cnpj.csv
+python -I server/recon/cnpj_cidade.py --cidade "Cidade/UF" [--cidade "Outra/UF"] --saida varreduras/<cidade>/cnpj.csv
 ```
 
+- Tudo da varredura (CSV, OpenStreetMap, buscas) fica em `varreduras/<cidade>/`, fora do Git (dados pessoais de MEI; repositório público).
 - Lê o cadastro aberto de CNPJ (todo mês, ~7 GB). Baixa uma vez por mês para `D:\Cache\cnpj\<AAAA-MM>`; outra cidade no mesmo mês sai do cache. Pode apagar meses antigos.
 - Filtra a atividade principal (CNAE) dos tipos de loja acima (`TIPOS` no script) e situação ativa. Traz nome fantasia, razão social, endereço, telefone, e-mail, porte (ME, EPP, demais) e quantas lojas a empresa tem na região.
 - Se a Receita mudar o endereço da pasta, achar o novo código (`RFB_SHARE_TOKEN`) em https://arquivos.receitafederal.gov.br (Dados > Cadastros > CNPJ).
@@ -20,7 +21,7 @@ python -I server/recon/cnpj_cidade.py --cidade "Cidade/UF" [--cidade "Outra/UF"]
 1. Agrupar por empresa (8 primeiros dígitos do CNPJ). Separar o que já está no site e o que não é loja (indústria, distribuidora que não vende ao público).
 2. **Redes** (várias lojas ou porte "demais"): conferir se a rede tem site com preço por loja (VTEX, VipCommerce, OSuper, GPA, Salesforce...) ou encarte. A maioria das redes já tem coletor no projeto: só falta acrescentar a loja da cidade (CEP, `regionId`, filial).
 3. **E-mail com domínio próprio** (fora gmail/hotmail/uol/terra/contabilidade) costuma ser o site da loja: testar.
-4. **OpenStreetMap** (Overpass, consulta em `docs/varredura-maua-rp.md`) traz site e Instagram de algumas lojas; serve de complemento, cobre pouco.
+4. **OpenStreetMap**: trocar CIDADE em `server/recon/osm_cidade.overpass` e enviar com `curl --data-urlencode data@server/recon/osm_cidade.overpass https://overpass-api.de/api/interpreter`. Traz site e Instagram de algumas lojas; complemento, cobre pouco.
 
 ## 3. Presença online de cada loja
 
