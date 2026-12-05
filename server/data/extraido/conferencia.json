@@ -1,117 +1,59 @@
 {
- "geradoEm": "2026-12-05T06:22:00.303Z",
- "semente": 1155391411,
+ "geradoEm": "2026-12-05T12:00:19.677Z",
+ "semente": 1175690785,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3310,
-   "coletadoEm": "2026-12-05T05:34:31.994Z",
-   "loja": null,
-   "conferidos": 0,
-   "batem": 0,
+   "produtosNoSite": 3309,
+   "coletadoEm": "2026-12-05T10:44:24.214Z",
+   "loja": "Av. Barão de Mauá, 2005",
+   "conferidos": 15,
+   "batem": 15,
    "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
-   "erro": "loja errada na página do Spani (lida: nenhuma)",
+   "erro": null,
    "divergencias": [],
    "inconclusivosLista": []
   },
   "Atacadão": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 7129,
-   "coletadoEm": "2026-12-05T05:36:04.319Z",
+   "produtosNoSite": 7125,
+   "coletadoEm": "2026-12-05T10:45:44.332Z",
    "loja": "Mauá Itapark",
    "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "atacadao:20721",
-     "nome": "Batata Pré-Frita Mais Batata Congelada 2kg",
-     "url": "https://www.atacadao.com.br/batata-pre-frita-mais-batata-congelada-51010-20721/p",
-     "nossoPreco": 23.9,
-     "listPrice": 25.9,
-     "condicao": "a partir de 7 un",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 25.9,
-       "rotulo": "1 unidade · R$ 25,90"
-      }
-     ],
-     "menorNaLoja": 25.9,
-     "diferencaPct": -7.7,
-     "motivo": "a loja não mostra R$ 23,90; o menor que ela mostra é R$ 25,90"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   },
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4421,
-   "coletadoEm": "2026-12-05T05:50:05.990Z",
+   "produtosNoSite": 4469,
+   "coletadoEm": "2026-12-05T10:59:21.014Z",
    "loja": "Barão de Mauá",
    "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "coop:40905150",
-     "nome": "Coco Verde Benassi 1 Unidade Aprox 2,3kg",
-     "url": "https://www.coopsupermercado.com.br/coco-verde-benassi-1-unidade-aprox-2-3kg/p",
-     "nossoPreco": 9.17,
-     "listPrice": 10.32,
-     "condicao": "para cooperado",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 13.77,
-       "rotulo": "Cod. 40905150 R$ 13,77"
-      },
-      {
-       "valor": 10.32,
-       "rotulo": "R$ 13,77 R$ 10,32"
-      },
-      {
-       "valor": 4.49,
-       "rotulo": "( R$ 4,49/kg",
-       "porPeso": true
-      },
-      {
-       "valor": 21.09,
-       "rotulo": "Cooperado R$ 21,09/2",
-       "cooperado": true
-      },
-      {
-       "valor": 3.99,
-       "rotulo": "R$ 21,09/ 2.3 kg R$ 3,99/kg",
-       "cooperado": true,
-       "porPeso": true
-      }
-     ],
-     "menorNaLoja": 10.32,
-     "diferencaPct": -11.1,
-     "motivo": "a loja não mostra R$ 9,17; o menor que ela mostra é R$ 10,32"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   },
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8715,
-   "coletadoEm": "2026-12-05T05:32:16.000Z",
+   "produtosNoSite": 8714,
+   "coletadoEm": "2026-12-05T10:42:33.960Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -125,8 +67,8 @@
   "Semar": {
    "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
    "noSite": true,
-   "produtosNoSite": 9878,
-   "coletadoEm": "2026-12-05T05:31:38.030Z",
+   "produtosNoSite": 9881,
+   "coletadoEm": "2026-12-05T10:41:55.624Z",
    "loja": "loja 1705 (06 Mauá)",
    "conferidos": 15,
    "batem": 15,
@@ -140,8 +82,8 @@
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6303,
-   "coletadoEm": "2026-12-05T05:31:31.650Z",
+   "produtosNoSite": 6301,
+   "coletadoEm": "2026-12-05T10:41:38.904Z",
    "loja": "loja 1643",
    "conferidos": 15,
    "batem": 15,
@@ -155,8 +97,8 @@
   "Drogaria São Paulo": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 5778,
-   "coletadoEm": "2026-12-04T09:49:22.990Z",
+   "produtosNoSite": 5816,
+   "coletadoEm": "2026-12-05T09:47:09.021Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
    "batem": 14,
@@ -166,22 +108,22 @@
    "erro": null,
    "divergencias": [
     {
-     "id": "drogaria-sao-paulo:44083",
-     "nome": "Antiácido Sal de Fruta Eno Laranja 100g",
-     "url": "https://www.drogariasaopaulo.com.br/sal-de-fruta-eno-laranja-frasco-100g/p",
-     "nossoPreco": 25.58,
-     "listPrice": 31.81,
+     "id": "drogaria-sao-paulo:165662",
+     "nome": "Pomada Anti-Infecção Nebacimed 15g",
+     "url": "https://www.drogariasaopaulo.com.br/nebacimed-cimed-15g-pomada/p",
+     "nossoPreco": 16.2,
+     "listPrice": 22.59,
      "condicao": null,
      "tipo": "preco-diferente",
      "precosNaLoja": [
       {
-       "valor": 24.9,
+       "valor": 19.59,
        "rotulo": "preço (Drogaria São Paulo)"
       }
      ],
-     "menorNaLoja": 24.9,
-     "diferencaPct": 2.7,
-     "motivo": "a loja não mostra R$ 25,58; o menor que ela mostra é R$ 24,90"
+     "menorNaLoja": 19.59,
+     "diferencaPct": -17.3,
+     "motivo": "a loja não mostra R$ 16,20; o menor que ela mostra é R$ 19,59"
     }
    ],
    "inconclusivosLista": []
@@ -189,42 +131,23 @@
   "Farma Conde": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 6053,
-   "coletadoEm": "2026-12-04T09:56:14.261Z",
+   "produtosNoSite": 6130,
+   "coletadoEm": "2026-12-05T09:52:30.064Z",
    "loja": "site (retirada nas lojas de Mauá)",
    "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "farma-conde:189571",
-     "nome": "Tintura Cor & Ton Megacolors Kit Básico 1.110 Preto Onix",
-     "url": "https://www.farmaconde.com.br/tintura-cor---ton-megacolors-kit-basico-1-110-preto-onix/p",
-     "nossoPreco": 15.49,
-     "listPrice": null,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 14.49,
-       "rotulo": "preço (Farma Conde)"
-      }
-     ],
-     "menorNaLoja": 14.49,
-     "diferencaPct": 6.9,
-     "motivo": "a loja não mostra R$ 15,49; o menor que ela mostra é R$ 14,49"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   },
   "Coop Drogaria": {
    "metodo": "simulação de retirada em cada loja (preço que o site mostra ao escolher a loja)",
    "noSite": true,
-   "produtosNoSite": 8610,
-   "coletadoEm": "2026-12-04T10:02:03.171Z",
+   "produtosNoSite": 9023,
+   "coletadoEm": "2026-12-05T10:00:51.005Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
    "batem": 15,
