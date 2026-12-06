@@ -130,7 +130,10 @@ function normalize(p, ctxInfo) {
   if (!emEstoque(p)) return null;
   const listV = flag ? sales : p.price.list && Number(p.price.list.value);
   const productUrl = p.productShowFullUrl;
-  const { dept, raw } = categoryFromUrl(productUrl);
+  // endereço sem a categoria (comum nos itens de oferta): vale a seção em que o produto foi achado
+  const daUrl = categoryFromUrl(productUrl);
+  const dept = daUrl.dept || (ctxInfo.sectionFallback !== 'ofertas-dia' ? ctxInfo.sectionFallback : null);
+  const raw = daUrl.raw;
   const img = p.images && p.images.large && p.images.large[0];
   const notes = ['O Nagumo informa que preços e ofertas valem no dia da consulta, só para compra online/aplicativo e sujeitos a estoque; sem data de fim de oferta no site'];
   if (ctxInfo.inOfertaDia) notes.push('listado em "Ofertas do dia"');
@@ -203,10 +206,13 @@ async function main() {
           if (cgid === 'ofertas-dia') ofertaIds.add(String(p.id));
           const norm = normalize(p, { ...info, inOfertaDia: cgid === 'ofertas-dia' || ofertaIds.has(String(p.id)), sectionFallback: cgid });
           if (!norm) continue;
-          if (!byId.has(norm.externalId)) byId.set(norm.externalId, norm);
-          else if (ofertaIds.has(norm.externalId) && !/Ofertas do dia/.test(byId.get(norm.externalId).validityNote)) {
-            byId.get(norm.externalId).validityNote += '; listado em "Ofertas do dia"';
+          const antes = byId.get(norm.externalId);
+          if (!antes) { byId.set(norm.externalId, norm); continue; }
+          // achado primeiro em "Ofertas do dia" (seção que mistura de tudo): a seção de verdade dá a categoria
+          if (antes.categoryRaw === 'ofertas-dia' && norm.categoryRaw !== 'ofertas-dia') {
+            antes.category = norm.category; antes.categoryRaw = norm.categoryRaw;
           }
+          if (ofertaIds.has(norm.externalId) && !/Ofertas do dia/.test(antes.validityNote)) antes.validityNote += '; listado em "Ofertas do dia"';
         }
         got += items.length;
         semEstoque = items.some(emEstoque) ? 0 : semEstoque + 1;

@@ -90,6 +90,7 @@ function priceOf(h) {
 }
 
 const collectedAt = new Date().toISOString();
+const CAMPANHA = /^(campanhas|ofertas)/i;
 const rows = new Map();
 const first = await search('categories=&from=0&search=');
 const depts = (first.extraData?.categories || []).map((c) => c.key).filter((k) => !k.includes(' > ') && !/Campanhas/i.test(k));
@@ -108,7 +109,12 @@ for (const dept of depts) {
       const porKg = h.type === 'VARIABLE' || String(h.saleUnit).toUpperCase() === 'KG';
       if (porKg) pr.condition = pr.condition ? `${pr.condition}; preço por kg` : 'preço por kg';
       if (!h.name || !(pr.price > 0) || h.quantity?.inStock === 0) continue;
-      const cat = (h.categories || []).filter((c) => c.startsWith(`store${STORE}:`)).map((c) => c.split(':')[1]).sort((a, b) => b.length - a.length)[0] || dept.split(':')[1];
+      // a categoria mais detalhada do produto; as de campanha ("Campanhas > Folheto Semanal - 22 a 28/09", "Ofertas
+      // Semanal (03 a 09/11)") têm o nome mais longo e misturam de tudo, então não contam
+      const cat = (h.categories || []).filter((c) => c.startsWith(`store${STORE}:`)).map((c) => c.split(':')[1])
+        .filter((c) => !CAMPANHA.test(c)).sort((a, b) => b.length - a.length)[0] || dept.split(':')[1];
+      // produto já lido num departamento de verdade não troca pela seção de campanha
+      if (CAMPANHA.test(cat) && rows.has(String(h.id))) continue;
       rows.set(String(h.id), {
         market: MARKET,
         externalId: String(h.id),
