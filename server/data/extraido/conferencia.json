@@ -1,29 +1,29 @@
 {
- "geradoEm": "2026-12-05T12:00:19.677Z",
- "semente": 1175690785,
+ "geradoEm": "2026-12-06T06:26:12.104Z",
+ "semente": 1242043212,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3309,
-   "coletadoEm": "2026-12-05T10:44:24.214Z",
-   "loja": "Av. Barão de Mauá, 2005",
-   "conferidos": 15,
-   "batem": 15,
+   "produtosNoSite": 3300,
+   "coletadoEm": "2026-12-06T05:34:18.026Z",
+   "loja": null,
+   "conferidos": 0,
+   "batem": 0,
    "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
-   "erro": null,
+   "erro": "loja errada na página do Spani (lida: nenhuma)",
    "divergencias": [],
    "inconclusivosLista": []
   },
   "Atacadão": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 7125,
-   "coletadoEm": "2026-12-05T10:45:44.332Z",
+   "produtosNoSite": 7115,
+   "coletadoEm": "2026-12-06T05:35:40.069Z",
    "loja": "Mauá Itapark",
    "conferidos": 15,
    "batem": 15,
@@ -37,23 +37,31 @@
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4469,
-   "coletadoEm": "2026-12-05T10:59:21.014Z",
+   "produtosNoSite": 4402,
+   "coletadoEm": "2026-12-06T05:48:23.048Z",
    "loja": "Barão de Mauá",
-   "conferidos": 15,
-   "batem": 15,
+   "conferidos": 14,
+   "batem": 14,
    "divergentes": 0,
-   "inconclusivos": 0,
+   "inconclusivos": 1,
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": []
+   "inconclusivosLista": [
+    {
+     "id": "coop:40905537",
+     "nome": "Amaciante para Roupas Ypê Concentrado Encanto 1L",
+     "url": "https://www.coopsupermercado.com.br/amaciante-para-roupas-ype-concentrado-encanto-1l/p",
+     "nossoPreco": 22.99,
+     "motivo": "bloco do produto não encontrado na página"
+    }
+   ]
   },
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8714,
-   "coletadoEm": "2026-12-05T10:42:33.960Z",
+   "produtosNoSite": 8688,
+   "coletadoEm": "2026-12-06T05:32:11.141Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -67,31 +75,62 @@
   "Semar": {
    "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
    "noSite": true,
-   "produtosNoSite": 9881,
-   "coletadoEm": "2026-12-05T10:41:55.624Z",
+   "produtosNoSite": 9774,
+   "coletadoEm": "2026-12-06T05:31:34.502Z",
    "loja": "loja 1705 (06 Mauá)",
-   "conferidos": 15,
-   "batem": 15,
+   "conferidos": 14,
+   "batem": 14,
    "divergentes": 0,
-   "inconclusivos": 0,
+   "inconclusivos": 1,
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": []
+   "inconclusivosLista": [
+    {
+     "id": "semar:7994467",
+     "nome": "SAPONACEO UAU CREMOSO LIMAO 20% DESC 250ml",
+     "url": "https://www.semarentrega.com.br/loja-06-maua/produto/saponaceo-uau-cremoso-limao-20-desc-250ml",
+     "nossoPreco": 10.99,
+     "motivo": "busca da API falhou"
+    }
+   ]
   },
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6301,
-   "coletadoEm": "2026-12-05T10:41:38.904Z",
+   "produtosNoSite": 6149,
+   "coletadoEm": "2026-12-06T05:31:28.140Z",
    "loja": "loja 1643",
    "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
+   "batem": 14,
+   "divergentes": 1,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
+   "divergencias": [
+    {
+     "id": "extra:102284",
+     "nome": "Limão Siciliano Granel 350g (Aprox. 1 a 2 Unid)",
+     "url": "https://www.extramercado.com.br/produto/102284/limao-siciliano-granel-350g-aprox-1-a-2-unid",
+     "nossoPreco": 13,
+     "listPrice": null,
+     "condicao": "preço por kg; porção de aprox. 350 g por R$ 4,55",
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 4.55,
+       "rotulo": "preço da loja"
+      },
+      {
+       "valor": 4.55,
+       "rotulo": "preço de venda"
+      }
+     ],
+     "menorNaLoja": 4.55,
+     "diferencaPct": 185.7,
+     "motivo": "a loja não mostra R$ 13,00; o menor que ela mostra é R$ 4,55"
+    }
+   ],
    "inconclusivosLista": []
   },
   "Drogaria São Paulo": {
@@ -101,31 +140,12 @@
    "coletadoEm": "2026-12-05T09:47:09.021Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "drogaria-sao-paulo:165662",
-     "nome": "Pomada Anti-Infecção Nebacimed 15g",
-     "url": "https://www.drogariasaopaulo.com.br/nebacimed-cimed-15g-pomada/p",
-     "nossoPreco": 16.2,
-     "listPrice": 22.59,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 19.59,
-       "rotulo": "preço (Drogaria São Paulo)"
-      }
-     ],
-     "menorNaLoja": 19.59,
-     "diferencaPct": -17.3,
-     "motivo": "a loja não mostra R$ 16,20; o menor que ela mostra é R$ 19,59"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   },
   "Farma Conde": {
