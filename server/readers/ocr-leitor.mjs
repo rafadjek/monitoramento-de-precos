@@ -119,6 +119,109 @@ export function conferir(products, ls) {
   return { ok: true, itens: products.length, precosNoOcr: ocr.total, precosUsados: usados };
 }
 
+// ---------- 4b. Preço perto do nome e "kg" embaixo do preço (06/12) ----------
+// O modelo de texto às vezes troca o preço de dois vizinhos: no Mercadinho Parceiro (04/12) a Maçã Gala (R$ 9,99) e a
+// Batata-doce (R$ 4,99) saíram trocadas, e a conferência acima só vê se o preço existe na página. O OCR tem a posição
+// de cada nome e de cada preço: o preço do item tem de ser (quase) o mais perto do nome. Só confere quando o nome
+// aparece num lugar só da página; na dúvida, não recusa.
+const semAcento = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const PARADA = new Set(['com', 'sem', 'para', 'por', 'cada', 'leve', 'pague', 'und', 'unid', 'unidade', 'unidades', 'sabor', 'tipo', 'kilo', 'quilo', 'apenas', 'oferta', 'ofertas']);
+const palavras = (s) => (semAcento(s).match(/[a-z]{3,}/g) ?? []).filter((w) => !PARADA.has(w));
+const caixa = (ls) => ({ x0: Math.min(...ls.map((l) => l.x0)), y0: Math.min(...ls.map((l) => l.y0)), x1: Math.max(...ls.map((l) => l.x1)), y1: Math.max(...ls.map((l) => l.y1)) });
+const distancia = (a, b) => Math.hypot(Math.max(0, a.x0 - b.x1, b.x0 - a.x1), Math.max(0, a.y0 - b.y1, b.y0 - a.y1));
+
+// Linhas de texto vizinhas na mesma altura viram uma frase ("Batata" + "lavada", "Maçã" + "Gala").
+export function frasesDoOcr(ls) {
+  const out = [];
+  for (const l of ls.filter((x) => /[a-z]{3,}/.test(semAcento(x.t)))) {
+    const f = out[out.length - 1], u = f?.ls[f.ls.length - 1];
+    if (u && Math.abs(l.y0 - u.y0) < 10 && l.x0 - u.x1 >= -15 && l.x0 - u.x1 <= 30) f.ls.push(l);
+    else out.push({ ls: [l] });
+  }
+  return out.map((f) => ({ t: f.ls.map((l) => l.t).join(' '), ...caixa(f.ls) }));
+}
+
+// Preços com centavos e a sua posição (inteiros soltos ficam de fora: "com 20 unidades" não é preço). Número seguido de
+// unidade ("1,05kg", "2,50 L") é tamanho, não preço.
+const RE_PRECO = /(?<![\d,.])(\d{1,3}(?:\.\d{3})+|\d{1,4})\s*[,.]\s*(\d{2})(?!\d)(?!\s*(?:kg|g|gr|grs|ml|l|lt|lts|litros?|m|cm|un)\b)/gi;
+export function precosComPosicao(ls) {
+  const occ = [];
+  for (const l of ls) {
+    for (const m of l.t.matchAll(RE_PRECO)) occ.push({ c: Number(m[1].replace(/\./g, '')) * 100 + Number(m[2]), box: l });
+    const ms = /^(?:R\$\s*)?(\d{1,4})\s+(\d{2})$/.exec(l.t.trim());
+    if (ms) occ.push({ c: Number(ms[1]) * 100 + Number(ms[2]), box: l });
+  }
+  for (const c of ls) { // preço partido em duas linhas, como em precosDoOcr (vale o inteiro mais perto)
+    const mc = CENT.exec(c.t.trim()); if (!mc) continue;
+    const i = ls.filter((x) => x !== c && INTEIRO_VIRGULA.test(x.t.trim())
+      && c.x0 >= (x.x0 + x.x1) / 2 && c.x0 - x.x1 <= 90 && c.y0 >= x.y0 - 80 && c.y0 <= x.y1 + 10)
+      .sort((x, y) => (Math.abs(c.x0 - x.x1) + Math.abs(c.y0 - x.y0)) - (Math.abs(c.x0 - y.x1) + Math.abs(c.y0 - y.y0)))[0];
+    if (i) occ.push({ c: Number(INTEIRO_VIRGULA.exec(i.t.trim())[1]) * 100 + Number(mc[1]), box: caixa([i, c]) });
+  }
+  return occ;
+}
+
+// Frase do OCR que é o nome do item: a de mais palavras em comum (pelo menos 2, ou todas se o nome tiver 1), e única.
+function fraseDoNome(nome, frases) {
+  const ws = new Set(palavras(nome));
+  if (!ws.size) return null;
+  const sc = frases.map((f) => ({ f, s: new Set(palavras(f.t).filter((w) => ws.has(w))).size }));
+  const best = Math.max(0, ...sc.map((x) => x.s));
+  if (best < Math.min(2, ws.size)) return null;
+  const top = sc.filter((x) => x.s === best);
+  return top.length === 1 ? top[0].f : null;
+}
+
+// Itens cujo preço está bem mais longe do nome do que um preço de outro item. Devolve [{ name, price, perto }].
+export function precosLonge(products, ls) {
+  const frases = frasesDoOcr(ls), occ = precosComPosicao(ls), out = [];
+  for (const it of Array.isArray(products) ? products : []) {
+    if (!it || typeof it.price !== 'number') continue;
+    const nome = fraseDoNome(it.name, frases);
+    if (!nome) continue;
+    const meus = occ.filter((o) => o.c === Math.round(it.price * 100));
+    if (!meus.length) continue;
+    const proprios = new Set(precosDe(it).map((p) => Math.round(p * 100)));
+    const outros = occ.filter((o) => !proprios.has(o.c));
+    if (!outros.length) continue;
+    const dItem = Math.min(...meus.map((o) => distancia(nome, o.box)));
+    const perto = outros.reduce((a, o) => (distancia(nome, o.box) < distancia(nome, a.box) ? o : a));
+    const dPerto = distancia(nome, perto.box);
+    if (dItem > dPerto + 60 && dItem > 2 * dPerto) out.push({ name: it.name, price: it.price, perto: perto.c / 100 });
+  }
+  return out;
+}
+
+// "kg" impresso logo abaixo ou ao lado do preço e esquecido pelo modelo (Mercadinho Parceiro, 04/12: a linha de cima
+// saiu com "kg" e a de baixo sem): o item ganha "preço por kg". Só quando o "kg" está mais perto desse preço que de
+// qualquer outro. Devolve a lista de produtos (cópias) e quantos ganharam o "kg".
+const SO_KG = /^(?:o\s*|por\s*|\/\s*)?(?:kg|kilo|quilo)\.?$/i;
+export function kgPelaPosicao(products, ls) {
+  const frases = frasesDoOcr(ls), occ = precosComPosicao(ls), kgs = ls.filter((l) => SO_KG.test(l.t.trim()));
+  let n = 0;
+  const lista = (Array.isArray(products) ? products : []).map((it) => {
+    if (!it || typeof it.price !== 'number' || !kgs.length) return it;
+    if (/\b(kg|quilo|kilo)\b|\d\s*(g|gr|grs|ml|l)\b/i.test(`${it.name} ${it.size ?? ''} ${it.condition ?? ''}`)) return it;
+    const nome = fraseDoNome(it.name, frases);
+    if (!nome) return it;
+    const meus = occ.filter((o) => o.c === Math.round(it.price * 100));
+    if (!meus.length) return it;
+    const meu = meus.reduce((a, o) => (distancia(nome, o.box) < distancia(nome, a.box) ? o : a));
+    const p = meu.box;
+    const kg = kgs.find((k) => {
+      const embaixo = k.y0 >= p.y1 - 8 && k.y0 - p.y1 <= 45 && k.x1 >= p.x0 && k.x0 <= p.x1;
+      const lado = Math.abs(k.y0 - p.y0) < 40 && k.x0 >= p.x1 - 5 && k.x0 - p.x1 <= 35;
+      if (!embaixo && !lado) return false;
+      const maisPerto = occ.reduce((a, o) => (distancia(k, o.box) < distancia(k, a.box) ? o : a));
+      return maisPerto === meu || distancia(k, maisPerto.box) >= distancia(k, p);
+    });
+    if (!kg) return it;
+    n++;
+    return { ...it, condition: it.condition ? `${it.condition}; preço por kg` : 'preço por kg' };
+  });
+  return { products: lista, n };
+}
+
 // ---------- 5. Caixa da foto a partir das linhas do item ----------
 // União das linhas citadas, ampliada: a foto costuma ficar acima ou ao lado do nome. Formato [y0,x0,y1,x1] de 0 a 1000
 // (o mesmo que build-site.mjs usa em crop). Linha inexistente ou união grande demais (linha citada errada): sem caixa.
@@ -310,6 +413,9 @@ export async function lerPorOcr(buf, promptBase, { blockRule = '', ocr = ocrPagi
         if (!j) { falhou = 'JSON inválido ou cortado'; continue; }
         const conf = conferir(j.products, ls);
         if (!conf.ok) { falhou = conf.motivo; continue; }
+        const longe = precosLonge(j.products, ls);
+        if (longe.length) { falhou = `preço longe do nome: ${longe.slice(0, 3).map((x) => `"${x.name.slice(0, 30)}" ${x.price} (o preço mais perto do nome é ${x.perto})`).join('; ')}`; continue; }
+        j.products = kgPelaPosicao(j.products, ls).products;
         res = { j, nome: prov.nome };
       }
       if (res) break;
