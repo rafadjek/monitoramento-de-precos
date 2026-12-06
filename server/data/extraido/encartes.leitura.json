@@ -1,5 +1,5 @@
 {
- "startedAt": "2026-12-06T05:35:40.069Z",
+ "startedAt": "2026-12-06T10:43:12.886Z",
  "pages": [
   {
    "market": "Assaí",
@@ -210,6 +210,37 @@
    "motivoGemini": "groq:openai/gpt-oss-120b: 0 itens, mas 38 preços no OCR"
   },
   {
+   "market": "Nevada",
+   "offerId": "ig-DgksAEhBAXo",
+   "url": "https://instagram.fmex39-1.fna.fbcdn.net/v/t39.30808-6/935065396_1612650114239272_4902805285766204502_n.jpg?stp=c0.0.1079.1326a_dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTU1MTg2NzY5NzUxMjM5Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5GeSJ9&_nc_ohc=Xcji7j4qWcEQ7kNvwGRpQ7t&_nc_oc=AdptRWJO_CA0LZaV4fSvaaL8xPXwbxpuK9UHUPvvxMkSU_FV0ohDRIH5LfpNwUUDIfU&_nc_zt=23&_nc_ht=instagram.fmex39-1.fna&_nc_gid=-eqRI7uII7iC_Fw3zaUj-A&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQURbeVDl2HEnfrZwE3AeygWVYJt18Qph63DIJwKEXl-NQ&oe=6B1AFEEF",
+   "ok": true,
+   "cached": true,
+   "products": 0,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Nevada",
+   "offerId": "ig-DgksAEhBAXo",
+   "url": "https://instagram.fmex39-1.fna.fbcdn.net/v/t39.30808-6/931977693_1612650080905942_2844110386901554811_n.jpg?stp=c0.1.1078.1324a_dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTU1MTg2NzkwNzA2NjY1Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA3OC5zZHIucmVndWxhcl9waG90by5DMy5GeSJ9&_nc_ohc=71bBvGI20BkQ7kNvwFnHpzV&_nc_oc=Adq5pnN2Qv8GW-0g0IHuqzS3dZLu7fdZBkFDGg3R-5WckmUQIQnLRQJVfaOU6v82SKg&_nc_zt=23&_nc_ht=instagram.fmex39-1.fna&_nc_gid=-eqRI7uII7iC_Fw3zaUj-A&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQX6zDVZu_u5BxxgoYVHsEA-iohFILRtKKkI4i1SKR4UDQ&oe=6B1AF883",
+   "ok": true,
+   "cached": true,
+   "products": 5,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Mercadinho Parceiro",
+   "offerId": "fb-122117225162357448",
+   "url": "https://scontent.xx.fbcdn.net/v/t15.5256-10/907586015_2184246285537211_8421695118939203864_n.jpg?stp=dst-jpg_tt6&cstp=mx640x1136&ctp=p296x100&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=5fad0e&_nc_ohc=5JptiQp9DYsQ7kNvwGyyhbV&_nc_oc=Adp_aPMYI5_ZIsezN7Pp3UtN13EWPq_W657KhiUHadIPHYe6PYLUzhMg43m75MBcilY&_nc_zt=23&_nc_ht=scontent.fsac1-2.fna&_nc_gid=-ycGao4ei1KKeSfhi-Sfcw&_nc_ss=70389&oh=00_AQU5yM2L2odYkeTfbTeOqZ6B5cKQ89QJMeZID2y3clAuHQ&oe=6B1B16F3",
+   "ok": true,
+   "cached": true,
+   "products": 0,
+   "model": "gemini-flash-latest",
+   "reader": "gemini",
+   "motivoGemini": "OCR sem texto na página"
+  },
+  {
    "market": "Lourencini",
    "offerId": "ig-DgkFvTLgUVb",
    "url": "https://instagram.fper3-1.fna.fbcdn.net/v/t39.30808-6/930213076_1583044493851318_6293166265048776311_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTM4MzU4MjI5Njk2MDIyOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=NbcvCE62wJIQ7kNvwH4hRXq&_nc_oc=AdonZEuHSria3HAER_pjyxfYh6thSOxVLmRNan8KH11fe_Q1ih7fNWNJYmDA__h11iMyeKYJF6HHfz1YePdylFmN&_nc_zt=23&_nc_ht=instagram.fper3-1.fna&_nc_gid=r2aff6tWuHkrwPzMZNnrvA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVPVukWEX8IoYVZ-mVomfb2SlJ3PEn3yxB4RQW0bFK_hw&oe=6B1AADE5",
@@ -239,37 +270,6 @@
    "model": "gemini-flash-latest",
    "reader": "gemini",
    "motivoGemini": "groq:openai/gpt-oss-120b: preço fora do OCR: 18.49 (BISCOITO RECHEADO TRAKINAS)"
-  },
-  {
-   "market": "Nevada",
-   "offerId": "ig-DgksAEhBAXo",
-   "url": "https://instagram.fein1-1.fna.fbcdn.net/v/t39.30808-6/935065396_1612650114239272_4902805285766204502_n.jpg?stp=c0.0.1079.1326a_dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTU1MTg2NzY5NzUxMjM5Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5GeSJ9&_nc_ohc=Xcji7j4qWcEQ7kNvwFsr5Qp&_nc_oc=AdrcfX-50yzDzuG2l2kCKHPy1IAzkrQxkTYEjVgC2gLRFP1QxSQyQYkve_dF0YjOwvo&_nc_zt=23&_nc_ht=instagram.fein1-1.fna&_nc_gid=wLngHuJSioe7T5L2c4UXTg&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWXc5a38fHGPl3Td5STZqzo4oPgWl1MhZC_BFH_Y20upw&oe=6B1AC6AF",
-   "ok": true,
-   "cached": true,
-   "products": 0,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Nevada",
-   "offerId": "ig-DgksAEhBAXo",
-   "url": "https://instagram.frtm1-1.fna.fbcdn.net/v/t39.30808-6/931977693_1612650080905942_2844110386901554811_n.jpg?stp=c0.1.1078.1324a_dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTU1MTg2NzkwNzA2NjY1Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA3OC5zZHIucmVndWxhcl9waG90by5DMy5GeSJ9&_nc_ohc=71bBvGI20BkQ7kNvwHM3AlL&_nc_oc=AdofI_-e5brINzcKAkXNMpLgDCO6Tnyu86BeiooxY7qC-4iWqYAq9IyIx8BJxHyUPlA&_nc_zt=23&_nc_ht=instagram.frtm1-1.fna&_nc_gid=wLngHuJSioe7T5L2c4UXTg&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXNrY10H0jcA_pk3_ovf3BBtrSxrEJK8Xv9Ihh2FGw6ig&oe=6B1AC043",
-   "ok": true,
-   "cached": true,
-   "products": 5,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercadinho Parceiro",
-   "offerId": "fb-122117225162357448",
-   "url": "https://scontent-lga3-1.xx.fbcdn.net/v/t15.5256-10/907586015_2184246285537211_8421695118939203864_n.jpg?stp=dst-jpg_tt6&cstp=mx640x1136&ctp=p296x100&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=5fad0e&_nc_ohc=5JptiQp9DYsQ7kNvwG8-KVW&_nc_oc=AdrAdd6RAfIWk13JCstEm_FPPli91aVuOU53DlW3L7y9EMm27rJt18qPHkIwHCvl2coeq_vvxvEesmi6Asj5aArB&_nc_zt=23&_nc_ht=scontent-lga3-1.xx&_nc_gid=A9uwxy-x3Zp-_kEll_NKNA&_nc_ss=70389&oh=00_AQWJBvT0Bs1Wrg9ajeEXAsQSb06Pjv3cDGdm_ghSBI4ySg&oe=6B1ADEB3",
-   "ok": true,
-   "cached": true,
-   "products": 0,
-   "model": "gemini-flash-latest",
-   "reader": "gemini",
-   "motivoGemini": "OCR sem texto na página"
   },
   {
    "market": "Mercado Baratinho",
@@ -1097,12 +1097,6 @@
    "vencidos": 0,
    "gravados": 36
   },
-  "Lourencini": {
-   "paginas": 23,
-   "lidos": 55,
-   "vencidos": 20,
-   "gravados": 35
-  },
   "Nevada": {
    "paginas": 13,
    "lidos": 50,
@@ -1114,6 +1108,12 @@
    "lidos": 37,
    "vencidos": 37,
    "gravados": 0
+  },
+  "Lourencini": {
+   "paginas": 23,
+   "lidos": 55,
+   "vencidos": 20,
+   "gravados": 35
   },
   "Mercado Baratinho": {
    "paginas": 2,
@@ -1146,7 +1146,7 @@
    "gravados": 293
   }
  },
- "finishedAt": "2026-12-06T05:35:40.107Z",
+ "finishedAt": "2026-12-06T10:43:12.926Z",
  "newReads": 0,
  "readerMode": "ocr-primeiro",
  "porLeitor": {}
