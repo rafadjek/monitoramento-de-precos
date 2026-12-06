@@ -1,5 +1,5 @@
 {
- "startedAt": "2026-12-06T02:46:26.888Z",
+ "startedAt": "2026-12-06T03:06:11.166Z",
  "pages": [
   {
    "market": "Assaí",
@@ -18,7 +18,7 @@
    "offerId": "177603-739",
    "url": "https://d2q57q7k4hzryv.cloudfront.net/RPA/v3/177603/campanha-177603-cluster-739-pagina-2.jpeg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 25,
    "model": "gemini-3.8-flash",
    "reader": "gemini",
@@ -340,16 +340,6 @@
    "ok": true,
    "cached": true,
    "products": 6,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "STUK",
-   "offerId": "ig-DgkImclPsnF",
-   "url": "https://scontent-icn2-1.cdninstagram.com/v/t51.82787-15/945584774_18254073415315091_8160534377932278361_n.webp?_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTM5NjE5MTY4NzM5NTc4MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5BTSJ9&_nc_ohc=xj7_o1e8zIYQ7kNvwFoJUaU&_nc_oc=AdrPjCGXG1rjnwql0TqEyZ3aS6cdpGmr6nSjD2eWa4Tv-A8xNxtPSPxBI3ee9USq_GDHW47JVSm3CaWjFLn3K24i&_nc_zt=23&_nc_ht=scontent-icn2-1.cdninstagram.com&_nc_gid=LmFFBzAC4Ql3D42KLrUqlQ&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVQuQ69laNQdaZH1xtqYq2pBgOwA8TfaQT6FalC2etT2A&oe=6B1A8C78",
-   "ok": true,
-   "cached": true,
-   "products": 1,
    "model": "ocr+gemma-4-31b-it",
    "reader": "ocr+gemma-4-31b-it"
   },
@@ -1024,6 +1014,18 @@
   {
    "market": "Atacadão",
    "arquivo": "atacadao-folheto",
+   "offerId": "12W6GmPuG_WNOrktsw_fFzYfgdr0w8V6J",
+   "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=12W6GmPuG_WNOrktsw_fFzYfgdr0w8V6J",
+   "ok": true,
+   "cached": false,
+   "products": 12,
+   "model": "gemini-3.8-flash",
+   "reader": "gemini",
+   "motivoGemini": "groq:openai/gpt-oss-120b: 10 preços nos itens, 24 no OCR (leitura incompleta)"
+  },
+  {
+   "market": "Atacadão",
+   "arquivo": "atacadao-folheto",
    "offerId": "1jzuBHtoqd1Sf4FHjnE2p3NRcMmQ8AZHy",
    "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1jzuBHtoqd1Sf4FHjnE2p3NRcMmQ8AZHy",
    "ok": true,
@@ -1104,8 +1106,8 @@
   "Família Lima": {
    "paginas": 1,
    "lidos": 49,
-   "vencidos": 0,
-   "gravados": 49
+   "vencidos": 31,
+   "gravados": 18
   },
   "Nevada": {
    "paginas": 13,
@@ -1116,20 +1118,14 @@
   "Mercadinho Parceiro": {
    "paginas": 8,
    "lidos": 37,
-   "vencidos": 24,
-   "gravados": 13
+   "vencidos": 37,
+   "gravados": 0
   },
   "Lourencini": {
    "paginas": 23,
    "lidos": 55,
    "vencidos": 20,
    "gravados": 35
-  },
-  "STUK": {
-   "paginas": 1,
-   "lidos": 1,
-   "vencidos": 0,
-   "gravados": 1
   },
   "Mercado Capital": {
    "paginas": 30,
@@ -1144,17 +1140,16 @@
    "gravados": 0
   },
   "atacadao-folheto": {
-   "paginas": 4,
-   "lidos": 282,
+   "paginas": 5,
+   "lidos": 294,
    "vencidos": 0,
-   "gravados": 281
+   "gravados": 293
   }
  },
- "finishedAt": "2026-12-06T03:04:12.096Z",
- "newReads": 2,
+ "finishedAt": "2026-12-06T03:14:24.553Z",
+ "newReads": 1,
  "readerMode": "ocr-primeiro",
  "porLeitor": {
-  "gemini": 1,
-  "ocr": 1
+  "gemini": 1
  }
 }
