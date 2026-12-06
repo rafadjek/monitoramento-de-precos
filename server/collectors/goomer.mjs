@@ -32,7 +32,7 @@ export function tamanho(texto) {
 const fmtTam = ({ n, u }) => (n >= 1000 ? `${String(n / 1000).replace('.', ',')}${u === 'g' ? 'kg' : 'l'}` : `${n}${u}`);
 
 // padaria do cardápio mistura pão, queijo, margarina e café: o nome decide; suco natural e sorvete têm fruta no nome
-const categoria = (g) => (/padaria/i.test(g) ? null : /suco/i.test(g) ? 'Bebidas > Sucos naturais' : /sorvete/i.test(g) ? 'Congelados > Sorvetes' : g);
+const categoria = (g, nome) => (/padaria/i.test(g) ? (/(bolos?|p[aã]o|p[aã]es|bolinhos?|brioche)/i.test(nome) ? 'Mercearia > Padaria' : null) : /suco/i.test(g) ? 'Bebidas > Sucos naturais' : /sorvete/i.test(g) ? 'Congelados > Sorvetes' : g);
 
 /** Lê o JSON do cardápio e devolve as linhas no formato dos coletores (função pura, testada). */
 export function lerMenu(json, { market, scope, site, collectedAt }) {
@@ -45,6 +45,8 @@ export function lerMenu(json, { market, scope, site, collectedAt }) {
     if (!name) continue;
     if (GRUPO_FORA.test(grupo)) { fora.grupo++; continue; }
     if (NOME_FORA.test(name)) { fora.nome++; continue; }
+    // mais de um preço (tamanhos) ou preço "a partir de": não dá para saber o que custa o quê
+    if ((p.prices?.length ?? 0) > 1 || p.min_price_flag) { fora.semPreco++; continue; }
     const price = Number(p.prices?.[0]?.price ?? p.price_tag);
     if (!(price > 0)) { fora.semPreco++; continue; }
     const id = String(p.id);
@@ -80,7 +82,7 @@ export function lerMenu(json, { market, scope, site, collectedAt }) {
       listPrice: null,
       unitPrice,
       category: /higiene/i.test(grupo) ? 'higiene' : /limpeza/i.test(grupo) ? 'limpeza' : 'alimenticios',
-      categoryRaw: categoria(grupo),
+      categoryRaw: categoria(grupo, name),
       imageUrl: p.images?.large ?? p.images?.medium ?? p.images?.small ?? null,
       productUrl: site,
       validFrom: null,
