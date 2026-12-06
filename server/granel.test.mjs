@@ -23,6 +23,13 @@ test('Coop: usa o preço do kg que a API informa', () => {
   assert.match(r.condition, /peça de aprox\. 190 g por R\$ 1,13/);
 });
 
+test('Coop com "preço por kg" (ou coleta antiga sem unitPrice) já é do kg: não converte de novo', () => {
+  const r = precoFinal(horti({ market: 'Coop', name: 'Manga Tomy 1 Unidade Aprox 550g', price: 7.99, unitPrice: 'preço por kg' }));
+  assert.equal(r.price, 7.99);
+  assert.equal(r.condition, 'preço por kg');
+  assert.equal(precoFinal(horti({ market: 'Coop', name: 'Cenoura 1 unidade Aprox 190g', price: 5.99 })).price, 5.99);
+});
+
 test('"Quilo", "kg" e tamanho "kg": o preço já é do kg', () => {
   assert.equal(precoFinal(horti({ name: 'Cenoura Quilo', price: 4.98 })).condition, 'preço por kg');
   assert.equal(precoFinal(horti({ name: 'Banana Nanica KG', price: 6.98 })).price, 6.98);

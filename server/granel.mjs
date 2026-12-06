@@ -46,6 +46,11 @@ export function precoFinal(o) {
     const f = num(coop[1]) / o.price;
     if (f > 0.1 && f < 50) return porKg(f, `peça${peso ? ` de aprox. ${pesoTexto(peso)}` : ''}`);
   }
+  // Coop sem "R$ X /kg": o preço já é do kg ("preço por kg" da API; nas coletas antes de 18/11 o nome trazia
+  // "Aprox 190g" e o preço já era do kg). Nunca passa pela regra da porção.
+  if (o.market === 'Coop') {
+    return /preco por kg/.test(strip(o.unitPrice)) ? { ...best, condition: comPorKg(best.condition) } : best;
+  }
   // Extra e afins: porção a granel com peso aproximado no nome; o preço é da porção
   // ("1 Unidade" sozinho só vale quando o site diz que o item é pesável: barra de cereal com "2 unidades" não é granel)
   const pesavel = /preco por kg/.test(strip(o.unitPrice));
