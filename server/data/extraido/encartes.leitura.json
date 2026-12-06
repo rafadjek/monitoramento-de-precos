@@ -1,5 +1,5 @@
 {
- "startedAt": "2026-12-06T02:03:53.650Z",
+ "startedAt": "2026-12-06T02:46:26.888Z",
  "pages": [
   {
    "market": "Assaí",
@@ -18,10 +18,11 @@
    "offerId": "177603-739",
    "url": "https://d2q57q7k4hzryv.cloudfront.net/RPA/v3/177603/campanha-177603-cluster-739-pagina-2.jpeg",
    "ok": true,
-   "cached": true,
-   "products": 13,
-   "model": "ocr+groq:openai/gpt-oss-120b",
-   "reader": "ocr+groq:openai/gpt-oss-120b"
+   "cached": false,
+   "products": 25,
+   "model": "gemini-3.8-flash",
+   "reader": "gemini",
+   "motivoGemini": "groq:openai/gpt-oss-120b: 1 preços nos itens, 27 no OCR (leitura incompleta)"
   },
   {
    "market": "Assaí",
@@ -257,10 +258,10 @@
    "offerId": "ig-DggMBHOR1Q5",
    "url": "https://scontent-itm1-1.cdninstagram.com/v/t51.82787-15/942479122_18103655429389709_5754272838770477763_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDI4NTMxODQxMjA2MzgwMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTI0OC5zZHIucmVndWxhcl9waG90by5DMy5fMCJ9&_nc_ohc=12dSEG4tNI8Q7kNvwHW9Wsu&_nc_oc=Ado33Ywo_q4bazikFBoX6mCW1xk9p907WN2E0hfxT0ogEcDfDxP2eWqDSShKXKQ19Ew&_nc_zt=23&_nc_ht=scontent-itm1-1.cdninstagram.com&_nc_gid=VZLsKOreHuwt3oAL9ffq2Q&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXllsQ7MQWgWzxXXtU0Lc10-MOL0uvechgXwQ93uobJ7Q&oe=6B1A5EC7",
    "ok": true,
-   "cached": true,
+   "cached": false,
    "products": 10,
-   "model": "ocr+groq:openai/gpt-oss-120b",
-   "reader": "ocr+groq:openai/gpt-oss-120b"
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
   },
   {
    "market": "Nevada",
@@ -1072,9 +1073,9 @@
  "porMercado": {
   "Assaí": {
    "paginas": 5,
-   "lidos": 74,
+   "lidos": 86,
    "vencidos": 0,
-   "gravados": 74
+   "gravados": 86
   },
   "Baronesa": {
    "paginas": 11,
@@ -1115,8 +1116,8 @@
   "Mercadinho Parceiro": {
    "paginas": 8,
    "lidos": 37,
-   "vencidos": 14,
-   "gravados": 23
+   "vencidos": 24,
+   "gravados": 13
   },
   "Lourencini": {
    "paginas": 23,
@@ -1149,8 +1150,11 @@
    "gravados": 281
   }
  },
- "finishedAt": "2026-12-06T02:03:53.687Z",
- "newReads": 0,
+ "finishedAt": "2026-12-06T03:04:12.096Z",
+ "newReads": 2,
  "readerMode": "ocr-primeiro",
- "porLeitor": {}
+ "porLeitor": {
+  "gemini": 1,
+  "ocr": 1
+ }
 }
