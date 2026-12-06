@@ -70,6 +70,8 @@ const LOGOS: Record<string, { src?: string; bg?: string; word?: string; wordCls?
   'Adega Trindade': { src: 'logos/adega-trindade.png', k: 1.6 },
   'Adega Dublin': { src: 'logos/adega-dublin.png', bg: '#211d1e', k: 1.25 },
   Polipet: { src: 'logos/polipet.svg', k: 1.1 },
+  // hortifruti de bairro (cardápio Goomer), desde 06/12/2026: logo do próprio cardápio, recortado
+  'CLB Hortifruti': { src: 'logos/clb-hortifruti.png', bg: '#0a5537', k: 1.3 },
   Swift: { word: 'Swift', bg: '#C8102E', wordCls: 'font-display text-lg font-extrabold italic tracking-wide text-white' },
 };
 

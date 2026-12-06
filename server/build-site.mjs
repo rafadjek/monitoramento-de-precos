@@ -17,7 +17,7 @@ const index = { generatedAt: new Date().toISOString(), markets: [], retired: [] 
 // Trava contra preço velho: mercado de catálogo (coletado do site, sem validade por oferta) cuja coleta
 // mais recente passou do limite sai da comparação, em vez de mostrar preço antigo como se fosse de hoje.
 // Encarte e Instagram já saem pela validade de cada oferta. Limite em horas; MAX_AGE_HOURS sobrescreve (teste).
-const CATALOG_MARKETS = new Set(['Atacadão', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Tony BRJ Carnes', 'Swift', 'Adega Trindade', 'Adega Dublin', 'Polipet']);
+const CATALOG_MARKETS = new Set(['Atacadão', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Tony BRJ Carnes', 'Swift', 'Adega Trindade', 'Adega Dublin', 'Polipet', 'CLB Hortifruti']);
 const MAX_AGE_HOURS = Number(process.env.MAX_AGE_HOURS) > 0 ? Number(process.env.MAX_AGE_HOURS) : 48;
 const brDate = (t) => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
 
@@ -99,6 +99,8 @@ const STORE_LABEL = {
   'Adega Trindade': 'cardápio online da adega (R. Evaristo Basso, 30, Jd. Itapark Velho, Mauá)',
   'Adega Dublin': 'cardápio online da adega (Av. Barão de Mauá, 2266 A, Jd. Maringá, Mauá)',
   Polipet: 'preço do site; a loja de Mauá (Av. Barão de Mauá, 3243) pode cobrar outro',
+  // hortifruti de bairro (cardápio Goomer), desde 06/12/2026
+  'CLB Hortifruti': 'cardápio de entrega do hortifruti (R. Clodoaldo Portugal Caribé, 673, Vila Assis Brasil, Mauá)',
   'Família Lima': 'ofertas do Instagram (@supermercadofamilialima)',
   'Mercado Capital': 'ofertas do Instagram (@mercadocapitalmaua)',
   'Mercadinho Parceiro': 'ofertas do Instagram (@mercadinhoparceiro)',
@@ -118,7 +120,7 @@ const CITIES = {
   'Família Lima': ['Mauá', 'Ribeirão Pires'], 'Mercado Capital': ['Mauá'], 'Mercadinho Parceiro': ['Mauá'],
   'Mercado Baratinho': ['Mauá'], 'Carnes Santana': ['Mauá'],
   'Mercado Tudo Bom': ['Mauá'], 'Max Carnes Oratório': ['Mauá'],
-  'Adega Trindade': ['Mauá'], 'Adega Dublin': ['Mauá'], Polipet: ['Mauá'],
+  'Adega Trindade': ['Mauá'], 'Adega Dublin': ['Mauá'], Polipet: ['Mauá'], 'CLB Hortifruti': ['Mauá'],
 };
 // Mercados sem fonte coletável: aparecem no site só com o caminho para as ofertas.
 index.infoOnly = [{

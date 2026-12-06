@@ -31,10 +31,10 @@ jobs:
       - name: Instalar dependências
         run: npm ci --prefix server
 
-      - name: Coletar farmácias, açougue, adegas e pet shop
+      - name: Coletar farmácias, açougue, adegas, pet shop e hortifruti
         working-directory: server
         env:
-          COLLECTORS: drogariasaopaulo,farmaconde,coopdrogaria,tonybrj,adegatrindade,adegadublin,polipet
+          COLLECTORS: drogariasaopaulo,farmaconde,coopdrogaria,tonybrj,adegatrindade,adegadublin,polipet,clbhortifruti
         run: node run-all.mjs
 
       - name: Guardar dados coletados

@@ -76,3 +76,56 @@ test('categoria Pet: Polipet e a prateleira pet dos mercados; petisco de gente n
   assert.equal(fineCategory({ name: 'Areia Sanitária Pipicat 4kg', category: 'alimenticios', categoryRaw: '' }), 'pet');
   assert.equal(fineCategory({ name: 'Amendoim Japonês 500g', category: 'alimenticios', categoryRaw: 'Mercearia > Petiscos' }), 'mercearia');
 });
+
+// Hortifruti de bairro pela Goomer (06/12/2026).
+import { lerMenu, tamanho } from './collectors/goomer.mjs';
+
+const gm = (group_name, name, price, description = '') => ({ group_name, name, description, id: Math.floor(Math.random() * 1e9), prices: [{ name: '', price }], images: { large: 'https://img/x.jpg' } });
+const gcfg = { market: 'Horti Teste', scope: 'teste', site: 'https://loja.goomer.app/', collectedAt: '2026-12-06T12:00:00Z' };
+
+test('Goomer: tamanho pelo nome ou pela descrição', () => {
+  assert.deepEqual(tamanho('Ameixa meio kilo'), { n: 500, u: 'g' });
+  assert.deepEqual(tamanho('Alho roxo ½ kilo'), { n: 500, u: 'g' });
+  assert.deepEqual(tamanho('Arroz 5 kilis'), { n: 5000, u: 'g' });
+  assert.deepEqual(tamanho('Chocolate 50, gramas'), { n: 50, u: 'g' });
+  assert.deepEqual(tamanho('Coca cola 2 lt'), null);
+  assert.deepEqual(tamanho('Água 1,5 litros'), { n: 1500, u: 'ml' });
+  assert.equal(tamanho('Meia dúzia'), null);
+});
+
+test('Goomer: hortifruti por peso vira preço do kg; cesta e aviso saem; sucos são bebida', () => {
+  const { rows, fora } = lerMenu({ products: [
+    gm('Frutas', 'Maçã fuji (meio kg)', 10, 'meio kg'),
+    gm('Frutas', 'Banana prata', 6, 'Meia dúzia'),
+    gm('Legumes', 'Quiabo (250)', 6.5, '250 kg'),
+    gm('Legumes', 'Pimenta de cheiro', 5, '1 bandeja'),
+    gm('Mercearia', 'Feijão carioca Camil (1 kg)', 12.5, 'Pacote 1 kilo'),
+    gm('Mercearia', 'Sardinha óleo', 9, 'Gomes da Costa'),
+    gm('Suco Natural [FRUTAS]', 'Suco de Abacaxi 500 ml', 12),
+    gm('CESTAS Prontas', 'Cesta 1', 80),
+    gm('FEIRA LIMPA', 'somente com AGENDAMENTO { 2 horas de antecedência ]', 0.01),
+  ] }, gcfg);
+  const by = Object.fromEntries(rows.map((r) => [r.name, r]));
+  assert.equal(rows.length, 7);
+  assert.equal(fora.grupo, 1);
+  assert.equal(fora.nome, 1);
+  const maca = by['Maçã fuji']; // o peso sai do nome quando vira preço do kg
+  assert.equal(maca.price, 20);
+  assert.equal(maca.unitPrice, 'preço por kg');
+  assert.equal(maca.size, null);
+  assert.match(maca.condition, /pacote de 500g$/);
+  assert.equal(by['Banana prata'].condition, 'Meia dúzia');
+  assert.equal(by['Quiabo (250)'].size, null); // "250 kg" é erro do cardápio
+  assert.equal(by['Quiabo (250)'].price, 6.5);
+  assert.equal(by['Pimenta de cheiro'].unitPrice, null);
+  assert.equal(by['Feijão carioca Camil (1 kg)'].size, '1kg');
+  assert.equal(by['Sardinha óleo'].condition, null); // descrição que é marca não vira condição
+  assert.equal(fineCategory(maca), 'hortifruti');
+  assert.equal(fineCategory(by['Suco de Abacaxi 500 ml']), 'bebidas');
+  assert.equal(fineCategory(by['Feijão carioca Camil (1 kg)']), 'mercearia');
+});
+
+test('Goomer: resposta fora do formato devolve null', () => {
+  assert.equal(lerMenu({ erro: 1 }, gcfg), null);
+  assert.equal(lerMenu(null, gcfg), null);
+});
