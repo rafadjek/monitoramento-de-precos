@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { lerPorOcr, lerJson, OcrFalhou } from './ocr-leitor.mjs';
+import { lerPorOcr, lerJson, OcrFalhou, ocrPaginas, normalizarLinhas, precosFora, kgPelaPosicao } from './ocr-leitor.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE_READ = path.join(ROOT, 'data/cache/leitura');
@@ -221,13 +221,32 @@ async function askOpenRouter(buf, mime, prompt = PROMPT) {
 }
 
 let newReads = 0;
+// Conferência por posição (06/12, ocr-leitor.mjs): as leituras por OCR guardadas antes dela passam por ela uma vez.
+// Preço de outro produto: a leitura é refeita; senão o item ganha o "kg" impresso embaixo do preço e a leitura fica marcada.
+const POSICAO_V = 1;
+async function reconferirPosicao(page, url, referer) {
+  let pags;
+  try { pags = await ocrPaginas(await download(url, referer)); } catch { return page; }
+  if (pags.length !== 1) return { ...page, posicao: POSICAO_V };
+  const ls = normalizarLinhas(pags[0]);
+  if (precosFora(page.products, ls).length) return null;
+  return { ...page, products: kgPelaPosicao(page.products, ls).products, posicao: POSICAO_V };
+}
 // key: identificador estável da imagem (o endereço do Instagram muda a cada consulta; a chave é o post)
 // blockValidity: tabloide com faixas de validade por bloco (Joanin). Muda o prompt e a chave do cache só desses encartes,
 // então as leituras em cache dos outros mercados não são refeitas.
 async function readPage(url, referer, key = url, blockValidity = false) {
   const prompt = blockValidity ? PROMPT.replace('Responda só com o objeto JSON.', BLOCK_RULE.trim() + ' Responda só com o objeto JSON.') : PROMPT;
   const f = path.join(CACHE_READ, sha1(key + '|' + READ_VERSION + (blockValidity ? '|blocos' : '')) + '.json');
-  if (fs.existsSync(f)) return { ...JSON.parse(fs.readFileSync(f, 'utf8')), cached: true };
+  if (fs.existsSync(f)) {
+    const page = JSON.parse(fs.readFileSync(f, 'utf8'));
+    if (!String(page.reader ?? '').startsWith('ocr+') || page.posicao === POSICAO_V) return { ...page, cached: true };
+    const r = await reconferirPosicao(page, url, referer);
+    if (r === page) return { ...page, cached: true }; // sem OCR agora: confere na próxima
+    if (r) { fs.writeFileSync(f, JSON.stringify(r)); return { ...r, cached: true }; }
+    console.warn('  leitura em cache com preço de outro produto: lendo de novo');
+    fs.rmSync(f);
+  }
   if (newReads >= MAX_NEW) throw new Error('teto de páginas novas desta execução');
   if (Date.now() > DEADLINE) throw new Error('prazo da rodada esgotado; fica para a próxima');
   const buf = await download(url, referer);

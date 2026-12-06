@@ -59,4 +59,6 @@ test('os mais comprados entram na frente, mesmo com desconto menor', () => {
   assert.ok(r.some((o) => /Esponja/.test(o.name)), 'a esponja (cesta do dia a dia) ficou de fora');
   assert.ok(isPopular({ name: 'Café Pilão Tradicional 500g' }) && isPopular({ name: 'Dipirona Monoidratada 500mg' }));
   assert.ok(!isPopular({ name: 'Agulha BD Precisionglide' }) && !isPopular({ name: 'Bisnaguinha Vitaminada' }));
+  assert.ok(!isPopular({ name: 'Pegador Plástico de Macarrão Sanremo' }) && !isPopular({ name: 'Batedor de Ovo de Silicone Homemade' }));
+  assert.ok(isPopular({ name: 'Macarrão Espaguete Adria 500g' }) && isPopular({ name: 'Ovos Brancos Grandes 12 un' }));
 });

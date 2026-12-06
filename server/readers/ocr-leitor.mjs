@@ -172,24 +172,68 @@ function fraseDoNome(nome, frases) {
   return top.length === 1 ? top[0].f : null;
 }
 
-// Itens cujo preço está bem mais longe do nome do que um preço de outro item. Devolve [{ name, price, perto }].
+// Pares de itens com os preços trocados: trocar o preço de A com o de B deixa os dois bem mais perto dos seus nomes.
+// "O preço mais perto do nome" sozinho não serve: no folheto do Nevada (05/12) o nome fica em cima da foto e o preço
+// embaixo, e o preço da uva fica mais perto do nome da maçã que o da própria maçã. A troca só compensa quando os dois
+// erraram juntos. Devolve [{ name, price, perto }] (perto = o preço que deveria ser).
 export function precosLonge(products, ls) {
   const frases = frasesDoOcr(ls), occ = precosComPosicao(ls), out = [];
+  const d = (nome, preco) => {
+    const os = occ.filter((o) => o.c === Math.round(preco * 100));
+    return os.length ? Math.min(...os.map((o) => distancia(nome, o.box))) : null;
+  };
+  const itens = (Array.isArray(products) ? products : []).filter((it) => it && typeof it.price === 'number')
+    .map((it) => ({ it, nome: fraseDoNome(it.name, frases) })).filter((x) => x.nome);
+  const marcados = new Set();
+  for (const [i, a] of itens.entries()) {
+    for (const b of itens.slice(i + 1)) {
+      if (a.it.price === b.it.price || marcados.has(a) || marcados.has(b)) continue;
+      const agora = [d(a.nome, a.it.price), d(b.nome, b.it.price)], troca = [d(a.nome, b.it.price), d(b.nome, a.it.price)];
+      if ([...agora, ...troca].some((x) => x == null)) continue;
+      const somaAgora = agora[0] + agora[1], somaTroca = troca[0] + troca[1];
+      if (somaTroca + 60 < somaAgora && somaTroca < somaAgora * 0.5) {
+        marcados.add(a); marcados.add(b);
+        out.push({ name: a.it.name, price: a.it.price, perto: b.it.price }, { name: b.it.name, price: b.it.price, perto: a.it.price });
+      }
+    }
+  }
+  return out;
+}
+
+// Preço fora do padrão da página. Num folheto o preço fica sempre no mesmo lugar em relação ao nome (embaixo, ao lado,
+// embaixo da foto). Pela mediana desse deslocamento, o item cujo preço foge do padrão, enquanto outro preço da página
+// encaixa nele, foi montado errado (Assaí, 04/12: "Cheetos" com o R$ 7,29 do Nescau, do outro lado da página).
+// Precisa de 4 itens com nome achado no OCR. Devolve [{ name, price, perto }].
+export function foraDoPadrao(products, ls, lim = 80) {
+  const frases = frasesDoOcr(ls), occ = precosComPosicao(ls);
+  const centro = (b) => [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2];
+  const vet = (nome, o) => { const a = centro(nome), b = centro(o.box); return [b[0] - a[0], b[1] - a[1]]; };
+  const itens = [];
   for (const it of Array.isArray(products) ? products : []) {
     if (!it || typeof it.price !== 'number') continue;
     const nome = fraseDoNome(it.name, frases);
-    if (!nome) continue;
-    const meus = occ.filter((o) => o.c === Math.round(it.price * 100));
+    const meus = nome ? occ.filter((o) => o.c === Math.round(it.price * 100)) : [];
     if (!meus.length) continue;
-    const proprios = new Set(precosDe(it).map((p) => Math.round(p * 100)));
-    const outros = occ.filter((o) => !proprios.has(o.c));
-    if (!outros.length) continue;
-    const dItem = Math.min(...meus.map((o) => distancia(nome, o.box)));
-    const perto = outros.reduce((a, o) => (distancia(nome, o.box) < distancia(nome, a.box) ? o : a));
-    const dPerto = distancia(nome, perto.box);
-    if (dItem > dPerto + 60 && dItem > 2 * dPerto) out.push({ name: it.name, price: it.price, perto: perto.c / 100 });
+    const meu = meus.reduce((a, o) => (distancia(nome, o.box) < distancia(nome, a.box) ? o : a));
+    itens.push({ it, nome, v: vet(nome, meu) });
+  }
+  if (itens.length < 4) return [];
+  const mediana = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
+  const m = [mediana(itens.map((x) => x.v[0])), mediana(itens.map((x) => x.v[1]))];
+  const desvio = (v) => Math.hypot(v[0] - m[0], v[1] - m[1]);
+  const out = [];
+  for (const x of itens) {
+    const d = desvio(x.v);
+    const alt = occ.reduce((a, o) => { const dd = desvio(vet(x.nome, o)); return dd < a.d ? { d: dd, o } : a; }, { d: Infinity, o: null });
+    if (d > lim && d > alt.d + lim && alt.o.c !== Math.round(x.it.price * 100)) out.push({ name: x.it.name, price: x.it.price, perto: alt.o.c / 100 });
   }
   return out;
+}
+
+// Os dois testes juntos (cada item uma vez): lista vazia = posições coerentes.
+export function precosFora(products, ls) {
+  const vistos = new Set();
+  return [...foraDoPadrao(products, ls), ...precosLonge(products, ls)].filter((x) => !vistos.has(x.name + x.price) && vistos.add(x.name + x.price));
 }
 
 // "kg" impresso logo abaixo ou ao lado do preço e esquecido pelo modelo (Mercadinho Parceiro, 04/12: a linha de cima
@@ -413,8 +457,8 @@ export async function lerPorOcr(buf, promptBase, { blockRule = '', ocr = ocrPagi
         if (!j) { falhou = 'JSON inválido ou cortado'; continue; }
         const conf = conferir(j.products, ls);
         if (!conf.ok) { falhou = conf.motivo; continue; }
-        const longe = precosLonge(j.products, ls);
-        if (longe.length) { falhou = `preço longe do nome: ${longe.slice(0, 3).map((x) => `"${x.name.slice(0, 30)}" ${x.price} (o preço mais perto do nome é ${x.perto})`).join('; ')}`; continue; }
+        const longe = precosFora(j.products, ls);
+        if (longe.length) { falhou = `preço de outro produto: ${longe.slice(0, 3).map((x) => `"${x.name.slice(0, 30)}" ${x.price} (pela posição na página, o preço dele é ${x.perto})`).join('; ')}`; continue; }
         j.products = kgPelaPosicao(j.products, ls).products;
         res = { j, nome: prov.nome };
       }

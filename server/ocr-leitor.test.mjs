@@ -1,7 +1,7 @@
 // Testes do leitor OCR (sem rede e sem Python): conferência contra o OCR, caixa da foto e o fluxo com modelo de texto simulado.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizarLinhas, conferir, precosDoOcr, imageBoxDe, lerPorOcr, lerJson, OcrFalhou, Indisponivel, promptOcr, temEspaco } from './readers/ocr-leitor.mjs';
+import { normalizarLinhas, conferir, precosDoOcr, imageBoxDe, lerPorOcr, lerJson, OcrFalhou, Indisponivel, promptOcr, temEspaco, precosFora, kgPelaPosicao } from './readers/ocr-leitor.mjs';
 
 // página 1000x1000 px: as caixas já estão em "0 a 1000"
 const L = (t, x0, y0, x1, y1) => ({ t, box: [x0, y0, x1, y1] });
@@ -115,4 +115,51 @@ test('lerPorOcr: modelo com a janela de tokens cheia passa a vez para o que tem 
   const r = await lerCom([cheio, livre]);
   assert.equal(r.reader, 'ocr+livre');
   assert.equal(cheio.chamadas.length, 0);
+});
+
+// ---------- Conferência por posição (06/12) ----------
+// Duas linhas do folheto do Mercadinho Parceiro de 04/12, com as posições do OCR (0 a 1000). Linha de cima com "kg" lido
+// pelo modelo; linha de baixo: o modelo esqueceu o "kg" e trocou os preços da Batata-doce (4,99) e da Maçã Gala (9,99).
+const PARC_PAG = pagina([
+  L('Alho', 100, 554, 168, 586), L('Laranja', 325, 556, 431, 590), L('Batata', 536, 558, 627, 583), L('lavada', 624, 558, 718, 583),
+  L('Manga', 777, 555, 871, 588), L('Palmer', 869, 557, 965, 586),
+  L('R$ 2,49', 64, 591, 210, 639), L('R$ 2,49', 312, 592, 454, 637), L('R$ 6,99', 554, 591, 701, 638), L('R$ 4,99', 800, 592, 946, 636),
+  L('100 g', 99, 632, 173, 667), L('kg', 361, 634, 400, 667), L('kg', 603, 633, 641, 667), L('kg', 853, 635, 890, 667),
+  L('Limão Tahiti', 57, 819, 217, 850), L('Cenoura', 321, 824, 439, 851), L('Batata-doce', 541, 821, 703, 850), L('Maçã', 798, 822, 876, 853), L('Gala', 877, 825, 941, 850),
+  L('R$ 6,99', 63, 856, 211, 902), L('R$', 315, 861, 372, 898), L('5,99', 358, 857, 454, 903), L('R$ 4,99', 554, 856, 704, 902), L('R$', 800, 858, 856, 899), L('9,99', 849, 858, 946, 901),
+  L('kg', 117, 901, 152, 931), L('kg', 361, 901, 398, 932), L('kg', 610, 902, 643, 929), L('kg', 853, 901, 891, 933),
+]);
+const PARCEIRO = normalizarLinhas(PARC_PAG);
+const PARC_CERTO = [
+  { name: 'Alho', price: 2.49, size: '100 g' }, { name: 'Laranja', price: 2.49, size: 'kg' }, { name: 'Batata lavada', price: 6.99, size: 'kg' },
+  { name: 'Manga Palmer', price: 4.99, size: 'kg' }, { name: 'Limão Tahiti', price: 6.99 }, { name: 'Cenoura', price: 5.99 },
+  { name: 'Batata-doce', price: 4.99 }, { name: 'Maçã Gala', price: 9.99 },
+];
+const PARC_TROCADO = PARC_CERTO.map((it) => (it.name === 'Batata-doce' ? { ...it, price: 9.99 } : it.name === 'Maçã Gala' ? { ...it, price: 4.99 } : it));
+
+test('posição: preços trocados entre vizinhos são achados; a leitura certa passa', () => {
+  assert.deepEqual(precosFora(PARC_CERTO, PARCEIRO), []);
+  const f = precosFora(PARC_TROCADO, PARCEIRO);
+  assert.deepEqual(f.map((x) => `${x.name} ${x.price}->${x.perto}`).sort(), ['Batata-doce 9.99->4.99', 'Maçã Gala 4.99->9.99']);
+});
+test('posição: nome em cima da foto e preço embaixo (Nevada) não é troca', () => {
+  // o preço da uva fica mais perto do nome da maçã que o preço da própria maçã, mas o padrão da página é "preço 220 abaixo"
+  const nev = normalizarLinhas(pagina([
+    L('UVA ROSADA', 120, 340, 270, 365), L('LIMÃO TAITI', 440, 335, 580, 360), L('MANGA PALMER', 740, 335, 925, 360),
+    L('R$9,99', 145, 545, 235, 580), L('R$5,99', 460, 545, 555, 580), L('R$3,99', 780, 545, 875, 580),
+    L('MAÇÃ FUJI GRAÚDA', 235, 655, 430, 680), L('MANDIOCA', 610, 655, 735, 680),
+    L('R$4,99', 295, 870, 380, 905), L('R$2,99', 625, 870, 715, 905),
+  ]));
+  const itens = [['UVA ROSADA', 9.99], ['LIMÃO TAITI', 5.99], ['MANGA PALMER', 3.99], ['MAÇÃ FUJI GRAÚDA', 4.99], ['MANDIOCA', 2.99]].map(([name, price]) => ({ name, price }));
+  assert.deepEqual(precosFora(itens, nev), []);
+});
+test('posição: "kg" impresso embaixo do preço entra no item que ficou sem unidade', () => {
+  const { products, n } = kgPelaPosicao(PARC_CERTO, PARCEIRO);
+  assert.equal(n, 4);
+  assert.deepEqual(products.filter((p) => p.condition === 'preço por kg').map((p) => p.name), ['Limão Tahiti', 'Cenoura', 'Batata-doce', 'Maçã Gala']);
+  assert.equal(products[0].condition, undefined); // Alho (100 g) e os que já têm "kg" ficam como estão
+});
+test('lerPorOcr: preços trocados duas vezes mandam a página para o Gemini', async () => {
+  const prov = { nome: 'falso', maxEntrada: 1e6, chamar: async () => JSON.stringify({ products: PARC_TROCADO.map((p) => ({ ...p, category: 'alimenticios', others: [], linhas: [] })) }) };
+  await assert.rejects(lerPorOcr(Buffer.from('x'), 'P', { ocr: async () => [PARC_PAG], provedores: [prov], log: null }), (e) => e instanceof OcrFalhou && /preço de outro produto/.test(e.message));
 });
