@@ -52,3 +52,12 @@ test('fruta ou legume processado é mercearia mesmo marcado "outros"; chá matte
   assert.equal(c('Chá Matte Leão Limão 450ml'), 'bebidas');
   assert.notEqual(c('Chá Matte Leão Camomila 15 Sachês'), 'bebidas');
 });
+
+test('linguiça é carne e ovo é mercearia em qualquer departamento (06/12)', () => {
+  const c = (name, categoryRaw) => fineCategory({ name, categoryRaw, category: 'alimenticios' });
+  assert.equal(c('Linguiça Calabresa Aurora Vácuo kg', 'Carnes e Aves > Embutidos'), 'carnes');
+  assert.equal(c('Linguiça Toscana Sadia 700g', 'frios-e-laticinios > embutidos'), 'carnes');
+  assert.equal(c('Ovo Branco Grande Mantiqueira 20 Unidades', 'Hortifruti > Ovos > Ovos Brancos'), 'mercearia');
+  assert.equal(c('Ovos Vermelhos 12 unidades', ''), 'mercearia');
+  assert.equal(c('Ovo de Chocolate ao Leite Kinder 20g', 'Alimentos'), 'mercearia');
+});

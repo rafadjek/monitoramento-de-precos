@@ -46,6 +46,13 @@ const dept = /^(busca:|campanhas|ofertas)/i.test(o.categoryRaw ?? '') || o.secti
   if (dept && FARMACIA.test(dept) && !/^(higiene|beleza|perfumaria)/.test(dept)) return 'farmacia'; // 'Higiene > Saúde Bucal' é higiene
   // higiene e limpeza que o coletor já separou continuam (os coletores acertam bem essas duas)
   if (o.category === 'higiene' || o.category === 'limpeza' || o.category === 'pet') return o.category;
+  // o departamento varia de mercado para mercado e separava o mesmo produto: linguiça ficava em Laticínios quando a
+  // loja a põe em "Embutidos" (Nagumo, Semar, Spani), e ovo ia ora para Hortifrúti, ora para Mercearia (o de chocolate,
+  // com "leite" no nome, para Laticínios)
+  if (o.segment !== 'farmacia' && o.section !== 'farmacia') {
+    if (/^linguica\b/.test(name)) return 'carnes';
+    if (/^ovos?\b/.test(name)) return 'mercearia'; // de galinha, de codorna e de chocolate
+  }
   if (dept) {
     // congelados dentro de "Frios e congelados" (Atacadão) e de "frios-e-laticinios" (Nagumo): decide o que vem depois
     // (antes pizza, sorvete e hambúrguer congelados iam para laticínios); o que sobrar é mercearia
