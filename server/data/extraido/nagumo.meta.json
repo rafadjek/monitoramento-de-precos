@@ -24,6 +24,10 @@
       "siteCount": 3472,
       "lidos": 1200
     },
+    "mercearia-doce": {
+      "siteCount": 7637,
+      "lidos": 1800
+    },
     "mercearia-salgada": {
       "siteCount": 5512,
       "lidos": 1500
@@ -32,9 +36,9 @@
       "siteCount": 7137,
       "lidos": 1500
     },
-    "mercearia-doce": {
-      "siteCount": 7637,
-      "lidos": 1800
+    "bebidas": {
+      "siteCount": 4883,
+      "lidos": 1400
     },
     "limpeza": {
       "siteCount": 2951,
@@ -43,16 +47,12 @@
     "higiene-e-perfumaria": {
       "siteCount": 6092,
       "lidos": 1900
-    },
-    "bebidas": {
-      "siteCount": 4883,
-      "lidos": 1400
     }
   },
   "requests": 156,
   "aborted": null,
-  "seconds": 568,
+  "seconds": 646,
   "ofertaDia": 2771,
-  "precoBaixou": 1697,
-  "produtos": 8714
+  "precoBaixou": 1737,
+  "produtos": 8690
 }

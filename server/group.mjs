@@ -4,6 +4,7 @@
 import { normalizeEan } from './ean.mjs';
 import { pareQuaseIgualV2 } from './nomes-v2.mjs';
 import { conflitoDeRegra } from './variacao.mjs';
+import { GRANEL_NEUTRO } from './granel.mjs';
 
 // "sem" fica de fora: muda o produto (sem gás, sem lactose, sem açúcar).
 const STOP = new Set(['de', 'da', 'do', 'das', 'dos', 'com', 'e', 'em', 'para', 'a', 'o', 'c', 'por', 'ao', 'aos', 'na', 'no', 'nas', 'nos']);
@@ -90,7 +91,8 @@ export function signature(o) {
   const perKg = /preço por kg/i.test(o.condition ?? '') || /preço por kg/i.test(o.unitPrice ?? '');
   const size = perKg ? { key: 'porkg' } : parseSize(o.size, o.name);
   const toks = tokens(o.name);
-  const core = new Set(toks.filter((w) => !NEUTRAL.has(w)));
+  // por kg: "Cenoura Quilo", "Cenoura Granel (Aprox. 2 a 3 Unid)" e "Cenoura" são a mesma cenoura (granel.mjs)
+  const core = new Set(toks.filter((w) => !NEUTRAL.has(w) && !(perKg && (GRANEL_NEUTRO.has(w) || /^\d+$/.test(w)))));
   return { size: size?.key ?? null, core, key: size ? `${size.key}|${[...core].sort().join(' ')}` : null };
 }
 
@@ -226,8 +228,20 @@ export function groupOffers(offers, decide = () => undefined) {
     else if (!eanConflict(first, i) && decide(first, i) !== false) union(first, i, false);
   });
 
+  // Por kg (hortifrúti, carne) o nome é curto ("Batata Lavada") e o mesmo nome pode vir com o preço de outra coisa
+  // (folheto que dá o saco de 10 kg como "por kg": R$ 47,90 x R$ 6,98). Preço mais de 3 vezes o de quem já está
+  // na chave não junta com ele; tenta o próximo, senão abre outra referência.
   const bySig = new Map();
-  sigs.forEach((s, i) => { if (!s.key || eanOnly(i)) return; if (bySig.has(s.key)) { if (decide(bySig.get(s.key), i) !== false) union(bySig.get(s.key), i, true); } else bySig.set(s.key, i); });
+  sigs.forEach((s, i) => {
+    if (!s.key || eanOnly(i)) return;
+    const reps = bySig.get(s.key);
+    if (!reps) { bySig.set(s.key, [i]); return; }
+    const pi = offers[i].price;
+    const ok = (r) => s.size !== 'porkg' || !(pi > 0 && offers[r].price > 0 && ratio(pi, offers[r].price) > 3);
+    const r = reps.find(ok);
+    if (r === undefined) { reps.push(i); return; }
+    if (decide(r, i) !== false) union(r, i, true);
+  });
 
   // Nomes quase iguais: mesma marca, mesmo tamanho, preço parecido, e as palavras que sobram de um lado
   // ou do outro são todas da lista SOFT. Junta por cima do EAN (são cadastros diferentes do mesmo produto).
@@ -235,7 +249,9 @@ export function groupOffers(offers, decide = () => undefined) {
   const near = new Map();
   sigs.forEach((sg, i) => {
     const b = brands[i];
-    if (!sg.size || !b || eanOnly(i)) return;
+    // por kg (hortifrúti, carne) só junta pelo nome exato: a "marca" ali é a loja ("Atacadão S/A") e uma palavra
+    // a mais é outro produto ("Batata Doce" x "Batata")
+    if (!sg.size || sg.size === 'porkg' || !b || eanOnly(i)) return;
     const k = sg.size + '|' + b;
     (near.get(k) ?? near.set(k, []).get(k)).push(i);
   });

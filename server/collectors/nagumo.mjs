@@ -144,7 +144,9 @@ function normalize(p, ctxInfo) {
     size: sizeFromName(name),
     price: Math.round(price * 100) / 100,
     listPrice: listV && listV > price ? Math.round(listV * 100) / 100 : null,
-    unitPrice: null,
+    // item pesável (hortifrúti, carne, frios): o preço da API é o do kg, como no Semar
+    unitPrice: p.weighable === true ? 'preço por kg' : null,
+    ...(p.weighable === true ? { condition: 'preço por kg' } : {}),
     category: DEPT_CATEGORY[dept] || 'outros',
     categoryRaw: raw || ctxInfo.sectionFallback,
     imageUrl: img ? (img.src && img.src.disUrl) || img.absURL || null : null,

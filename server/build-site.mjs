@@ -26,7 +26,7 @@ import sharp from 'sharp';
 import { groupOffers, pairKey, parsePack } from './group.mjs';
 import { lerFichas } from './fichas.mjs';
 import { vereditosPorFicha } from './fichas-regra.mjs';
-import { bestPrice } from './price.mjs';
+import { precoFinal } from './granel.mjs';
 import { fineCategory } from './category.mjs';
 import { load as loadHist, priceAt } from './historico.mjs';
 // o site calcula o mesmo pedaço (app/src/history.ts): FNV-1a do id
@@ -166,7 +166,7 @@ for (const [market, rows] of porMercado) {
       const pag = await pagina(o.imageUrl);
       if (pag) folheto = { page: pag, box: o.imageBox.map((n) => Math.min(Math.max(Math.round(n), 0), 1000)) };
     }
-    const best = bestPrice(o.price, o.condition);
+    const best = precoFinal(o); // melhor preço sem cartão; hortifrúti a granel em preço do kg
     slim.push({
       id, market, name: o.name, brand: o.brand ?? null, ean: o.ean ?? null, size: o.size ?? null,
       price: best.price, listPrice: best.listPrice ?? o.listPrice ?? null, category: fineCategory(o),

@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { bestPrice } from './price.mjs';
+import { precoFinal } from './granel.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const IN = path.join(ROOT, 'data/extraido');
@@ -32,7 +32,7 @@ export function pricesOf(arrays, at) {
     if (!Array.isArray(rows)) continue;
     for (const o of rows) {
       if (!valid(o) || (o.validUntil && new Date(o.validUntil).getTime() < at)) continue;
-      const p = Math.round(bestPrice(o.price, o.condition).price * 100) / 100;
+      const p = Math.round(precoFinal(o).price * 100) / 100;
       const id = offerId(o);
       if (!out.has(id) || p < out.get(id)) out.set(id, p);
     }
