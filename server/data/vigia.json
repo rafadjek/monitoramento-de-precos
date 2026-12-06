@@ -1,5 +1,5 @@
 {
- "verificadoEm": "2026-12-06T00:41:19.697Z",
+ "verificadoEm": "2026-12-06T01:57:42.812Z",
  "problemas": [],
  "naoConferido": [],
  "alertas": [
@@ -309,17 +309,6 @@
   ],
   "nagumo": [
    {
-    "em": "2026-12-02T10:42:15.412Z",
-    "n": 8580,
-    "cat": {
-     "alimenticios": 5963,
-     "outros": 201,
-     "higiene": 1564,
-     "limpeza": 852
-    },
-    "d50": 7
-   },
-   {
     "em": "2026-12-03T05:32:17.275Z",
     "n": 8563,
     "cat": {
@@ -393,6 +382,17 @@
      "outros": 306,
      "higiene": 1536,
      "limpeza": 857
+    },
+    "d50": 13
+   },
+   {
+    "em": "2026-12-06T01:38:41.514Z",
+    "n": 8690,
+    "cat": {
+     "alimenticios": 6012,
+     "outros": 313,
+     "higiene": 1509,
+     "limpeza": 856
     },
     "d50": 13
    }
