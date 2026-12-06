@@ -1,5 +1,5 @@
 {
- "verificadoEm": "2026-12-06T12:43:23.539Z",
+ "verificadoEm": "2026-12-06T13:21:10.209Z",
  "problemas": [],
  "naoConferido": [],
  "alertas": [
@@ -309,17 +309,6 @@
   ],
   "nagumo": [
    {
-    "em": "2026-12-04T00:00:15.680Z",
-    "n": 8566,
-    "cat": {
-     "alimenticios": 5972,
-     "higiene": 1554,
-     "limpeza": 846,
-     "outros": 194
-    },
-    "d50": 10
-   },
-   {
     "em": "2026-12-04T05:32:15.667Z",
     "n": 8551,
     "cat": {
@@ -395,20 +384,20 @@
      "limpeza": 856
     },
     "d50": 13
+   },
+   {
+    "em": "2026-12-06T12:04:38.521Z",
+    "n": 8689,
+    "cat": {
+     "alimenticios": 6125,
+     "outros": 183,
+     "higiene": 1510,
+     "limpeza": 871
+    },
+    "d50": 13
    }
   ],
   "semar": [
-   {
-    "em": "2026-12-03T10:41:53.335Z",
-    "n": 9841,
-    "cat": {
-     "outros": 1859,
-     "alimenticios": 5804,
-     "higiene": 1219,
-     "limpeza": 959
-    },
-    "d50": 2
-   },
    {
     "em": "2026-12-03T23:59:46.929Z",
     "n": 9877,
@@ -483,6 +472,17 @@
      "alimenticios": 5779,
      "higiene": 1219,
      "limpeza": 941
+    },
+    "d50": 4
+   },
+   {
+    "em": "2026-12-06T12:30:10.793Z",
+    "n": 9774,
+    "cat": {
+     "alimenticios": 6234,
+     "outros": 1347,
+     "higiene": 1248,
+     "limpeza": 945
     },
     "d50": 4
    }
