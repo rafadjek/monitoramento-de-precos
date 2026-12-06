@@ -19,7 +19,7 @@ const DEPT = [
 const NAME = [
   ['higiene', /\b(shampoo|condicionador|sabonete|creme dental|escova dental|fio dental|desodorante|absorvente|fralda|papel higienico|protetor (solar|diario)|hidratante|enxaguante|enxaguatorio|esmalte|aparelho de barbear|lenco umedecido|algodao|hastes)\b/],
   ['limpeza', /\b(sabao|detergente|amaciante|alvejante|agua sanitaria|desinfetante|limpador|multiuso|esponja|lava ?loucas|lava ?roupas|saco de lixo|papel toalha|inseticida|tira manchas|limpa)\b/],
-  ['bebidas', /\b(cerveja|refrigerante|suco|nectar|agua mineral|agua de coco|vinho|espumante|vodka|whisky|cachaca|gin|licor|energetico|isotonico|cha (pronto|gelado|matte)|powerade|gatorade|frisante|refresco|bebida(?! lactea))\b/],
+  ['bebidas', /\b(cerveja|refrigerante|suco|nectar|agua mineral|agua de coco|vinho|espumante|vodka|whisky|cachaca|gin|licor|energetico|isotonico|cha (pronto|gelado)|cha matte(?=.*\d\s*(ml|l|litros?)\b)|powerade|gatorade|frisante|refresco|bebida(?! lactea))\b/],
   ['carnes', /\b(carne|picanha|alcatra|contrafile|costela|acem|patinho|cupim|frango|coxa|sobrecoxa|asa|peito|file de|linguica|bacon|lombo|pernil|bisteca|tilapia|salmao|peixe|camarao|hamburguer|almondega|nuggets|empanado|kani)\b/],
   ['laticinios', /\b(leite(?! em po| condensado)|queijo|mussarela|requeijao|iogurte|manteiga|margarina|creme de leite|bebida lactea|presunto|mortadela|salame|apresuntado|peito de peru|cream cheese)\b/],
   // a fruta ou o legume é a 1ª palavra ("Cenoura Granel", "Batata-doce"), não o sabor ("Bolo de Laranja", "Molho de
@@ -78,5 +78,7 @@ const dept = /^(busca:|campanhas|ofertas)/i.test(o.categoryRaw ?? '') || o.secti
   }
   for (const [c, re] of NAME) if (re.test(name)) return c;
   if (/\b(azeite|oleo|arroz|feijao|acucar|cafe|farinha|macarrao|massa|biscoito|bolacha|chocolate|molho|tempero|achocolatado|cereal|aveia|fermento|sal|pao|torrada|bolo|salgadinho|pipoca|amendoim|bala|balas|chiclete|gelatina|doce|leite em po|leite condensado|barra de cereal|bolinho|maionese|ketchup|catchup|mostarda|extrato|farofa|fuba|sagu|nhoque|gnocchi|pacoca|pacoquita|bombom|wafer|panettone|pudim|chia|granola|noodles|lamen|cracker|sequilhos?|bruschetta|vinagre|azeitona|sumo|torteleta|polpa|mistura (para|lactea))\b/.test(name)) return 'mercearia';
+  // fruta ou legume processado ("Batata Pré Frita", "Pepino Agridoce") é comida, mesmo quando o coletor marcou "outros"
+  if (HORTI_1A.test(name)) return 'mercearia';
   return o.category === 'alimenticios' ? 'mercearia' : 'outros';
 }

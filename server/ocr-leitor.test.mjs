@@ -163,3 +163,8 @@ test('lerPorOcr: preços trocados duas vezes mandam a página para o Gemini', as
   const prov = { nome: 'falso', maxEntrada: 1e6, chamar: async () => JSON.stringify({ products: PARC_TROCADO.map((p) => ({ ...p, category: 'alimenticios', others: [], linhas: [] })) }) };
   await assert.rejects(lerPorOcr(Buffer.from('x'), 'P', { ocr: async () => [PARC_PAG], provedores: [prov], log: null }), (e) => e instanceof OcrFalhou && /preço de outro produto/.test(e.message));
 });
+test('posição: tamanho colado ("5kg") não ganha "preço por kg"', () => {
+  const pag = normalizarLinhas(pagina([L('ARROZ PRATO FINO', 100, 100, 300, 130), L('R$ 24,90', 100, 140, 300, 190), L('kg', 180, 195, 220, 215)]));
+  for (const size of ['5kg', '5KG', '5 kg']) assert.equal(kgPelaPosicao([{ name: 'Arroz Prato Fino', price: 24.9, size }], pag).n, 0, size);
+  assert.equal(kgPelaPosicao([{ name: 'Arroz Prato Fino', price: 24.9 }], pag).n, 1);
+});

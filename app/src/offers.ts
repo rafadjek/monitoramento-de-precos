@@ -33,7 +33,7 @@ const POPULARES = new RegExp('\\b(' + [
   'dipirona', 'paracetamol', 'ibuprofeno', 'dorflex', 'neosaldina', 'vitamina', 'protetor solar', 'soro fisiologico', 'alcool', 'curativo', 'band aid', 'repelente',
 ].join('|') + ')\\b');
 // utensílio com nome de comida ("Pegador de Macarrão", "Batedor de Ovo") não é cesta do dia a dia (06/12/2026)
-const UTENSILIO = /^(pegador|batedor|ralador|abridor|escorredor|peneira|escumadeira|concha|amassador|descascador|cortador|funil|porta|potes?|formas?|assadeira|tabua|colher|espatula|faca|garfo|panela|frigideira|tigela|jarra|copo|prato|caneca|travessa|kit)\b/;
+const UTENSILIO = /^(pegador|batedor|ralador|abridor|escorredor|peneira|escumadeira|concha|amassador|descascador|cortador|funil|porta|potes?|formas?|assadeira|tabua|colher|espatula|faca|garfo|panela|frigideira|tigela|jarra|copo|caneca|travessa|kit (de )?(cozinha|churrasco|facas|utensilios))\b/;
 export const isPopular = (o: Pick<Indexed, 'name'>) => { const n = semAcento(o.name); return POPULARES.test(n) && !UTENSILIO.test(n); };
 
 export const isFarmacia =(o: Pick<Indexed, 'segment' | 'category'>) => o.segment === 'farmacia' || o.category === 'farmacia';

@@ -221,10 +221,20 @@ export function foraDoPadrao(products, ls, lim = 80) {
   const mediana = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
   const m = [mediana(itens.map((x) => x.v[0])), mediana(itens.map((x) => x.v[1]))];
   const desvio = (v) => Math.hypot(v[0] - m[0], v[1] - m[1]);
+  // preço que já tem dono: encaixa no padrão de outro item que custa exatamente isso. Não serve de alternativa (Família
+  // Lima, 04/12: o OCR não leu o "4" do R$ 4,99 do abacaxi, e o R$ 3,99 do limão ao lado parecia ser dele)
+  const dono = new Map();
+  for (const x of itens) {
+    const c = Math.round(x.it.price * 100);
+    const melhor = occ.filter((o) => o.c === c).reduce((a, o) => { const dd = desvio(vet(x.nome, o)); return dd < a.d ? { d: dd, o } : a; }, { d: Infinity, o: null });
+    if (melhor.o && melhor.d <= lim) dono.set(melhor.o, x);
+  }
   const out = [];
   for (const x of itens) {
     const d = desvio(x.v);
     const alt = occ.reduce((a, o) => { const dd = desvio(vet(x.nome, o)); return dd < a.d ? { d: dd, o } : a; }, { d: Infinity, o: null });
+    const outroDono = dono.get(alt.o);
+    if (outroDono && outroDono !== x) continue;
     if (d > lim && d > alt.d + lim && alt.o.c !== Math.round(x.it.price * 100)) out.push({ name: x.it.name, price: x.it.price, perto: alt.o.c / 100 });
   }
   return out;
@@ -245,7 +255,7 @@ export function kgPelaPosicao(products, ls) {
   let n = 0;
   const lista = (Array.isArray(products) ? products : []).map((it) => {
     if (!it || typeof it.price !== 'number' || !kgs.length) return it;
-    if (/\b(kg|quilo|kilo)\b|\d\s*(g|gr|grs|ml|l)\b/i.test(`${it.name} ${it.size ?? ''} ${it.condition ?? ''}`)) return it;
+    if (/(?:\b|\d)(kg|quilo|kilo)\b|\d\s*(g|gr|grs|ml|l)\b/i.test(`${it.name} ${it.size ?? ''} ${it.condition ?? ''}`)) return it;
     const nome = fraseDoNome(it.name, frases);
     if (!nome) return it;
     const meus = occ.filter((o) => o.c === Math.round(it.price * 100));

@@ -44,3 +44,11 @@ test('congelados do Atacadão e do Nagumo: decide o que vem depois de "Frios e c
   // farmácia: composto lácteo continua no chip Farmácia
   assert.equal(farma('Ninho Fases 1+ Lata 400g', 'Composto Lácteo'), 'farmacia');
 });
+
+test('fruta ou legume processado é mercearia mesmo marcado "outros"; chá matte só líquido é bebida (revisão 06/12)', () => {
+  const c = (name) => fineCategory({ name, categoryRaw: 'Campanhas > Folheto', category: 'outros' });
+  assert.equal(c('Batata Pre Frita Casa De Mae 1,5kg'), 'mercearia');
+  assert.equal(c('Pepino Agridoce Fatiado Oliveira 440g'), 'mercearia');
+  assert.equal(c('Chá Matte Leão Limão 450ml'), 'bebidas');
+  assert.notEqual(c('Chá Matte Leão Camomila 15 Sachês'), 'bebidas');
+});

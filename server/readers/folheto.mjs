@@ -244,8 +244,9 @@ async function readPage(url, referer, key = url, blockValidity = false) {
     const r = await reconferirPosicao(page, url, referer);
     if (r === page) return { ...page, cached: true }; // sem OCR agora: confere na próxima
     if (r) { fs.writeFileSync(f, JSON.stringify(r)); return { ...r, cached: true }; }
+    // a leitura nova grava por cima quando der certo; se não der agora (teto, prazo, sem cota), a página fica fora desta
+    // rodada (preço de outro produto não vai para o site) e o cache antigo, sem a marca, é conferido de novo na próxima
     console.warn('  leitura em cache com preço de outro produto: lendo de novo');
-    fs.rmSync(f);
   }
   if (newReads >= MAX_NEW) throw new Error('teto de páginas novas desta execução');
   if (Date.now() > DEADLINE) throw new Error('prazo da rodada esgotado; fica para a próxima');
@@ -281,7 +282,7 @@ async function readPage(url, referer, key = url, blockValidity = false) {
       res = await porGemini();
     }
   }
-  const page = { validFrom: res.validFrom ?? null, validUntil: res.validUntil ?? null, products: res.products ?? [], model: res.model, reader: res.reader, ...(motivoGemini ? { motivoGemini } : {}), readAt: new Date().toISOString() };
+  const page = { validFrom: res.validFrom ?? null, validUntil: res.validUntil ?? null, products: res.products ?? [], model: res.model, reader: res.reader, ...(motivoGemini ? { motivoGemini } : {}), ...(String(res.reader ?? '').startsWith('ocr+') ? { posicao: POSICAO_V } : {}), readAt: new Date().toISOString() };
   fs.mkdirSync(CACHE_READ, { recursive: true });
   fs.writeFileSync(f, JSON.stringify(page));
   return { ...page, cached: false };
