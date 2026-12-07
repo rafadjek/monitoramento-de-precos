@@ -1,0 +1,82 @@
+{
+  "title": "Visual novo do Bate Ofertas",
+  "question": "Qual destes visuais claros você quer no Bate Ofertas? Toque num cartão para ver a tela de celular.",
+  "options": [
+    {
+      "id": "assigned", "kind": "assigned", "kicker": "PROPOSTA PRINCIPAL",
+      "label": "Nota do caixa",
+      "lineage": "cupom fiscal de mercado, com marca-texto amarelo",
+      "thesis": "Cada produto vira um pedacinho de nota: os mercados um embaixo do outro, do mais barato para o mais caro, sem arrastar para o lado.",
+      "palette": ["#E6E9EC", "#FDFDFB", "#0F5E4A", "#FFE14D", "#1B1F24"],
+      "materials": ["papel de nota", "linha pontilhada", "marca-texto"],
+      "viewport": "Faixa verde com nome, frase e busca; categorias; cada produto em cartão branco com borda de nota rasgada, preços alinhados à direita e o mais barato grifado de amarelo.",
+      "risk": "Números em letra de máquina podem cansar se o texto todo virar assim; só os preços usam essa letra.",
+      "raised": [
+        {"from": "challenger-orienteering", "raise": "O amarelo é só do menor preço, como a cor reservada da rota no mapa."},
+        {"from": "challenger-ticket", "raise": "Preço que caiu mostra o antigo riscado ao lado, nada some sem explicação."}
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html", "htmlFrame": "390x844"
+    },
+    {
+      "id": "model-pick", "kind": "pick", "kicker": "IMPECCABLE’S PICK",
+      "label": "Etiqueta de prateleira",
+      "lineage": "etiqueta de gôndola e plaquinha de oferta",
+      "thesis": "Cada preço é uma etiqueta de prateleira, e a mais barata é a plaquinha amarela de oferta.",
+      "palette": ["#F3F4F6", "#FFFFFF", "#FFD21F", "#E21B23", "#15181C"],
+      "materials": ["etiqueta", "trilho da prateleira"],
+      "viewport": "Cabeçalho branco com filete vermelho; cada produto com as etiquetas lado a lado num trilho cinza que arrasta.",
+      "risk": "É o visual que todo comparador e encarte já usa, e continua pedindo para arrastar para o lado.",
+      "html": ".impeccable/mocks/decision/model-pick.html", "htmlFrame": "390x844"
+    },
+    {
+      "id": "challenger-warm", "kind": "challenger", "catalogId": "digital-design-canon-warm-consumer-app-surface",
+      "label": "App simples, um preço por cartão", "verdict": "competitive",
+      "lineage": "aplicativos de consumo de cantos redondos",
+      "thesis": "Mostra só o mais barato e um botão grande; os outros preços ficam atrás de um toque.",
+      "palette": ["#F1EEE9", "#FFFFFF", "#E4572E", "#23201C"],
+      "materials": ["cartões redondos", "barra embaixo"],
+      "viewport": "Busca no topo, cartões com o mais barato e o botão Pôr na lista, barra de navegação embaixo.",
+      "case": "Ganha em simplicidade, mas esconde a comparação, que é o motivo do site existir.",
+      "risk": "Fica com cara de qualquer aplicativo e a comparação some.",
+      "html": ".impeccable/mocks/decision/challenger-warm.html", "htmlFrame": "390x844"
+    },
+    {
+      "id": "challenger-ticket", "kind": "challenger", "catalogId": "vernacular-ephemera-jet-age-ticket-wallet",
+      "label": "Bilhete de avião antigo", "verdict": "declined",
+      "lineage": "carteira de passagens aéreas dos anos 60",
+      "thesis": "Cupons destacáveis para cada etapa.",
+      "palette": ["#1C2A4A", "#C8102E", "#FFFFFF", "#5B3F8C"],
+      "materials": ["papel carbono", "carimbo"],
+      "viewport": "Cupons empilhados.",
+      "case": "Não tem nada a ver com fazer compra no mercado.",
+      "kept": "Preço antigo riscado em vez de sumir.",
+      "risk": "Fantasia demais para quem quer só ver o preço.",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-jet-age-ticket-wallet-hero.webp"
+    },
+    {
+      "id": "challenger-orienteering", "kind": "challenger", "catalogId": "notation-diagram-systems-orienteering-map",
+      "label": "Mapa de orientação", "verdict": "declined",
+      "lineage": "mapa de corrida de orientação",
+      "thesis": "Rota roxa sobre o terreno.",
+      "palette": ["#FFFFFF", "#F2D640", "#8A5A2B", "#B0307F"],
+      "materials": ["curvas de nível", "rota"],
+      "viewport": "Mapa com a rota por cima.",
+      "case": "Bonito, mas confunde quem só quer comparar preço.",
+      "kept": "Uma cor reservada só para o que mais importa (o menor preço).",
+      "risk": "Ninguém reconhece de onde vem.",
+      "hero": "https://impeccable.style/worlds/cards/notation-diagram-systems-orienteering-map-hero.webp"
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "canon": true,
+  "canonCard": {
+    "kind": "canon", "label": "O padrão dos comparadores",
+    "thesis": "Branco, azul e lista simples, bem feito.",
+    "palette": ["#F5F7FA", "#FFFFFF", "#2563EB", "#111827"],
+    "materials": ["lista limpa"],
+    "viewport": "A arrumação que todo mundo já espera.",
+    "risk": "Igual a todos os outros.",
+    "html": ".impeccable/mocks/decision/canon.html", "htmlFrame": "390x844"
+  },
+  "steer": true
+}
