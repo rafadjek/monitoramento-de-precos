@@ -12,14 +12,16 @@ import { CityAdBanner, CityAdCard, CityAdChip } from './components/CityAd';
 import { FilterBar } from './components/Filters';
 import { Logo } from './components/Logo';
 import { SortMenu } from './components/SortMenu';
-import { DATA_BASE, isApp, useFromCache } from './native';
+import { DATA_BASE, isApp, licencaAvisos, pedirLicencaAvisos, sincronizarAvisos, useFromCache } from './native';
+import { bateu, migrarAvisos, novo, type Aviso } from './alerts';
+import { AvisoDialog, AvisosFaixa, AvisosPainel } from './components/Avisos';
+import { shardOf } from './history';
 import { groupBySegment, splitLoad, type Segment } from './pharma';
 import { effectiveCities, marketInCities, migrateCities, serializeCities, type Sel } from './cities';
 
 const SuaCidade = lazy(() => import('./pages/SuaCidade'));
 const SeuMercado = lazy(() => import('./pages/SeuMercado'));
 const Anuncie = lazy(() => import('./pages/Anuncie'));
-const BASE = import.meta.env.BASE_URL;
 const PAGE = 30;
 
 type MarketInfo = { name: string; file: string; products: number; storeScope: string | null; collectedAt: string; cities?: string[]; source?: 'site' | 'encarte'; segment?: Segment };
@@ -76,6 +78,16 @@ function Comparador() {
   const [shown, setShown] = useState(PAGE);
   const [favs, setFavs] = useState<Set<string>>(() => new Set(load<string[]>('bate-favoritos', [])));
   const [onlyFavs, setOnlyFavs] = useState(false);
+  // avisos de preço (alerts.ts): guardados no aparelho; no app, uma cópia vai para o lado nativo
+  const [avisos, setAvisosState] = useState<Aviso[]>(() => load<Aviso[]>('bate-avisos', []));
+  const setAvisos = (a: Aviso[]) => { setAvisosState(a); save('bate-avisos', a); };
+  const [avisoDe, setAvisoDe] = useState<Group | null>(null); // janela de criar/mudar aviso
+  const [painelAvisos, setPainelAvisos] = useState(false);
+  const [avisoShards, setAvisoShards] = useState(64);
+  // no app: false = a pessoa não deixou mostrar notificação (a janela e a lista avisam e oferecem ligar)
+  const [podeNotificar, setPodeNotificar] = useState<boolean | null>(null);
+  useEffect(() => { void licencaAvisos().then(setPodeNotificar); }, []);
+  const ligarNotificacoes = () => { void pedirLicencaAvisos().then(setPodeNotificar); };
   const [cart, setCartState] = useState<CartItem[]>(() => {
     // lista recebida por link (?lista=...) se junta à que já está no navegador
     const mine = load<CartItem[]>('bate-lista', []);
@@ -123,11 +135,13 @@ function Comparador() {
       setMarkets(first);
       setGeneratedAt(idx.generatedAt);
       setHist(idx.hist ?? null);
+      if (idx.avisos?.shards) setAvisoShards(idx.avisos.shards);
       // grupos que se juntaram desde a última visita: troca os ids guardados (favoritos e lista) pelos novos
       const aliases: Aliases = idx.aliases ?? {};
       if (Object.keys(aliases).length) {
         setFavs((cur) => { if (!precisaMigrar([...cur], aliases)) return cur; const n = new Set(migrateFavs([...cur], aliases)); save('bate-favoritos', [...n]); return n; });
         setCartState((cur) => { if (!precisaMigrar(cur.map((c) => c.g), aliases)) return cur; const n = umPorProduto(migrateCart(cur, aliases)); save('bate-lista', n); return n; });
+        setAvisosState((cur) => { if (!precisaMigrar(cur.map((a) => a.g), aliases)) return cur; const n = migrarAvisos(cur, aliases); save('bate-avisos', n); return n; });
       }
       setAll(prepare(parts));
       setStatus('ok');
@@ -208,6 +222,22 @@ function Comparador() {
     return out.sort((x, y) => ((lvl.get(x.id) ?? 1) - (lvl.get(y.id) ?? 1)) || by(x, y));
   }, [groups, hays, terms, category, sel, sort, onlyFavs, favs]);
 
+  const avisoMap = useMemo(() => new Map(avisos.map((a) => [a.g, a])), [avisos]);
+  const salvarAviso = (a: Aviso) => {
+    const primeiro = !avisos.length;
+    setAvisos([...avisos.filter((x) => x.g !== a.g), a]);
+    if (primeiro && isApp()) ligarNotificacoes(); // Android 13+: pergunta uma vez se pode mostrar notificação
+  };
+  const apagarAviso = (id: string) => setAvisos(avisos.filter((x) => x.g !== id));
+  // avisos que bateram e ainda não foram vistos (a faixa some com "Entendi" e só volta se o preço baixar mais)
+  const achados = useMemo(() => (status === 'ok' ? avisos.flatMap((a) => { const hit = bateu(a, byId.get(a.g)); return hit && novo(a, hit) ? [{ a, hit }] : []; }) : []), [avisos, byId, status]);
+  const marcarVistos = () => setAvisos(avisos.map((a) => { const h = achados.find((x) => x.a.g === a.g); return h ? { ...a, visto: h.hit.preco } : a; }));
+  // no app: a tarefa diária do Android confere estes avisos nos mercados da região escolhida
+  useEffect(() => {
+    if (!isApp() || status !== 'ok') return;
+    void sincronizarAvisos(avisos.map((a) => ({ g: a.g, nome: a.nome, alvo: a.alvo, shard: shardOf(a.g, avisoShards), unidade: !!a.unidade })), cities === null ? [] : [...inCity]);
+  }, [avisos, status, cities, inCity, avisoShards]);
+  const verProduto = (g: Group) => { clear(); setQ(g.name); requestAnimationFrame(() => results.current?.scrollIntoView({ behavior: 'smooth' })); };
   const toggleFav = (id: string) => { const n = new Set(favs); if (n.has(id)) n.delete(id); else n.add(id); setFavs(n); save('bate-favoritos', [...n]); };
   // ícone do carrinho na etiqueta: põe 1 unidade (m: mercado escolhido; sem m, o carrinho escolhe o mais barato),
   // tira se for a mesma etiqueta, troca o mercado se for outra. Mais unidades: no Carrinho Inteligente.
@@ -262,11 +292,11 @@ function Comparador() {
     irOfertas.current = false;
     requestAnimationFrame(() => document.getElementById('ofertas')?.scrollIntoView({ behavior: 'smooth' }));
   }, [comOfertas]);
-  const listProps = { only: sel, favs, onFav: toggleFav, line, onPick: pick, picked, onSelect: select, hist, base: DATA_BASE };
+  const listProps = { only: sel, favs, onFav: toggleFav, line, onPick: pick, picked, onSelect: select, hist, base: DATA_BASE, avisos: avisoMap, onAviso: setAvisoDe };
 
   return (
-    <div className="min-h-screen" style={{ background: `linear-gradient(180deg, rgba(6,11,26,.2) 0, rgba(6,11,26,.75) 300px, #060b1a 560px), url(${BASE}fundo.webp) top center / max(1500px, 100%) auto no-repeat, #060b1a` }}>
-      <header ref={hdr} className="sticky top-0 z-30 border-b border-edge/80 bg-night shadow-[0_8px_24px_rgba(0,0,0,.45)]">
+    <div className="min-h-screen bg-night">
+      <header ref={hdr} className="sticky top-0 z-30 border-b border-edge bg-panel shadow-[0_2px_10px_rgba(21,32,51,.07)]">
         <div className="mx-auto flex max-w-[1920px] items-center gap-2 px-4 py-2 sm:gap-3">
           <div className="shrink-0"><Logo compact /></div>
           {/* celular: anúncio ao lado do nome (no computador o anúncio fica no cartão da coluna) */}
@@ -274,18 +304,22 @@ function Comparador() {
           {/* o título fica no cabeçalho (no celular só para leitor de tela), para os produtos subirem */}
           <div className={app ? 'sr-only' : 'sr-only min-w-0 md:not-sr-only md:border-l md:border-edge md:pl-4'}>
             <h1 id="comparador-h1" tabIndex={-1} className="font-display text-[1.7rem] font-extrabold italic uppercase leading-none tracking-tight outline-none">
-              <span className="titulo-brilho items-center"><Icon name="bolt" className="mr-1.5 h-6 w-6 shrink-0 text-fire drop-shadow-[0_0_10px_rgba(255,138,30,.7)]" fill />Combate de&nbsp;<span className="title-fire">preços</span></span>
+              <span className="titulo-brilho items-center"><Icon name="bolt" className="mr-1.5 h-6 w-6 shrink-0 text-fire" fill />Combate de&nbsp;<span className="title-fire">preços</span></span>
             </h1>
             <p className="mt-1 hidden truncate text-xs font-bold uppercase tracking-wide text-ink/75 xl:block">Todos supermercados num duelo pelo menor preço: e quem ganha é você!</p>
           </div>
           <nav className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
             <a href="#ofertas" onClick={verOfertas} className={`${app ? 'flex' : 'hidden sm:flex'} flex-col items-center px-2 text-xs text-muted hover:text-ink`}><Icon name="flame" className="h-6 w-6 text-fire" fill />Ofertas</a>
+            <button type="button" onClick={() => setPainelAvisos(true)} aria-label={`Meus avisos de preço${avisos.length ? `: ${avisos.length}` : ''}`} className="relative flex flex-col items-center px-1 text-xs text-muted hover:text-ink sm:px-2">
+              <Icon name="bell" className="h-6 w-6" /><span className={app ? '' : 'hidden sm:inline'}>Avisos</span>
+              {avisos.length > 0 && <span className={`num absolute -top-1 right-0 grid h-5 min-w-5 place-items-center rounded-full px-1 text-[0.7rem] font-bold text-white ${achados.length ? 'bg-neon' : 'bg-sky'}`}>{avisos.length}</span>}
+            </button>
             <button onClick={() => setOnlyFavs(!onlyFavs)} aria-pressed={onlyFavs} aria-label="Favoritos" className={`flex flex-col items-center px-1 text-xs sm:px-2 ${onlyFavs ? 'text-signal' : 'text-muted hover:text-ink'}`}>
               <Icon name="heart" className="h-6 w-6" fill={onlyFavs} /><span className={app ? '' : 'hidden sm:inline'}>Favoritos</span>
             </button>
             <a href="#carrinho" onClick={() => setCartOpen(true)} className="relative flex items-center gap-1.5 rounded-xl border border-gold/70 px-2.5 py-2 font-bold hover:bg-gold/10 sm:gap-2 sm:px-3">
-              <Icon name="cart" className="h-5 w-5 text-gold" /><span className="hidden sm:inline">Minha lista</span>
-              {cart.length > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[0.7rem] font-bold text-night">{cart.length}</span>}
+              <Icon name="cart" className="h-5 w-5 text-gold-ink" /><span className="hidden sm:inline">Minha lista</span>
+              {cart.length > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[0.7rem] font-bold text-ink">{cart.length}</span>}
             </a>
           </nav>
         </div>
@@ -296,6 +330,10 @@ function Comparador() {
           <span className="block rounded-lg border border-edge bg-panel2/70 px-3 py-1.5">Sem internet: mostrando os dados salvos{updated && <> de <b className="text-ink">{updated}</b></>}.</span>
         </p>
       )}
+
+      <AvisosFaixa hits={achados} onVerTodos={() => { marcarVistos(); setPainelAvisos(true); }} onFechar={marcarVistos} />
+      {avisoDe && <AvisoDialog g={avisoDe} aviso={avisoMap.get(avisoDe.id)} app={app} semLicenca={podeNotificar === false} onLigar={ligarNotificacoes} onSave={salvarAviso} onDelete={() => apagarAviso(avisoDe.id)} onClose={() => setAvisoDe(null)} />}
+      {painelAvisos && <AvisosPainel avisos={avisos} byId={byId} semLicenca={podeNotificar === false} onLigar={ligarNotificacoes} onRestore={(a) => setAvisos([...avisos.filter((x) => x.g !== a.g), a])} onEdit={(g) => setAvisoDe(g)} onDelete={apagarAviso} onVer={verProduto} onClose={() => setPainelAvisos(false)} />}
 
       {/* Computador largo: filtros | busca + lista | carrinho. Telas médias: busca + lista | carrinho (filtros abrem acima
           da lista). Celular: busca (fixa), carrinho num resumo, lista. A busca é a tampa do cartão da lista: os dois
@@ -310,11 +348,11 @@ function Comparador() {
           <form role="search" onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); results.current?.scrollIntoView({ behavior: 'smooth' }); }}
             className="flex gap-2 lg:rounded-t-2xl lg:border lg:border-b-0 lg:border-edge lg:bg-panel lg:px-4 lg:pb-3 lg:pt-4">
             <label className="search-box flex h-14 min-w-0 flex-1 items-center gap-3 rounded-xl pl-4 pr-1.5">
-              <Icon name="search" className="h-6 w-6 shrink-0 text-gold" />
+              <Icon name="search" className="h-6 w-6 shrink-0 text-gold-ink" />
               <span className="sr-only">Buscar produto</span>
               <input type="search" enterKeyHint="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Busque arroz, café, sabão em pó…" className="h-full w-0 min-w-0 flex-1 bg-transparent text-lg font-bold text-ink outline-none placeholder:font-normal placeholder:text-ink/55 [&::-webkit-search-cancel-button]:hidden" />
               {q && <button type="button" onClick={() => setQ('')} aria-label="Limpar busca" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-muted hover:bg-edge hover:text-ink"><Icon name="x" className="h-5 w-5" /></button>}
-              <button type="submit" className="hidden h-11 shrink-0 items-center rounded-lg bg-gold px-4 font-display text-lg font-bold uppercase tracking-wide text-night hover:brightness-110 active:scale-[.98] sm:flex">Bater preço</button>
+              <button type="submit" className="hidden h-11 shrink-0 items-center rounded-lg bg-gold px-4 font-display text-lg font-bold uppercase tracking-wide text-ink hover:brightness-110 active:scale-[.98] sm:flex">Bater preço</button>
             </label>
           </form>
         </div>
@@ -342,7 +380,7 @@ function Comparador() {
               {/* título com a contagem embaixo (no celular, ao lado), para os filtros caberem na mesma linha */}
               <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 lado:block">
                 <h2 className="min-w-0 font-display text-2xl font-bold leading-none">
-                  {dq ? <>Resultados para <span className="text-gold">“{dq}”</span></> : onlyFavs ? 'Seus favoritos' : category ? CATEGORIES.find((c) => c.id === category)?.label : 'Todos os produtos'}
+                  {dq ? <>Resultados para <span className="text-gold-ink">“{dq}”</span></> : onlyFavs ? 'Seus favoritos' : category ? CATEGORIES.find((c) => c.id === category)?.label : 'Todos os produtos'}
                 </h2>
                 {pronto && <span className="num text-sm text-muted lado:mt-1 lado:block">{list.length.toLocaleString('pt-BR')} {list.length === 1 ? 'produto' : 'produtos'}</span>}
               </div>
@@ -359,7 +397,7 @@ function Comparador() {
                 {sel.map((m) => (
                   <button key={m} type="button" onClick={() => setSel(sel.filter((x) => x !== m))} aria-label={`Tirar ${m} do filtro`}
                     className="inline-flex min-h-[2rem] items-center gap-1.5 rounded-full border border-gold/70 bg-gold/10 pl-3 pr-2 text-xs font-bold hover:bg-gold/20">
-                    {m}<Icon name="x" className="h-3.5 w-3.5 text-gold" />
+                    {m}<Icon name="x" className="h-3.5 w-3.5 text-gold-ink" />
                   </button>
                 ))}
                 {sel.length === 1 && scopeOf.get(sel[0]) && <span className="text-xs text-muted">{scopeOf.get(sel[0])}</span>}
@@ -372,13 +410,13 @@ function Comparador() {
             {status === 'error' && (
               <div role="alert" className="mx-3 mb-3 rounded-xl border border-signal/60 p-4 sm:mx-4">
                 <p className="font-bold">Não consegui carregar os preços.</p>
-                <button onClick={() => setAttempt((a) => a + 1)} className="mt-2 rounded-xl bg-sky px-4 py-2 font-bold text-night">Tentar de novo</button>
+                <button onClick={() => setAttempt((a) => a + 1)} className="mt-2 rounded-xl bg-sky px-4 py-2 font-bold text-white">Tentar de novo</button>
               </div>
             )}
             {status === 'ok' && none && (
               <div role="status" className="mx-3 mb-3 rounded-xl border border-gold/60 p-6 text-center sm:mx-4">
                 <p className="font-bold">Nenhuma cidade selecionada. Marque uma cidade no filtro de região, ao lado do título da lista, para ver os preços.</p>
-                <button onClick={() => setCities(null)} className="mt-3 rounded-xl bg-gold px-4 py-2 font-bold text-night hover:brightness-110">Marcar todas</button>
+                <button onClick={() => setCities(null)} className="mt-3 rounded-xl bg-gold px-4 py-2 font-bold text-ink hover:brightness-110">Marcar todas</button>
               </div>
             )}
             {pronto && list.length === 0 && (

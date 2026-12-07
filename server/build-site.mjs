@@ -286,6 +286,27 @@ for (const o of flat) delete o.ean; // só serve para agrupar; o site não usa
   index.baixou = [...best.values()].sort((a, b) => b.pct - a.pct).slice(0, 30);
   console.log(`histórico: ${Object.keys(h.ids).length} ofertas; baixou na semana: ${best.size}`);
 }
+// Aviso de preço do app Android (app/src/alerts.ts): o aparelho confere uma vez por dia só o pedaço dos produtos com
+// aviso (data/avisos/NN.json, mesmo FNV-1a do histórico). Os grupos saem do mesmo cálculo do site (app/src/lib.ts):
+// por produto, [preço da embalagem, preço de cada unidade, mercado], sem preço fora do padrão. O aparelho usa um ou outro
+// conforme o aviso foi criado (com a região escolhida o site pode comparar pela embalagem e o servidor pela unidade).
+try {
+  const { buildGroups, each } = await import('../app/src/lib.ts');
+  const agora = Date.now();
+  const vivas = flat.filter((o) => !o.validUntil || new Date(o.validUntil).getTime() > agora).map((o) => ({ ...o, _n: '' }));
+  const AV = path.join(OUT, 'avisos');
+  fs.rmSync(AV, { recursive: true, force: true });
+  fs.mkdirSync(AV, { recursive: true });
+  const pedacos = Array.from({ length: HIST_SHARDS }, () => ({}));
+  for (const g of buildGroups(vivas)) {
+    const its = g.items.filter((i) => !g.odd.includes(i.id)).map((i) => [i.price, Math.round(each(i) * 100) / 100, i.market]);
+    if (its.length) pedacos[histShard(g.id)][g.id] = its;
+  }
+  pedacos.forEach((ids, n) => fs.writeFileSync(path.join(AV, `${n}.json`), JSON.stringify(ids)));
+  index.avisos = { shards: HIST_SHARDS };
+} catch (e) {
+  console.log(`::warning::avisos de preço não gerados: ${e.message}`);
+}
 index.groupsByEan = groups.filter((g) => g.key.startsWith('ean:')).length;
 index.groups = groups.length;
 for (const b of built) fs.writeFileSync(path.join(OUT, `${slug(b.market)}.json`), JSON.stringify(b.slim));

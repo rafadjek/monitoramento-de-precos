@@ -30,7 +30,8 @@ Comparação local e diária, lida das fontes das próprias lojas da cidade (sit
 
 ## Brand Commitments
 - Nome: Bate Ofertas.
-- Frase "Combate de preços" continua (confirmado pelo Rafael em 06/12/2026). Logo, cores e o resto do visual podem mudar.
+- Frase "Combate de preços" continua (confirmado pelo Rafael em 06/12/2026).
+- A arrumação da tela fica como está (cabeçalho, busca, categorias, etiquetas lado a lado, Carrinho Inteligente, Ofertas do Dia). Mudança de visual = paleta e poucos detalhes (Rafael, 06/12/2026, ao recusar propostas de layout novo). Desde 06/12 o tema é claro.
 
 ## Evidence on Hand
 Dados reais em `app/public/data/` (cerca de 40 mil ofertas, 10 mil produtos agrupados). Logos dos mercados em `app/public/logos/`. Nada de depoimento, cliente ou número inventado.

@@ -8,12 +8,11 @@ import { EMAIL, WHATSAPP_TEXT, waLink } from './sua-cidade/contact';
 import { LeadForm } from './sua-cidade/Form';
 
 import { DATA_BASE } from '../native';
-const BASE = import.meta.env.BASE_URL;
 const TITLE = 'Leve o Bate Ofertas para a sua cidade';
 const DESC = 'Seu próprio comparador de preços de supermercado, com a sua marca e os mercados da sua cidade. Prazo estimado a partir de 2 semanas.';
 
-const btnWa = 'inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl bg-neon px-6 text-lg font-bold text-night shadow-neon hover:brightness-110';
-const btnGhost = 'inline-flex min-h-[3.25rem] items-center justify-center rounded-xl border-2 border-ink/40 px-6 text-lg font-bold text-ink hover:border-gold hover:text-gold';
+const btnWa = 'inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl bg-neon px-6 text-lg font-bold text-white shadow-neon hover:brightness-110';
+const btnGhost = 'inline-flex min-h-[3.25rem] items-center justify-center rounded-xl border-2 border-ink/40 px-6 text-lg font-bold text-ink hover:border-gold hover:text-gold-ink';
 // Âncora interna: a rota é por hash, então "#planos" tiraria o visitante desta página
 const goTo = (id: string) => (e: { preventDefault: () => void }) => {
   e.preventDefault();
@@ -38,7 +37,7 @@ function WaButton({ text, children, className = btnWa }: { text?: string; childr
 }
 
 // Fita de promoção (listras douradas) que separa o topo do resto
-const Tape = () => <div aria-hidden className="h-3" style={{ background: 'repeating-linear-gradient(-45deg, #ffc21a 0 14px, #060b1a 14px 28px)' }} />;
+const Tape = () => <div aria-hidden className="h-3" style={{ background: 'repeating-linear-gradient(-45deg, #ffc21a 0 14px, #152033 14px 28px)' }} />;
 
 function Section({ id, tone = 'dark', children }: { id?: string; tone?: 'dark' | 'panel'; children: ReactNode }) {
   return (
@@ -55,12 +54,12 @@ function HeroTag() {
       <defs>
         <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffd23a" /><stop offset="1" stopColor="#ff8a1e" /></linearGradient>
       </defs>
-      <path d="M170 0c-40 40-70 70-70 100" fill="none" stroke="#8c9ac0" strokeWidth="3" strokeLinecap="round" />
+      <path d="M170 0c-40 40-70 70-70 100" fill="none" stroke="#556175" strokeWidth="3" strokeLinecap="round" />
       <path d="M60 110 L130 90 L210 90 L280 110 Q300 116 300 140 L300 360 Q300 385 275 385 L65 385 Q40 385 40 360 L40 140 Q40 116 60 110Z" fill="url(#tg)" />
-      <circle cx="170" cy="122" r="16" fill="#060b1a" />
-      <text x="170" y="200" textAnchor="middle" fontFamily="'Barlow Condensed',sans-serif" fontWeight="700" fontSize="34" fill="#060b1a">LEVE PARA</text>
-      <text x="170" y="272" textAnchor="middle" fontFamily="'Barlow Condensed',sans-serif" fontWeight="800" fontStyle="italic" fontSize="76" fill="#060b1a">SUA</text>
-      <text x="170" y="344" textAnchor="middle" fontFamily="'Barlow Condensed',sans-serif" fontWeight="800" fontStyle="italic" fontSize="76" fill="#060b1a">CIDADE</text>
+      <circle cx="170" cy="122" r="16" fill="#152033" />
+      <text x="170" y="200" textAnchor="middle" fontFamily="'Barlow Condensed',sans-serif" fontWeight="700" fontSize="34" fill="#152033">LEVE PARA</text>
+      <text x="170" y="272" textAnchor="middle" fontFamily="'Barlow Condensed',sans-serif" fontWeight="800" fontStyle="italic" fontSize="76" fill="#152033">SUA</text>
+      <text x="170" y="344" textAnchor="middle" fontFamily="'Barlow Condensed',sans-serif" fontWeight="800" fontStyle="italic" fontSize="76" fill="#152033">CIDADE</text>
     </svg>
   );
 }
@@ -81,8 +80,8 @@ function PlanCard({ p, ev }: { p: Plan; ev: PromoEvent | null }) {
     : `Olá! Quero saber mais sobre o plano ${p.name} do Bate Ofertas para a minha cidade.`;
   return (
     <article className={`relative flex flex-col rounded-3xl border-2 p-5 ${p.highlight ? 'border-gold bg-panel2 shadow-[0_0_0_1px_rgba(255,194,26,.5),0_0_34px_rgba(255,194,26,.22)]' : 'border-edge bg-panel'}`}>
-      {p.highlight && <span className="absolute -top-4 left-5 rounded-full bg-gold px-4 py-1 text-sm font-bold text-night">Recomendado</span>}
-      {s.promo && ev && <span className="absolute -top-4 right-5 rounded-full bg-fire px-3 py-1 text-sm font-bold text-night">🔥 {ev.nome}</span>}
+      {p.highlight && <span className="absolute -top-4 left-5 rounded-full bg-gold px-4 py-1 text-sm font-bold text-ink">Recomendado</span>}
+      {s.promo && ev && <span className="absolute -top-4 right-5 rounded-full bg-fire px-3 py-1 text-sm font-bold text-white">🔥 {ev.nome}</span>}
       <h3 className="font-display text-3xl font-extrabold italic uppercase leading-none">{p.name}</h3>
       <p className="mt-1 text-sm text-muted">{p.para}</p>
       <div className="mt-4 border-t-2 border-dashed border-edge pt-3">
@@ -135,7 +134,7 @@ export default function SuaCidade() {
   const heroWa = ev ? `Olá! Quero saber como levar o Bate Ofertas para a minha cidade. Vi a oferta ${ev.nome} (até ${endLabel(ev)}).` : undefined;
 
   return (
-    <div className="min-h-screen pb-24 md:pb-0" style={{ background: `linear-gradient(180deg, rgba(6,11,26,.35) 0, rgba(6,11,26,.85) 420px, #060b1a 620px), url(${BASE}fundo.webp) top center / max(1500px, 100%) auto no-repeat, #060b1a` }}>
+    <div className="min-h-screen bg-night pb-24 md:pb-0">
       <header className="border-b border-edge/80 bg-night/90">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2">
           <Logo href="#" label="Bate Ofertas, voltar ao comparador" />
@@ -150,7 +149,7 @@ export default function SuaCidade() {
         {/* hero curto */}
         <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 pb-8 pt-6 sm:gap-8 sm:pb-10 sm:pt-10">
           <div>
-            {ev && <p className="mb-3 inline-block rounded-full bg-fire px-3 py-1 text-sm font-bold text-night">🔥 {ev.nome}: planos com preço especial até {endLabel(ev)}</p>}
+            {ev && <p className="mb-3 inline-block rounded-full bg-fire px-3 py-1 text-sm font-bold text-white">🔥 {ev.nome}: planos com preço especial até {endLabel(ev)}</p>}
             <h1 id="venda-h1" tabIndex={-1} className="outline-none font-display text-[2.3rem] font-extrabold italic uppercase leading-[0.9] tracking-tight sm:text-6xl lg:text-7xl">
               Leve o Bate Ofertas para a <span className="title-fire">sua cidade</span>
             </h1>
@@ -201,7 +200,7 @@ export default function SuaCidade() {
           <ol className="mt-5 grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
             {STEPS.map((s, i) => (
               <li key={s.t} className="flex gap-3">
-                <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gold font-display text-xl font-extrabold italic text-night">{i + 1}</span>
+                <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gold font-display text-xl font-extrabold italic text-ink">{i + 1}</span>
                 <div>
                   <h3 className="font-display text-xl font-bold leading-none">{s.t}</h3>
                   <p className="mt-1 text-sm text-ink/90">{s.d}</p>
@@ -231,7 +230,7 @@ export default function SuaCidade() {
               <details key={f.q} className="group px-4 py-2 open:bg-panel2/60">
                 <summary className="flex min-h-[2.75rem] cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">
                   {f.q}
-                  <Icon name="plus" className="h-5 w-5 shrink-0 text-gold transition-transform group-open:rotate-45" />
+                  <Icon name="plus" className="h-5 w-5 shrink-0 text-gold-ink transition-transform group-open:rotate-45" />
                 </summary>
                 <p className="mb-2 max-w-2xl text-sm text-ink/90 sm:text-base">{f.a}</p>
               </details>
@@ -258,7 +257,7 @@ export default function SuaCidade() {
       </main>
 
       {/* celular: botão fixo de WhatsApp */}
-      <a href={waLink(heroWa)} target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp" className="fixed inset-x-4 bottom-4 z-40 flex min-h-[3.5rem] items-center justify-center gap-2 rounded-2xl bg-neon text-lg font-bold text-night shadow-[0_6px_28px_rgba(34,227,107,.5)] md:hidden">
+      <a href={waLink(heroWa)} target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp" className="fixed inset-x-4 bottom-4 z-40 flex min-h-[3.5rem] items-center justify-center gap-2 rounded-2xl bg-neon text-lg font-bold text-white shadow-[0_6px_28px_rgba(10,122,58,.3)] md:hidden">
         <WaIcon />Falar no WhatsApp
       </a>
     </div>

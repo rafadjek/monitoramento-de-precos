@@ -51,7 +51,7 @@ export function SortMenu({ value, options, onChange, padrao = 'auto' }: { value:
               <button key={o.id} ref={(el) => { itens.current[i] = el; }} type="button" role="menuitemradio" aria-checked={sel}
                 onClick={() => { onChange(o.id); fechar(); }}
                 className={`flex min-h-[2.75rem] w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm outline-none hover:bg-sky/10 focus-visible:bg-sky/10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold ${sel ? 'text-ink' : 'text-ink/85'}`}>
-                <span className="grid h-5 w-5 shrink-0 place-items-center">{sel && <Icon name="check" className="h-5 w-5 text-gold" />}</span>
+                <span className="grid h-5 w-5 shrink-0 place-items-center">{sel && <Icon name="check" className="h-5 w-5 text-gold-ink" />}</span>
                 <span className="min-w-0 flex-1">
                   <span className={`block ${sel ? 'font-bold' : ''}`}>{o.label}</span>
                   {o.dica && <span className="block text-[0.8125rem] text-muted">{o.dica}</span>}

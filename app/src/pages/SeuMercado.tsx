@@ -12,13 +12,12 @@ import { DATA_BASE } from '../native';
 // Mesma estrutura da página de cidade: abertura com a disputa de etiquetas (o seu mercado passa para o primeiro lugar
 // quando o preço ganha), números reais e os concorrentes que já estão no site (lidos de data/index.json), ganhos,
 // regra do ranking, passos, planos, dúvidas, formulário. Texto e preços em seu-mercado/conteudo.ts.
-const BASE = import.meta.env.BASE_URL;
 const TITLE = 'Coloque seu mercado no Bate Ofertas';
 const DESC = 'Seu mercado lado a lado com Atacadão, Extra, Nagumo e os outros de Mauá e Ribeirão Pires. Planos a partir de R$ 59 por mês.';
 const MENOR = PLANOS_MERCADO[0].mensal;
 
-const btnWa = 'inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl bg-neon px-6 text-lg font-bold text-night shadow-neon hover:brightness-110';
-const btnGhost = 'inline-flex min-h-[3.25rem] items-center justify-center rounded-xl border-2 border-ink/40 px-6 text-lg font-bold text-ink hover:border-gold hover:text-gold';
+const btnWa = 'inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl bg-neon px-6 text-lg font-bold text-white shadow-neon hover:brightness-110';
+const btnGhost = 'inline-flex min-h-[3.25rem] items-center justify-center rounded-xl border-2 border-ink/40 px-6 text-lg font-bold text-ink hover:border-gold hover:text-gold-ink';
 const h2 = 'font-display text-[1.9rem] font-extrabold italic uppercase leading-[0.95] tracking-tight sm:text-4xl';
 // Âncora interna: a rota é por hash, então "#planos" tiraria o visitante desta página
 const goTo = (id: string) => (e: { preventDefault: () => void }) => {
@@ -37,7 +36,7 @@ function WaIcon({ className = 'h-6 w-6' }: { className?: string }) {
 function WaButton({ text, children, className = btnWa }: { text?: string; children: ReactNode; className?: string }) {
   return <a href={waLink(text ?? MSG_MERCADO)} target="_blank" rel="noopener noreferrer" className={className}><WaIcon />{children}</a>;
 }
-const Tape = () => <div aria-hidden className="h-3" style={{ background: 'repeating-linear-gradient(-45deg, #ffc21a 0 14px, #060b1a 14px 28px)' }} />;
+const Tape = () => <div aria-hidden className="h-3" style={{ background: 'repeating-linear-gradient(-45deg, #ffc21a 0 14px, #152033 14px 28px)' }} />;
 
 function Section({ id, tone = 'dark', children }: { id?: string; tone?: 'dark' | 'panel'; children: ReactNode }) {
   return (
@@ -57,7 +56,7 @@ function Disputa() {
   ];
   return (
     <figure className="relative mx-auto w-full max-w-[30rem]">
-      <div className="rounded-2xl border border-edge bg-panel p-3 shadow-[0_18px_44px_rgba(0,0,0,.5)] sm:p-4">
+      <div className="rounded-2xl border border-edge bg-panel p-3 shadow-[0_14px_36px_rgba(21,32,51,.14)] sm:p-4">
         <div className="flex items-center gap-3">
           <span aria-hidden className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white/95">
             <svg viewBox="0 0 24 24" className="h-8 w-8" fill="none" strokeWidth={1.6} strokeLinejoin="round">
@@ -72,8 +71,8 @@ function Disputa() {
         </div>
         <div className="mt-3 grid grid-cols-3 gap-2" role="list" aria-label="Preços do produto, do mais barato ao mais caro">
           {tags.map((t) => (
-            <div key={t.n} role="listitem" className={`flex min-w-0 flex-col justify-between rounded-xl border px-2 py-2 sm:px-3 ${t.seu ? 'disputa-seu border-neon/80 bg-[#0e2735]' : 'disputa-outro border-edge/80 bg-panel2'}`}>
-              <p className={`text-[0.8125rem] font-bold leading-tight sm:text-sm ${t.seu ? 'text-gold' : 'text-ink/80'}`}>{t.n}</p>
+            <div key={t.n} role="listitem" className={`flex min-w-0 flex-col justify-between rounded-xl border px-2 py-2 sm:px-3 ${t.seu ? 'disputa-seu border-neon/80 bg-neon/10' : 'disputa-outro border-edge/80 bg-panel2'}`}>
+              <p className={`text-[0.8125rem] font-bold leading-tight sm:text-sm ${t.seu ? 'text-gold-ink' : 'text-ink/80'}`}>{t.n}</p>
               <p className={`num mt-1 flex items-start font-display font-bold leading-none ${t.seu ? 'text-neon' : 'text-ink'}`}>
                 <span className="mt-0.5 text-[0.7rem]">R$</span><span className={t.seu ? 'text-[1.75rem] sm:text-3xl' : 'text-2xl sm:text-[1.65rem]'}>{t.p}</span>
               </p>
@@ -100,7 +99,7 @@ function CartaoPlano({ p }: { p: PlanoMercado }) {
   const wa = `Olá! Tenho um mercado e quero o plano ${p.nome} do Bate Ofertas.\n\nNome do mercado:\nCidade:`;
   return (
     <article className={`relative flex flex-col rounded-3xl border-2 p-5 ${p.destaque ? 'border-gold bg-panel2 shadow-[0_0_0_1px_rgba(255,194,26,.5),0_10px_34px_rgba(255,194,26,.18)]' : 'border-edge bg-panel'}`}>
-      {p.destaque && <span className="absolute -top-4 left-5 rounded-full bg-gold px-4 py-1 text-sm font-bold text-night">Mais escolhido</span>}
+      {p.destaque && <span className="absolute -top-4 left-5 rounded-full bg-gold px-4 py-1 text-sm font-bold text-ink">Mais escolhido</span>}
       <h3 className="font-display text-3xl font-extrabold italic uppercase leading-none">{p.nome}</h3>
       <p className="mt-1 text-sm text-muted">{p.para}</p>
       <div className="mt-4 border-t-2 border-dashed border-edge pt-3">
@@ -146,7 +145,7 @@ export default function SeuMercado() {
   const redes = stats?.redes.slice(0, 8) ?? [];
 
   return (
-    <div className="min-h-screen pb-24 md:pb-0" style={{ background: `linear-gradient(180deg, rgba(6,11,26,.35) 0, rgba(6,11,26,.85) 420px, #060b1a 620px), url(${BASE}fundo.webp) top center / max(1500px, 100%) auto no-repeat, #060b1a` }}>
+    <div className="min-h-screen bg-night pb-24 md:pb-0">
       <header className="border-b border-edge/80 bg-night/90">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2">
           <Logo href="#" label="Bate Ofertas, voltar ao comparador" />
@@ -169,7 +168,7 @@ export default function SeuMercado() {
               <WaButton>Quero meu mercado aqui</WaButton>
               <a href="#/seu-mercado" onClick={goTo('planos')} className={btnGhost}>Ver os planos</a>
             </div>
-            <p className="mt-4 text-sm text-ink/80">A partir de <b className="text-gold">R$ {MENOR} por mês</b>, sem taxa de implantação e sem fidelidade.</p>
+            <p className="mt-4 text-sm text-ink/80">A partir de <b className="text-gold-ink">R$ {MENOR} por mês</b>, sem taxa de implantação e sem fidelidade.</p>
           </div>
           <Disputa />
         </div>
@@ -209,7 +208,7 @@ export default function SeuMercado() {
             <ul className="divide-y divide-edge border-y border-edge">
               {GANHOS.map((g) => (
                 <li key={g.t} className="flex gap-4 py-5">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gold/15 text-gold"><Icon name={g.icon} className="h-6 w-6" /></span>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gold/15 text-gold-ink"><Icon name={g.icon} className="h-6 w-6" /></span>
                   <div>
                     <h3 className="text-lg font-bold leading-tight">{g.t}</h3>
                     <p className="mt-1 text-ink/80">{g.d}</p>
@@ -223,7 +222,7 @@ export default function SeuMercado() {
         {/* a regra que dá confiança */}
         <section aria-labelledby="regra-t" className="border-y border-gold/40 bg-gradient-to-r from-gold/[.08] via-panel to-panel">
           <div className="mx-auto grid max-w-6xl items-center gap-4 px-4 py-8 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-6">
-            <Icon name="crown" className="h-12 w-12 text-gold" />
+            <Icon name="crown" className="h-12 w-12 text-gold-ink" />
             <div>
               <h2 id="regra-t" className="font-display text-2xl font-extrabold uppercase leading-tight sm:text-3xl">O ranking é só pelo preço. Ninguém compra o primeiro lugar.</h2>
               <p className="mt-1 max-w-3xl text-ink/85">Nem os parceiros. É por isso que as pessoas confiam no comparador, e é essa confiança que leva o cliente até a sua loja quando o seu preço ganha.</p>
@@ -237,7 +236,7 @@ export default function SeuMercado() {
           <ol className="mt-6 grid gap-6 sm:grid-cols-3">
             {PASSOS_MERCADO.map((p, i) => (
               <li key={p.t} className="flex gap-3">
-                <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gold font-display text-xl font-extrabold italic text-night">{i + 1}</span>
+                <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gold font-display text-xl font-extrabold italic text-ink">{i + 1}</span>
                 <div>
                   <h3 className="font-display text-xl font-bold leading-none">{p.t}</h3>
                   <p className="mt-1 text-sm text-ink/90">{p.d}</p>
@@ -264,7 +263,7 @@ export default function SeuMercado() {
               <details key={f.q} className="group px-4 py-2 open:bg-panel2/60">
                 <summary className="flex min-h-[2.75rem] cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">
                   {f.q}
-                  <Icon name="plus" className="h-5 w-5 shrink-0 text-gold transition-transform group-open:rotate-45" />
+                  <Icon name="plus" className="h-5 w-5 shrink-0 text-gold-ink transition-transform group-open:rotate-45" />
                 </summary>
                 <p className="mb-2 max-w-2xl text-sm text-ink/90 sm:text-base">{f.a}</p>
               </details>
@@ -291,7 +290,7 @@ export default function SeuMercado() {
       </main>
 
       {/* celular: botão fixo de WhatsApp */}
-      <a href={waLink(MSG_MERCADO)} target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp" className="fixed inset-x-4 bottom-4 z-40 flex min-h-[3.5rem] items-center justify-center gap-2 rounded-2xl bg-neon text-lg font-bold text-night shadow-[0_6px_28px_rgba(34,227,107,.5)] md:hidden">
+      <a href={waLink(MSG_MERCADO)} target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp" className="fixed inset-x-4 bottom-4 z-40 flex min-h-[3.5rem] items-center justify-center gap-2 rounded-2xl bg-neon text-lg font-bold text-white shadow-[0_6px_28px_rgba(10,122,58,.3)] md:hidden">
         <WaIcon />Quero meu mercado aqui
       </a>
     </div>

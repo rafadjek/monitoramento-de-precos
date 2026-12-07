@@ -9,28 +9,20 @@
 @tailwind utilities;
 
 @layer base {
-  html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: light; }
   body {
     @apply bg-night font-sans text-ink antialiased;
   }
-  :focus-visible { outline: 3px solid #ffc21a; outline-offset: 2px; }
+  :focus-visible { outline: 3px solid #1c5fd0; outline-offset: 2px; }
+  ::selection { background: rgba(255, 194, 26, 0.45); color: #152033; }
 }
 
 @layer components {
   .num { font-variant-numeric: tabular-nums; }
   .glass { @apply rounded-2xl border border-edge bg-panel/95; } /* sem desfoque: pesava ao rolar no celular */
   /* borda em degradê azul -> laranja da busca */
-  .glow-ring {
-    background: linear-gradient(#0c1530, #0c1530) padding-box, linear-gradient(90deg, #2f8bff, #22e3d0 45%, #ff8a1e) border-box;
-    border: 2px solid transparent;
-    box-shadow: 0 0 22px rgba(47, 139, 255, 0.25), 0 0 22px rgba(255, 138, 30, 0.18);
-  }
-  .title-fire {
-    background: linear-gradient(180deg, #ffd23a, #ff8a1e 60%, #ff5a1e);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
+  /* destaque do título: laranja sólido (no fundo claro o degradê amarelo sumia) */
+  .title-fire { color: #c2410c; }
   /* rolagem nativa escondida: a barra visível é a do componente ScrollRow */
   .scroll-hide { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .scroll-hide::-webkit-scrollbar { display: none; }
@@ -50,23 +42,22 @@
 .disputa-seu { animation: disputa-sobe 1s .7s cubic-bezier(.3, .7, .2, 1) both; position: relative; z-index: 1; }
 .disputa-outro { animation: disputa-desce 1s .7s cubic-bezier(.3, .7, .2, 1) both; }
 @keyframes disputa-sobe {
-  0% { transform: translateX(calc(200% + 1rem)); border-color: #1e2c55; background-color: #101c3d; box-shadow: none; }
-  45% { transform: translateX(calc(100% + .5rem)) translateY(-10px) scale(1.04); box-shadow: 0 12px 24px rgba(0, 0, 0, .45); }
-  80% { border-color: rgba(34, 227, 107, .8); background-color: #0e2735; }
-  100% { transform: none; box-shadow: 0 4px 16px rgba(34, 227, 107, .2); }
+  0% { transform: translateX(calc(200% + 1rem)); border-color: #d5dce5; background-color: #f4f6f9; box-shadow: none; }
+  45% { transform: translateX(calc(100% + .5rem)) translateY(-10px) scale(1.04); box-shadow: 0 12px 24px rgba(21, 32, 51, .18); }
+  80% { border-color: rgba(10, 122, 58, .8); background-color: #e8f5ed; }
+  100% { transform: none; box-shadow: 0 4px 14px rgba(10, 122, 58, .15); }
 }
 @keyframes disputa-desce { from { transform: translateX(calc(-100% - .5rem)); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .disputa-seu, .disputa-outro { animation: none; } }
 
-/* busca do cabeçalho: o primeiro lugar onde o olho bate (borda dourada -> laranja, brilho quente) */
+/* busca do cabeçalho: o primeiro lugar onde o olho bate (caixa branca com borda dourada -> laranja) */
 .search-box {
-  background: linear-gradient(#0c1530, #0c1530) padding-box, linear-gradient(90deg, #ffc21a, #ff8a1e 55%, #ff5a1e) border-box;
+  background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, #f0b000, #f08a1e 55%, #e2611e) border-box;
   border: 2px solid transparent;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 26px rgba(255, 162, 30, 0.28);
+  box-shadow: 0 4px 14px rgba(21, 32, 51, 0.08);
   transition: box-shadow 0.2s ease-out;
 }
-.search-box:focus-within { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(255, 194, 26, 0.35), 0 0 34px rgba(255, 162, 30, 0.45); }
-.search-box input::selection { background: rgba(255, 194, 26, 0.4); }
+.search-box:focus-within { box-shadow: 0 4px 14px rgba(21, 32, 51, 0.08), 0 0 0 4px rgba(255, 194, 26, 0.35); }
 
 /* coluna do carrinho no computador: desce junto com a página, logo abaixo do cabeçalho fixo; rola sozinha se a lista crescer */
 @media (min-width: 1024px) {
@@ -76,7 +67,7 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
-    scrollbar-color: #2a3c72 transparent;
+    scrollbar-color: #b9c3d0 transparent;
     padding-right: 2px;
   }
 }
@@ -173,25 +164,17 @@ html { scroll-padding-top: calc(var(--hdr, 0px) + var(--busca, 0px) + 12px); }
 /* o nome entra com o choque (o carrinho da direita chega passando pelo lugar dele) */
 [data-logo='anima'] .logo-nome { animation: logo-nome .45s .58s cubic-bezier(.2, .9, .3, 1.35) both; }
 @keyframes logo-nome {
-  from { opacity: 0; transform: translateX(-10%) scale(1.3); filter: drop-shadow(0 0 12px rgba(255, 138, 30, .9)); }
-  to { opacity: 1; transform: none; filter: none; }
+  from { opacity: 0; transform: translateX(-10%) scale(1.3); }
+  to { opacity: 1; transform: none; }
 }
-/* texto depois do choque: um soco (cresce e volta) e uma faixa de luz que atravessa as letras de fogo */
-[data-logo='anima'] .logo-brilho, [data-logo='anima'] .titulo-brilho .title-fire {
-  background-image: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .95) 50%, transparent 62%), linear-gradient(180deg, #ffd23a, #ff8a1e 60%, #ff5a1e);
-  background-size: 250% 100%, 100% 100%;
-  background-repeat: no-repeat;
-  background-position: 130% 0, 0 0;
-  animation: logo-luz 1s .62s ease-out both;
-}
-@keyframes logo-luz { from { background-position: 130% 0, 0 0; } to { background-position: -30% 0, 0 0; } }
+/* texto depois do choque: um soco (cresce e volta) */
 .titulo-brilho { display: inline-flex; transform-origin: 0 60%; }
 [data-logo='anima'] .titulo-brilho { animation: titulo-soco .5s .6s cubic-bezier(.2, .9, .3, 1.4) both; }
 @keyframes titulo-soco {
   0% { transform: scale(1); filter: none; }
-  35% { transform: scale(1.07) skewX(-4deg); filter: drop-shadow(0 0 14px rgba(255, 138, 30, .75)); }
+  35% { transform: scale(1.07) skewX(-4deg); }
   100% { transform: none; filter: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .logo-choque, .logo-final, [data-logo] .logo-nome, [data-logo] .logo-brilho, [data-logo] .titulo-brilho, [data-logo] .titulo-brilho .title-fire { animation: none; }
+  .logo-choque, .logo-final, [data-logo] .logo-nome, [data-logo] .titulo-brilho { animation: none; }
 }

@@ -36,4 +36,6 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- aviso de preco (AvisosWorker): Android 13+ pede licenca para notificar -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 </manifest>

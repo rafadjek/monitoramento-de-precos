@@ -7,6 +7,8 @@ import { ScrollRow } from './ScrollRow';
 import { HistoryPanel } from './HistoryPanel';
 import type { HistMeta } from '../history';
 import { isRx, RX_AVISO } from '../pharma';
+import type { Aviso } from '../alerts';
+import { AvisoBotao } from './Avisos';
 
 // Linha de produto: só os mercados que têm o produto, lado a lado, do mais barato ao mais caro (rola de lado).
 // Tocar na etiqueta só seleciona (borda amarela; o verde do mais barato apaga). Quem mexe na lista é o ícone do carrinho:
@@ -18,6 +20,7 @@ type Props = {
   line: Map<string, CartItem>; onPick: (id: string, market?: string) => void;
   picked: Record<string, string>; onSelect: (id: string, market: string) => void;
   hist: HistMeta | null; base: string; className?: string;
+  avisos: Map<string, Aviso>; onAviso: (g: Group) => void;
 };
 
 // peça de peso variável (carne da Swift, Tony BRJ...): o preço mostrado é o do kg, não o da peça
@@ -36,7 +39,7 @@ export function conditionText(it: Indexed, g: Group): string | null {
 
 export function Star({ text }: { text: string }) {
   return (
-    <span title={text} aria-label={text} tabIndex={0} className="ml-0.5 inline-grid h-4 w-4 cursor-help place-items-center rounded-full bg-gold text-night"><Icon name="alert" className="h-3 w-3" /></span>
+    <span title={text} aria-label={text} tabIndex={0} className="ml-0.5 inline-grid h-4 w-4 cursor-help place-items-center rounded-full bg-gold text-ink"><Icon name="alert" className="h-3 w-3" /></span>
   );
 }
 
@@ -50,7 +53,7 @@ function Tag({ g, it, best, yellow, outra, inList, qty, onSelect, onPick, onFolh
   // o verde do mais barato some quando outra etiqueta está selecionada (só uma em destaque por vez)
   const verde = best && !outra; // outra: alguma etiqueta deste produto está amarela
   const cls = yellow ? 'border-gold/80 bg-gold/[.07]'
-    : verde ? 'border-neon/80 bg-neon/[.09] shadow-[0_4px_16px_rgba(34,227,107,.16)]'
+    : verde ? 'border-neon/80 bg-neon/[.09] shadow-[0_4px_14px_rgba(10,122,58,.13)]'
     : odd ? 'border-dashed border-signal/60 opacity-80 hover:opacity-100' : 'border-edge/80 bg-panel2/50 hover:border-sky/50';
   const label = inList ? `Tirar da lista: ${g.name}` : best ? `Pôr na lista (mais barato: ${it.market} ${brl(value)})` : `Pôr na lista: ${it.market} ${brl(value)}`;
   const folheto = !!(it.page && it.box);
@@ -72,25 +75,25 @@ function Tag({ g, it, best, yellow, outra, inList, qty, onSelect, onPick, onFolh
       )}
       {strike ? <s className="num mt-1 block text-[0.7rem] text-muted">{brl(strike)}</s> : <span className="mt-1 block h-[1.05rem]" aria-hidden />}
       <div className="flex items-center gap-2">
-        <span className={`flex items-start ${verde ? 'text-neon' : yellow ? 'text-gold' : 'text-ink'}`}>
+        <span className={`flex items-start ${verde ? 'text-neon' : yellow ? 'text-gold-ink' : 'text-ink'}`}>
           <Price value={value} size={best ? 'lg' : 'md'} />
           {cond && <Star text={cond} />}
         </span>
         <button type="button" onClick={onPick} aria-pressed={inList} aria-label={label} title={label}
           className={`relative ml-auto grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-[filter,transform] active:scale-95 ${
-            inList ? 'bg-gold text-night hover:brightness-110' : 'border border-edge text-ink/80 hover:border-sky hover:bg-sky/10 hover:text-sky'}`}>
+            inList ? 'bg-gold text-ink hover:brightness-110' : 'border border-edge text-ink/80 hover:border-sky hover:bg-sky/10 hover:text-sky'}`}>
           <Icon name={inList ? 'check' : 'cartPlus'} className="h-5 w-5" />
-          {inList && qty > 1 && <span className="num absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full border-2 border-night bg-ink px-1 text-[0.65rem] font-black text-night">{qty}</span>}
+          {inList && qty > 1 && <span className="num absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full border-2 border-night bg-ink px-1 text-[0.65rem] font-black text-white">{qty}</span>}
         </button>
       </div>
       <span className={`mt-0.5 block min-h-[1rem] text-[0.72rem] ${verde ? 'font-bold uppercase tracking-wide text-neon' : 'text-muted'}`}>
-        {odd ? <b className="text-signal">preço fora do padrão</b> : ehPorKg(it) ? <b className="text-[0.82rem] text-gold">preço do kg</b> : inList ? <b className="text-gold">na sua lista</b> : best ? 'mais barato' : ''}
+        {odd ? <b className="text-signal">preço fora do padrão</b> : ehPorKg(it) ? <b className="text-[0.82rem] text-gold-ink">preço do kg</b> : inList ? <b className="text-gold-ink">na sua lista</b> : best ? 'mais barato' : ''}
       </span>
     </div>
   );
 }
 
-export function ProductList({ groups, only, favs, onFav, line, onPick, picked, onSelect, hist, base, className = '' }: Props) {
+export function ProductList({ groups, only, favs, onFav, line, onPick, picked, onSelect, hist, base, avisos, onAviso, className = '' }: Props) {
   const [openHist, setOpenHist] = useState<Set<string>>(new Set());
   const [folheto, setFolheto] = useState<{ it: Indexed; value: number } | null>(null);
   return (
@@ -116,20 +119,21 @@ export function ProductList({ groups, only, favs, onFav, line, onPick, picked, o
               <div className="flex items-start gap-2">
                 <div className="sm:hidden"><Thumb src={g.image} name={g.name} size={64} /></div>
                 <h3 className="min-w-0 flex-1 text-base font-bold leading-snug">{g.name}</h3>
-                <button onClick={() => onFav(g.id)} aria-pressed={fav} aria-label={fav ? 'Tirar dos favoritos' : 'Favoritar'} className={`shrink-0 p-0.5 ${fav ? 'text-signal' : 'text-muted hover:text-ink'}`}>
+                <AvisoBotao nome={g.name} aviso={avisos.get(g.id)} onClick={() => onAviso(g)} />
+                <button onClick={() => onFav(g.id)} aria-pressed={fav} aria-label={fav ? 'Tirar dos favoritos' : 'Favoritar'} className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${fav ? 'text-signal' : 'text-muted hover:text-ink'}`}>
                   <Icon name="heart" className="h-5 w-5" fill={fav} />
                 </button>
               </div>
               {(g.items.some(isRx) || g.items.some((i) => i.generic)) && (
                 <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs">
                   {g.items.some((i) => i.generic) && <span className="rounded-md border border-sky/60 px-1.5 py-0.5 font-bold text-sky">Genérico</span>}
-                  {g.items.some(isRx) && <span className="inline-flex items-center gap-1 text-muted" title={RX_AVISO}><Icon name="alert" className="h-3.5 w-3.5 text-gold" />{RX_AVISO}</span>}
+                  {g.items.some(isRx) && <span className="inline-flex items-center gap-1 text-muted" title={RX_AVISO}><Icon name="alert" className="h-3.5 w-3.5 text-gold-ink" />{RX_AVISO}</span>}
                 </p>
               )}
               {(alone || g.suspect || g.saving <= 0.004) && (
                 <p className="mt-0.5 text-sm text-muted">
                   {alone ? `Por enquanto só achei no ${best.market}`
-                    : g.suspect ? <b className="text-gold">Preços muito diferentes: um deles pode ser caixa ou fardo. Confira.</b>
+                    : g.suspect ? <b className="text-gold-ink">Preços muito diferentes: um deles pode ser caixa ou fardo. Confira.</b>
                     : `Mesmo preço em ${g.items.length - g.odd.length} mercados`}
                 </p>
               )}
@@ -169,7 +173,7 @@ function HistIcon({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}>
       <path d="M4 4v16h16" stroke="currentColor" />
-      <path d="M7 15l4-4 3 3 5-6" stroke="#22E36B" />
+      <path d="M7 15l4-4 3 3 5-6" stroke="#0A7A3A" />
     </svg>
   );
 }

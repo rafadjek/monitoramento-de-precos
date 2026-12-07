@@ -19,7 +19,7 @@ export function Price({ value, size = 'md', className = '' }: { value: number; s
 
 export function Thumb({ src, name, size = 56 }: { src: string | null; name: string; size?: number }) {
   return (
-    <div className="flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white" style={{ width: size, height: size }}>
+    <div className="flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white ring-1 ring-inset ring-edge" style={{ width: size, height: size }}>
       {src ? (
         <img src={imgSrc(src)} alt="" loading="lazy" width={size} height={size} className="max-h-full max-w-full object-contain p-0.5" />
       ) : (
@@ -35,7 +35,7 @@ export function Validity({ o }: { o: Pick<Indexed, 'validUntil'> }) {
 }
 
 // Cada mercado aparece pela própria marca: logotipo quando ele publica um, letreiro nas cores dele quando não.
-// No tema escuro, logotipo de fundo claro vai numa pastilha branca.
+// Logotipo de fundo claro vai numa pastilha branca com borda (no tema claro ela se perderia no cartão).
 // k = ampliação do chip em relação à altura pedida (logo quadrado ou com letra miúda precisa de mais altura para ler).
 const LOGOS: Record<string, { src?: string; bg?: string; word?: string; wordCls?: string; chipCls?: string; k?: number }> = {
   'Atacadão': { src: 'logos/atacadao.svg' },
@@ -87,7 +87,7 @@ export function MarketLogo({ name, h = 'h-8' }: { name: string; h?: string }) {
       role="img"
       aria-label={name}
       title={name}
-      className={`inline-flex ${k === 1 ? h : ''} items-center gap-1 rounded-md px-1.5 ${l.chipCls ?? ''}`}
+      className={`inline-flex ${k === 1 ? h : ''} items-center gap-1 rounded-md px-1.5 ${l.bg ? '' : 'ring-1 ring-inset ring-edge'} ${l.chipCls ?? ''}`}
       style={{ background: l.bg ?? '#ffffff', ...(k === 1 ? {} : { height: `${rem}rem` }) }}
     >
       {l.src && <img src={imgSrc(l.src)} alt="" className="h-full w-auto object-contain py-0.5" style={{ maxWidth: `${6.5 * k}rem` }} />}
@@ -100,9 +100,9 @@ export function MarketLogo({ name, h = 'h-8' }: { name: string; h?: string }) {
 export function MarketThumb({ name }: { name: string }) {
   const l = LOGOS[name];
   return (
-    <span aria-hidden className="grid h-7 w-[3.75rem] shrink-0 place-items-center overflow-hidden rounded-md px-1" style={{ background: l?.bg ?? '#ffffff' }}>
+    <span aria-hidden className={`grid h-7 w-[3.75rem] shrink-0 place-items-center overflow-hidden rounded-md px-1 ${l?.bg ? '' : 'ring-1 ring-inset ring-edge'}`} style={{ background: l?.bg ?? '#ffffff' }}>
       {l?.src ? <img src={imgSrc(l.src)} alt="" className="max-h-6 max-w-full object-contain" />
-        : <span className={`truncate leading-none ${l?.wordCls ?? 'font-bold text-night'}`} style={{ fontSize: '0.78rem' }}>{l?.word ?? name}</span>}
+        : <span className={`truncate leading-none ${l?.wordCls ?? 'font-bold text-ink'}`} style={{ fontSize: '0.78rem' }}>{l?.word ?? name}</span>}
     </span>
   );
 }
@@ -147,6 +147,9 @@ const P: Record<string, string> = {
   sort: 'M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3',
   megafone: 'M3.5 9.5h3L15 5v14l-8.5-4.5h-3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1ZM7 14.5l1.2 4.5h2.6l-1-3.6M18.5 9a3.5 3.5 0 0 1 0 6M20.5 6.5a7 7 0 0 1 0 11',
   split: 'M12 21v-8.5M12 12.5 5.5 6M12 12.5 18.5 6M5.5 6v4.5M5.5 6H10M18.5 6v4.5M18.5 6H14',
+  bell: 'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15l1.5-2ZM10 21h4M12 3v2',
+  trash: 'M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5',
+  pencil: 'M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4',
 };
 export function Icon({ name, className = 'h-5 w-5', fill = false }: { name: keyof typeof P | string; className?: string; fill?: boolean }) {
   return (

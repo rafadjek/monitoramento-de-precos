@@ -6,7 +6,7 @@ const config: CapacitorConfig = {
   appName: 'Bate Ofertas',
   webDir: 'www',
   android: {
-    backgroundColor: '#060B1A',
+    backgroundColor: '#EEF1F5', // fundo do site (tema claro desde 06/12/2026)
     allowMixedContent: false,
   },
   server: {
@@ -20,15 +20,15 @@ const config: CapacitorConfig = {
       androidScaleType: 'CENTER_INSIDE',
       showSpinner: false,
     },
-    // Android 15/16 desenha de borda a borda: margem nativa para o site e icones claros sobre o fundo escuro
+    // Android 15/16 desenha de borda a borda: margem nativa para o site e icones escuros sobre o cabecalho branco
     SystemBars: {
       insetsHandling: 'native',
-      style: 'DARK',
+      style: 'LIGHT',
       hidden: false,
     },
     StatusBar: {
-      backgroundColor: '#060B1A',
-      style: 'DARK',
+      backgroundColor: '#FFFFFF',
+      style: 'LIGHT',
       overlaysWebView: false,
     },
   },

@@ -70,9 +70,9 @@ export function CartPanel({ cart, setCart, groups, markets, open, onToggle }: Pr
   return (
     <section id="carrinho" className="rounded-2xl border border-edge bg-panel" aria-label="Carrinho Inteligente">
       <button type="button" onClick={onToggle} aria-expanded={open} aria-controls="carrinho-corpo" className="flex w-full items-center gap-3 px-3 py-3 text-left lg:pointer-events-none lg:px-4">
-        <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gold/15 text-gold">
+        <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gold/15 text-gold-ink">
           <SmartCartIcon className="h-6 w-6" />
-          {items.length > 0 && <span className="num absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[0.68rem] font-bold text-night">{items.length}</span>}
+          {items.length > 0 && <span className="num absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[0.68rem] font-bold text-ink">{items.length}</span>}
         </span>
         <span className="min-w-0 flex-1">
           <span className="block font-display text-[1.35rem] font-bold uppercase leading-none tracking-wide" role="heading" aria-level={2}>Carrinho inteligente</span>
@@ -107,7 +107,7 @@ export function CartPanel({ cart, setCart, groups, markets, open, onToggle }: Pr
                 <button key={t.id} type="button" role="tab" id={`cart-tab-${t.id}`} aria-selected={on} aria-controls="cart-aba" tabIndex={on ? 0 : -1}
                   onClick={() => setView(t.id)}
                   className={`group min-w-0 cursor-pointer rounded-xl border px-0.5 pb-1.5 pt-2 text-center leading-tight transition-[background-color,border-color,box-shadow,transform] duration-150 active:scale-[.97] ${
-                    on ? 'border-sky bg-sky/[.13] shadow-[0_4px_14px_rgba(47,139,255,.22)]' : 'border-edge bg-panel2/50 hover:-translate-y-px hover:border-sky/60 hover:bg-panel2 hover:shadow-[0_4px_12px_rgba(0,0,0,.35)]'}`}>
+                    on ? 'border-sky bg-sky/[.13] shadow-[0_4px_14px_rgba(28,95,208,.16)]' : 'border-edge bg-panel2/50 hover:-translate-y-px hover:border-sky/60 hover:bg-panel2 hover:shadow-[0_4px_12px_rgba(21,32,51,.12)]'}`}>
                   <span className="flex items-center justify-center gap-1">
                     <span aria-hidden className={`grid h-3 w-3 shrink-0 place-items-center rounded-full border-2 transition-colors ${on ? 'border-sky bg-sky' : 'border-muted/70 group-hover:border-sky/80'}`}>
                       {on && <span className="h-1 w-1 rounded-full bg-night" />}
@@ -135,10 +135,10 @@ export function CartPanel({ cart, setCart, groups, markets, open, onToggle }: Pr
                     <li key={keyOf(c)} className="py-2.5 text-sm">
                       <div className="flex items-start gap-2">
                         <span className="line-clamp-2 min-w-0 flex-1 font-bold leading-snug" title={g.name}>{g.name}</span>
-                        {line && <span className="num inline-flex shrink-0 items-center font-bold">{brl(line.total)}{it && ehPorKg(it) && <span className="ml-1 text-[0.8rem] font-bold text-gold">/kg</span>}{cond && <Star text={cond} />}</span>}
+                        {line && <span className="num inline-flex shrink-0 items-center font-bold">{brl(line.total)}{it && ehPorKg(it) && <span className="ml-1 text-[0.8rem] font-bold text-gold-ink">/kg</span>}{cond && <Star text={cond} />}</span>}
                       </div>
                       <div className="mt-1.5 flex items-center gap-2 text-xs text-muted">
-                        {line ? <MarketLogo name={line.market} h="h-5" /> : <span className="text-gold">nenhum mercado tem este item</span>}
+                        {line ? <MarketLogo name={line.market} h="h-5" /> : <span className="text-gold-ink">nenhum mercado tem este item</span>}
                         {line?.pinned && <span title="Você escolheu este mercado para este item" className="inline-flex shrink-0 items-center"><Icon name="pin" className="h-3.5 w-3.5" /><span className="sr-only">escolhido</span></span>}
                         <span className="ml-auto inline-flex items-center rounded-lg border border-edge/80">
                           <button onClick={() => setQty(keyOf(c), c.qty - 1)} aria-label={`Menos ${g.name}`} className="grid h-8 w-8 place-items-center rounded-l-lg text-muted hover:bg-edge hover:text-ink"><Icon name="minus" className="h-3.5 w-3.5" /></button>
@@ -160,11 +160,11 @@ export function CartPanel({ cart, setCart, groups, markets, open, onToggle }: Pr
                 <ol className="space-y-1">
                   {rank.slice(0, 5).map((r, i) => (
                     <li key={r.market} className={`flex min-h-[2.75rem] items-center gap-2.5 rounded-lg px-2 ${r === best ? 'bg-panel2' : ''}`}>
-                      <span className={`num grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold ${r === best ? 'bg-ink text-night' : 'border border-edge text-muted'}`}>{i + 1}</span>
+                      <span className={`num grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold ${r === best ? 'bg-ink text-white' : 'border border-edge text-muted'}`}>{i + 1}</span>
                       <MarketLogo name={r.market} h="h-6" />
                       <span className="ml-auto text-right leading-tight">
                         <span className={`num block font-bold ${r === best && cheapest === 'um' ? 'text-neon' : ''}`}>{brl(r.total)}</span>
-                        {r.missing.length > 0 && <span className="block text-[0.7rem] text-gold">tem {r.have} de {items.length}</span>}
+                        {r.missing.length > 0 && <span className="block text-[0.7rem] text-gold-ink">tem {r.have} de {items.length}</span>}
                       </span>
                     </li>
                   ))}
@@ -191,7 +191,7 @@ export function CartPanel({ cart, setCart, groups, markets, open, onToggle }: Pr
           </div>
 
           <div className="mt-3 grid grid-cols-[1fr_auto] gap-2">
-            <button onClick={share} disabled={!enviar} className="inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-xl bg-sky px-3 font-bold text-night hover:brightness-110 disabled:opacity-50">
+            <button onClick={share} disabled={!enviar} className="inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-xl bg-sky px-3 font-bold text-white hover:brightness-110 disabled:opacity-50">
               <Icon name="share" className="h-4 w-4" />{copied ? 'Abrindo o WhatsApp…' : isNative() ? 'Compartilhar a lista' : 'Mandar no WhatsApp'}
             </button>
             <button onClick={() => setCart([])} className="min-h-[2.75rem] rounded-xl border border-edge px-3 text-sm font-bold text-muted hover:text-ink">Limpar</button>
@@ -210,7 +210,7 @@ function SmartCartIcon({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden fill="none" strokeLinecap="round" strokeLinejoin="round">
       <path d="M2.5 4h2.2l2.5 11.2h11.2l2.1-8.4H6.2" stroke="currentColor" strokeWidth={1.8} />
-      <path d="M9.2 9.3l2.4 2.2 1.9-1.3 3 2.4m0 0v-2m0 2h-2" stroke="#22E36B" strokeWidth={1.7} />
+      <path d="M9.2 9.3l2.4 2.2 1.9-1.3 3 2.4m0 0v-2m0 2h-2" stroke="#0A7A3A" strokeWidth={1.7} />
       <path d="M9.2 20a1.1 1.1 0 1 0 0 .01M17.6 20a1.1 1.1 0 1 0 0 .01" stroke="currentColor" strokeWidth={2.2} />
       <path d="M19.6 1.2l.55 1.35 1.35.55-1.35.55-.55 1.35-.55-1.35-1.35-.55 1.35-.55z" fill="currentColor" />
     </svg>

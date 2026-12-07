@@ -17,7 +17,7 @@ export function Folheto({ it, value, onClose }: { it: Indexed; value: number; on
   const social = it.productUrl && /instagram\.com|facebook\.com/.test(it.productUrl);
   return (
     <dialog ref={dlg} onClose={onClose} onClick={(e) => { if (e.target === dlg.current) dlg.current?.close(); }} aria-labelledby="folheto-t"
-      className="m-auto h-[min(94dvh,64rem)] w-[min(96vw,52rem)] max-w-none flex-col overflow-hidden rounded-2xl border border-edge bg-panel p-0 text-ink shadow-[0_24px_60px_rgba(0,0,0,.6)] backdrop:bg-night/85 open:flex">
+      className="m-auto h-[min(94dvh,64rem)] w-[min(96vw,52rem)] max-w-none flex-col overflow-hidden rounded-2xl border border-edge bg-panel p-0 text-ink shadow-[0_24px_60px_rgba(21,32,51,.28)] backdrop:bg-ink/55 open:flex">
       <div className="flex items-center gap-3 border-b border-edge px-3 py-2.5 sm:px-4">
         <MarketLogo name={it.market} h="h-7" />
         <div className="min-w-0 flex-1">
@@ -32,7 +32,7 @@ export function Folheto({ it, value, onClose }: { it: Indexed; value: number; on
         <div className="relative mx-auto w-full max-w-[52rem] overflow-hidden">
           <img src={imgSrc(it.page!)} alt={`Folheto do ${it.market}`} className="block h-auto w-full"
             onLoad={() => mark.current?.scrollIntoView({ block: 'center' })} />
-          <div ref={mark} aria-hidden className="pointer-events-none absolute rounded-md border-[3px] border-gold shadow-[0_0_0_9999px_rgba(6,11,26,.55)]" style={pos} />
+          <div ref={mark} aria-hidden className="pointer-events-none absolute rounded-md border-[3px] border-gold shadow-[0_0_0_9999px_rgba(21,32,51,.5)]" style={pos} />
         </div>
       </div>
       {it.productUrl && (

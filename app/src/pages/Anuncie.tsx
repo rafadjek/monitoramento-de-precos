@@ -42,15 +42,15 @@ export default function Anuncie() {
           {PROPOSTAS.map((p) => (
             <li key={p.id}>
               <a href={p.href} className="group flex h-full flex-col rounded-2xl border-2 border-edge bg-panel p-5 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-gold hover:shadow-[0_10px_28px_rgba(0,0,0,.45)] sm:p-6">
-                <span className="grid h-12 w-12 place-items-center rounded-xl bg-gold/15 text-gold">
+                <span className="grid h-12 w-12 place-items-center rounded-xl bg-gold/15 text-gold-ink">
                   {p.id === 'cidade'
                     ? <svg viewBox="0 0 24 24" className="h-7 w-7" aria-hidden fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d={CITY_ICON} /></svg>
                     : <Icon name="store" className="h-7 w-7" />}
                 </span>
                 <span className="mt-4 font-display text-[1.75rem] font-extrabold uppercase leading-[0.95] sm:text-3xl">{p.titulo}</span>
                 <span className="mt-2 flex-1 text-ink/80">{p.texto}</span>
-                <span className="mt-4 text-sm font-bold text-gold">{extra[p.id]}</span>
-                <span className="mt-4 inline-flex min-h-[3rem] items-center justify-between gap-2 rounded-xl bg-gold px-4 font-bold text-night transition-[filter] group-hover:brightness-110">
+                <span className="mt-4 text-sm font-bold text-gold-ink">{extra[p.id]}</span>
+                <span className="mt-4 inline-flex min-h-[3rem] items-center justify-between gap-2 rounded-xl bg-gold px-4 font-bold text-ink transition-[filter] group-hover:brightness-110">
                   Ver a proposta<Icon name="arrow" className="h-5 w-5 transition-transform group-hover:translate-x-1" />
                 </span>
               </a>

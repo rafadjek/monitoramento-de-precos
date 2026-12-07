@@ -21,11 +21,11 @@ const BUILD_DATA_URL = (import.meta.env.VITE_DATA_URL as string | undefined) || 
 /** de onde sai data/ e img/: no app, o endereco publico do site; na web, o proprio site (caminho relativo) */
 export const DATA_BASE: string = BUILD_DATA_URL || (isNative() ? SITE : import.meta.env.BASE_URL);
 
-/** Chama um plugin pela ponte. Sem resposta em 4 s, rejeita: uma chamada perdida nunca trava a tela. */
-const call = (plugin: string, method: string, options?: unknown): Promise<any> => new Promise((resolve, reject) => {
+/** Chama um plugin pela ponte. Sem resposta no prazo (4 s; a pergunta de licença espera a pessoa), rejeita: uma chamada perdida nunca trava a tela. */
+const call = (plugin: string, method: string, options?: unknown, ms = 4000): Promise<any> => new Promise((resolve, reject) => {
   const p = bridge()?.nativePromise?.(plugin, method, options);
   if (!p) { reject(new Error('sem ponte')); return; }
-  const t = setTimeout(() => reject(new Error('tempo esgotado')), 4000);
+  const t = setTimeout(() => reject(new Error('tempo esgotado')), ms);
   p.then((v) => { clearTimeout(t); resolve(v); }, (e) => { clearTimeout(t); reject(e); });
 });
 
@@ -46,6 +46,29 @@ export async function openExternal(url: string): Promise<void> {
     try { window.location.href = url; return; } catch { /* cai no navegador */ }
   }
   try { await call('Browser', 'open', { url }); } catch { /* sem navegador: nada a fazer */ }
+}
+
+// ---- aviso de preço (plugin nativo "Avisos", android-app/android/.../AvisosPlugin.java) ----
+// O app guarda a lista no lado nativo; uma tarefa do Android confere os preços a cada 12 h (data/avisos/N.json)
+// e mostra a notificação, mesmo com o app fechado.
+export type AvisoNativo = { g: string; nome: string; alvo: number; shard: number; unidade: boolean };
+
+/** manda a lista atual de avisos e os mercados da região escolhida (vazio = todos) para o lado nativo */
+export async function sincronizarAvisos(avisos: AvisoNativo[], mercados: string[]): Promise<void> {
+  if (!isNative()) return;
+  try { await call('Avisos', 'salvar', { avisos, mercados, base: DATA_BASE }); } catch { /* app antigo, sem o plugin */ }
+}
+
+/** só confere se o app pode notificar (sem perguntar). null = fora do app ou app antigo */
+export async function licencaAvisos(): Promise<boolean | null> {
+  if (!isNative()) return null;
+  try { return !!(await call('Avisos', 'licenca'))?.ok; } catch { return null; }
+}
+
+/** pede licença para mostrar notificação (Android 13 ou mais novo pergunta uma vez). true = pode notificar */
+export async function pedirLicencaAvisos(): Promise<boolean> {
+  if (!isNative()) return false;
+  try { return !!(await call('Avisos', 'pedirLicenca', undefined, 120000))?.ok; } catch { return false; }
 }
 
 // ---- aviso "sem internet" ----
@@ -132,8 +155,8 @@ export function initNative() {
   installDataCache();
   installLinks();
   installBack();
-  void call('SystemBars', 'setStyle', { style: 'DARK' }).catch(() => {});
-  void call('StatusBar', 'setBackgroundColor', { color: '#060B1A' }).catch(() => {});
-  void call('StatusBar', 'setStyle', { style: 'DARK' }).catch(() => {}); // DARK = icones claros
+  void call('SystemBars', 'setStyle', { style: 'LIGHT' }).catch(() => {});
+  void call('StatusBar', 'setBackgroundColor', { color: '#FFFFFF' }).catch(() => {});
+  void call('StatusBar', 'setStyle', { style: 'LIGHT' }).catch(() => {}); // LIGHT = fundo claro, icones escuros
   setTimeout(() => { void call('SplashScreen', 'hide', { fadeOutDuration: 250 }).catch(() => {}); }, 300);
 }

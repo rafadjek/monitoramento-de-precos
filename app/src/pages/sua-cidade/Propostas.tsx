@@ -21,7 +21,7 @@ export function TrocaProposta({ atual, largura = 'max-w-6xl' }: { atual: Propost
         <span aria-hidden className="text-edge">/</span>
         {PROPOSTAS.map((p) => (
           <a key={p.id} href={p.href} aria-current={p.id === atual ? 'page' : undefined}
-            className={`inline-flex min-h-[2.5rem] items-center rounded-lg px-2.5 font-bold ${p.id === atual ? 'bg-gold/10 text-gold' : 'text-ink/75 hover:bg-panel2 hover:text-ink'}`}>
+            className={`inline-flex min-h-[2.5rem] items-center rounded-lg px-2.5 font-bold ${p.id === atual ? 'bg-gold/10 text-gold-ink' : 'text-ink/75 hover:bg-panel2 hover:text-ink'}`}>
             {p.curto}
           </a>
         ))}

@@ -59,7 +59,7 @@ export function FormMercado({ plano = '' }: { plano?: string }) {
         <Erro k="mensagem" />
       </div>
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center">
-        <button type="submit" className="inline-flex min-h-[3.25rem] items-center justify-center rounded-xl bg-neon px-6 text-lg font-bold text-night shadow-neon hover:brightness-110">
+        <button type="submit" className="inline-flex min-h-[3.25rem] items-center justify-center rounded-xl bg-neon px-6 text-lg font-bold text-white shadow-neon hover:brightness-110">
           Enviar pelo WhatsApp
         </button>
         <button type="button" onClick={() => ir('email')} className="inline-flex min-h-[3.25rem] items-center justify-center rounded-xl border-2 border-sky/70 px-5 font-bold text-sky hover:bg-sky/10">

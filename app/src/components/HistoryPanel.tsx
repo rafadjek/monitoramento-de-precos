@@ -50,7 +50,7 @@ export function HistoryPanel({ g, meta, base }: { g: Group; meta: HistMeta; base
         <div role="group" aria-label="Período" className="ml-auto flex rounded-lg border border-edge bg-night/50 p-0.5">
           {periodos.map((d) => (
             <button key={d} type="button" onClick={() => setDays(d)} aria-pressed={days === d}
-              className={`num min-h-[2rem] min-w-[2.75rem] rounded-md px-2 text-[0.8125rem] font-bold transition-colors ${days === d ? 'bg-panel2 text-ink shadow-[0_2px_6px_rgba(0,0,0,.35)]' : 'text-muted hover:text-ink'}`}>
+              className={`num min-h-[2rem] min-w-[2.75rem] rounded-md px-2 text-[0.8125rem] font-bold transition-colors ${days === d ? 'bg-panel2 text-ink shadow-[0_1px_4px_rgba(21,32,51,.15)]' : 'text-muted hover:text-ink'}`}>
               {d}d
             </button>
           ))}
@@ -68,7 +68,7 @@ export function HistoryPanel({ g, meta, base }: { g: Group; meta: HistMeta; base
 }
 
 // Cor de calor de um preço dentro do período: verde (mín.) -> dourado -> vermelho (máx.); preço parado fica verde.
-const CALOR = [[0x22, 0xe3, 0x6b], [0xff, 0xc2, 0x1a], [0xff, 0x4d, 0x5e]] as const;
+const CALOR = [[0x0a, 0x7a, 0x3a], [0xc7, 0x86, 0x00], [0xc8, 0x28, 0x3a]] as const; // escuros: legíveis no branco
 function calor(v: number, min: number, max: number): string {
   const t = max - min > 0.004 ? Math.max(0, Math.min(1, (v - min) / (max - min))) * 2 : 0;
   const k = Math.min(1, Math.floor(t)), f = t - k;
@@ -140,9 +140,9 @@ function Grafico({ t, meta, w, hover, setHover }: { t: Trend; meta: HistMeta; w:
         <defs>
           {/* calor no eixo do preço: vermelho na altura do máximo, verde na do mínimo */}
           <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={y(t.max)} y2={y(t.min)}>
-            <stop offset="0" stopColor="#FF4D5E" />
-            <stop offset=".5" stopColor="#FFC21A" />
-            <stop offset="1" stopColor="#22E36B" />
+            <stop offset="0" stopColor="#C8283A" />
+            <stop offset=".5" stopColor="#C78600" />
+            <stop offset="1" stopColor="#0A7A3A" />
           </linearGradient>
           <linearGradient id={`${id}-f`} x1="0" x2="0" y1="0" y2="1">
             <stop offset="0" stopColor="#fff" stopOpacity=".3" />
@@ -152,23 +152,23 @@ function Grafico({ t, meta, w, hover, setHover }: { t: Trend; meta: HistMeta; w:
         </defs>
         {ticks.map((v) => (
           <g key={v}>
-            <line x1={PL} x2={w - PR} y1={y(v)} y2={y(v)} stroke="#1E2C55" strokeDasharray="3 5" />
+            <line x1={PL} x2={w - PR} y1={y(v)} y2={y(v)} stroke="#D5DCE5" strokeDasharray="3 5" />
             <text x={PL - 8} y={y(v)} dy="0.35em" textAnchor="end" className="num fill-muted text-[13px]">{brl(v)}</text>
           </g>
         ))}
         <path d={area} fill={`url(#${id})`} mask={`url(#${id}-m)`} />
         <path d={d} fill="none" stroke={`url(#${id})`} strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" />
-        <line x1={x(sel)} x2={x(sel)} y1={PT - 4} y2={H - PB} stroke="#8C9AC0" strokeOpacity={hover === null ? 0 : 0.6} strokeDasharray="2 3" />
-        {marcas.map((i) => <circle key={i} cx={x(i)} cy={y(pts[i].price)} r={3.5} fill={calor(pts[i].price, t.min, t.max)} stroke="#0C1530" strokeWidth={2} />)}
+        <line x1={x(sel)} x2={x(sel)} y1={PT - 4} y2={H - PB} stroke="#556175" strokeOpacity={hover === null ? 0 : 0.6} strokeDasharray="2 3" />
+        {marcas.map((i) => <circle key={i} cx={x(i)} cy={y(pts[i].price)} r={3.5} fill={calor(pts[i].price, t.min, t.max)} stroke="#FFFFFF" strokeWidth={2} />)}
         <circle cx={x(sel)} cy={y(p.price)} r={9} fill={calor(p.price, t.min, t.max)} fillOpacity={0.2} />
-        <circle cx={x(sel)} cy={y(p.price)} r={5} fill={calor(p.price, t.min, t.max)} stroke="#E8EEFF" strokeWidth={2} />
+        <circle cx={x(sel)} cy={y(p.price)} r={5} fill={calor(p.price, t.min, t.max)} stroke="#152033" strokeWidth={2} />
         {datas.map((i) => (
           <text key={i} x={x(i)} y={H - 6} textAnchor={i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'} className="num fill-muted text-[13px]">
             {i === n - 1 ? 'Hoje' : dayDate(meta, pts[i].day)}
           </text>
         ))}
       </svg>
-      <p aria-live="polite" className={`pointer-events-none absolute whitespace-nowrap rounded-lg bg-ink px-2.5 py-1 text-[0.8125rem] text-night shadow-[0_4px_14px_rgba(0,0,0,.45)] ${alinhar}`}
+      <p aria-live="polite" className={`pointer-events-none absolute whitespace-nowrap rounded-lg bg-ink px-2.5 py-1 text-[0.8125rem] text-white shadow-[0_4px_14px_rgba(21,32,51,.25)] ${alinhar}`}
         style={{ left: bx, top: Math.max(0, y(p.price) - 38) }}>
         {sel === n - 1 ? 'Hoje' : dayDate(meta, p.day)} · <b className="num">{brl(p.price)}</b> no {p.market}
       </p>

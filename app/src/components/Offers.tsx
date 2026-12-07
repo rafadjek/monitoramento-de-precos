@@ -22,7 +22,7 @@ export function Offers({ offers, onAdd, inList, className = '' }: Props) {
           const pct = Math.round((1 - o.price / o.listPrice!) * 100);
           return (
             <li key={o.id} className="relative flex w-[10.5rem] shrink-0 snap-start flex-col rounded-xl border border-edge bg-panel2/60 p-2">
-              <span className="absolute right-2 top-2 rounded-md bg-fire px-1.5 py-0.5 text-[0.7rem] font-bold text-night">-{pct}%</span>
+              <span className="absolute right-2 top-2 rounded-md bg-fire px-1.5 py-0.5 text-[0.7rem] font-bold text-white">-{pct}%</span>
               <div className="flex justify-center"><Thumb src={o.imageUrl} name={o.name} size={76} /></div>
               <p className="mt-1 line-clamp-2 min-h-[2.1em] text-[0.78rem] font-bold leading-tight" title={o.name}>{o.name}</p>
               <div className="mt-1"><MarketLogo name={o.market} h="h-5" /></div>
@@ -32,7 +32,7 @@ export function Offers({ offers, onAdd, inList, className = '' }: Props) {
                   <Price value={o.price} size="sm" />
                 </span>
                 <button type="button" onClick={() => onAdd(o)} disabled={on} aria-label={on ? `${o.name}: já está na sua lista` : `Pôr na lista: ${o.name}, ${brl(o.price)} no ${o.market}`} title={on ? 'Já está na sua lista' : 'Pôr na lista'}
-                  className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl active:scale-95 ${on ? 'bg-gold text-night' : 'border border-edge text-ink/80 hover:border-sky hover:text-sky'}`}>
+                  className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl active:scale-95 ${on ? 'bg-gold text-ink' : 'border border-edge text-ink/80 hover:border-sky hover:text-sky'}`}>
                   <Icon name={on ? 'check' : 'cartPlus'} className="h-5 w-5" />
                 </button>
               </div>
@@ -49,7 +49,7 @@ export function OffersColumn({ offers, onAdd, inList }: Omit<Props, 'className'>
   if (!offers.length) return null;
   return (
     <section aria-labelledby="ofertas-col-t" className="rounded-2xl border border-edge bg-panel">
-      <h2 id="ofertas-col-t" tabIndex={-1} className="flex items-center gap-2 px-3.5 pb-1 pt-3.5 font-display text-xl font-bold leading-none outline-none focus-visible:text-gold">
+      <h2 id="ofertas-col-t" tabIndex={-1} className="flex items-center gap-2 px-3.5 pb-1 pt-3.5 font-display text-xl font-bold leading-none outline-none focus-visible:text-gold-ink">
         <Icon name="flame" className="h-5 w-5 text-fire" fill />Ofertas do Dia
       </h2>
       <p className="px-3.5 text-xs text-muted">o que mais se compra, com desconto de verdade</p>
@@ -72,7 +72,7 @@ export function OffersColumn({ offers, onAdd, inList }: Omit<Props, 'className'>
                 </p>
               </div>
               <button type="button" onClick={() => onAdd(o)} disabled={on} aria-label={on ? `${o.name}: já está na sua lista` : `Pôr na lista: ${o.name}, ${brl(o.price)} no ${o.market}`} title={on ? 'Já está na sua lista' : 'Pôr na lista'}
-                className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg active:scale-95 ${on ? 'bg-gold text-night' : 'border border-edge text-ink/80 hover:border-sky hover:text-sky'}`}>
+                className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg active:scale-95 ${on ? 'bg-gold text-ink' : 'border border-edge text-ink/80 hover:border-sky hover:text-sky'}`}>
                 <Icon name={on ? 'check' : 'cartPlus'} className="h-[1.1rem] w-[1.1rem]" />
               </button>
             </li>

@@ -19,7 +19,7 @@ export const CHIP_ICON = 'h-4 w-4 shrink-0 text-sky fila:h-[1.1rem] fila:w-[1.1r
 export const CHIP_CHEV = 'hidden h-4 w-4 shrink-0 text-ink/70 transition-transform fila:block fila:h-5 fila:w-5'; // sem seta no celular estreito: cabem os 3 nomes
 // cada etiqueta divide a largura quando os filtros ocupam uma linha só (celular e lista estreita)
 export const CHIP_ROOT = 'min-w-0 flex-auto lado:flex-none';
-export const PANEL = 'absolute top-full z-40 mt-2 max-w-[calc(100vw-2rem)] rounded-2xl border border-edge bg-panel p-2 shadow-[0_18px_40px_rgba(0,0,0,.55)]';
+export const PANEL = 'absolute top-full z-40 mt-2 max-w-[calc(100vw-2rem)] rounded-2xl border border-edge bg-panel p-2 shadow-[0_14px_36px_rgba(21,32,51,.18)]';
 
 /** Botão "Minha região" com painel de caixinhas. null = todas; lista vazia = nenhuma. */
 export function CityPicker({ available, selected, onChange, className = '', align = 'left' }: Props) {
@@ -76,7 +76,7 @@ export function CityPicker({ available, selected, onChange, className = '', alig
             ))}
           </div>
           <div className="my-1 h-px bg-edge" />
-          <a href="#/sua-cidade" onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2.5 text-sm font-bold text-gold hover:bg-gold/10 focus:bg-gold/10 focus:outline-none">
+          <a href="#/sua-cidade" onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2.5 text-sm font-bold text-gold-ink hover:bg-gold/10 focus:bg-gold/10 focus:outline-none">
             Quero o Bate Ofertas na minha cidade →
           </a>
         </div>
