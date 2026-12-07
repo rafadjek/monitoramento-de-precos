@@ -203,7 +203,8 @@ const LEITORES = {
       async ler(o) {
         const { txt } = await abrirPagina(page, o.productUrl, /Adicionar a lista|n[ãa]o encontrad|indispon/, 1500);
         loja = /Retirar na loja:[\s|]*([^|]+)/i.exec(txt)?.[1]?.trim() ?? null;
-        if (!loja || !/Barão de Mauá, 2005/i.test(loja)) throw new Error(`loja errada na página do Spani (lida: ${loja || 'nenhuma'})`);
+        // Sem loja: guarda o começo da página, para saber o que o site mostra (falha só na rodada da madrugada).
+        if (!loja || !/Barão de Mauá, 2005/i.test(loja)) throw new Error(`loja errada na página do Spani (lida: ${loja || 'nenhuma'})${loja ? '' : `; página: "${txt.replace(/\s+/g, ' ').slice(0, 300)}"`}`);
         const bloco = recorte(txt, 'Adicionar a lista', ['Compare', 'Avaliações']);
         if (/Produto indispon[ií]vel/i.test(bloco || txt.slice(0, 3000))) return { sumiu: 'página diz "Produto indisponível"' };
         if (bloco === null) return /n[ãa]o encontrad/i.test(txt) ? { sumiu: 'página do produto não existe mais' } : { inconclusivo: 'bloco do produto não encontrado na página' };
