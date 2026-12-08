@@ -1,6 +1,6 @@
 {
- "geradoEm": "2026-12-08T06:18:53.352Z",
- "semente": 1414404460,
+ "geradoEm": "2026-12-08T11:46:30.822Z",
+ "semente": 1434061930,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
@@ -8,23 +8,8 @@
    "metodo": "página do produto",
    "noSite": true,
    "produtosNoSite": 3304,
-   "coletadoEm": "2026-12-08T05:34:35.415Z",
-   "loja": null,
-   "conferidos": 0,
-   "batem": 0,
-   "divergentes": 0,
-   "inconclusivos": 0,
-   "bloqueado": false,
-   "erro": "loja errada na página do Spani (lida: nenhuma); página: \"Ir para o conteúdo principal | Ir para a navegação | Supermercados Online – Loja Virtual | Pular para conteúdo | Produtos | Contato | Atualizações do sistema | Área de injeção de componentes dinâmicos. | © 2025 Supermercados Online. Todos os direitos reservados.\"",
-   "divergencias": [],
-   "inconclusivosLista": []
-  },
-  "Atacadão": {
-   "metodo": "página do produto",
-   "noSite": true,
-   "produtosNoSite": 6709,
-   "coletadoEm": "2026-12-08T05:36:07.461Z",
-   "loja": "Mauá Itapark",
+   "coletadoEm": "2026-12-08T10:44:40.810Z",
+   "loja": "Av. Barão de Mauá, 2005",
    "conferidos": 15,
    "batem": 15,
    "divergentes": 0,
@@ -34,11 +19,63 @@
    "divergencias": [],
    "inconclusivosLista": []
   },
+  "Atacadão": {
+   "metodo": "página do produto",
+   "noSite": true,
+   "produtosNoSite": 6682,
+   "coletadoEm": "2026-12-08T10:46:24.619Z",
+   "loja": "Mauá Itapark",
+   "conferidos": 15,
+   "batem": 13,
+   "divergentes": 2,
+   "inconclusivos": 0,
+   "bloqueado": false,
+   "erro": null,
+   "divergencias": [
+    {
+     "id": "atacadao:39072",
+     "nome": "Iogurte Pense Zero Batavo Mamão 170g",
+     "url": "https://www.atacadao.com.br/iogurte-pense-zero-batavo-mamao-88410-39072/p",
+     "nossoPreco": 2.99,
+     "listPrice": 3.29,
+     "condicao": "a partir de 3 un",
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 3.29,
+       "rotulo": "1 unidade · R$ 3,29"
+      }
+     ],
+     "menorNaLoja": 3.29,
+     "diferencaPct": -9.1,
+     "motivo": "a loja não mostra R$ 2,99; o menor que ela mostra é R$ 3,29"
+    },
+    {
+     "id": "atacadao:24280",
+     "nome": "Steak de Frango Aurora Congelado 100g",
+     "url": "https://www.atacadao.com.br/steak-de-frango-aurora-congelado-46305-24280/p",
+     "nossoPreco": 1.85,
+     "listPrice": 1.99,
+     "condicao": "a partir de 3 un",
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 1.99,
+       "rotulo": "1 unidade · R$ 1,99"
+      }
+     ],
+     "menorNaLoja": 1.99,
+     "diferencaPct": -7,
+     "motivo": "a loja não mostra R$ 1,85; o menor que ela mostra é R$ 1,99"
+    }
+   ],
+   "inconclusivosLista": []
+  },
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4291,
-   "coletadoEm": "2026-12-08T05:48:43.551Z",
+   "produtosNoSite": 4355,
+   "coletadoEm": "2026-12-08T10:59:44.233Z",
    "loja": "Barão de Mauá",
    "conferidos": 15,
    "batem": 15,
@@ -52,8 +89,8 @@
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8500,
-   "coletadoEm": "2026-12-08T05:32:12.447Z",
+   "produtosNoSite": 8515,
+   "coletadoEm": "2026-12-08T10:42:35.107Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -67,8 +104,8 @@
   "Semar": {
    "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
    "noSite": true,
-   "produtosNoSite": 9731,
-   "coletadoEm": "2026-12-08T05:31:42.128Z",
+   "produtosNoSite": 9754,
+   "coletadoEm": "2026-12-08T10:42:05.109Z",
    "loja": "loja 1705 (06 Mauá)",
    "conferidos": 15,
    "batem": 15,
@@ -82,8 +119,8 @@
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6252,
-   "coletadoEm": "2026-12-08T05:31:35.672Z",
+   "produtosNoSite": 6251,
+   "coletadoEm": "2026-12-08T10:41:48.912Z",
    "loja": "loja 1643",
    "conferidos": 15,
    "batem": 15,
@@ -97,42 +134,23 @@
   "Drogaria São Paulo": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 5769,
-   "coletadoEm": "2026-12-07T23:20:06.036Z",
+   "produtosNoSite": 5776,
+   "coletadoEm": "2026-12-08T09:50:25.344Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "drogaria-sao-paulo:610534",
-     "nome": "Condicionadro Salon Line S.O.S Cachos Coco 300ml",
-     "url": "https://www.drogariasaopaulo.com.br/condicionadro-salon-line-s-o-s-cachos-coco-300ml/p",
-     "nossoPreco": 23.59,
-     "listPrice": null,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 23.19,
-       "rotulo": "preço (Drogaria São Paulo)"
-      }
-     ],
-     "menorNaLoja": 23.19,
-     "diferencaPct": 1.7,
-     "motivo": "a loja não mostra R$ 23,59; o menor que ela mostra é R$ 23,19"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   },
   "Farma Conde": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 6132,
-   "coletadoEm": "2026-12-07T23:28:10.828Z",
+   "produtosNoSite": 6127,
+   "coletadoEm": "2026-12-08T09:55:42.453Z",
    "loja": "site (retirada nas lojas de Mauá)",
    "conferidos": 15,
    "batem": 15,
@@ -146,47 +164,16 @@
   "Coop Drogaria": {
    "metodo": "simulação de retirada em cada loja (preço que o site mostra ao escolher a loja)",
    "noSite": true,
-   "produtosNoSite": 8957,
-   "coletadoEm": "2026-12-07T23:47:31.491Z",
+   "produtosNoSite": 8860,
+   "coletadoEm": "2026-12-08T10:07:39.814Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "coop-drogaria:2571",
-     "nome": "Citrato de Sildenafila Genérico Eurofarma 50mg | Com 4 Comprimidos",
-     "url": "https://www.coopdrogaria.com.br/repositor-hormonal-citrato-de-sildenafila-eurofarma-5omg--com-4-comprimidos/p",
-     "nossoPreco": 6.99,
-     "listPrice": 34.35,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 18.59,
-       "rotulo": "retirada em Mauá Barão de Mauá"
-      },
-      {
-       "valor": 18.59,
-       "rotulo": "retirada em Mauá Itapark"
-      },
-      {
-       "valor": 18.59,
-       "rotulo": "retirada em Ribeirão Pires Humberto de Campos"
-      },
-      {
-       "valor": 18.59,
-       "rotulo": "retirada em Ribeirão Pires Centro"
-      }
-     ],
-     "menorNaLoja": 18.59,
-     "diferencaPct": -62.4,
-     "motivo": "a loja não mostra R$ 6,99; o menor que ela mostra é R$ 18,59"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   }
  }
