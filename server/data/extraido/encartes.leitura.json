@@ -1,5 +1,5 @@
 {
- "startedAt": "2026-12-08T17:21:44.393Z",
+ "startedAt": "2026-12-08T18:01:45.018Z",
  "pages": [
   {
    "market": "Assaí",
@@ -222,7 +222,7 @@
    "offerId": "avenida-lins-4078",
    "url": "https://supermercadosavenida.com.br/uploads/ofertas/4078/CnvlExtdSiU6Pr7bF2Yh.jpg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 30,
    "model": "gemini-flash-lite-latest",
    "reader": "gemini",
@@ -233,7 +233,7 @@
    "offerId": "avenida-lins-4078",
    "url": "https://supermercadosavenida.com.br/uploads/ofertas/4078/PecNTIAGgVSE4QwH7fJl.jpg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 21,
    "model": "ocr+gemma-4-31b-it",
    "reader": "ocr+gemma-4-31b-it"
@@ -243,7 +243,7 @@
    "offerId": "avenida-lins-4075",
    "url": "https://supermercadosavenida.com.br/uploads/ofertas/4075/efadnMbPVl7LouSRq0th.jpg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 12,
    "model": "ocr+gemma-4-31b-it",
    "reader": "ocr+gemma-4-31b-it"
@@ -253,7 +253,7 @@
    "offerId": "avenida-lins-4074",
    "url": "https://supermercadosavenida.com.br/uploads/ofertas/4074/8Fofv_awlBkGC9eq2HEI.jpg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 12,
    "model": "ocr+gemma-4-31b-it",
    "reader": "ocr+gemma-4-31b-it"
@@ -263,7 +263,7 @@
    "offerId": "avenida-lins-4073",
    "url": "https://supermercadosavenida.com.br/uploads/ofertas/4073/U5hZWPMobQgkIT7Vvz91.jpg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 30,
    "model": "gemini-flash-lite-latest",
    "reader": "gemini",
@@ -274,7 +274,7 @@
    "offerId": "avenida-lins-4073",
    "url": "https://supermercadosavenida.com.br/uploads/ofertas/4073/L8REyOu0tgaTH4IXVjzC.jpg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 41,
    "model": "gemini-flash-lite-latest",
    "reader": "gemini",
@@ -286,7 +286,7 @@
    "offerId": "avenida-lins-4073",
    "url": "https://supermercadosavenida.com.br/uploads/ofertas/4073/SgHl9p81hxreR7dWIGF0.jpg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 20,
    "model": "ocr+gemma-4-31b-it",
    "reader": "ocr+gemma-4-31b-it"
@@ -296,7 +296,7 @@
    "offerId": "avenida-lins-4073",
    "url": "https://supermercadosavenida.com.br/uploads/ofertas/4073/8yKgjEDxP_vOaZ6qGubY.jpg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 19,
    "model": "gemini-flash-lite-latest",
    "reader": "gemini",
@@ -308,7 +308,7 @@
    "offerId": "avenida-lins-4064",
    "url": "https://supermercadosavenida.com.br/uploads/ofertas/4064/J0i5SlstPuYA7fhDyLRK.jpg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 15,
    "model": "gemini-flash-lite-latest",
    "reader": "gemini",
@@ -319,7 +319,7 @@
    "offerId": "avenida-lins-4063",
    "url": "https://supermercadosavenida.com.br/uploads/ofertas/4063/TP2z6DKylOEsrenH_I10.jpg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 12,
    "model": "gemini-flash-lite-latest",
    "reader": "gemini",
@@ -1160,17 +1160,6 @@
    "reader": "ocr+gemma-4-31b-it"
   },
   {
-   "market": "Mercadinho Parceiro",
-   "offerId": "fb-122116955480357448",
-   "url": "https://scontent-lga3-2.xx.fbcdn.net/v/t15.5256-10/940635215_1556749596259865_4665663105560721746_n.jpg?stp=dst-jpg_tt6&cstp=mx640x1136&ctp=p296x100&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=5fad0e&_nc_ohc=u6imOcp7PYgQ7kNvwFDsx1r&_nc_oc=AdpFf5CEyLIS8IvlkMuo0393-D4LHvlcVvylhGO1vB3vuBG1QOX7l0xbd0NMqreXO5rXaQKjbITSt_ZqZEjS-oYP&_nc_zt=23&_nc_ht=scontent-lga3-2.xx&_nc_gid=aZdt_KVR3YkjKhho_R-a_g&_nc_ss=70389&oh=00_AQXwSaORb7B_fBUpr7RKU-DY7D2rCbSS9pbC_X1-eVQOgA&oe=6B191F6A",
-   "ok": true,
-   "cached": true,
-   "products": 0,
-   "model": "gemini-flash-lite-latest",
-   "reader": "gemini",
-   "motivoGemini": "OCR sem texto na página"
-  },
-  {
    "market": "Mercado Baratinho",
    "offerId": "ig-DgPvLFRBYv4",
    "url": "https://scontent-muc2-1.cdninstagram.com/v/t51.82787-15/934179310_18240207556321030_8613396033340786522_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTY1NDg2MDUyOTE3NTU0NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5EOSJ9&_nc_ohc=1M-uiOYjtWIQ7kNvwGT8Dhb&_nc_oc=Adr4wJrfbsx8zrdxbRWg70sk9GkuKiLnjm6AvxJzhopM4cn4ECPeafd7b2SCbD0Blj0&_nc_zt=23&_nc_ht=scontent-muc2-1.cdninstagram.com&_nc_gid=GUAsWDcDBvrzUg3oFgZdAg&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVqzDxsIUgIXLXwNV1_uS5OaDSO8u6uT_bQxrA5BC7hYw&oe=6B18539A",
@@ -1357,7 +1346,7 @@
    "gravados": 7
   },
   "Mercadinho Parceiro": {
-   "paginas": 7,
+   "paginas": 6,
    "lidos": 47,
    "vencidos": 37,
    "gravados": 10
@@ -1393,11 +1382,8 @@
    "gravados": 32
   }
  },
- "finishedAt": "2026-12-08T17:59:35.526Z",
- "newReads": 10,
+ "finishedAt": "2026-12-08T18:01:45.053Z",
+ "newReads": 0,
  "readerMode": "ocr-primeiro",
- "porLeitor": {
-  "gemini": 6,
-  "ocr": 4
- }
+ "porLeitor": {}
 }
