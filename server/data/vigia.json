@@ -1,15 +1,15 @@
 {
- "verificadoEm": "2026-12-08T19:56:13.823Z",
+ "verificadoEm": "2026-12-08T23:08:06.392Z",
  "problemas": [
-  {
-   "tipo": "encarte",
-   "mercado": "Pavoni Carnes",
-   "texto": "Pavoni Carnes: 6 imagens de encarte lidas e nenhuma oferta encontrada"
-  },
   {
    "tipo": "encarte",
    "mercado": "Carne e Cia Lins",
    "texto": "Carne e Cia Lins: 9 imagens de encarte lidas e nenhuma oferta encontrada"
+  },
+  {
+   "tipo": "encarte",
+   "mercado": "Pavoni Carnes",
+   "texto": "Pavoni Carnes: 6 imagens de encarte lidas e nenhuma oferta encontrada"
   }
  ],
  "naoConferido": [],
@@ -65,13 +65,13 @@
   {
    "chave": "encarte|Carne e Cia Lins: # imagens de encarte lidas e nenhuma oferta encontrada",
    "primeiro": "2026-12-08T19:34:19.426Z",
-   "ultimo": "2026-12-08T19:56:13.823Z",
+   "ultimo": "2026-12-08T23:08:06.392Z",
    "texto": "Carne e Cia Lins: 9 imagens de encarte lidas e nenhuma oferta encontrada"
   },
   {
    "chave": "encarte|Pavoni Carnes: # imagens de encarte lidas e nenhuma oferta encontrada",
    "primeiro": "2026-12-08T19:34:19.426Z",
-   "ultimo": "2026-12-08T19:56:13.823Z",
+   "ultimo": "2026-12-08T23:08:06.392Z",
    "texto": "Pavoni Carnes: 6 imagens de encarte lidas e nenhuma oferta encontrada"
   }
  ],
@@ -1167,6 +1167,16 @@
      "limpeza": 9
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-08T22:49:16.072Z",
+    "n": 253,
+    "cat": {
+     "alimenticios": 239,
+     "higiene": 5,
+     "limpeza": 9
+    },
+    "d50": 0
    }
   ],
   "kawakami": [
@@ -1234,6 +1244,36 @@
     "n": 629,
     "cat": {
      "alimenticios": 629
+    },
+    "d50": 0
+   }
+  ],
+  "armazemsantaterezinha": [
+   {
+    "em": "2026-12-08T22:49:12.364Z",
+    "n": 883,
+    "cat": {
+     "alimenticios": 883
+    },
+    "d50": 0
+   }
+  ],
+  "queijariamineira": [
+   {
+    "em": "2026-12-08T22:49:14.309Z",
+    "n": 244,
+    "cat": {
+     "alimenticios": 244
+    },
+    "d50": 0
+   }
+  ],
+  "jhoypescados": [
+   {
+    "em": "2026-12-08T22:49:15.168Z",
+    "n": 14,
+    "cat": {
+     "alimenticios": 14
     },
     "d50": 0
    }
