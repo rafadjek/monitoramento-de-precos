@@ -48,7 +48,9 @@ jobs:
         if: inputs.espera != '' && inputs.espera != '0'
         env:
           ESPERA: ${{ inputs.espera }}
-        run: sleep $(( ${ESPERA//[^0-9]/} * 60 ))
+        run: |
+          n=${ESPERA//[^0-9]/}
+          sleep $(( ${n:-0} * 60 ))
 
       - name: Coletar farmácias, açougue, adegas, pet shop e hortifruti
         working-directory: server
@@ -63,3 +65,18 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add server/data/extraido
           git diff --cached --quiet || (git commit -m "Atualiza preços das farmácias [skip ci]" && git pull --rebase --autostash -X theirs && git push)
+
+  # A nova tentativa é disparada pelo vigia com o token do próprio GitHub, e o fim dela não aciona o vigia
+  # (workflow_run não dispara nesse caso; mesmo caso da 2ª coleta no atualizar.yml). Aqui ela chama o vigia.
+  chamar-vigia:
+    needs: coletar
+    if: always() && github.actor == 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Chamar o vigia
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run vigia.yml -R "$GITHUB_REPOSITORY" --ref main -f apos="$GITHUB_RUN_ID"
