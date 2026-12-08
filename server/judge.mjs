@@ -40,7 +40,20 @@ const META = 0.95;
 const FOLDS = 3;
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-if (!KEY) { console.log('juiz: sem chave do Gemini, pulando'); process.exit(0); }
+// --exportar=arq.json: grava a fila de pares (na ordem do juiz) e sai, sem gastar cota; serve para julgar fora do Actions
+const EXPORTAR = process.argv.find((a) => a.startsWith('--exportar='))?.slice(11);
+// --importar=arq.json: grava vereditos julgados fora daqui ([{ key, same, model }]); par que já tinha veredito fica como estava
+const IMPORTAR = process.argv.find((a) => a.startsWith('--importar='))?.slice(11);
+if (IMPORTAR) {
+  const st = JSON.parse(fs.readFileSync(OUT, 'utf8'));
+  const hoje = new Date().toISOString().slice(0, 10);
+  let n = 0;
+  for (const v of JSON.parse(fs.readFileSync(IMPORTAR, 'utf8'))) if (!st.pares[v.key] && typeof v.same === 'boolean') { st.pares[v.key] = { same: v.same, model: v.model, em: hoje }; n++; }
+  fs.writeFileSync(OUT, JSON.stringify(st));
+  console.log(`juiz: ${n} vereditos importados de ${IMPORTAR}`);
+  process.exit(0);
+}
+if (!KEY && !EXPORTAR) { console.log('juiz: sem chave do Gemini, pulando'); process.exit(0); }
 
 const RULES = `Você decide se dois anúncios de supermercado são o MESMO produto, a ponto de dar para comparar o preço.
 Mesmo produto = mesma marca, mesmo tipo, mesma variação (sabor, fragrância, cor, versão) e mesmo tamanho/quantidade.
@@ -330,7 +343,7 @@ if (process.argv.includes('--aceitar-prova') && state.prova) {
   state.ativo = state.prova.taxa >= META && state.prova.acertos > state.prova.regra;
   delete state.erro;
 }
-if (provedor === 'gemini' && (state.prova?.hash !== hash || process.argv.includes('--forcar-prova'))) {
+if (!EXPORTAR && provedor === 'gemini' && (state.prova?.hash !== hash || process.argv.includes('--forcar-prova'))) {
   const fold = (x) => parseInt(crypto.createHash('sha1').update(x.key).digest('hex').slice(0, 6), 16) % FOLDS;
   const v = new Map();
   for (let f = 0; f < FOLDS; f++) {
@@ -359,7 +372,7 @@ if (provedor === 'gemini' && (state.prova?.hash !== hash || process.argv.include
 }
 // Provedores de visão do formato OpenAI (OpenRouter, OpenCode): prova feita uma vez logo no começo, para saber cedo se prestam
 // (cerca de 8 pedidos de cada); depois só se repete quando mudam rótulos, regras ou modelos. Falha aqui não afeta o Gemini.
-for (const p of ['openrouter', 'zen']) { if (COMPAT[p].key && state.provas[p]?.hash !== hashDe(p)) await garantirProva(p); }
+if (!EXPORTAR) for (const p of ['openrouter', 'zen']) { if (COMPAT[p].key && state.provas[p]?.hash !== hashDe(p)) await garantirProva(p); }
 const pv = state.prova;
 console.log(`juiz: prova ${pv.acertos}/${pv.total} (${(100 * pv.taxa).toFixed(0)}%); regra atual ${pv.regra}/${pv.total}; ativo: ${state.ativo}`);
 if (pv.trocas?.length) console.log("  trocas de modelo:", pv.trocas.join(" | "));
@@ -457,6 +470,12 @@ if (state.ativo && !process.argv.includes('--so-prova') && aprovadoProv(provedor
   const semVariante = fila.filter((c) => c.prob >= 2).length;
   console.log(`juiz: ${semVariante} de ${fila.length} pares sem palavra de variante na diferença (vão primeiro)`);
   console.log(`juiz: ${cand.size} pares sem veredito; até ${MAX_LOTES} lotes de ${BATCH}`);
+  if (EXPORTAR) {
+    fs.writeFileSync(EXPORTAR, JSON.stringify(fila.map((c) => ({ key: c.key, a: c.a, b: c.b, imgA: c.imgA, imgB: c.imgB }))));
+    fs.writeFileSync(OUT, JSON.stringify(state)); // guarda os pares decididos pela regra nesta passada
+    console.log(`juiz: fila exportada em ${EXPORTAR} (${fila.length} pares)`);
+    process.exit(0);
+  }
   const examples = all;
   // oferta que já achou par num mercado nesta rodada não pergunta de novo sobre outro produto desse mercado
   const achou = new Set();
