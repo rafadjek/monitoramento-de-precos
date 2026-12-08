@@ -1,6 +1,17 @@
 {
- "verificadoEm": "2026-12-08T18:22:27.101Z",
- "problemas": [],
+ "verificadoEm": "2026-12-08T19:34:19.426Z",
+ "problemas": [
+  {
+   "tipo": "encarte",
+   "mercado": "Carne e Cia Lins",
+   "texto": "Carne e Cia Lins: 9 imagens de encarte lidas e nenhuma oferta encontrada"
+  },
+  {
+   "tipo": "encarte",
+   "mercado": "Pavoni Carnes",
+   "texto": "Pavoni Carnes: 6 imagens de encarte lidas e nenhuma oferta encontrada"
+  }
+ ],
  "naoConferido": [],
  "alertas": [
   {
@@ -50,6 +61,18 @@
    "primeiro": "2026-12-04T10:02:28.958Z",
    "ultimo": "2026-12-04T12:26:38.756Z",
    "texto": "Coop Drogaria: 500 itens com 50% ou mais de desconto, o normal é 18"
+  },
+  {
+   "chave": "encarte|Carne e Cia Lins: # imagens de encarte lidas e nenhuma oferta encontrada",
+   "primeiro": "2026-12-08T19:34:19.426Z",
+   "ultimo": "2026-12-08T19:34:19.426Z",
+   "texto": "Carne e Cia Lins: 9 imagens de encarte lidas e nenhuma oferta encontrada"
+  },
+  {
+   "chave": "encarte|Pavoni Carnes: # imagens de encarte lidas e nenhuma oferta encontrada",
+   "primeiro": "2026-12-08T19:34:19.426Z",
+   "ultimo": "2026-12-08T19:34:19.426Z",
+   "texto": "Pavoni Carnes: 6 imagens de encarte lidas e nenhuma oferta encontrada"
   }
  ],
  "coletas": {
@@ -1168,6 +1191,49 @@
      "higiene": 953,
      "pet": 527,
      "limpeza": 515
+    },
+    "d50": 0
+   }
+  ],
+  "drogariasaopaulolins": [
+   {
+    "em": "2026-12-08T18:32:03.013Z",
+    "n": 4471,
+    "cat": {
+     "farmacia": 1801,
+     "outros": 773,
+     "higiene": 1897
+    },
+    "d50": 280
+   }
+  ],
+  "swiftlins": [
+   {
+    "em": "2026-12-08T18:26:48.840Z",
+    "n": 798,
+    "cat": {
+     "alimenticios": 798
+    },
+    "d50": 0
+   }
+  ],
+  "drogal": [
+   {
+    "em": "2026-12-08T18:58:47.287Z",
+    "n": 14527,
+    "cat": {
+     "outros": 10665,
+     "higiene": 3862
+    },
+    "d50": 1077
+   }
+  ],
+  "mixgranel": [
+   {
+    "em": "2026-12-08T18:33:36.444Z",
+    "n": 629,
+    "cat": {
+     "alimenticios": 629
     },
     "d50": 0
    }
