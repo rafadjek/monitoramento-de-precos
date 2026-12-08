@@ -46,9 +46,9 @@ const PAUSA_MS = 1100;
 // price.mjs diz que preço de cooperado conta (só pede ser cooperado). Mude para false se o Rafael decidir
 // que o preço de cooperado (Coop) não vale como "menor preço".
 const COOPERADO_CONTA = true;
-const TODOS = ['Spani', 'Atacadão', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Kawakami'];
+const TODOS = ['Spani', 'Atacadão', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Kawakami', 'Drogaria São Paulo Lins'];
 // leitores que usam só API (sem navegador)
-const SEM_NAVEGADOR = new Set(['Atacadão', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria']);
+const SEM_NAVEGADOR = new Set(['Atacadão', 'Extra', 'Drogaria São Paulo', 'Drogaria São Paulo Lins', 'Farma Conde', 'Coop Drogaria']);
 const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const filtro = (process.env.MERCADOS || '').split(',').map((s) => norm(s.trim())).filter(Boolean);
 const MERCADOS = TODOS.filter((m) => !filtro.length || filtro.includes(norm(m)));
@@ -187,6 +187,7 @@ function leitorVtex(base, rotuloLoja, lojas = null) {
 
 const LEITORES = {
   async 'Drogaria São Paulo'() { return leitorVtex('https://www.drogariasaopaulo.com.br', 'site (retirada nas lojas de Mauá e Ribeirão Pires)'); },
+  async 'Drogaria São Paulo Lins'() { return leitorVtex('https://www.drogariasaopaulo.com.br', 'site (retirada na loja de Lins)'); },
   async 'Farma Conde'() { return leitorVtex('https://www.farmaconde.com.br', 'site (retirada nas lojas de Mauá)'); },
   async 'Coop Drogaria'() { return leitorVtex('https://www.coopdrogaria.com.br', 'site (retirada nas lojas de Mauá e Ribeirão Pires)', LOJAS_COOP_DROGARIA); },
   // Spani (VipCommerce): loja de retirada Mauá 1 (centro de distribuição 17), escolhida como o site faz, pelo localStorage.

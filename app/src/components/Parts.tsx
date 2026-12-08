@@ -64,6 +64,8 @@ const LOGOS: Record<string, { src?: string; bg?: string; word?: string; wordCls?
   // Farmácias, açougue e STUK (Fase 14), com logo em arquivo desde a Fase 16.
   STUK: { src: 'logos/stuk.png', bg: '#181310', k: 1.4 },
   'Drogaria São Paulo': { src: 'logos/drogaria-sao-paulo.png', k: 1.35 },
+  'Drogaria São Paulo Lins': { src: 'logos/drogaria-sao-paulo.png', k: 1.35 },
+  Drogal: { src: 'logos/drogal.png', k: 1.3 }, // logo do cabeçalho do site (08/12/2026)
   'Farma Conde': { src: 'logos/farma-conde.png', k: 1.35 },
   'Coop Drogaria': { src: 'logos/coop-drogaria.png', bg: '#162943', k: 1.3 }, // logo enviado pelo Rafael em 05/12
   'Tony BRJ Carnes': { src: 'logos/tony-brj.png', bg: '#000000', k: 1.5 },
@@ -77,6 +79,7 @@ const LOGOS: Record<string, { src?: string; bg?: string; word?: string; wordCls?
   // hortifruti de bairro (cardápio Goomer), desde 06/12/2026: logo do próprio cardápio, recortado
   'CLB Hortifruti': { src: 'logos/clb-hortifruti.png', bg: '#0a5537', k: 1.5 },
   Swift: { word: 'Swift', bg: '#C8102E', wordCls: 'font-display text-lg font-extrabold italic tracking-wide text-white' },
+  'Swift Lins': { word: 'Swift', bg: '#C8102E', wordCls: 'font-display text-lg font-extrabold italic tracking-wide text-white' },
 };
 
 const H_REM: Record<string, number> = { 'h-4': 1, 'h-5': 1.25, 'h-6': 1.5, 'h-7': 1.75, 'h-8': 2, 'h-9': 2.25, 'h-10': 2.5 };

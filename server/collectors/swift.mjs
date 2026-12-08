@@ -11,9 +11,17 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const OUT_DIR = fileURLToPath(new URL('../data/extraido/', import.meta.url));
 const BASE = 'https://www.swift.com.br';
-const MARKET = 'Swift';
-const SCOPE = 'Swift loja online, entrega em Mauá (CEP 09361-040, preço padrão do site para a região)';
-const REGION_ID = process.env.SWIFT_REGION_ID || '';
+// SWIFT_LOJA=lins (collectors/swiftlins.mjs): a loja Swift de Lins, vendedor local swiftbrlins5003 (conferido em
+// 08/12/2026). A região é pedida ao site pelo CEP a cada coleta (o id muda se a loja mudar).
+const LOJAS = {
+  maua: { market: 'Swift', out: 'swift', cep: null, scope: 'Swift loja online, entrega em Mauá (CEP 09361-040, preço padrão do site para a região)' },
+  lins: { market: 'Swift Lins', out: 'swiftlins', cep: '16400050', scope: 'Swift Lins (loja da marca, vendedor local de Lins): preço do site para o CEP de Lins' },
+};
+const LOJA = LOJAS[process.env.SWIFT_LOJA || 'maua'];
+if (!LOJA) throw new Error(`SWIFT_LOJA desconhecida: ${process.env.SWIFT_LOJA}`);
+const MARKET = LOJA.market;
+const SCOPE = LOJA.scope;
+let REGION_ID = process.env.SWIFT_REGION_ID || '';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36';
 const MAX_REQ = 150; // o catálogo inteiro cabe em ~25 pedidos
 const PAGE = 50;
@@ -89,9 +97,15 @@ async function api(path) {
   throw new Error(`falhou 3x: ${path}`);
 }
 
-async function main() {
+export async function main() {
   const started = new Date();
   console.log('loja:', SCOPE);
+  if (LOJA.cep && !REGION_ID) {
+    const reg = await (await fetch(`${BASE}/api/checkout/pub/regions?country=BRA&postalCode=${LOJA.cep}`, { headers: { 'user-agent': UA } })).json();
+    if (!reg?.[0]?.sellers?.length) { console.error(`${LOJA.out}: o CEP ${LOJA.cep} não tem mais vendedor local; mantendo arquivos anteriores`); process.exit(1); }
+    REGION_ID = reg[0].id;
+    console.log('região:', REGION_ID, reg[0].sellers.map((x) => x.id).join(','));
+  }
   const all = new Map();
   let stopped = null;
   try {
@@ -114,7 +128,7 @@ async function main() {
   const rows = [...all.values()].map((p) => toRow(p, collectedAt)).filter(Boolean);
   if (!rows.length) { console.error('swift: nenhum produto coletado; mantendo arquivos anteriores'); process.exit(1); }
   // coleta cortada no meio não sobrescreve um arquivo anterior maior (melhor preço de ontem do que catálogo pela metade)
-  const out = `${OUT_DIR}swift.json`;
+  const out = `${OUT_DIR}${LOJA.out}.json`;
   // coleta que veio com menos de 70% do arquivo anterior (ex.: slug de departamento mudou e voltou vazio) também não o substitui
   if (fs.existsSync(out)) {
     try { if (rows.length < 0.7 * JSON.parse(fs.readFileSync(out, 'utf8')).length) { console.error('swift: coleta veio com menos de 70% do arquivo anterior; mantendo o anterior'); process.exit(1); } } catch { /* arquivo anterior ilegível: grava */ }
@@ -124,7 +138,7 @@ async function main() {
   }
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(out, JSON.stringify(rows, null, 1));
-  fs.writeFileSync(`${OUT_DIR}swift.meta.json`, JSON.stringify({
+  fs.writeFileSync(`${OUT_DIR}${LOJA.out}.meta.json`, JSON.stringify({
     startedAt: started.toISOString(), finishedAt: collectedAt, requests, rawProducts: all.size, kept: rows.length,
     unavailableOrNoPrice: all.size - rows.length, porKg: rows.filter((r) => r.unitPrice).length,
     withImage: rows.filter((r) => r.imageUrl).length, onPromo: rows.filter((r) => r.listPrice).length, stopped, storeScope: SCOPE,

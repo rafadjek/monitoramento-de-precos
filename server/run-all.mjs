@@ -14,9 +14,9 @@ const PARALLEL = Math.max(1, Number(process.env.PARALLEL) || 3);
 // Tempo máximo de cada coletor. O Semar faz ~600 buscas com pausa de 1 s e leva ~45 min:
 // com 40 min ele era cortado no fim todo dia (desde 10/11) e o site ficava com o preço antigo.
 // Farmácias (workflow farmacias.yml): DSP leva ~19 min (01/12/2026) e se limita a 55; Conde ~27 min.
-const LIMIT_MIN = { semar: 90, drogariasaopaulo: 60, farmaconde: 50, coopdrogaria: 60 };
+const LIMIT_MIN = { semar: 90, drogariasaopaulo: 60, drogariasaopaulolins: 40, drogal: 50, farmaconde: 50, coopdrogaria: 60 };
 // Duração típica (min), só para começar pelos mais longos e terminar mais cedo (medido em 19/11/2026).
-const TYPICAL_MIN = { kawakami: 6, amigao: 25, polipet: 2, semar: 45, drogariasaopaulo: 19, farmaconde: 27, coopdrogaria: 45, extra: 25, nagumo: 9 };
+const TYPICAL_MIN = { kawakami: 6, amigao: 25, polipet: 2, semar: 45, drogariasaopaulo: 19, drogariasaopaulolins: 8, drogal: 25, farmaconde: 27, coopdrogaria: 45, extra: 25, nagumo: 9 };
 const count = (f) => { try { const j = JSON.parse(fs.readFileSync(f, 'utf8')); return Array.isArray(j) ? j.length : 0; } catch { return 0; } };
 
 function run(name) {

@@ -17,7 +17,7 @@ const index = { generatedAt: new Date().toISOString(), markets: [], retired: [] 
 // Trava contra preço velho: mercado de catálogo (coletado do site, sem validade por oferta) cuja coleta
 // mais recente passou do limite sai da comparação, em vez de mostrar preço antigo como se fosse de hoje.
 // Encarte e Instagram já saem pela validade de cada oferta. Limite em horas; MAX_AGE_HOURS sobrescreve (teste).
-const CATALOG_MARKETS = new Set(['Atacadão', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Tony BRJ Carnes', 'Swift', 'Adega Trindade', 'Adega Dublin', 'Polipet', 'CLB Hortifruti', 'Kawakami', 'Amigão']);
+const CATALOG_MARKETS = new Set(['Atacadão', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Tony BRJ Carnes', 'Swift', 'Adega Trindade', 'Adega Dublin', 'Polipet', 'CLB Hortifruti', 'Kawakami', 'Amigão', 'Drogaria São Paulo Lins', 'Swift Lins', 'Drogal']);
 const MAX_AGE_HOURS = Number(process.env.MAX_AGE_HOURS) > 0 ? Number(process.env.MAX_AGE_HOURS) : 48;
 const brDate = (t) => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
 
@@ -91,10 +91,13 @@ const STORE_LABEL = {
   'Roldão': 'encartes que valem na loja de Mauá (o Roldão não tem loja em Ribeirão Pires)',
   // Fase 14: farmácias (preço do site, só itens que dá para retirar numa loja da região) e comércio de bairro
   'Drogaria São Paulo': 'preço do site com retirada nas lojas de Mauá e Ribeirão Pires',
+  'Drogaria São Paulo Lins': 'preço do site com retirada na loja de Lins (R. XV de Novembro, 234)',
   'Farma Conde': 'preço do site com retirada nas lojas de Mauá (Av. Barão de Mauá, 732 e Av. Castelo Branco, 2365)',
   'Coop Drogaria': 'preço do site com retirada nas lojas de Mauá (Av. Barão de Mauá, 1473, Mauá Plaza Shopping e Itapark) e Ribeirão Pires (R. Humberto de Campos, 3499 e Av. Santo André, 735)',
   'Tony BRJ Carnes': 'catálogo online do açougue da Vila Assis, Mauá',
   Swift: 'loja online da Swift, entrega em Mauá (CEP 09361-040); carnes e alimentos, preço do kg nas peças de peso variável',
+  'Swift Lins': 'loja da Swift em Lins (vendedor local no site da marca); carnes e alimentos, preço do kg nas peças de peso variável',
+  Drogal: 'preço do site com entrega em Lins (frete grátis); o site não tem retirada nas 4 lojas de Lins',
   // adegas (cardápio OlaClick) e pet shop (site da Polipet), desde 05/12/2026
   'Adega Trindade': 'cardápio online da adega (R. Evaristo Basso, 30, Jd. Itapark Velho, Mauá)',
   'Adega Dublin': 'cardápio online da adega (Av. Barão de Mauá, 2266 A, Jd. Maringá, Mauá)',
@@ -126,7 +129,7 @@ const CITIES = {
   'Mercado Tudo Bom': ['Mauá'], 'Max Carnes Oratório': ['Mauá'],
   'Adega Trindade': ['Mauá'], 'Adega Dublin': ['Mauá'], Polipet: ['Mauá'], 'CLB Hortifruti': ['Mauá'],
   // Lins (cada cidade é independente no filtro "Cidades" do site)
-  Kawakami: ['Lins'], Avenida: ['Lins'], 'Amigão': ['Lins'],
+  Kawakami: ['Lins'], Avenida: ['Lins'], 'Amigão': ['Lins'], 'Drogaria São Paulo Lins': ['Lins'], 'Swift Lins': ['Lins'], Drogal: ['Lins'],
 };
 // Mercados sem fonte coletável: aparecem no site só com o caminho para as ofertas.
 index.infoOnly = [{

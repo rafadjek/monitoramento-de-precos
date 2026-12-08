@@ -13,7 +13,7 @@
 //     escolhe uma filial só para o pedido inteiro e esconde a retirada nas outras (os mesmos 100 itens davam 0, 30 ou
 //     46 com retirada conforme o tamanho do lote). Conferido em 01/12/2026: filial a filial, em lote de 100, deu as
 //     mesmas filiais e os mesmos preços da consulta item a item em 100 de 100 itens; lote de 300 = lote de 50 em 299
-//     de 300. Item só entra se puder ser retirado em alguma loja de Mauá ou Ribeirão Pires.
+//     de 300. Item só entra se puder ser retirado em alguma loja da cidade (Mauá e Ribeirão Pires, ou Lins com DSP_LOJA=lins).
 //  3. Não usa o campo "Valor Promocional" do catálogo. rx e genérico saem só dos campos da ficha.
 //
 // Regras do projeto: pausa de 1 s antes de cada requisição, sem login, sem burlar bloqueio (403/429 para a coleta).
@@ -23,10 +23,32 @@ import { fileURLToPath } from 'node:url';
 
 const OUT_DIR = fileURLToPath(new URL('../data/extraido/', import.meta.url));
 const BASE = 'https://www.drogariasaopaulo.com.br';
-const MARKET = 'Drogaria São Paulo';
-const STORE_SCOPE = 'Drogaria São Paulo (preço do site, com retirada nas lojas de Mauá e Ribeirão Pires)';
+// Cada cidade é um mercado à parte no site (preço e retirada são por loja). DSP_LOJA=lins: loja de Lins
+// (collectors/drogariasaopaulolins.mjs); sem ela, as de Mauá e Ribeirão Pires.
+const LOJAS = {
+  abc: {
+    market: 'Drogaria São Paulo', scope: 'Drogaria São Paulo (preço do site, com retirada nas lojas de Mauá e Ribeirão Pires)', cep: '09400110', out: 'drogariasaopaulo',
+    filiais: [
+      { seller: 'drogariaspmaua', ponto: 'drogariaspmaua_26', nome: 'Mauá Centro' },
+      { seller: 'drogariasaopaulobmaua', ponto: 'drogariasaopaulobmaua_211', nome: 'Mauá Barão de Mauá' },
+      { seller: 'drogariaspjardimzaira', ponto: 'drogariaspjardimzaira_629', nome: 'Mauá Jardim Zaira' },
+      { seller: 'drogariasaopaulovassis', ponto: 'drogariasaopaulovassis_758', nome: 'Mauá Vila Assis' },
+      { seller: 'drogariasaopauloribeiraopires', ponto: 'drogariasaopauloribeiraopires_927', nome: 'RP Centro' },
+      { seller: 'drogariaspfranciscomonteiro', ponto: 'drogariaspfranciscomonteiro_2385', nome: 'RP Francisco Monteiro' },
+    ],
+  },
+  // conferido em 08/12/2026: vendedor drogariasplins, ponto de retirada drogariasplins_566 (R. XV de Novembro, 234)
+  lins: {
+    market: 'Drogaria São Paulo Lins', scope: 'Drogaria São Paulo Lins (R. XV de Novembro, 234): preço do site com retirada na loja', cep: '16400050', out: 'drogariasaopaulolins',
+    filiais: [{ seller: 'drogariasplins', ponto: 'drogariasplins_566', nome: 'Lins Centro' }],
+  },
+};
+const LOJA = LOJAS[process.env.DSP_LOJA || 'abc'];
+if (!LOJA) throw new Error(`DSP_LOJA desconhecida: ${process.env.DSP_LOJA}`);
+const MARKET = LOJA.market;
+const STORE_SCOPE = LOJA.scope;
 const UA = 'Mozilla/5.0 (compatible; BateOfertasColetor/1.0)';
-const CEP = process.env.DSP_CEP || '09400110';
+const CEP = process.env.DSP_CEP || LOJA.cep;
 const PAUSE_MS = 1000;
 const SIM_BATCH = Number(process.env.DSP_SIM_BATCH) > 0 ? Number(process.env.DSP_SIM_BATCH) : 300;
 // teto de tempo da coleta (o workflow de farmácias tem ~60 min); DSP_MAX_MIN sobrescreve (teste de medição)
@@ -35,18 +57,11 @@ const MAX_MIN = Number(process.env.DSP_MAX_MIN) > 0 ? Number(process.env.DSP_MAX
 const MAX_PAGES = Number(process.env.DSP_MAX_PAGES) > 0 ? Number(process.env.DSP_MAX_PAGES) : Infinity;
 // maior preço lido, em centavos
 export const MAX_CENTS = Number(process.env.DSP_MAX_PRECO) > 0 ? Math.round(Number(process.env.DSP_MAX_PRECO) * 100) : 2999;
-const OUT_NAME = process.env.DSP_OUT || 'drogariasaopaulo';
+const OUT_NAME = process.env.DSP_OUT || LOJA.out;
 const LIMIT_FROM = 2500; // a API não entrega itens além de _from=2500 numa consulta
 
-// filiais da região: vendedor na simulação, ponto de retirada e rótulo no site
-export const FILIAIS = [
-  { seller: 'drogariaspmaua', ponto: 'drogariaspmaua_26', nome: 'Mauá Centro' },
-  { seller: 'drogariasaopaulobmaua', ponto: 'drogariasaopaulobmaua_211', nome: 'Mauá Barão de Mauá' },
-  { seller: 'drogariaspjardimzaira', ponto: 'drogariaspjardimzaira_629', nome: 'Mauá Jardim Zaira' },
-  { seller: 'drogariasaopaulovassis', ponto: 'drogariasaopaulovassis_758', nome: 'Mauá Vila Assis' },
-  { seller: 'drogariasaopauloribeiraopires', ponto: 'drogariasaopauloribeiraopires_927', nome: 'RP Centro' },
-  { seller: 'drogariaspfranciscomonteiro', ponto: 'drogariaspfranciscomonteiro_2385', nome: 'RP Francisco Monteiro' },
-];
+// filiais da cidade: vendedor na simulação, ponto de retirada e rótulo no site
+export const FILIAIS = LOJA.filiais;
 
 // Departamentos que não interessam ao site (pets e serviços de balcão). O resto entra: comida, bebida, higiene e
 // beleza vendidas em farmácia são onde há comparação com os mercados.
@@ -236,7 +251,7 @@ function toRow(p, it, sim, collectedAt) {
 }
 
 // ---------- principal ----------
-async function main() {
+export async function main() {
   const started = new Date();
   console.log(`CEP da simulação ${CEP}, lote ${SIM_BATCH}, teto ${MAX_MIN} min`);
   const rows = [];

@@ -128,7 +128,8 @@ jobs:
         working-directory: server
         continue-on-error: true
         timeout-minutes: 10
-        run: node collectors/swift.mjs
+        # Swift Lins: a mesma loja online, com o vendedor local de Lins
+        run: node collectors/swift.mjs; node collectors/swiftlins.mjs
 
       # Fase 18: ficha de cada produto (marca, linha, versão, sabor), lida uma vez por nome com IA só de texto e guardada
       # em data/extraido/fichas.json. Usa os modelos Flash-Lite (cota própria, não disputa com o juiz), depois Groq e

@@ -20,7 +20,7 @@ const HIGIENE = /higiene|beleza|perfumaria|cabelo|pele|banho|fralda|bebe|infanti
 const categorize = (raw) => (HIGIENE.test(strip(raw)) ? 'higiene' : 'outros');
 
 /**
- * cfg: { base, market, outName, scope, stores: [{seller, cep, name}], isRx(p), isGeneric(p),
+ * cfg: { base, market, outName, scope, stores: [{seller, cep, name, entrega?}], isRx(p), isGeneric(p),
  *        simBatch = 50, maxReq = 1800, limit = 0, rxDe: [], nomeDoProduto = false,
  *        segment = 'farmacia', categorize(raw), siteBase }
  * Mercado (Amigão): segment null, categorize próprio, sem isRx/isGeneric; siteBase = endereço público das páginas de
@@ -120,7 +120,8 @@ export async function coletarFarmaciaVtex(cfg) {
     for (const it of j.items || []) {
       if (it.availability !== 'available') continue;
       const slas = j.logisticsInfo?.[it.requestIndex]?.slas || [];
-      const pick = slas.some((s) => s.deliveryChannel === 'pickup-in-point' && String(s.pickupPointId || '').startsWith(store.seller));
+      // store.entrega: loja sem retirada na cidade, mas que entrega nela pelo site (Drogal em Lins): vale a entrega no CEP
+      const pick = slas.some((s) => (store.entrega ? s.deliveryChannel === 'delivery' : s.deliveryChannel === 'pickup-in-point' && String(s.pickupPointId || '').startsWith(store.seller)));
       if (!pick || !(it.price > 0)) continue;
       out.set(String(it.id), { price: it.price / 100, listPrice: it.listPrice / 100 });
     }
