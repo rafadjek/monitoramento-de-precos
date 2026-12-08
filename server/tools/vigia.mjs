@@ -9,7 +9,8 @@
 //   5. queda em bloco: muitos itens do mesmo mercado caíram 40% ou mais no mesmo dia;
 //   6. conferência com a loja: 30% ou mais divergem, ou mais de 10% em duas conferências seguidas;
 //   7. idade: catálogo coletado há mais de 30 h;
-//   8. encartes: ofertas lidas que não venceram e não foram gravadas, ou 4 ou mais imagens sem nenhuma oferta.
+//   8. encartes: ofertas lidas que não venceram e não foram gravadas, ou 4 ou mais imagens sem nenhuma oferta;
+//   9. leitura: 5 ou mais páginas de encarte ficaram sem leitura na última rodada (prazo esgotado, cota, download).
 // Conserta sozinho o item 1 (pede uma nova execução, no máximo uma a cada 20 h por workflow, para poupar as cotas
 // grátis) e a farmácia que falhou dentro de uma execução "verde" (refaz só ela, ver coletoresParaRefazer).
 // Também avisa antes de quebrar: token do Worker de disparo perto de vencer (ou Worker parado), chave do Cloudflare
@@ -137,6 +138,19 @@ export function avaliarEncartes(porMercado) {
     if (x.paginas >= 4 && !x.lidos) return [{ tipo: 'encarte', mercado: m, texto: `${m}: ${x.paginas} imagens de encarte lidas e nenhuma oferta encontrada` }];
     return [];
   });
+}
+
+// pages vem de encartes.leitura.json. Página que falha fica para a próxima coleta, mas as ofertas dela somem do site até
+// lá: em 05/12 foram 54 páginas ("prazo da rodada esgotado", leitor lento) e nenhum mercado zerou, então o item 8 não
+// via. Até 4 é normal (download que falha de vez em quando).
+export function avaliarLeitura(pages) {
+  const falhas = (Array.isArray(pages) ? pages : []).filter((p) => p && !p.ok);
+  if (falhas.length < 5) return [];
+  const motivos = {};
+  for (const p of falhas) { const k = String(p.error ?? 'sem motivo').slice(0, 60); motivos[k] = (motivos[k] ?? 0) + 1; }
+  const mercados = [...new Set(falhas.map((p) => p.market))];
+  const lista = Object.entries(motivos).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} ${k}`).join('; ');
+  return [{ tipo: 'leitura', mercado: null, texto: `encartes: ${falhas.length} páginas ficaram sem leitura (${lista}); mercados: ${mercados.join(', ')}` }];
 }
 
 // runs: execuções do workflow, da mais nova para a mais antiga. Cancelada não conta. Execução por push também não:
@@ -286,7 +300,8 @@ async function main() {
   }
 
   problemas.push(...quedasEmBloco(lerJson(HISTORICO, {})));
-  problemas.push(...avaliarEncartes(lerJson(path.join(IN, 'encartes.leitura.json'), {}).porMercado));
+  const leitura = lerJson(path.join(IN, 'encartes.leitura.json'), {});
+  problemas.push(...avaliarEncartes(leitura.porMercado), ...avaliarLeitura(leitura.pages));
 
   const c = lerJson(path.join(IN, 'conferencia.json'), null);
   if (c?.geradoEm && estado.conferencias.at(-1)?.em !== c.geradoEm) {

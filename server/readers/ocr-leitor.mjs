@@ -130,15 +130,31 @@ const palavras = (s) => (semAcento(s).match(/[a-z]{3,}/g) ?? []).filter((w) => !
 const caixa = (ls) => ({ x0: Math.min(...ls.map((l) => l.x0)), y0: Math.min(...ls.map((l) => l.y0)), x1: Math.max(...ls.map((l) => l.x1)), y1: Math.max(...ls.map((l) => l.y1)) });
 const distancia = (a, b) => Math.hypot(Math.max(0, a.x0 - b.x1, b.x0 - a.x1), Math.max(0, a.y0 - b.y1, b.y0 - a.y1));
 
-// Linhas de texto vizinhas na mesma altura viram uma frase ("Batata" + "lavada", "Maçã" + "Gala").
+// Linhas de texto vizinhas na mesma altura viram uma frase ("Batata" + "lavada", "Maçã" + "Gala"). Depois, frases
+// empilhadas (logo abaixo, alinhadas à esquerda ou pelo centro, letra do mesmo tamanho) viram um bloco só: o nome do
+// Assaí vem em 3 ou 4 linhas ("PROTETOR DIÁRIO" / "COM OU SEM PERFUME" / "CAREFREE" / "PACOTE COM 80 UNIDADES"), e
+// linha por linha o nome não era achado ou casava com o de outro produto (Stella, 05/12). Não empilha quando a linha de
+// cima tem preço na mesma altura: é lista em tabela, um produto por linha.
 export function frasesDoOcr(ls) {
-  const out = [];
+  const linhas = [];
   for (const l of ls.filter((x) => /[a-z]{3,}/.test(semAcento(x.t)))) {
-    const f = out[out.length - 1], u = f?.ls[f.ls.length - 1];
+    const f = linhas[linhas.length - 1], u = f?.ls[f.ls.length - 1];
     if (u && Math.abs(l.y0 - u.y0) < 10 && l.x0 - u.x1 >= -15 && l.x0 - u.x1 <= 30) f.ls.push(l);
-    else out.push({ ls: [l] });
+    else linhas.push({ ls: [l] });
   }
-  return out.map((f) => ({ t: f.ls.map((l) => l.t).join(' '), ...caixa(f.ls) }));
+  const precos = precosComPosicao(ls).map((o) => o.box);
+  const alt = (b) => b.y1 - b.y0;
+  const blocos = [];
+  for (const f of linhas.map((x) => ({ ...caixa(x.ls), t: x.ls.map((l) => l.t).join(' ') }))) {
+    const b = blocos.find((k) => {
+      const u = k.ult, h = alt(u), gap = f.y0 - u.y1;
+      if (gap < -h * 0.6 || gap > h * 0.8 || alt(f) < h * 0.6 || alt(f) > h * 1.6) return false;
+      if (Math.abs(f.x0 - u.x0) > 12 && Math.abs((f.x0 + f.x1) / 2 - (u.x0 + u.x1) / 2) > 12) return false;
+      return !precos.some((p) => p.y0 < u.y1 && p.y1 > u.y0 && p.x0 >= u.x1 - 5 && p.x0 - u.x1 <= 400);
+    });
+    if (b) { b.partes.push(f); b.ult = f; } else blocos.push({ partes: [f], ult: f });
+  }
+  return blocos.map((b) => ({ t: b.partes.map((p) => p.t).join(' '), ...caixa(b.partes) }));
 }
 
 // Preços com centavos e a sua posição (inteiros soltos ficam de fora: "com 20 unidades" não é preço). Número seguido de
@@ -233,12 +249,22 @@ export function foraDoPadrao(products, ls, lim = 80) {
     const melhor = occ.filter((o) => o.c === c).reduce((a, o) => { const dd = desvio(vet(x.nome, o)); return dd < a.d ? { d: dd, o } : a; }, { d: Infinity, o: null });
     if (melhor.o && melhor.d <= lim) dono.set(melhor.o, x);
   }
+  // Pedaço do próprio preço no lugar do padrão: o OCR leu só os centavos ("90", com o "18," perdido) e o único preço
+  // inteiro igual na página é de outro item (Assaí, 08/12: Carefree R$ 18,90 e o R$ 18,90 do Protex do outro lado).
+  // Vale só o pedaço que não entrou em nenhum preço montado.
+  const dentro = (l, b) => l.x0 >= b.x0 && l.x1 <= b.x1 && l.y0 >= b.y0 && l.y1 <= b.y1;
+  const pedacoNoLugar = (x) => {
+    const cent = Math.round(x.it.price * 100) % 100;
+    return ls.some((l) => { const mc = CENT.exec(l.t.trim()); return mc && Number(mc[1]) === cent
+      && !occ.some((o) => dentro(l, o.box)) && desvio(vet(x.nome, { box: l })) <= lim; });
+  };
   const out = [];
   for (const x of itens) {
     const d = desvio(x.v);
     const alt = occ.reduce((a, o) => { const dd = desvio(vet(x.nome, o)); return dd < a.d ? { d: dd, o } : a; }, { d: Infinity, o: null });
     const outroDono = dono.get(alt.o);
     if (outroDono && outroDono !== x) continue;
+    if (d > lim && pedacoNoLugar(x)) continue;
     if (d > lim && d > alt.d + lim && alt.o.c !== Math.round(x.it.price * 100)) out.push({ name: x.it.name, price: x.it.price, perto: alt.o.c / 100 });
   }
   return out;

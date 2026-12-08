@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { avaliarChaveCloudflare, avaliarColeta, avaliarConferencia, avaliarEncartes, avaliarExecucoes, avaliarWorker, coletoresDasFarmacias, coletoresParaRefazer, conferenciasQueFalharam, lembrarAlertas, quedasEmBloco, resumir, resumirConferencia } from './tools/vigia.mjs';
+import { avaliarChaveCloudflare, avaliarColeta, avaliarConferencia, avaliarEncartes, avaliarExecucoes, avaliarLeitura, avaliarWorker, coletoresDasFarmacias, coletoresParaRefazer, conferenciasQueFalharam, lembrarAlertas, quedasEmBloco, resumir, resumirConferencia } from './tools/vigia.mjs';
 
 const col = (over = {}) => ({ em: '2026-11-29', n: 6794, cat: { alimenticios: 5000, limpeza: 624 }, d50: 0, ...over });
 const tipos = (l) => l.map((p) => p.tipo);
@@ -171,4 +171,14 @@ test('chave do Cloudflare: vencendo ou desativada vira problema', () => {
 test('fichas.yml usa o tempo todo de propósito: sem aviso de tempo', () => {
   const longa = { status: 'completed', conclusion: 'success', run_started_at: '2026-11-30T05:00:00Z', updated_at: '2026-11-30T10:05:00Z', html_url: 'x' };
   assert.deepEqual(avaliarExecucoes('fichas.yml', [longa], undefined, AGORA, 340).problemas, []);
+});
+test('leitura: 5 ou mais páginas de encarte sem leitura é problema; falha solta de download não é', () => {
+  const pg = (ok, market = 'Assaí', error) => ({ market, ok, ...(error ? { error } : {}) });
+  // 04/12: 2 downloads que falharam (normal); 05/12 00h51: 53 páginas com o prazo da rodada esgotado + 1 download
+  assert.deepEqual(avaliarLeitura([pg(true), pg(false, 'STUK', 'fetch failed'), pg(false, 'Nevada', 'fetch failed')]), []);
+  assert.deepEqual(avaliarLeitura(undefined), []);
+  const prazo = Array.from({ length: 53 }, (_, i) => pg(false, i % 2 ? 'Assaí' : 'Roldão', 'prazo da rodada esgotado; fica para a próxima'));
+  const [p] = avaliarLeitura([...prazo, pg(false, 'STUK', 'fetch failed'), pg(true)]);
+  assert.match(p.texto, /54 páginas ficaram sem leitura \(53 prazo da rodada esgotado; fica para a próxima; 1 fetch failed\)/);
+  assert.match(p.texto, /Roldão, Assaí, STUK/);
 });

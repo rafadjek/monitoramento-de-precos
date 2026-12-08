@@ -1,7 +1,7 @@
 // Testes do leitor OCR (sem rede e sem Python): conferência contra o OCR, caixa da foto e o fluxo com modelo de texto simulado.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizarLinhas, conferir, precosDoOcr, imageBoxDe, lerPorOcr, lerJson, OcrFalhou, Indisponivel, promptOcr, temEspaco, precosFora, kgPelaPosicao } from './readers/ocr-leitor.mjs';
+import { normalizarLinhas, conferir, precosDoOcr, imageBoxDe, lerPorOcr, lerJson, OcrFalhou, Indisponivel, promptOcr, temEspaco, precosFora, kgPelaPosicao, frasesDoOcr } from './readers/ocr-leitor.mjs';
 
 // página 1000x1000 px: as caixas já estão em "0 a 1000"
 const L = (t, x0, y0, x1, y1) => ({ t, box: [x0, y0, x1, y1] });
@@ -182,4 +182,57 @@ test('posição: tamanho colado ("5kg") não ganha "preço por kg"', () => {
   const pag = normalizarLinhas(pagina([L('ARROZ PRATO FINO', 100, 100, 300, 130), L('R$ 24,90', 100, 140, 300, 190), L('kg', 180, 195, 220, 215)]));
   for (const size of ['5kg', '5KG', '5 kg']) assert.equal(kgPelaPosicao([{ name: 'Arroz Prato Fino', price: 24.9, size }], pag).n, 0, size);
   assert.equal(kgPelaPosicao([{ name: 'Arroz Prato Fino', price: 24.9 }], pag).n, 1);
+});
+// Assaí, 07/12, página 4 (linhas reais do OCR, cantos de cima): nome em 4 linhas empilhadas e o OCR que leu só o "90"
+// do R$ 18,90 do Carefree (o único "R$18,90" inteiro é do Protex, embaixo à esquerda).
+const ASSAI_P4 = normalizarLinhas(pagina([
+  L('PIQUITUCHO', 240, 95, 320, 108), L('PACOTE COM 120 UNIDADES', 240, 105, 372, 117),
+  L('FRALDA DESCARTÁVEL', 64, 113, 199, 124), L('R$9,90', 249, 110, 348, 141), L('ABSORVENTE COM', 417, 103, 529, 115),
+  L('ABAS CONFORTO', 417, 113, 521, 124), L('PROTETOR DIÁRIO', 594, 114, 707, 125),
+  L('GIGA TURMA DA', 64, 123, 164, 134), L('CADA', 309, 130, 341, 142), L('NOTURNO SEMPRE', 417, 123, 531, 134),
+  L('COM OU SEM PERFUME', 594, 123, 730, 134), L("SHAMPOO J0HNSON'S", 775, 123, 906, 134),
+  L('MÓNICA', 64, 133, 118, 143), L('LIVRE TIPOS', 417, 132, 496, 143), L('TIPOS', 775, 132, 816, 144),
+  L('PACOTE/TAMANHOS', 63, 141, 159, 152), L('R$49,90', 64, 146, 177, 173), L('R$8,90', 251, 139, 346, 166),
+  L('CAREFREE', 594, 133, 659, 144), L('PACOTE COM 32 UNIDADES', 417, 141, 543, 152), L('R$19,90', 418, 146, 531, 174),
+  L('PACOTE COM 80 UNIDADES', 594, 142, 720, 153), L('FRASCO 400ML', 773, 142, 846, 153), L('R$', 600, 152, 621, 162),
+  L('90', 660, 153, 701, 167), L('R$17,', 776, 148, 844, 171), L(',90', 829, 151, 885, 170),
+  L('CADA', 146, 166, 173, 175), L('A PARTIR DE 3UN.', 255, 164, 350, 176), L('CADA', 497, 166, 526, 175),
+  L('CADA', 674, 167, 703, 176), L('CADA', 855, 167, 884, 176), L('Protes Protex', 83, 207, 172, 220),
+  L('APARELHO', 776, 229, 844, 240), L('ENXAGUANTE', 594, 238, 678, 250), L('DE BARBEAR', 776, 238, 855, 250),
+  L('SABONETE PROTEX', 65, 246, 182, 258), L('ÓLEO DESODORANTE', 242, 246, 367, 258),
+  L('ESCOVA DENTAL PRO', 418, 246, 544, 258), L('BUCAL LISTERINE', 594, 248, 703, 260),
+  L('PRESTOBARBA 3', 776, 248, 878, 260), L('FRAGRÁNCIAS', 65, 256, 155, 268),
+  L('PAIXÃO FRAGRÁNCIAS', 241, 256, 379, 268), L('CUIDADO COLGATE', 418, 256, 534, 268),
+  L('FRAGRÁNCIAS', 594, 258, 685, 269), L('GILLETTE TIPOS', 776, 258, 875, 269), L('R$18,90', 63, 269, 181, 301),
+  L('PACK 8X85G', 64, 266, 126, 277), L('FRASCO 200ML', 241, 266, 315, 277), L('R$21,90', 242, 270, 354, 298),
+  L('CARTELA COM 2 UNIDADES', 417, 266, 544, 277), L('R$12,90', 418, 270, 531, 298),
+  L('FRASCO 500ML', 595, 268, 665, 276), L('2.99', 626, 274, 702, 292),
+  L('CARTELA COM 4 UNIDADES', 777, 268, 901, 276), L('.90', 839, 274, 884, 295), L('CADA', 497, 292, 529, 301),
+  L('CADA', 673, 292, 704, 301), L('CADA', 854, 292, 885, 301),
+]));
+const ASSAI_P4_ITENS = [
+  ['FRALDA DESCARTÁVEL GIGA TURMA DA MÔNICA PACOTE/TAMANHOS', 49.9], ['TOALHA UMEDECIDA PIQUITUCHO PACOTE COM 120 UNIDADES', 9.9],
+  ['ABSORVENTE COM ABAS CONFORTO NOTURNO SEMPRE LIVRE TIPOS PACOTE COM 32 UNIDADES', 19.9],
+  ['PROTETOR DIÁRIO COM OU SEM PERFUME CAREFREE PACOTE COM 80 UNIDADES', 18.9], ["SHAMPOO JOHNSON'S TIPOS FRASCO 400ML", 17.9],
+  ['SABONETE PROTEX FRAGRÂNCIAS PACK 8X85G', 18.9], ['ÓLEO DESODORANTE PAIXÃO FRAGRÂNCIAS FRASCO 200ML', 21.9],
+  ['ESCOVA DENTAL PRO CUIDADO COLGATE CARTELA COM 2 UNIDADES', 12.9], ['ENXAGUANTE BUCAL LISTERINE FRAGRÂNCIAS FRASCO 500ML', 12.99],
+  ['APARELHO DE BARBEAR PRESTOBARBA 3 GILLETTE TIPOS CARTELA COM 4 UNIDADES', 21.9],
+].map(([name, price]) => ({ name, price }));
+test('posição: nome em várias linhas empilhadas vira uma frase só', () => {
+  const t = frasesDoOcr(ASSAI_P4).map((f) => f.t);
+  assert.ok(t.includes('PROTETOR DIÁRIO COM OU SEM PERFUME CAREFREE PACOTE COM 80 UNIDADES'), t.join(' | '));
+  assert.ok(t.includes('ESCOVA DENTAL PRO CUIDADO COLGATE CARTELA COM 2 UNIDADES'), t.join(' | '));
+});
+test('posição: lista em tabela (preço na mesma linha do nome) não empilha nomes de produtos diferentes', () => {
+  const tab = normalizarLinhas(pagina([
+    L('ARROZ TIO JOAO 5KG', 100, 100, 300, 112), L('R$ 24,90', 600, 100, 680, 112),
+    L('FEIJAO CAMIL 1KG', 100, 114, 290, 126), L('R$ 7,99', 600, 114, 670, 126),
+  ]));
+  assert.deepEqual(frasesDoOcr(tab).map((f) => f.t), ['ARROZ TIO JOAO 5KG', 'FEIJAO CAMIL 1KG']);
+});
+test('posição: OCR que leu só os centavos no lugar do preço não acusa o item (Carefree, Assaí 08/12)', () => {
+  assert.deepEqual(precosFora(ASSAI_P4_ITENS, ASSAI_P4), []);
+  // erro de verdade na mesma página continua sendo achado: o absorvente com o preço do shampoo
+  const errado = ASSAI_P4_ITENS.map((it) => (it.name.startsWith('ABSORVENTE') ? { ...it, price: 17.9 } : it));
+  assert.ok(precosFora(errado, ASSAI_P4).some((x) => x.name.startsWith('ABSORVENTE')));
 });
