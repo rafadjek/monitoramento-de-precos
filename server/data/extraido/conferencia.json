@@ -1,15 +1,30 @@
 {
- "geradoEm": "2026-12-07T11:36:32.487Z",
- "semente": 1347063595,
+ "geradoEm": "2026-12-08T06:18:53.352Z",
+ "semente": 1414404460,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3289,
-   "coletadoEm": "2026-12-07T10:44:20.843Z",
-   "loja": "Av. Barão de Mauá, 2005",
+   "produtosNoSite": 3304,
+   "coletadoEm": "2026-12-08T05:34:35.415Z",
+   "loja": null,
+   "conferidos": 0,
+   "batem": 0,
+   "divergentes": 0,
+   "inconclusivos": 0,
+   "bloqueado": false,
+   "erro": "loja errada na página do Spani (lida: nenhuma); página: \"Ir para o conteúdo principal | Ir para a navegação | Supermercados Online – Loja Virtual | Pular para conteúdo | Produtos | Contato | Atualizações do sistema | Área de injeção de componentes dinâmicos. | © 2025 Supermercados Online. Todos os direitos reservados.\"",
+   "divergencias": [],
+   "inconclusivosLista": []
+  },
+  "Atacadão": {
+   "metodo": "página do produto",
+   "noSite": true,
+   "produtosNoSite": 6709,
+   "coletadoEm": "2026-12-08T05:36:07.461Z",
+   "loja": "Mauá Itapark",
    "conferidos": 15,
    "batem": 15,
    "divergentes": 0,
@@ -19,45 +34,11 @@
    "divergencias": [],
    "inconclusivosLista": []
   },
-  "Atacadão": {
-   "metodo": "página do produto",
-   "noSite": true,
-   "produtosNoSite": 6843,
-   "coletadoEm": "2026-12-07T10:45:39.914Z",
-   "loja": "Mauá Itapark",
-   "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
-   "inconclusivos": 0,
-   "bloqueado": false,
-   "erro": null,
-   "divergencias": [
-    {
-     "id": "atacadao:64470",
-     "nome": "Iogurte Pense Zero Batavo Maracujá 1,15kg",
-     "url": "https://www.atacadao.com.br/iogurte-pense-zero-batavo-maracuja-18663-64470/p",
-     "nossoPreco": 14.9,
-     "listPrice": 15.9,
-     "condicao": "a partir de 2 un",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 15.9,
-       "rotulo": "1 unidade · R$ 15,90"
-      }
-     ],
-     "menorNaLoja": 15.9,
-     "diferencaPct": -6.3,
-     "motivo": "a loja não mostra R$ 14,90; o menor que ela mostra é R$ 15,90"
-    }
-   ],
-   "inconclusivosLista": []
-  },
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4338,
-   "coletadoEm": "2026-12-07T10:59:00.707Z",
+   "produtosNoSite": 4291,
+   "coletadoEm": "2026-12-08T05:48:43.551Z",
    "loja": "Barão de Mauá",
    "conferidos": 15,
    "batem": 15,
@@ -71,8 +52,8 @@
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8565,
-   "coletadoEm": "2026-12-07T10:42:14.076Z",
+   "produtosNoSite": 8500,
+   "coletadoEm": "2026-12-08T05:32:12.447Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -86,8 +67,8 @@
   "Semar": {
    "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
    "noSite": true,
-   "produtosNoSite": 9722,
-   "coletadoEm": "2026-12-07T10:41:40.041Z",
+   "produtosNoSite": 9731,
+   "coletadoEm": "2026-12-08T05:31:42.128Z",
    "loja": "loja 1705 (06 Mauá)",
    "conferidos": 15,
    "batem": 15,
@@ -101,8 +82,8 @@
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6012,
-   "coletadoEm": "2026-12-07T10:41:33.501Z",
+   "produtosNoSite": 6252,
+   "coletadoEm": "2026-12-08T05:31:35.672Z",
    "loja": "loja 1643",
    "conferidos": 15,
    "batem": 15,
@@ -116,23 +97,42 @@
   "Drogaria São Paulo": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 5775,
-   "coletadoEm": "2026-12-07T09:51:08.041Z",
+   "produtosNoSite": 5769,
+   "coletadoEm": "2026-12-07T23:20:06.036Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
+   "batem": 14,
+   "divergentes": 1,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
+   "divergencias": [
+    {
+     "id": "drogaria-sao-paulo:610534",
+     "nome": "Condicionadro Salon Line S.O.S Cachos Coco 300ml",
+     "url": "https://www.drogariasaopaulo.com.br/condicionadro-salon-line-s-o-s-cachos-coco-300ml/p",
+     "nossoPreco": 23.59,
+     "listPrice": null,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 23.19,
+       "rotulo": "preço (Drogaria São Paulo)"
+      }
+     ],
+     "menorNaLoja": 23.19,
+     "diferencaPct": 1.7,
+     "motivo": "a loja não mostra R$ 23,59; o menor que ela mostra é R$ 23,19"
+    }
+   ],
    "inconclusivosLista": []
   },
   "Farma Conde": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 6197,
-   "coletadoEm": "2026-12-06T09:54:40.760Z",
+   "produtosNoSite": 6132,
+   "coletadoEm": "2026-12-07T23:28:10.828Z",
    "loja": "site (retirada nas lojas de Mauá)",
    "conferidos": 15,
    "batem": 15,
@@ -146,16 +146,47 @@
   "Coop Drogaria": {
    "metodo": "simulação de retirada em cada loja (preço que o site mostra ao escolher a loja)",
    "noSite": true,
-   "produtosNoSite": 8946,
-   "coletadoEm": "2026-12-07T10:00:24.343Z",
+   "produtosNoSite": 8957,
+   "coletadoEm": "2026-12-07T23:47:31.491Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
+   "batem": 14,
+   "divergentes": 1,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
+   "divergencias": [
+    {
+     "id": "coop-drogaria:2571",
+     "nome": "Citrato de Sildenafila Genérico Eurofarma 50mg | Com 4 Comprimidos",
+     "url": "https://www.coopdrogaria.com.br/repositor-hormonal-citrato-de-sildenafila-eurofarma-5omg--com-4-comprimidos/p",
+     "nossoPreco": 6.99,
+     "listPrice": 34.35,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 18.59,
+       "rotulo": "retirada em Mauá Barão de Mauá"
+      },
+      {
+       "valor": 18.59,
+       "rotulo": "retirada em Mauá Itapark"
+      },
+      {
+       "valor": 18.59,
+       "rotulo": "retirada em Ribeirão Pires Humberto de Campos"
+      },
+      {
+       "valor": 18.59,
+       "rotulo": "retirada em Ribeirão Pires Centro"
+      }
+     ],
+     "menorNaLoja": 18.59,
+     "diferencaPct": -62.4,
+     "motivo": "a loja não mostra R$ 6,99; o menor que ela mostra é R$ 18,59"
+    }
+   ],
    "inconclusivosLista": []
   }
  }
