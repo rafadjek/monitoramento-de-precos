@@ -57,7 +57,7 @@ Regras:
 - name = nome do produto como no encarte, com marca e tamanho; brand e size separados quando possível (size ex.: "5kg", "900ml", "12 rolos").
 - category: "alimenticios" (comida e bebida), "higiene" (cuidado pessoal, papel higiênico, fralda), "limpeza" (casa e lavanderia) ou "outros".
 - box = [ymin, xmin, ymax, xmax] da foto do produto, inteiros de 0 a 1000.
-- validFrom e validUntil = período de validade impresso na página ("ofertas válidas de 03/11 a 09/11/2026"), no formato AAAA-MM-DD; null se a página não mostrar. Se o ano não aparecer, use ${new Date().getFullYear()}.
+- validFrom e validUntil = período de validade impresso na página ("ofertas válidas de 03/11 a 09/11/2026"), no formato AAAA-MM-DD; null se a página não mostrar. Se o ano não aparecer, use o ano que deixa a data mais perto de hoje (${new Date().toISOString().slice(0, 10)}): em 29/12, "a 03/01" é janeiro do ano seguinte.
 Responda só com o objeto JSON.`;
 
 // Só para tabloides cujo manifesto traz blockValidity (Joanin): cada bloco colorido tem a sua faixa de validade.
@@ -302,8 +302,18 @@ export function itemValidity(it, geral) {
 
 // "2026-11-09" em horário de Brasília: início às 00:00, fim às 23:59:59.
 const ISO_DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
-const startIso = (s) => { const m = ISO_DAY.exec(s ?? ''); return m ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3], 3)).toISOString() : null; };
-const endIso = (s) => { const m = ISO_DAY.exec(s ?? ''); return m ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3] + 1, 2, 59, 59)).toISOString() : null; };
+// Virada do ano: encarte "de 28/12 a 03/01" sem o ano impresso. O modelo tende a usar o ano corrente e a oferta
+// sairia vencida (03/01 do ano que passou) ou começaria no ano seguinte. Vale o ano que deixa a data mais perto
+// de hoje (validade de encarte nunca fica a mais de 6 meses da leitura).
+export function anoMaisProximo(s, agora = Date.now()) {
+  const m = ISO_DAY.exec(s ?? '');
+  if (!m) return s;
+  const ano = new Date(agora).getUTCFullYear();
+  const melhor = [ano - 1, ano, ano + 1].reduce((a, b) => (Math.abs(Date.UTC(b, m[2] - 1, +m[3]) - agora) < Math.abs(Date.UTC(a, m[2] - 1, +m[3]) - agora) ? b : a));
+  return `${melhor}-${m[2]}-${m[3]}`;
+}
+const startIso = (s) => { const m = ISO_DAY.exec(anoMaisProximo(s) ?? ''); return m ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3], 3)).toISOString() : null; };
+const endIso = (s) => { const m = ISO_DAY.exec(anoMaisProximo(s) ?? ''); return m ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3] + 1, 2, 59, 59)).toISOString() : null; };
 const mode = (xs) => { const c = new Map(); for (const x of xs.filter(Boolean)) c.set(x, (c.get(x) ?? 0) + 1); return [...c].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null; };
 
 // Frase de cálculo ("neste(a) pacote, o(a) quilo sai por", "nesta caixa a unidade sai por", "este pacote de 2,5kg sai por")

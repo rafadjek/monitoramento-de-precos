@@ -6,7 +6,7 @@ name: Vigia (confere e refaz coleta que falhou)
 # Coleta que falhou ou não rodou: pede uma nova, no máximo uma a cada 20 h por workflow.
 on:
   workflow_run:
-    workflows: ['Atualizar preços e publicar', 'Coletar farmácias e açougue']
+    workflows: ['Atualizar preços e publicar', 'Coletar farmácias e açougue', 'Fichas dos produtos (varredura longa)']
     types: [completed]
     branches: [main]
   schedule:
@@ -45,11 +45,11 @@ jobs:
             sleep 10
           done
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
 
@@ -58,6 +58,9 @@ jobs:
         working-directory: server
         env:
           GH_TOKEN: ${{ github.token }}
+          # só para ver a validade da chave (/tokens/verify, grátis); não publica nada
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: eabf66b4fd617d6adc78c3aa603100be
         run: node tools/vigia.mjs --gravar
 
       # Antes de pedir nova execução: é este arquivo que impede pedir de novo sem parar. Se o envio falhar, nada é pedido.

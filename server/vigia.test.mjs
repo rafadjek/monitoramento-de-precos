@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { avaliarColeta, avaliarConferencia, avaliarEncartes, avaliarExecucoes, coletoresDasFarmacias, coletoresParaRefazer, conferenciasQueFalharam, lembrarAlertas, quedasEmBloco, resumir, resumirConferencia } from './tools/vigia.mjs';
+import { avaliarChaveCloudflare, avaliarColeta, avaliarConferencia, avaliarEncartes, avaliarExecucoes, avaliarWorker, coletoresDasFarmacias, coletoresParaRefazer, conferenciasQueFalharam, lembrarAlertas, quedasEmBloco, resumir, resumirConferencia } from './tools/vigia.mjs';
 
 const col = (over = {}) => ({ em: '2026-11-29', n: 6794, cat: { alimenticios: 5000, limpeza: 624 }, d50: 0, ...over });
 const tipos = (l) => l.map((p) => p.tipo);
@@ -138,4 +138,32 @@ test('lista de coletores lida do farmacias.yml', async () => {
   const fs = await import('node:fs');
   const nomes = coletoresDasFarmacias(fs.readFileSync(new URL('../.github/workflows/farmacias.yml', import.meta.url), 'utf8'));
   assert.ok(nomes.includes('farmaconde') && nomes.includes('drogariasaopaulo'), nomes.join());
+});
+
+test('execução que estourou o tempo conta como falha; perto do limite vira aviso', () => {
+  const r = (conclusion, ini, fim) => ({ status: 'completed', conclusion, run_started_at: ini, updated_at: fim, html_url: 'x' });
+  const boa = r('success', '2026-11-30T05:30:00Z', '2026-11-30T06:30:00Z');
+  const estourou = r('cancelled', '2026-11-30T07:00:00Z', '2026-11-30T10:20:00Z'); // 200 min
+  assert.equal(avaliarExecucoes('a', [estourou, boa], undefined, AGORA, 200).redisparar, true);
+  assert.equal(avaliarExecucoes('a', [estourou, boa], undefined, AGORA, 0).problemas.length, 0); // sem limite conhecido: igual a antes
+  const cancelada = r('cancelled', '2026-11-30T07:00:00Z', '2026-11-30T07:10:00Z');
+  assert.equal(avaliarExecucoes('a', [cancelada, boa], undefined, AGORA, 200).problemas.length, 0);
+  const lenta = r('success', '2026-11-30T05:00:00Z', '2026-11-30T08:00:00Z'); // 180 de 200
+  assert.deepEqual(tipos(avaliarExecucoes('a', [lenta], undefined, AGORA, 200).problemas), ['tempo']);
+});
+
+test('Worker parado e token perto de vencer', () => {
+  const disp = (login, created_at) => ({ event: 'workflow_dispatch', actor: { login }, triggering_actor: { login }, created_at });
+  const ok = { 'atualizar.yml': [disp('rafadjek', '2026-11-30T05:30:00Z')], 'farmacias.yml': [] };
+  assert.deepEqual(avaliarWorker(ok, AGORA, '2027-11-28'), []);
+  const parado = { 'atualizar.yml': [disp('github-actions[bot]', '2026-11-30T11:00:00Z'), disp('rafadjek', '2026-11-28T05:30:00Z')] };
+  assert.deepEqual(tipos(avaliarWorker(parado, AGORA, '2027-11-28')), ['worker']);
+  assert.match(avaliarWorker(ok, AGORA, '2026-12-20')[0].texto, /vence em 19 dias/);
+});
+
+test('chave do Cloudflare: vencendo ou desativada vira problema', () => {
+  assert.deepEqual(avaliarChaveCloudflare({ result: { status: 'active' } }, AGORA), []);
+  assert.deepEqual(avaliarChaveCloudflare({ result: { status: 'active', expires_on: '2027-06-01T00:00:00Z' } }, AGORA), []);
+  assert.equal(avaliarChaveCloudflare({ result: { status: 'active', expires_on: '2026-12-10T00:00:00Z' } }, AGORA).length, 1);
+  assert.equal(avaliarChaveCloudflare({ result: { status: 'expired' } }, AGORA).length, 1);
 });

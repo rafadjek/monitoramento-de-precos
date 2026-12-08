@@ -25,9 +25,9 @@ jobs:
       # rótulos do Rafael 97,8% de precisão e 74% de cobertura; EAN 98,8% e 53%). '0' desliga.
       GROUP_FICHA: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -42,7 +42,7 @@ jobs:
 
       # Fase 15.4: OCR local (RapidOCR, só CPU) lê o texto dos encartes; o Gemini fica de reserva. Se o Python ou o pip
       # falharem, o leitor segue só com o Gemini (a etapa não quebra).
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         id: py
         continue-on-error: true
         with:
@@ -59,13 +59,13 @@ jobs:
 
       - name: Restaurar cache dos modelos do OCR
         if: steps.ocr.outputs.modelos != ''
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ${{ steps.ocr.outputs.modelos }}
           key: rapidocr-modelos-3.10.0-ppocrv5-latin
 
       - name: Restaurar cache de leitura dos encartes
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: server/data/cache
           key: encartes-${{ github.run_id }}

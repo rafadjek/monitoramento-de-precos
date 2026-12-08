@@ -12,7 +12,8 @@
 //   8. encartes: ofertas lidas que não venceram e não foram gravadas, ou 4 ou mais imagens sem nenhuma oferta.
 // Conserta sozinho o item 1 (pede uma nova execução, no máximo uma a cada 20 h por workflow, para poupar as cotas
 // grátis) e a farmácia que falhou dentro de uma execução "verde" (refaz só ela, ver coletoresParaRefazer).
-// O resto depende de olhar a loja e o código: fica em data/vigia.json.
+// Também avisa antes de quebrar: token do Worker de disparo perto de vencer (ou Worker parado), chave do Cloudflare
+// perto de vencer, execução perto do limite de tempo. O resto depende de olhar a loja e o código: fica em data/vigia.json.
 //
 // Uso (a partir de server/):
 //   node tools/vigia.mjs                só mostra (não grava nada); termina com código 1 se houver problema
@@ -35,7 +36,11 @@ export const CATALOGOS = {
   drogariasaopaulo: 'Drogaria São Paulo', farmaconde: 'Farma Conde', coopdrogaria: 'Coop Drogaria', tonybrj: 'Tony BRJ Carnes', swift: 'Swift',
   adegatrindade: 'Adega Trindade', adegadublin: 'Adega Dublin', polipet: 'Polipet', clbhortifruti: 'CLB Hortifruti',
 };
-const WORKFLOWS = ['atualizar.yml', 'farmacias.yml'];
+const WORKFLOWS = ['atualizar.yml', 'farmacias.yml', 'fichas.yml'];
+// Token fino do GitHub guardado no Worker bate-ofertas-disparo, criado em 28/11/2026 com validade de 1 ano.
+// Ao renovar (npx wrangler secret put GITHUB_TOKEN em worker-disparo/), mudar esta data.
+export const TOKEN_WORKER_VENCE = '2027-11-28';
+const ROBO = 'github-actions[bot]';
 const GUARDAR = 8; // coletas lembradas por mercado
 const HORA = 3600e3;
 
@@ -136,7 +141,11 @@ export function avaliarEncartes(porMercado) {
 
 // runs: execuções do workflow, da mais nova para a mais antiga. Cancelada não conta. Execução por push também não:
 // ela publica a tela sem coletar os catálogos, então não prova que a coleta funciona nem justifica gastar cota com outra.
-export function avaliarExecucoes(wf, runs, redisparoEm, agora) {
+// timeoutMin (do yml): execução "cancelled" que durou o limite inteiro estourou o tempo; isso é falha, não cancelamento.
+const minutos = (r) => (Date.parse(r.updated_at) - Date.parse(r.run_started_at || r.created_at)) / 60e3;
+export function avaliarExecucoes(wf, runs, redisparoEm, agora, timeoutMin = 0) {
+  const estourou = (r) => timeoutMin > 0 && r.conclusion === 'cancelled' && minutos(r) >= timeoutMin - 1;
+  runs = runs.map((r) => (estourou(r) ? { ...r, conclusion: 'timed_out' } : r));
   const prontas = runs.filter((r) => r.event !== 'push' && r.status === 'completed' && !['cancelled', 'skipped'].includes(r.conclusion));
   const rodando = runs.some((r) => r.status !== 'completed');
   const boa = prontas.find((r) => r.conclusion === 'success');
@@ -144,6 +153,10 @@ export function avaliarExecucoes(wf, runs, redisparoEm, agora) {
   let texto = null;
   if (prontas[0] && prontas[0].conclusion !== 'success') texto = `${wf}: a última execução terminou com ${prontas[0].conclusion} (${prontas[0].html_url})`;
   else if (horas === null || !(horas <= 26)) texto = `${wf}: ${horas === null ? 'nenhuma execução boa encontrada' : `última execução boa há ${horas} h`}; conferir o Worker bate-ofertas-disparo`;
+  // a última boa chegou perto do limite de tempo: a próxima pode estourar
+  if (!texto && timeoutMin > 0 && boa && minutos(boa) > timeoutMin * 0.85) {
+    return { problemas: [{ tipo: 'tempo', mercado: null, texto: `${wf}: a última execução levou ${Math.round(minutos(boa))} de ${timeoutMin} min; aumentar timeout-minutes ou dividir a coleta` }], redisparar: false };
+  }
   if (!texto) return { problemas: [], redisparar: false };
   const podeTentar = !redisparoEm || agora - Date.parse(redisparoEm) > 20 * HORA;
   return { problemas: [{ tipo: 'execucao', mercado: null, texto }], redisparar: !rodando && podeTentar };
@@ -169,6 +182,33 @@ export function coletoresParaRefazer(nomes, emPorColetor, runs, redisparos = {})
   }
   return nada;
 }
+
+// Worker bate-ofertas-disparo: as coletas que ele dispara têm event workflow_dispatch e um ator que não é o robô
+// (o token é do Rafael). Se em 30 h nenhuma execução assim aparece, o Worker parou (token vencido, quase sempre);
+// o vigia segue redisparando uma vez por dia, mas o horário certo se perde. Também avisa 30 dias antes do vencimento.
+export function avaliarWorker(runsPorWf, agora, vence = TOKEN_WORKER_VENCE) {
+  const out = [];
+  const pessoa = Object.values(runsPorWf).flat().filter((r) => r.event === 'workflow_dispatch' && (r.triggering_actor?.login || r.actor?.login) !== ROBO);
+  const ultima = Math.max(...pessoa.map((r) => Date.parse(r.created_at)).filter((t) => t > 0), 0);
+  if (Object.keys(runsPorWf).length && !(agora - ultima <= 30 * HORA)) {
+    out.push({ tipo: 'worker', mercado: null, texto: `Worker bate-ofertas-disparo não disparou nada há mais de 30 h; renovar o token do GitHub dele (README, "Coleta diária parada")` });
+  }
+  const dias = Math.floor((Date.parse(`${vence}T00:00:00-03:00`) - agora) / (24 * HORA));
+  if (dias <= 30) out.push({ tipo: 'worker', mercado: null, texto: `token do GitHub do Worker bate-ofertas-disparo ${dias >= 0 ? `vence em ${dias} dias` : 'venceu'} (${vence}); renovar e mudar TOKEN_WORKER_VENCE em tools/vigia.mjs` });
+  return out;
+}
+
+// Chave do Cloudflare (publicação do site): resposta do /tokens/verify. Vencida ou perto de vencer vira problema.
+export function avaliarChaveCloudflare(res, agora) {
+  const r = res?.result;
+  if (!r) return [];
+  if (r.status && r.status !== 'active') return [{ tipo: 'chave', mercado: null, texto: `chave do Cloudflare (CLOUDFLARE_API_TOKEN) está ${r.status}: o site não será publicado` }];
+  if (!r.expires_on) return [];
+  const dias = Math.floor((Date.parse(r.expires_on) - agora) / (24 * HORA));
+  return dias <= 30 ? [{ tipo: 'chave', mercado: null, texto: `chave do Cloudflare (CLOUDFLARE_API_TOKEN) vence em ${dias} dias (${r.expires_on.slice(0, 10)}); criar outra e trocar o segredo do repositório` }] : [];
+}
+
+const timeoutDoYml = (yml) => Number(/^ {4}timeout-minutes: *(\d+)/m.exec(yml)?.[1] || 0);
 
 // lista de coletores do farmacias.yml (linha COLLECTORS), para não repetir a lista aqui
 export function coletoresDasFarmacias(yml) {
@@ -264,10 +304,13 @@ async function main() {
   } catch (e) { problemas.push({ tipo: 'site', mercado: null, texto: `site não respondeu (${e.message})` }); }
 
   const auth = process.env.GH_TOKEN ? { Authorization: `Bearer ${process.env.GH_TOKEN}` } : {};
+  const runsPorWf = {};
   for (const wf of WORKFLOWS) {
     try {
       const j = await buscar(`https://api.github.com/repos/${REPO}/actions/workflows/${wf}/runs?branch=main&per_page=50`, auth);
-      const r = avaliarExecucoes(wf, j.workflow_runs, estado.redisparos[wf], agora);
+      runsPorWf[wf] = j.workflow_runs;
+      const timeout = timeoutDoYml(lerJson.texto(path.join(ROOT, `../.github/workflows/${wf}`)));
+      const r = avaliarExecucoes(wf, j.workflow_runs, estado.redisparos[wf], agora, timeout);
       problemas.push(...r.problemas);
       if (r.redisparar) redisparar.push(wf);
       if (wf === 'farmacias.yml' && !r.redisparar) {
@@ -278,6 +321,18 @@ async function main() {
         refazer = c.refazer;
       }
     } catch (e) { naoConferido.push(`${wf}: GitHub não respondeu (${e.message})`); }
+  }
+  if (Object.keys(runsPorWf).length === WORKFLOWS.length) problemas.push(...avaliarWorker(runsPorWf, agora));
+
+  if (process.env.CLOUDFLARE_API_TOKEN) {
+    const cf = { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}` };
+    const conta = process.env.CLOUDFLARE_ACCOUNT_ID;
+    let res = null;
+    for (const url of ['https://api.cloudflare.com/client/v4/user/tokens/verify', conta && `https://api.cloudflare.com/client/v4/accounts/${conta}/tokens/verify`].filter(Boolean)) {
+      try { res = await buscar(url, cf); break; } catch { /* chave de conta: tenta o outro endereço */ }
+    }
+    if (res) problemas.push(...avaliarChaveCloudflare(res, agora));
+    else naoConferido.push('chave do Cloudflare: não deu para conferir a validade (o vigia do site publicado continua valendo)');
   }
 
   for (const p of problemas) console.log(`${gravar ? '::error::' : 'PROBLEMA '}${p.texto}`);
