@@ -176,19 +176,23 @@ function fraseDoNome(nome, frases) {
 // "O preço mais perto do nome" sozinho não serve: no folheto do Nevada (05/12) o nome fica em cima da foto e o preço
 // embaixo, e o preço da uva fica mais perto do nome da maçã que o da própria maçã. A troca só compensa quando os dois
 // erraram juntos. Devolve [{ name, price, perto }] (perto = o preço que deveria ser).
+// Na troca não vale o preço que já é de um terceiro item, mais perto do nome dele (Assaí, 08/12: o OCR não leu o R$ 9,90
+// da pera, e o R$ 17,90 da melancia, logo acima, parecia ser dela; leitura certa do Gemini apontada como troca).
 export function precosLonge(products, ls) {
   const frases = frasesDoOcr(ls), occ = precosComPosicao(ls), out = [];
-  const d = (nome, preco) => {
-    const os = occ.filter((o) => o.c === Math.round(preco * 100));
-    return os.length ? Math.min(...os.map((o) => distancia(nome, o.box))) : null;
-  };
   const itens = (Array.isArray(products) ? products : []).filter((it) => it && typeof it.price === 'number')
     .map((it) => ({ it, nome: fraseDoNome(it.name, frases) })).filter((x) => x.nome);
+  const deOutro = (o, nome, fora) => itens.some((c) => !fora.includes(c) && precosDe(c.it).some((p) => Math.round(p * 100) === o.c)
+    && distancia(c.nome, o.box) < distancia(nome, o.box));
+  const d = (nome, preco, fora = null) => {
+    const os = occ.filter((o) => o.c === Math.round(preco * 100) && !(fora && deOutro(o, nome, fora)));
+    return os.length ? Math.min(...os.map((o) => distancia(nome, o.box))) : null;
+  };
   const marcados = new Set();
   for (const [i, a] of itens.entries()) {
     for (const b of itens.slice(i + 1)) {
       if (a.it.price === b.it.price || marcados.has(a) || marcados.has(b)) continue;
-      const agora = [d(a.nome, a.it.price), d(b.nome, b.it.price)], troca = [d(a.nome, b.it.price), d(b.nome, a.it.price)];
+      const agora = [d(a.nome, a.it.price), d(b.nome, b.it.price)], troca = [d(a.nome, b.it.price, [a, b]), d(b.nome, a.it.price, [a, b])];
       if ([...agora, ...troca].some((x) => x == null)) continue;
       const somaAgora = agora[0] + agora[1], somaTroca = troca[0] + troca[1];
       if (somaTroca + 60 < somaAgora && somaTroca < somaAgora * 0.5) {

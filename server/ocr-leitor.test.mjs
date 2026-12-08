@@ -142,6 +142,21 @@ test('posição: preços trocados entre vizinhos são achados; a leitura certa p
   const f = precosFora(PARC_TROCADO, PARCEIRO);
   assert.deepEqual(f.map((x) => `${x.name} ${x.price}->${x.perto}`).sort(), ['Batata-doce 9.99->4.99', 'Maçã Gala 4.99->9.99']);
 });
+test('posição: preço que é de um terceiro item não conta como troca (Assaí, 08/12)', () => {
+  // o OCR não leu o R$ 9,90 da pera; o R$ 17,90 logo abaixo do nome dela é da melancia, e o R$ 9,90 perto do alho é do kiwi
+  const assai = normalizarLinhas(pagina([
+    L('MELANCIA', 625, 298, 691, 310), L('PERA PORTUGUESA', 805, 300, 922, 311), L('R$17,90', 620, 313, 740, 344),
+    L('ALHO A GRANEL', 438, 599, 535, 612), L('KIWI', 625, 608, 656, 617),
+    L('DE R$ 17,90', 434, 614, 556, 644), L('POR R$ 14,90', 434, 650, 556, 680),
+    L('DE R$ 12,90', 622, 620, 729, 642), L('POR$ 9,90', 622, 647, 729, 674),
+  ]));
+  const itens = [
+    { name: 'Melancia Unidade', price: 17.9 }, { name: 'Pera Portuguesa KG', price: 9.9 },
+    { name: 'Alho a Granel KG', price: 17.9, others: [{ price: 14.9, condition: 'no app Meu Assaí' }] },
+    { name: 'Kiwi Bandeja 600g', price: 12.9, others: [{ price: 9.9, condition: 'no app Meu Assaí' }] },
+  ];
+  assert.deepEqual(precosFora(itens, assai), []);
+});
 test('posição: nome em cima da foto e preço embaixo (Nevada) não é troca', () => {
   // o preço da uva fica mais perto do nome da maçã que o preço da própria maçã, mas o padrão da página é "preço 220 abaixo"
   const nev = normalizarLinhas(pagina([
