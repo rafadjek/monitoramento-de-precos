@@ -133,10 +133,14 @@ test('Goomer: granel pelo preço do kg; sabores ao mesmo preço viram um; preço
     op('Bebidas', 'Isotônico Powerade 500ml', [['Mix de frutas', 5.9], ['Limão', 5.9]]),
     op('Mercearia', 'Leite condensado 395g', [['Moça', 17.9], ['Piracanjuba', 14.9]], { min_price_flag: true }),
     op('Temperos', 'Tempero de feijão', [['Pote P 50g', 3.4], ['Pote G 110g', 9]], { min_price_flag: true }),
+    op('Doces', 'Fini Amora', [['100g', 5.99], ['1kg', 5.99]]), // tamanhos diferentes ao mesmo preço: erro do cardápio
+    op('Laticínios', 'Cream Cheese', [['President Light 150g', 11.9], ['President Tradicional 150g', 11.9]]),
   ] }, gcfg);
   const by = Object.fromEntries(rows.map((r) => [r.name, r]));
-  assert.equal(rows.length, 3);
-  assert.equal(fora.semPreco, 2);
+  assert.equal(rows.length, 4);
+  assert.equal(fora.semPreco, 3);
+  assert.equal(by['Fini Amora'], undefined); // 100 g e 1 kg ao mesmo preço: erro do cardápio, fica fora
+  assert.equal(by['Cream Cheese'].size, '150g');
   assert.equal(by['Mix de nuts'].price, 89.9);
   assert.equal(by['Mix de nuts'].unitPrice, 'preço por kg');
   assert.equal(by['Mix de nuts'].size, null);

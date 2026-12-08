@@ -48,12 +48,16 @@ export function lerMenu(json, { market, scope, site, collectedAt }) {
     // Mais de um preço: sabores ao mesmo preço contam como um; granel ("100g" / "1kg") entra pelo preço do kg.
     // Fora isso (tamanhos ou marcas com preços diferentes, ou "a partir de" sem opções) não dá para saber o que custa o quê.
     const opcoes = p.prices ?? [];
-    let price, granel = null;
+    let price, granel = null, tamOpcao = null;
     if (opcoes.length > 1) {
       const valores = new Set(opcoes.map((o) => Number(o.price)));
       const kg = opcoes.find((o) => { const t = tamanho(o.name); return t?.u === 'g' && t.n === 1000; });
-      if (valores.size === 1) price = [...valores][0];
-      else if (kg) { price = Number(kg.price); granel = opcoes.map((o) => limpa(o.name)).filter(Boolean).join(', '); }
+      // mesmo preço só junta se as opções não são tamanhos diferentes ("100g" e "1kg" a 5,99 é erro do cardápio)
+      const tams = new Set(opcoes.map((o) => { const t = tamanho(o.name); return t ? fmtTam(t) : ''; }));
+      if (valores.size === 1 && tams.size === 1) { price = [...valores][0]; tamOpcao = tamanho(opcoes[0].name); }
+      // opção menor custando o mesmo ou mais que o 1 kg é erro do cardápio: fica fora
+      else if (kg && !opcoes.some((o) => { const t = tamanho(o.name); return t?.u === 'g' && t.n < 1000 && Number(o.price) >= Number(kg.price); })) {
+        price = Number(kg.price); granel = opcoes.map((o) => limpa(o.name)).filter(Boolean).join(', '); }
       else { fora.semPreco++; continue; }
     } else if (p.min_price_flag) { fora.semPreco++; continue; }
     else price = Number(opcoes[0]?.price ?? p.price_tag);
@@ -62,7 +66,7 @@ export function lerMenu(json, { market, scope, site, collectedAt }) {
     if (rows.has(id)) continue;
     const desc = limpa(p.description);
     // o nome manda; a descrição só quando o nome não diz ("Ameixa" + "Meio kilo")
-    const tam = tamanho(name) ?? tamanho(desc);
+    const tam = tamanho(name) ?? tamOpcao ?? tamanho(desc);
     // "Quiabo (250)" + "250 kg": erro de digitação do cardápio; hortifruti acima de 5 kg não é pacote
     const absurdo = GRUPO_PESO.test(grupo) && tam?.u === 'g' && tam.n > 5000;
     const peso = GRUPO_PESO.test(grupo) && tam?.u === 'g' && !absurdo && !/bandeja|pote|unidade|ma[cç]o/i.test(desc);

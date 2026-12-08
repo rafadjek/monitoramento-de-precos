@@ -136,7 +136,7 @@ const LOGOS: Record<string, { src?: string; bg?: string; word?: string; wordCls?
   // varredura da Goomer (08/12/2026): logo do próprio cardápio; a Jhoy não tem logo nem perfil público
   'Armazém Santa Terezinha': { src: 'logos/armazem-santa-terezinha.png', k: 1.15 },
   'A Queijaria Mineira': { src: 'logos/queijaria-mineira.png', bg: '#F2CB05', k: 1.2 },
-  'Jhoy Pescados': { word: 'Jhoy Pescados', bg: '#0B4F6C', wordCls: 'font-display text-[13px] font-extrabold tracking-wide text-white' },
+  'Jhoy Pescados': { word: 'Jhoy', bg: '#0B4F6C', wordCls: 'font-display text-lg font-extrabold italic tracking-wide text-white' },
   Swift: { word: 'Swift', bg: '#C8102E', wordCls: 'font-display text-lg font-extrabold italic tracking-wide text-white' },
   'Swift Lins': { word: 'Swift', bg: '#C8102E', wordCls: 'font-display text-lg font-extrabold italic tracking-wide text-white' },
 };
