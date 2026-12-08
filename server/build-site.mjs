@@ -98,7 +98,7 @@ const STORE_LABEL = {
   Swift: 'loja online da Swift, entrega em Mauá (CEP 09361-040); carnes e alimentos, preço do kg nas peças de peso variável',
   'Swift Lins': 'loja da Swift em Lins (vendedor local no site da marca); carnes e alimentos, preço do kg nas peças de peso variável',
   'Mix Granel': 'cardápio online da loja de granel (R. General Osório, 404, Lins); preço por 100 g nos itens a granel',
-  Drogal: 'preço do site com entrega em Lins (frete grátis); o site não tem retirada nas 4 lojas de Lins',
+  Drogal: 'preço do site com entrega em Lins (frete grátis); o site não tem retirada nas 4 lojas de Lins', // ~14,5 mil itens, ~34 min
   // adegas (cardápio OlaClick) e pet shop (site da Polipet), desde 05/12/2026
   'Adega Trindade': 'cardápio online da adega (R. Evaristo Basso, 30, Jd. Itapark Velho, Mauá)',
   'Adega Dublin': 'cardápio online da adega (Av. Barão de Mauá, 2266 A, Jd. Maringá, Mauá)',
