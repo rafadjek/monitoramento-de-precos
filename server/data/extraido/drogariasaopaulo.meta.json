@@ -1,97 +1,97 @@
 {
-  "startedAt": "2026-12-07T22:59:30.793Z",
-  "finishedAt": "2026-12-07T23:20:06.037Z",
-  "minutes": 20.6,
-  "requests": 470,
+  "startedAt": "2026-12-08T09:30:29.780Z",
+  "finishedAt": "2026-12-08T09:50:25.344Z",
+  "minutes": 19.9,
+  "requests": 487,
   "timing": {
-    "catalogoMin": 3.1,
-    "simulacaoMin": 9.3,
-    "chamadasCatalogo": 242,
-    "chamadasSimulacao": 228
+    "catalogoMin": 2.5,
+    "simulacaoMin": 8,
+    "chamadasCatalogo": 244,
+    "chamadasSimulacao": 243
   },
   "cep": "09400110",
   "loteSimulacao": 300,
-  "itensVistosNoCatalogo": 11486,
+  "itensVistosNoCatalogo": 11488,
   "produtosComMaisDeUmItem": 32,
-  "simulados": 11151,
-  "mantidos": 5769,
+  "simulados": 11161,
+  "mantidos": 5776,
   "descartes": {
     "departamentoIgnorado": 325,
-    "repetido": 10,
+    "repetido": 2,
     "semNomeOuEan": 0,
     "semRetiradaLocal": 0,
     "simFalhou": 0,
     "consultasSemResposta": 0,
     "outros": {
-      "withoutStock": 5381,
+      "withoutStock": 5384,
       "cannotBeDelivered": 1
     }
   },
   "faixasDePreco": 12,
   "faixasTruncadas": [],
   "porCategoria": {
-    "farmacia": 2184,
-    "higiene": 2543,
-    "outros": 1042
+    "farmacia": 2183,
+    "higiene": 2554,
+    "outros": 1039
   },
-  "rx": 1204,
+  "rx": 1203,
   "generico": 904,
-  "comEan": 5722,
-  "comImagem": 5769,
-  "comPrecoDe": 3464,
+  "comEan": 5729,
+  "comImagem": 5776,
+  "comPrecoDe": 3459,
   "medicamentosSemFicha": 2,
   "lojasEncontradas": {
-    "Mauá Centro": 4717,
-    "Mauá Barão de Mauá": 4725,
+    "Mauá Centro": 4720,
+    "Mauá Barão de Mauá": 4722,
     "Mauá Jardim Zaira": 4774,
-    "Mauá Vila Assis": 4630,
-    "RP Centro": 4623,
-    "RP Francisco Monteiro": 4749
+    "Mauá Vila Assis": 4624,
+    "RP Centro": 4626,
+    "RP Francisco Monteiro": 4751
   },
   "fichas": {
     "prescricao": {
-      "Sem Retenção De Receita": 914,
-      "(sem campo)": 4555,
+      "Sem Retenção De Receita": 913,
+      "(sem campo)": 4563,
       "Com Retenção De Receita": 244,
       "Com Retenção de Receita C1": 56
     },
     "classificacao": {
-      "Tarja Vermelha": 1148,
+      "Tarja Vermelha": 1147,
       "Sem Tarja": 10,
-      "(sem campo)": 4496,
+      "(sem campo)": 4504,
       "Tarja Preta": 56,
       "Comum": 58,
       "Profissional": 1
     },
     "tipo": {
-      "Genéricos": 902,
-      "De Outros Tipos": 167,
-      "(sem campo)": 4012,
-      "Similares": 422,
+      "Genéricos": 903,
+      "De Outros Tipos": 166,
+      "(sem campo)": 4021,
+      "Similares": 421,
       "De Referência": 264,
-      "Especiais; Genéricos": 2
+      "Especiais; Genéricos": 1
     }
   },
   "porDepartamento": {
     "Medicamentos": {
-      "vistos": 1600,
-      "mantidos": 1216
+      "vistos": 1599,
+      "mantidos": 1215
     },
     "Suplemento Alimentar": {
       "vistos": 600,
       "mantidos": 71
     },
     "Remédios": {
-      "vistos": 589,
-      "mantidos": 560
+      "vistos": 588,
+      "mantidos": 559
     },
     "Sabonete": {
       "vistos": 533,
-      "mantidos": 352
+      "mantidos": 353
     },
     "Desodorante": {
-      "vistos": 513,
-      "mantidos": 358
+      "vistos": 519,
+      "mantidos": 364
     },
     "Esmalte": {
       "vistos": 441,
@@ -106,35 +106,35 @@
       "mantidos": 74
     },
     "Outros": {
-      "vistos": 265,
-      "mantidos": 86
+      "vistos": 266,
+      "mantidos": 87
     },
     "Escova de Dente": {
-      "vistos": 232,
-      "mantidos": 143
+      "vistos": 231,
+      "mantidos": 142
     },
     "Pasta de Dente": {
-      "vistos": 207,
-      "mantidos": 167
-    },
-    "Hidratante": {
-      "vistos": 206,
-      "mantidos": 102
+      "vistos": 208,
+      "mantidos": 168
     },
     "Creme Para Cabelo": {
       "vistos": 206,
       "mantidos": 83
+    },
+    "Hidratante": {
+      "vistos": 205,
+      "mantidos": 102
     },
     "Condicionador": {
       "vistos": 205,
       "mantidos": 112
     },
     "Absorvente": {
-      "vistos": 164,
-      "mantidos": 127
+      "vistos": 166,
+      "mantidos": 130
     },
     "Curativo": {
-      "vistos": 160,
+      "vistos": 161,
       "mantidos": 47
     },
     "Chocolate": {
@@ -150,8 +150,8 @@
       "mantidos": 9
     },
     "Vitamina": {
-      "vistos": 91,
-      "mantidos": 51
+      "vistos": 92,
+      "mantidos": 52
     },
     "Enxaguante Bucal": {
       "vistos": 87,
@@ -162,27 +162,27 @@
       "mantidos": 46
     },
     "Máscara Para Cabelo": {
-      "vistos": 84,
-      "mantidos": 36
+      "vistos": 85,
+      "mantidos": 37
     },
     "Shampoo e Condicionador": {
       "vistos": 77,
       "mantidos": 40
     },
-    "Creme Corporal": {
-      "vistos": 75,
-      "mantidos": 13
-    },
     "Camisinha": {
       "vistos": 75,
       "mantidos": 47
+    },
+    "Creme Corporal": {
+      "vistos": 74,
+      "mantidos": 12
     },
     "Hidratante Labial": {
       "vistos": 58,
       "mantidos": 44
     },
     "Agulha": {
-      "vistos": 56,
+      "vistos": 57,
       "mantidos": 10
     },
     "Whey Protein": {
@@ -233,21 +233,25 @@
       "vistos": 42,
       "mantidos": 38
     },
+    "Fraldas": {
+      "vistos": 42,
+      "mantidos": 27
+    },
     "Óleo Para Cabelo": {
       "vistos": 42,
       "mantidos": 9
     },
-    "Fraldas": {
+    "Algodão": {
       "vistos": 41,
-      "mantidos": 26
+      "mantidos": 22
     },
     "Chiclete": {
       "vistos": 40,
       "mantidos": 37
     },
-    "Algodão": {
-      "vistos": 40,
-      "mantidos": 22
+    "Complemento Alimentar": {
+      "vistos": 39,
+      "mantidos": 32
     },
     "Pincel de Maquiagem": {
       "vistos": 39,
@@ -260,10 +264,6 @@
     "Atadura": {
       "vistos": 38,
       "mantidos": 11
-    },
-    "Complemento Alimentar": {
-      "vistos": 38,
-      "mantidos": 31
     },
     "Biscoito": {
       "vistos": 36,
@@ -282,7 +282,7 @@
       "mantidos": 5
     },
     "Batom": {
-      "vistos": 33,
+      "vistos": 34,
       "mantidos": 2
     },
     "Pinça": {
@@ -305,9 +305,9 @@
       "vistos": 30,
       "mantidos": 11
     },
-    "Pastilha": {
+    "Protetor Labial": {
       "vistos": 28,
-      "mantidos": 24
+      "mantidos": 14
     },
     "Chá": {
       "vistos": 28,
@@ -317,9 +317,9 @@
       "vistos": 28,
       "mantidos": 2
     },
-    "Protetor Labial": {
+    "Bebida Proteica": {
       "vistos": 27,
-      "mantidos": 14
+      "mantidos": 27
     },
     "Reparador de Pontas": {
       "vistos": 27,
@@ -329,10 +329,6 @@
       "vistos": 27,
       "mantidos": 5
     },
-    "Bebida Proteica": {
-      "vistos": 27,
-      "mantidos": 27
-    },
     "Máscara": {
       "vistos": 27,
       "mantidos": 2
@@ -341,9 +337,13 @@
       "vistos": 25,
       "mantidos": 12
     },
+    "Pastilha": {
+      "vistos": 24,
+      "mantidos": 20
+    },
     "Teste de Gravidez": {
       "vistos": 24,
-      "mantidos": 7
+      "mantidos": 6
     },
     "Própolis": {
       "vistos": 24,
@@ -597,6 +597,10 @@
       "vistos": 10,
       "mantidos": 0
     },
+    "Nebulizador": {
+      "vistos": 10,
+      "mantidos": 0
+    },
     "Palmilha": {
       "vistos": 10,
       "mantidos": 4
@@ -644,10 +648,6 @@
     "Lanceta": {
       "vistos": 9,
       "mantidos": 2
-    },
-    "Nebulizador": {
-      "vistos": 9,
-      "mantidos": 0
     },
     "Massa": {
       "vistos": 9,
@@ -809,10 +809,6 @@
       "vistos": 6,
       "mantidos": 1
     },
-    "Acessório Para Inalador": {
-      "vistos": 6,
-      "mantidos": 2
-    },
     "Lip Tint": {
       "vistos": 6,
       "mantidos": 0
@@ -906,6 +902,10 @@
       "mantidos": 4
     },
     "Aspirador Nasal": {
+      "vistos": 5,
+      "mantidos": 2
+    },
+    "Acessório Para Inalador": {
       "vistos": 5,
       "mantidos": 2
     },
@@ -1465,6 +1465,10 @@
       "vistos": 1,
       "mantidos": 1
     },
+    "Achocolatado": {
+      "vistos": 1,
+      "mantidos": 1
+    },
     "Goiabada": {
       "vistos": 1,
       "mantidos": 1
@@ -1482,10 +1486,6 @@
       "mantidos": 0
     },
     "Saboneteira": {
-      "vistos": 1,
-      "mantidos": 1
-    },
-    "Achocolatado": {
       "vistos": 1,
       "mantidos": 1
     },
