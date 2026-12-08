@@ -1,6 +1,6 @@
 # Cidade nova no Bate Ofertas: procedimento completo
 
-Quando o Rafael (ou um cliente) pedir uma cidade, ele informa **só o nome**. Todo o resto é meu: achar todas as lojas de todas as categorias do site, achar a fonte de preço de cada uma e pôr a cidade no ar no mesmo padrão de Mauá e Ribeirão Pires. Feito pela primeira vez em 05/12/2026 (Mauá + Ribeirão Pires); o resultado está em `docs/varredura-maua-rp.md`.
+Quando o Rafael (ou um cliente) pedir uma cidade, ele informa **só o nome**. Todo o resto é meu: achar todas as lojas de todas as categorias do site, achar a fonte de preço de cada uma e pôr a cidade no ar no mesmo padrão de Mauá e Ribeirão Pires. Feito em 05/12/2026 (Mauá + Ribeirão Pires, `docs/varredura-maua-rp.md`) e 08/12/2026 (Lins, `docs/varredura-lins.md`).
 
 Categorias do site (o que procurar): mercados e supermercados, atacarejos, minimercados, hortifrutis/sacolões, açougues e peixarias, empórios e cerealistas, farmácias, pet shops, adegas e distribuidoras de bebidas.
 
@@ -44,7 +44,8 @@ python -I server/recon/cnpj_cidade.py --cidade "Cidade/UF" [--cidade "Outra/UF"]
 
 ## 5. No ar
 
-- Cidade no filtro fixo de `App.tsx` (`cityList`) e `cities` de cada mercado.
+- **Região:** cidade vizinha de uma região existente entra nas `cidades` dela; cidade longe vira região nova em `REGIOES` (`app/src/cities.ts`). O site mostra uma região por vez (só baixa os mercados dela) e o link `?regiao=<id>` abre direto nela. Depois, `CITIES` de cada mercado em `build-site.mjs`.
+- Rede que já tem coletor numa região e abre loja em outra precisa de outro nome de mercado (o arquivo e o filtro são por nome).
 - Logo de toda loja nova (`app/public/logos` + `LOGOS` em `Parts.tsx`; onde achar: memória `feedback_logo_mercado_novo`).
 - Rodar a coleta no PC, depois na nuvem; conferir no vigia e na conferência de preços.
 - Atualizar a tabela "Mercados" do README e a varredura da cidade.

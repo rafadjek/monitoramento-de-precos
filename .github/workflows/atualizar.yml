@@ -77,7 +77,7 @@ jobs:
         working-directory: server
         timeout-minutes: 120
         env:
-          COLLECTORS: spani,atacadao,coop,nagumo,semar,extra,kawakami
+          COLLECTORS: spani,atacadao,coop,nagumo,semar,extra,kawakami,amigao
           PARALLEL: '3'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}

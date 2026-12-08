@@ -17,7 +17,7 @@ const index = { generatedAt: new Date().toISOString(), markets: [], retired: [] 
 // Trava contra preço velho: mercado de catálogo (coletado do site, sem validade por oferta) cuja coleta
 // mais recente passou do limite sai da comparação, em vez de mostrar preço antigo como se fosse de hoje.
 // Encarte e Instagram já saem pela validade de cada oferta. Limite em horas; MAX_AGE_HOURS sobrescreve (teste).
-const CATALOG_MARKETS = new Set(['Atacadão', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Tony BRJ Carnes', 'Swift', 'Adega Trindade', 'Adega Dublin', 'Polipet', 'CLB Hortifruti', 'Kawakami']);
+const CATALOG_MARKETS = new Set(['Atacadão', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Tony BRJ Carnes', 'Swift', 'Adega Trindade', 'Adega Dublin', 'Polipet', 'CLB Hortifruti', 'Kawakami', 'Amigão']);
 const MAX_AGE_HOURS = Number(process.env.MAX_AGE_HOURS) > 0 ? Number(process.env.MAX_AGE_HOURS) : 48;
 const brDate = (t) => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
 
@@ -110,6 +110,7 @@ const STORE_LABEL = {
   'Max Carnes Oratório': 'ofertas do Facebook (Max Carnes Oratório), Mauá',
   // Lins (região própria no site, desde 08/12/2026)
   Kawakami: 'preço do site com retirada na loja de Lins (R. João Moreira da Silva, 377)',
+  'Amigão': 'preço do site com retirada na loja de Lins (R. Olavo Bilac, 62)',
   Avenida: 'encarte das 2 lojas de Lins (R. Floriano Peixoto, 2074 e R. Emilce Junqueira Ferreira Villela, 101)',
 };
 // Cidades das lojas usadas por mercado (filtro do site).
@@ -125,7 +126,7 @@ const CITIES = {
   'Mercado Tudo Bom': ['Mauá'], 'Max Carnes Oratório': ['Mauá'],
   'Adega Trindade': ['Mauá'], 'Adega Dublin': ['Mauá'], Polipet: ['Mauá'], 'CLB Hortifruti': ['Mauá'],
   // Lins: região à parte no site (app/src/cities.ts, REGIOES); não se compara com Mauá e Ribeirão Pires
-  Kawakami: ['Lins'], Avenida: ['Lins'],
+  Kawakami: ['Lins'], Avenida: ['Lins'], 'Amigão': ['Lins'],
 };
 // Mercados sem fonte coletável: aparecem no site só com o caminho para as ofertas.
 index.infoOnly = [{

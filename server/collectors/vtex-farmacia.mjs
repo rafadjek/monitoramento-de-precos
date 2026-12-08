@@ -21,13 +21,20 @@ const categorize = (raw) => (HIGIENE.test(strip(raw)) ? 'higiene' : 'outros');
 
 /**
  * cfg: { base, market, outName, scope, stores: [{seller, cep, name}], isRx(p), isGeneric(p),
- *        simBatch = 50, maxReq = 1800, limit = 0, rxDe: [], nomeDoProduto = false }
+ *        simBatch = 50, maxReq = 1800, limit = 0, rxDe: [], nomeDoProduto = false,
+ *        segment = 'farmacia', categorize(raw), siteBase }
+ * Mercado (Amigão): segment null, categorize próprio, sem isRx/isGeneric; siteBase = endereço público das páginas de
+ * produto quando a API responde por outro host (loja VTEX FastStore).
  * nomeDoProduto: usa o nome do produto quando há um item só (na Coop o nome completo repete o produto e o item).
  * rxDe: arquivos de outras farmácias (ex.: ['drogariasaopaulo']) cuja ficha de receita vale mais que a desta,
  *       pelo mesmo EAN; sem o EAN lá, vale isRx(p).
  */
 export async function coletarFarmaciaVtex(cfg) {
-  const { base, market, outName, scope, stores, isRx, isGeneric } = cfg;
+  const { base, market, outName, scope, stores } = cfg;
+  const isRx = cfg.isRx || (() => false);
+  const isGeneric = cfg.isGeneric || (() => false);
+  const segmento = cfg.segment === undefined ? 'farmacia' : cfg.segment;
+  const categoria = cfg.categorize || categorize;
   const simBatch = cfg.simBatch || 50;
   const maxReq = cfg.maxReq || 1800;
   const limit = cfg.limit || 0; // teste: para depois de N produtos do catálogo
@@ -137,7 +144,7 @@ export async function coletarFarmaciaVtex(cfg) {
       const sizeM = [...String(name).matchAll(/(\d+(?:[.,]\d+)?)\s?(kg|g|mg|ml|l|un)\b/gi)].pop();
       rows.push({
         market,
-        segment: 'farmacia',
+        ...(segmento ? { segment: segmento } : {}),
         externalId: String(it.itemId),
         name,
         brand: p.brand || null,
@@ -145,13 +152,13 @@ export async function coletarFarmaciaVtex(cfg) {
         size: sizeM ? `${sizeM[1].replace(',', '.')}${sizeM[2].toLowerCase()}` : null,
         price,
         listPrice: list > price ? list : null,
-        category: categorize(categoryRaw),
+        category: categoria(categoryRaw),
         categoryRaw,
         ...(rx ? { rx: true } : {}),
         ...(generic ? { generic: true } : {}),
         stores: stores.filter((s) => o.some((x) => x.store === s.name)).map((s) => s.name),
         imageUrl: it.images?.[0]?.imageUrl ?? null,
-        productUrl: p.link || (p.linkText ? `${base}/${p.linkText}/p` : null),
+        productUrl: cfg.siteBase && p.linkText ? `${cfg.siteBase}/${p.linkText}/p` : p.link || (p.linkText ? `${base}/${p.linkText}/p` : null),
         validFrom: null,
         validUntil: null,
         validityNote: 'o site não informa até quando o preço vale',
