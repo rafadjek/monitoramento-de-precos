@@ -73,6 +73,70 @@ const MARKETS = {
   // Açougues Grupo Parati (Ribeirão Pires, só Facebook): a URL da página não consta na pesquisa em D:\Temp\pesquisa-14.
   // Preencher fb com a URL confirmada e descomentar.
   // 'Açougues Grupo Parati': { ig: null, fb: 'https://www.facebook.com/<página>/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'], teste: true },
+  // Lins (varredura de 08/12/2026, docs/varredura-lins.md): comércio local com Instagram/Facebook. Direto no site, sem
+  // fase de teste (pedido do Rafael): perfil cujas artes não trazem preço simplesmente não gera oferta.
+  'Serve Mais Lins': { ig: 'servemais_lins', fb: null, daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
+  'Supermercado Schiavon': { ig: 'schiavonsupermercado', fb: null, daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
+  'Bandeirantes Supermercados': { ig: 'bandeirantessupermercadoslins', fb: null, daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
+  'Casa Hirata': { ig: 'casahirata', fb: 'https://www.facebook.com/casahirata/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
+  'Yassuda Supermercados': { ig: null, fb: 'https://www.facebook.com/yassudasupermercadoslins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
+  'Epa Supermercado Lins': { ig: null, fb: 'https://www.facebook.com/Epasupermercado/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
+  'Bom Preço Lins': { ig: 'bomprecolins', fb: 'https://www.facebook.com/bomprecolins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
+  'Mercado Soberano': { ig: 'soberanolins', fb: null, daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
+  'Supermercado Yasi': { ig: 'supermercadoyasi', fb: null, daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
+  'Armazém Cravo e Canela': { ig: 'armazem_cravoecanela', fb: null, daily: false, segment: 'bairro', cidades: ['Lins'] }, // empório
+  'Shopping dos Frios': { ig: 'shoppingdosfrios', fb: 'https://www.facebook.com/people/Shopping-dos-Frios/100063765781189/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // atacado
+  'Lins Frios': { ig: null, fb: 'https://www.facebook.com/linsfrios/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // frios
+  'SOS da Sussu': { ig: null, fb: 'https://www.facebook.com/sussusos/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
+  'Mini Mercado Cardoso': { ig: null, fb: 'https://www.facebook.com/minimercadocardosoo/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
+  'Mercearia do Marcinho': { ig: null, fb: 'https://www.facebook.com/61557732777452', daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
+  'Mercado Renascer': { ig: null, fb: 'https://www.facebook.com/Leviresnascer/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
+  'Mercado 2 Irmãos': { ig: null, fb: 'https://www.facebook.com/people/Mercado-2-irmaos-lins-5/100066669114389/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
+  'Mercado São Benedito': { ig: null, fb: 'https://www.facebook.com/MerceariaSB2013/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
+  'Quitanda Casa das Frutas': { ig: null, fb: 'https://www.facebook.com/quitandacasadasfrutas/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // hortifruti
+  'Frutaria Lins': { ig: null, fb: 'https://www.facebook.com/frutarialins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // hortifruti
+  'Quitanda Nossa Senhora de Fátima': { ig: null, fb: 'https://www.facebook.com/people/Quitanda-e-Merciaria-Nossa-Senhora-de-Fatima/100054618811781/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // hortifruti
+  'Atos Distribuidora': { ig: 'atosdistribuidoralins', fb: null, daily: false, segment: 'bairro', cidades: ['Lins'] }, // bebidas
+  'Ultra Popular Lins': { ig: 'ultrapopularlins', fb: null, daily: false, segment: 'bairro', cidades: ['Lins'] }, // farmácia
+  'Drogaria Vida Lins': { ig: 'drogariavidalins', fb: 'https://www.facebook.com/drogariavidalins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // farmácia
+  'Farmelhor Lins': { ig: 'farmelhorlins', fb: 'https://www.facebook.com/people/Rede-de-Drogarias-FarMelhor/100090174451866/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // farmácia
+  'Farmácia Paulista Lins': { ig: 'farmaciapaulista_lins', fb: null, daily: false, segment: 'bairro', cidades: ['Lins'] }, // farmácia
+  'Drogaria São Lucas': { ig: null, fb: 'https://www.facebook.com/drogsaolucass/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // farmácia
+  'Drogaria Popular Lins': { ig: null, fb: 'https://www.facebook.com/drogariapopularlins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // farmácia
+  'Farmácia Nossa Senhora de Fátima': { ig: null, fb: 'https://www.facebook.com/people/Farmacia-Nossa-Senhora-de-Fatima/100064049919020/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // farmácia
+  'Poupaqui Lins': { ig: null, fb: 'https://www.facebook.com/p/Drogarias-Poupaqui-Lins-100063670716036/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // farmácia
+  'RM Farma Lins': { ig: null, fb: 'https://www.facebook.com/people/RM-Farma-Lins/100088035872482/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // farmácia
+  'Drogaria Total Boa Vista': { ig: null, fb: 'https://www.facebook.com/DrogariaTotalUnidadeBoaVista/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // farmácia
+  'VitaPharma Lins': { ig: null, fb: 'https://www.facebook.com/people/VitaPharma-Lins/100089645814202/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // farmácia
+  'Carne e Cia Lins': { ig: 'carneecialins', fb: 'https://www.facebook.com/carneecialins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // açougue
+  'Diabase Casa de Carnes': { ig: null, fb: 'https://www.facebook.com/DiabaseCasaDeCarnes/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // açougue
+  'Pavoni Carnes': { ig: null, fb: 'https://www.facebook.com/pavonicarneslins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // açougue
+  'Casa de Carnes Nelore': { ig: null, fb: 'https://www.facebook.com/CasaDeCarneNelore/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // açougue
+  'Boi Brabo Lins': { ig: 'boibrabolins', fb: 'https://www.facebook.com/boibrabolins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // açougue
+  'Frangolândia Lins': { ig: null, fb: 'https://www.facebook.com/p/Frangol%C3%A2ndia-delivery-Lins-100054308659371/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // açougue
+  'Casa de Carnes Central': { ig: null, fb: 'https://www.facebook.com/cccentrallins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // açougue
+  'Garramax Pet Shop': { ig: 'garramaxlins', fb: null, daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet
+  'Parada Animal': { ig: 'paradaanimal.petshop', fb: 'https://www.facebook.com/p/Parada-Animal-Pet-Shop-100041766527592/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet
+  'Mundo Animal Pet Store': { ig: 'mundoanimalpetstorelins', fb: null, daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet
+  'Animal Mix Lins': { ig: 'animalmixlins', fb: null, daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet
+  'Ponto Pet Lins': { ig: 'ponto_pet_lins', fb: null, daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet
+  'Happy Animal': { ig: null, fb: 'https://www.facebook.com/people/Happy-animal/100023430574913/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet
+  'Pet Shop Curupira': { ig: null, fb: 'https://www.facebook.com/PetShopCurupiraLins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet
+  'Pet Mais Lins': { ig: null, fb: 'https://www.facebook.com/petmaislins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet
+  'LL Rações': { ig: null, fb: 'https://www.facebook.com/llracoeslins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet
+  'SDD Rações e Pesca': { ig: null, fb: 'https://www.facebook.com/sddracoes/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet
+  'Multimarcas Rações': { ig: null, fb: 'https://www.facebook.com/people/Multimarcas-Ra%C3%A7%C3%B5es/100063481089455/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet
+  'Armazém das Bebidas': { ig: 'armazem.lins', fb: 'https://www.facebook.com/armazemdasbebidas.lins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // bebidas
+  'Chopp Brahma Express Lins': { ig: 'choppbrahmaexpresslins', fb: 'https://www.facebook.com/ChoppBrahmaExpressLins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // bebidas
+  'SOS Meia Noite': { ig: null, fb: 'https://www.facebook.com/people/SOS-MEIA-NOITE/100047683226609/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // bebidas
+  'Mega Chopp Lins': { ig: null, fb: 'https://www.facebook.com/megachopplins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // bebidas
+  'SOS do Camargo': { ig: null, fb: 'https://www.facebook.com/p/SOS-do-Camargo-100063073967968/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // bebidas
+  'Empório Bom Viver': { ig: null, fb: 'https://www.facebook.com/p/Emp%C3%B3rio-Bom-Viver-100088452713416/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // bebidas
+  'Disk Chopp Colina': { ig: null, fb: 'https://www.facebook.com/choppcolinalins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // bebidas
+  'Líder Distribuidora': { ig: 'liderdistribuidorals', fb: 'https://www.facebook.com/p/L%C3%8DDER-DISTRIBUIDORA-100069664095413/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // bebidas
+  'Depósito Proibido': { ig: null, fb: 'https://www.facebook.com/people/Dep%C3%B3sito-de-Bebidas-Pr%C3%98ibid%C3%98/100054227601009/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // bebidas
+  'RV Distribuidora': { ig: null, fb: 'https://www.facebook.com/people/RV-Distribuidora-de-bebidas/100067237354358/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // bebidas
+  'Conveniência Levels': { ig: null, fb: 'https://www.facebook.com/levelslins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // bebidas
 };
 let TARGETS = MARKETS; // perfis que o serviço pago vai consultar nesta rodada (muda depois da pré-checagem)
 const MOCK = process.env.SOCIAL_MOCK;

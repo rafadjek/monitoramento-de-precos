@@ -24,7 +24,7 @@ export function nomeComTipo(name, secao) {
 }
 
 /** Lê o JSON-LD do cardápio e devolve as linhas no formato dos coletores (função pura, testada). */
-export function lerCardapio(html, { market, scope, collectedAt }) {
+export function lerCardapio(html, { market, scope, collectedAt, adega = true }) {
   const blocos = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
   const menu = blocos.map((b) => { try { return JSON.parse(b[1]); } catch { return null; } }).find((j) => j && j['@type'] === 'Menu');
   if (!menu) return null;
@@ -43,7 +43,9 @@ export function lerCardapio(html, { market, scope, collectedAt }) {
       const id = String(it.url ?? name).replace(/^https?:\/\/[^/]+\//, '');
       if (rows.has(id)) continue;
       // tamanho só quando o nome diz a unidade ("Skol 473ml", "Coca cola 2,5L", "Gelo 5kg")
-      const t = [...name.matchAll(/(\d+(?:[.,]\d+)?)\s?(ml|l|kg|g)\b/gi)].pop();
+      // ou, sem unidade no nome, quando a seção diz ("GRANEL 100g" do Mix Granel: o preço é dos 100 g)
+      const t = [...name.matchAll(/(\d+(?:[.,]\d+)?)\s?(ml|l|kg|g)\b/gi)].pop()
+        ?? [...secao.matchAll(/(\d+(?:[.,]\d+)?)\s?(ml|l|kg|g)\b/gi)].pop();
       const retornavel = /retorn/i.test(secao);
       // gelo é bebida; carvão não é comida nem bebida (sem o "Bebidas >", a regra de categoria cai em "outros")
       const carvao = /carv[aã]o/i.test(name);
@@ -59,7 +61,8 @@ export function lerCardapio(html, { market, scope, collectedAt }) {
         listPrice: null,
         unitPrice: null,
         category: carvao ? 'outros' : 'alimenticios',
-        categoryRaw: carvao ? secao : `Bebidas > ${secao}`,
+        // adega: tudo é bebida; loja de outro tipo (Mix Granel) deixa a seção decidir a categoria
+        categoryRaw: carvao || !adega ? secao : `Bebidas > ${secao}`,
         imageUrl: it.image ?? null,
         productUrl: it.url ?? null,
         validFrom: null,
@@ -75,12 +78,12 @@ export function lerCardapio(html, { market, scope, collectedAt }) {
 }
 
 /** Baixa o cardápio da loja e grava data/extraido/<arquivo>.json. Sai com erro (o run-all mantém o anterior) se falhar. */
-export async function coletarOlaClick({ slug, market, scope, arquivo }) {
+export async function coletarOlaClick({ slug, market, scope, arquivo, adega = true }) {
   const tag = arquivo;
   const r = await fetch(`https://${slug}.ola.click/products`, { headers: { 'User-Agent': UA, Accept: 'text/html' }, signal: AbortSignal.timeout(45000) })
     .catch((e) => ({ ok: false, status: e.message }));
   if (!r.ok) { console.error(`${tag}: HTTP ${r.status}; mantendo arquivo anterior`); process.exit(1); }
-  const lido = lerCardapio(await r.text(), { market, scope, collectedAt: new Date().toISOString() });
+  const lido = lerCardapio(await r.text(), { market, scope, collectedAt: new Date().toISOString(), adega });
   if (!lido) { console.error(`${tag}: cardápio sem JSON-LD (a página mudou?); mantendo arquivo anterior`); process.exit(1); }
   if (!lido.rows.length) { console.error(`${tag}: nenhum produto; mantendo arquivo anterior`); process.exit(1); }
   const dir = fileURLToPath(new URL('../data/extraido/', import.meta.url));

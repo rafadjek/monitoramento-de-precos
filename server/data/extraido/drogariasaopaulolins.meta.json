@@ -1,0 +1,1869 @@
+{
+  "startedAt": "2026-12-08T18:22:35.460Z",
+  "finishedAt": "2026-12-08T18:32:03.013Z",
+  "minutes": 9.5,
+  "requests": 274,
+  "timing": {
+    "catalogoMin": 2.8,
+    "simulacaoMin": 2,
+    "chamadasCatalogo": 236,
+    "chamadasSimulacao": 38
+  },
+  "cep": "16400050",
+  "loteSimulacao": 300,
+  "itensVistosNoCatalogo": 11501,
+  "produtosComMaisDeUmItem": 32,
+  "simulados": 11175,
+  "mantidos": 4471,
+  "descartes": {
+    "departamentoIgnorado": 326,
+    "repetido": 0,
+    "semNomeOuEan": 0,
+    "semRetiradaLocal": 0,
+    "simFalhou": 0,
+    "consultasSemResposta": 0,
+    "outros": {
+      "withoutStock": 6702,
+      "cannotBeDelivered": 2
+    }
+  },
+  "faixasDePreco": 12,
+  "faixasTruncadas": [],
+  "porCategoria": {
+    "farmacia": 1801,
+    "outros": 773,
+    "higiene": 1897
+  },
+  "rx": 1031,
+  "generico": 848,
+  "comEan": 4447,
+  "comImagem": 4471,
+  "comPrecoDe": 2779,
+  "medicamentosSemFicha": 2,
+  "lojasEncontradas": {
+    "Lins Centro": 4471
+  },
+  "fichas": {
+    "prescricao": {
+      "Sem Retenção De Receita": 776,
+      "(sem campo)": 3435,
+      "Com Retenção De Receita": 211,
+      "Com Retenção de Receita C1": 49
+    },
+    "classificacao": {
+      "Tarja Vermelha": 982,
+      "(sem campo)": 3396,
+      "Tarja Preta": 49,
+      "Sem Tarja": 5,
+      "Comum": 38,
+      "Profissional": 1
+    },
+    "tipo": {
+      "Genéricos": 848,
+      "(sem campo)": 2985,
+      "De Outros Tipos": 122,
+      "Similares": 294,
+      "De Referência": 222
+    }
+  },
+  "porDepartamento": {
+    "Medicamentos": {
+      "vistos": 1600,
+      "mantidos": 1038
+    },
+    "Suplemento Alimentar": {
+      "vistos": 604,
+      "mantidos": 35
+    },
+    "Remédios": {
+      "vistos": 588,
+      "mantidos": 463
+    },
+    "Sabonete": {
+      "vistos": 535,
+      "mantidos": 245
+    },
+    "Desodorante": {
+      "vistos": 516,
+      "mantidos": 307
+    },
+    "Esmalte": {
+      "vistos": 441,
+      "mantidos": 195
+    },
+    "Shampoo": {
+      "vistos": 343,
+      "mantidos": 131
+    },
+    "Tinta de Cabelo": {
+      "vistos": 312,
+      "mantidos": 48
+    },
+    "Outros": {
+      "vistos": 265,
+      "mantidos": 71
+    },
+    "Escova de Dente": {
+      "vistos": 230,
+      "mantidos": 99
+    },
+    "Pasta de Dente": {
+      "vistos": 208,
+      "mantidos": 124
+    },
+    "Condicionador": {
+      "vistos": 206,
+      "mantidos": 88
+    },
+    "Hidratante": {
+      "vistos": 205,
+      "mantidos": 88
+    },
+    "Creme Para Cabelo": {
+      "vistos": 205,
+      "mantidos": 67
+    },
+    "Absorvente": {
+      "vistos": 166,
+      "mantidos": 73
+    },
+    "Curativo": {
+      "vistos": 165,
+      "mantidos": 34
+    },
+    "Chocolate": {
+      "vistos": 104,
+      "mantidos": 74
+    },
+    "Barra de Proteína": {
+      "vistos": 104,
+      "mantidos": 45
+    },
+    "Dermocosméticos": {
+      "vistos": 95,
+      "mantidos": 7
+    },
+    "Vitamina": {
+      "vistos": 91,
+      "mantidos": 41
+    },
+    "Enxaguante Bucal": {
+      "vistos": 87,
+      "mantidos": 47
+    },
+    "Lenço Umedecido": {
+      "vistos": 85,
+      "mantidos": 37
+    },
+    "Máscara Para Cabelo": {
+      "vistos": 85,
+      "mantidos": 27
+    },
+    "Shampoo e Condicionador": {
+      "vistos": 77,
+      "mantidos": 25
+    },
+    "Creme Corporal": {
+      "vistos": 76,
+      "mantidos": 12
+    },
+    "Camisinha": {
+      "vistos": 76,
+      "mantidos": 40
+    },
+    "Hidratante Labial": {
+      "vistos": 58,
+      "mantidos": 32
+    },
+    "Agulha": {
+      "vistos": 57,
+      "mantidos": 8
+    },
+    "Fio Dental": {
+      "vistos": 56,
+      "mantidos": 21
+    },
+    "Whey Protein": {
+      "vistos": 55,
+      "mantidos": 6
+    },
+    "Barbeador": {
+      "vistos": 55,
+      "mantidos": 28
+    },
+    "Elástico de Cabelo": {
+      "vistos": 54,
+      "mantidos": 28
+    },
+    "Chupeta": {
+      "vistos": 53,
+      "mantidos": 15
+    },
+    "Isotônico": {
+      "vistos": 49,
+      "mantidos": 10
+    },
+    "Repelente": {
+      "vistos": 49,
+      "mantidos": 25
+    },
+    "Bala": {
+      "vistos": 47,
+      "mantidos": 39
+    },
+    "Óleo Corporal": {
+      "vistos": 47,
+      "mantidos": 17
+    },
+    "Sonda": {
+      "vistos": 45,
+      "mantidos": 0
+    },
+    "Escova de Cabelo": {
+      "vistos": 43,
+      "mantidos": 10
+    },
+    "Sorvete": {
+      "vistos": 42,
+      "mantidos": 30
+    },
+    "Óleo Para Cabelo": {
+      "vistos": 42,
+      "mantidos": 5
+    },
+    "Algodão": {
+      "vistos": 41,
+      "mantidos": 16
+    },
+    "Fraldas": {
+      "vistos": 41,
+      "mantidos": 16
+    },
+    "Chiclete": {
+      "vistos": 40,
+      "mantidos": 28
+    },
+    "Complemento Alimentar": {
+      "vistos": 39,
+      "mantidos": 20
+    },
+    "Pincel de Maquiagem": {
+      "vistos": 39,
+      "mantidos": 8
+    },
+    "Seringa": {
+      "vistos": 38,
+      "mantidos": 17
+    },
+    "Atadura": {
+      "vistos": 38,
+      "mantidos": 5
+    },
+    "Biscoito": {
+      "vistos": 36,
+      "mantidos": 11
+    },
+    "Água Oxigenada": {
+      "vistos": 34,
+      "mantidos": 5
+    },
+    "Energético": {
+      "vistos": 34,
+      "mantidos": 15
+    },
+    "Colônia": {
+      "vistos": 34,
+      "mantidos": 3
+    },
+    "Batom": {
+      "vistos": 33,
+      "mantidos": 2
+    },
+    "Pinça": {
+      "vistos": 32,
+      "mantidos": 3
+    },
+    "Base": {
+      "vistos": 31,
+      "mantidos": 4
+    },
+    "Leave-in": {
+      "vistos": 30,
+      "mantidos": 8
+    },
+    "Pente": {
+      "vistos": 30,
+      "mantidos": 5
+    },
+    "Piranha de Cabelo": {
+      "vistos": 30,
+      "mantidos": 11
+    },
+    "Protetor Labial": {
+      "vistos": 28,
+      "mantidos": 13
+    },
+    "Chá": {
+      "vistos": 28,
+      "mantidos": 14
+    },
+    "Esponja de Maquiagem": {
+      "vistos": 28,
+      "mantidos": 1
+    },
+    "Bebida Proteica": {
+      "vistos": 27,
+      "mantidos": 10
+    },
+    "Reparador de Pontas": {
+      "vistos": 27,
+      "mantidos": 2
+    },
+    "Unha Postiça": {
+      "vistos": 27,
+      "mantidos": 1
+    },
+    "Máscara": {
+      "vistos": 26,
+      "mantidos": 0
+    },
+    "Teste de Gravidez": {
+      "vistos": 25,
+      "mantidos": 6
+    },
+    "Mamadeira": {
+      "vistos": 25,
+      "mantidos": 8
+    },
+    "Pastilha": {
+      "vistos": 24,
+      "mantidos": 15
+    },
+    "Própolis": {
+      "vistos": 24,
+      "mantidos": 9
+    },
+    "Compressa": {
+      "vistos": 23,
+      "mantidos": 11
+    },
+    "Removedor de Esmalte": {
+      "vistos": 23,
+      "mantidos": 10
+    },
+    "Ampola Capilar": {
+      "vistos": 23,
+      "mantidos": 3
+    },
+    "Creme Depilatório": {
+      "vistos": 23,
+      "mantidos": 10
+    },
+    "Gloss": {
+      "vistos": 23,
+      "mantidos": 4
+    },
+    "Coletor Para Material Perfurocortante": {
+      "vistos": 22,
+      "mantidos": 0
+    },
+    "Antisséptico": {
+      "vistos": 22,
+      "mantidos": 5
+    },
+    "Cílios Postiços": {
+      "vistos": 22,
+      "mantidos": 2
+    },
+    "Lubrificante": {
+      "vistos": 22,
+      "mantidos": 9
+    },
+    "Esponja de Banho": {
+      "vistos": 21,
+      "mantidos": 13
+    },
+    "Creme Para Assadura": {
+      "vistos": 21,
+      "mantidos": 11
+    },
+    "Óleo Essencial": {
+      "vistos": 21,
+      "mantidos": 0
+    },
+    "Água": {
+      "vistos": 20,
+      "mantidos": 4
+    },
+    "Hastes Flexíveis": {
+      "vistos": 20,
+      "mantidos": 12
+    },
+    "Fita Microporosa": {
+      "vistos": 20,
+      "mantidos": 5
+    },
+    "Grampo de Cabelo": {
+      "vistos": 20,
+      "mantidos": 6
+    },
+    "Talco": {
+      "vistos": 20,
+      "mantidos": 5
+    },
+    "Body Splash": {
+      "vistos": 20,
+      "mantidos": 5
+    },
+    "Cateter": {
+      "vistos": 19,
+      "mantidos": 0
+    },
+    "Fixador de Cabelo": {
+      "vistos": 19,
+      "mantidos": 1
+    },
+    "Snack": {
+      "vistos": 19,
+      "mantidos": 0
+    },
+    "Descolorante": {
+      "vistos": 19,
+      "mantidos": 2
+    },
+    "Adoçante": {
+      "vistos": 19,
+      "mantidos": 14
+    },
+    "Gel de Cabelo": {
+      "vistos": 19,
+      "mantidos": 4
+    },
+    "Pó Facial": {
+      "vistos": 19,
+      "mantidos": 2
+    },
+    "Soro Fisiológico": {
+      "vistos": 18,
+      "mantidos": 9
+    },
+    "Lixa de Unha": {
+      "vistos": 18,
+      "mantidos": 4
+    },
+    "Esfoliante": {
+      "vistos": 18,
+      "mantidos": 13
+    },
+    "Luva": {
+      "vistos": 17,
+      "mantidos": 0
+    },
+    "Pilha": {
+      "vistos": 17,
+      "mantidos": 0
+    },
+    "Esparadrapo": {
+      "vistos": 17,
+      "mantidos": 7
+    },
+    "Máscara Facial": {
+      "vistos": 17,
+      "mantidos": 1
+    },
+    "Termômetro": {
+      "vistos": 16,
+      "mantidos": 3
+    },
+    "Sérum": {
+      "vistos": 16,
+      "mantidos": 10
+    },
+    "Gaze": {
+      "vistos": 15,
+      "mantidos": 2
+    },
+    "Gel de Limpeza": {
+      "vistos": 15,
+      "mantidos": 5
+    },
+    "Pomada Para Pele": {
+      "vistos": 15,
+      "mantidos": 2
+    },
+    "Coletor de Urina": {
+      "vistos": 14,
+      "mantidos": 0
+    },
+    "Protetor Solar": {
+      "vistos": 14,
+      "mantidos": 9
+    },
+    "Brinco": {
+      "vistos": 14,
+      "mantidos": 0
+    },
+    "Lenço de Papel": {
+      "vistos": 13,
+      "mantidos": 9
+    },
+    "Bolsa Térmica": {
+      "vistos": 13,
+      "mantidos": 3
+    },
+    "Cera": {
+      "vistos": 13,
+      "mantidos": 7
+    },
+    "Magnésio": {
+      "vistos": 13,
+      "mantidos": 0
+    },
+    "Leite": {
+      "vistos": 13,
+      "mantidos": 4
+    },
+    "Lâmina de Bisturi": {
+      "vistos": 12,
+      "mantidos": 0
+    },
+    "Avental": {
+      "vistos": 12,
+      "mantidos": 0
+    },
+    "Bebida Láctea": {
+      "vistos": 12,
+      "mantidos": 7
+    },
+    "Garrote": {
+      "vistos": 12,
+      "mantidos": 0
+    },
+    "Óleo Vegetal": {
+      "vistos": 12,
+      "mantidos": 0
+    },
+    "Bombom": {
+      "vistos": 11,
+      "mantidos": 10
+    },
+    "Refrigerante": {
+      "vistos": 11,
+      "mantidos": 7
+    },
+    "Álcool": {
+      "vistos": 11,
+      "mantidos": 7
+    },
+    "Gel para Massagem": {
+      "vistos": 11,
+      "mantidos": 3
+    },
+    "Alicate de Unha": {
+      "vistos": 11,
+      "mantidos": 4
+    },
+    "Pó Descolorante": {
+      "vistos": 11,
+      "mantidos": 3
+    },
+    "Bebida Vegetal": {
+      "vistos": 11,
+      "mantidos": 0
+    },
+    "Gelatina Para Cabelo": {
+      "vistos": 11,
+      "mantidos": 1
+    },
+    "Protetor de Dedo": {
+      "vistos": 11,
+      "mantidos": 0
+    },
+    "Bloqueador de Odor": {
+      "vistos": 10,
+      "mantidos": 9
+    },
+    "Caixa Para Aparelho Ortodôntico": {
+      "vistos": 10,
+      "mantidos": 1
+    },
+    "Solução de Limpeza": {
+      "vistos": 10,
+      "mantidos": 0
+    },
+    "Nebulizador": {
+      "vistos": 10,
+      "mantidos": 0
+    },
+    "Palmilha": {
+      "vistos": 10,
+      "mantidos": 4
+    },
+    "Presilha": {
+      "vistos": 10,
+      "mantidos": 0
+    },
+    "Suporte Atlético": {
+      "vistos": 10,
+      "mantidos": 0
+    },
+    "Barra de Cereal": {
+      "vistos": 9,
+      "mantidos": 7
+    },
+    "Café": {
+      "vistos": 9,
+      "mantidos": 0
+    },
+    "Cereal": {
+      "vistos": 9,
+      "mantidos": 6
+    },
+    "Farinha": {
+      "vistos": 9,
+      "mantidos": 0
+    },
+    "Difusor": {
+      "vistos": 9,
+      "mantidos": 6
+    },
+    "Espuma de Barbear": {
+      "vistos": 9,
+      "mantidos": 4
+    },
+    "Lápis de Olho": {
+      "vistos": 9,
+      "mantidos": 2
+    },
+    "Água Micelar": {
+      "vistos": 9,
+      "mantidos": 8
+    },
+    "Lanceta": {
+      "vistos": 9,
+      "mantidos": 0
+    },
+    "Massa": {
+      "vistos": 9,
+      "mantidos": 0
+    },
+    "Polivitamínicos": {
+      "vistos": 9,
+      "mantidos": 3
+    },
+    "Alisante para Cabelo": {
+      "vistos": 9,
+      "mantidos": 0
+    },
+    "Óleo de Coco": {
+      "vistos": 9,
+      "mantidos": 0
+    },
+    "Joelheira": {
+      "vistos": 9,
+      "mantidos": 0
+    },
+    "Lâmina de Barbear": {
+      "vistos": 8,
+      "mantidos": 4
+    },
+    "Espéculo Vaginal": {
+      "vistos": 8,
+      "mantidos": 0
+    },
+    "Gel Condutor": {
+      "vistos": 8,
+      "mantidos": 0
+    },
+    "Amolecedor de Cutícula": {
+      "vistos": 8,
+      "mantidos": 0
+    },
+    "Bola": {
+      "vistos": 8,
+      "mantidos": 0
+    },
+    "Folha Depilatória": {
+      "vistos": 8,
+      "mantidos": 5
+    },
+    "Gel Facial": {
+      "vistos": 8,
+      "mantidos": 5
+    },
+    "Shake": {
+      "vistos": 8,
+      "mantidos": 2
+    },
+    "Coqueteleira": {
+      "vistos": 8,
+      "mantidos": 0
+    },
+    "Blush": {
+      "vistos": 8,
+      "mantidos": 0
+    },
+    "Ativador de Cachos": {
+      "vistos": 8,
+      "mantidos": 0
+    },
+    "Corretivo": {
+      "vistos": 8,
+      "mantidos": 1
+    },
+    "Touca Descartável": {
+      "vistos": 7,
+      "mantidos": 0
+    },
+    "Frasco": {
+      "vistos": 7,
+      "mantidos": 0
+    },
+    "Creatina": {
+      "vistos": 7,
+      "mantidos": 2
+    },
+    "Máscara de Proteção": {
+      "vistos": 7,
+      "mantidos": 0
+    },
+    "Dispositivo Para Incontinência Urinária": {
+      "vistos": 7,
+      "mantidos": 0
+    },
+    "Protetor Diário": {
+      "vistos": 7,
+      "mantidos": 3
+    },
+    "Esponja Facial": {
+      "vistos": 7,
+      "mantidos": 3
+    },
+    "Bico de Mamadeira": {
+      "vistos": 7,
+      "mantidos": 3
+    },
+    "Tiara": {
+      "vistos": 7,
+      "mantidos": 5
+    },
+    "Umidificador": {
+      "vistos": 7,
+      "mantidos": 0
+    },
+    "Lápis Labial": {
+      "vistos": 7,
+      "mantidos": 0
+    },
+    "Inalador": {
+      "vistos": 7,
+      "mantidos": 1
+    },
+    "Equipo": {
+      "vistos": 6,
+      "mantidos": 0
+    },
+    "Suco": {
+      "vistos": 6,
+      "mantidos": 5
+    },
+    "Barra de Frutas": {
+      "vistos": 6,
+      "mantidos": 1
+    },
+    "Aparelho de Pressão": {
+      "vistos": 6,
+      "mantidos": 0
+    },
+    "Depilador": {
+      "vistos": 6,
+      "mantidos": 6
+    },
+    "Protetor Ocular": {
+      "vistos": 6,
+      "mantidos": 2
+    },
+    "Mel": {
+      "vistos": 6,
+      "mantidos": 3
+    },
+    "Pré-Treino": {
+      "vistos": 6,
+      "mantidos": 1
+    },
+    "Creme de Barbear": {
+      "vistos": 6,
+      "mantidos": 4
+    },
+    "Perfume": {
+      "vistos": 6,
+      "mantidos": 0
+    },
+    "Sal": {
+      "vistos": 6,
+      "mantidos": 1
+    },
+    "Lip Tint": {
+      "vistos": 6,
+      "mantidos": 0
+    },
+    "Máscara de Cílios": {
+      "vistos": 6,
+      "mantidos": 0
+    },
+    "Lanterna Clínica": {
+      "vistos": 6,
+      "mantidos": 0
+    },
+    "Spray de Cabelo": {
+      "vistos": 6,
+      "mantidos": 3
+    },
+    "Fibra Alimentar": {
+      "vistos": 6,
+      "mantidos": 2
+    },
+    "Placa para Acupuntura": {
+      "vistos": 5,
+      "mantidos": 0
+    },
+    "Caixa Organizadora": {
+      "vistos": 5,
+      "mantidos": 0
+    },
+    "Campo Cirúrgico": {
+      "vistos": 5,
+      "mantidos": 0
+    },
+    "Loção Depilatória": {
+      "vistos": 5,
+      "mantidos": 1
+    },
+    "Teste": {
+      "vistos": 5,
+      "mantidos": 0
+    },
+    "Lancetador": {
+      "vistos": 5,
+      "mantidos": 1
+    },
+    "Óleo de Barba": {
+      "vistos": 5,
+      "mantidos": 0
+    },
+    "Água de coco": {
+      "vistos": 5,
+      "mantidos": 0
+    },
+    "Bronzeador": {
+      "vistos": 5,
+      "mantidos": 3
+    },
+    "Papinha": {
+      "vistos": 5,
+      "mantidos": 0
+    },
+    "Descolorante Para Cabelo": {
+      "vistos": 5,
+      "mantidos": 1
+    },
+    "Almotolia": {
+      "vistos": 5,
+      "mantidos": 0
+    },
+    "Cera Ortodôntica": {
+      "vistos": 5,
+      "mantidos": 1
+    },
+    "Fita Protetora Para Pés": {
+      "vistos": 5,
+      "mantidos": 2
+    },
+    "Limpador de Língua": {
+      "vistos": 5,
+      "mantidos": 1
+    },
+    "Lixa de Pé": {
+      "vistos": 5,
+      "mantidos": 1
+    },
+    "Cafeína": {
+      "vistos": 5,
+      "mantidos": 0
+    },
+    "Aveia": {
+      "vistos": 5,
+      "mantidos": 0
+    },
+    "Demaquilante": {
+      "vistos": 5,
+      "mantidos": 3
+    },
+    "Aspirador Nasal": {
+      "vistos": 5,
+      "mantidos": 1
+    },
+    "Acessório Para Inalador": {
+      "vistos": 5,
+      "mantidos": 2
+    },
+    "Espuma de Limpeza": {
+      "vistos": 5,
+      "mantidos": 0
+    },
+    "Delineador": {
+      "vistos": 5,
+      "mantidos": 0
+    },
+    "Bandagem Elástica": {
+      "vistos": 5,
+      "mantidos": 0
+    },
+    "Abridor de Boca": {
+      "vistos": 5,
+      "mantidos": 0
+    },
+    "Colágeno": {
+      "vistos": 5,
+      "mantidos": 0
+    },
+    "Bobes": {
+      "vistos": 5,
+      "mantidos": 0
+    },
+    "Fixador Para Cateter": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Cânula Nasal": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Sacola": {
+      "vistos": 4,
+      "mantidos": 1
+    },
+    "Protetor de Calo": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Bolo": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Papel Higiênico": {
+      "vistos": 4,
+      "mantidos": 2
+    },
+    "Cortador de Unha": {
+      "vistos": 4,
+      "mantidos": 2
+    },
+    "Passador de Fio Dental": {
+      "vistos": 4,
+      "mantidos": 1
+    },
+    "Espátula de Unha": {
+      "vistos": 4,
+      "mantidos": 2
+    },
+    "Touca": {
+      "vistos": 4,
+      "mantidos": 2
+    },
+    "Luva Cirúrgica": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Fluido Finalizador": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Creme de Massagem": {
+      "vistos": 4,
+      "mantidos": 1
+    },
+    "Vaselina": {
+      "vistos": 4,
+      "mantidos": 3
+    },
+    "Tônico Capilar": {
+      "vistos": 4,
+      "mantidos": 2
+    },
+    "Lavador Nasal": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Lápis de Sobrancelha": {
+      "vistos": 4,
+      "mantidos": 1
+    },
+    "Papel ECG": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Acetona": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Bandagem": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Brilho Labial": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Palito de Unha": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Prendedor de Chupeta": {
+      "vistos": 4,
+      "mantidos": 2
+    },
+    "Fixador de Dentadura": {
+      "vistos": 4,
+      "mantidos": 2
+    },
+    "Pincel": {
+      "vistos": 4,
+      "mantidos": 1
+    },
+    "Tesoura": {
+      "vistos": 4,
+      "mantidos": 3
+    },
+    "Chinelo": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Caneta Analgésica": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Pós Sol": {
+      "vistos": 4,
+      "mantidos": 2
+    },
+    "Aromatizante Bucal": {
+      "vistos": 4,
+      "mantidos": 1
+    },
+    "Irrigador Nasal": {
+      "vistos": 4,
+      "mantidos": 2
+    },
+    "Cânula": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Loção para Barba": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Tonalizante": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Suspensório": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Toalha": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Protetor de Banho": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Copo": {
+      "vistos": 4,
+      "mantidos": 4
+    },
+    "Floral de Bach": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Luva de Procedimento": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Mordedor": {
+      "vistos": 4,
+      "mantidos": 3
+    },
+    "Tornozeleira": {
+      "vistos": 4,
+      "mantidos": 0
+    },
+    "Saco de Lixo": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Equipamentos Laboratoriais": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Escova de Unha": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Fita Adesiva": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Adesivo": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Semente": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Luva Protetora": {
+      "vistos": 3,
+      "mantidos": 3
+    },
+    "Palha Italiana": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Andador": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Apontador": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Pasta D'água": {
+      "vistos": 3,
+      "mantidos": 2
+    },
+    "Melatonina": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Tônico Facial": {
+      "vistos": 3,
+      "mantidos": 2
+    },
+    "Pós Barba": {
+      "vistos": 3,
+      "mantidos": 3
+    },
+    "Lápis Dermatográfico": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Faixa de Cabelo": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Cálcio": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Munhequeira": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Curvador de Cílios": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Protetor de Seio": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Malha Tubular": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Matizador": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Eletrodo": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Colar Cervical": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Navalha": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Balm": {
+      "vistos": 3,
+      "mantidos": 3
+    },
+    "Marcador de Bandas": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Corretivo Para Joanete": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Tala": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Afastador Labial": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Anel Digital de Malha": {
+      "vistos": 3,
+      "mantidos": 0
+    },
+    "Doce de Leite": {
+      "vistos": 2,
+      "mantidos": 1
+    },
+    "Protetor Auricular": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Manguito": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Alfarroba": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Protetor de Assento": {
+      "vistos": 2,
+      "mantidos": 2
+    },
+    "Amônia": {
+      "vistos": 2,
+      "mantidos": 1
+    },
+    "Selador de Cutícula": {
+      "vistos": 2,
+      "mantidos": 1
+    },
+    "Filtro de Proteção Para Máscara": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Álbum": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Porta Comprimido": {
+      "vistos": 2,
+      "mantidos": 1
+    },
+    "Limpador de Dentadura": {
+      "vistos": 2,
+      "mantidos": 2
+    },
+    "Limpador de Pincel": {
+      "vistos": 2,
+      "mantidos": 1
+    },
+    "Spray Antisséptico": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Aparelho de Ginástica": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Bicarbonato de Sódio": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Pedra Pomes": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Sopa": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Protetor de Escova de Dente": {
+      "vistos": 2,
+      "mantidos": 1
+    },
+    "Touca de Banho": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Bucha": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Aplicador de Colirio": {
+      "vistos": 2,
+      "mantidos": 1
+    },
+    "Óleo de Copaíba": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Bolsa de Colostomia": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Fixador de Cânula Para Traqueostomia": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Equipamento de Primeiros Socorros": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Polidor": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Aplicador de Cílios": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Fita": {
+      "vistos": 2,
+      "mantidos": 1
+    },
+    "Lapiseira": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Banqueta": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Exercitador Respiratório": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Protetor de Mamilo": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Gelo Artificial": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Calda": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Maionese": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Iluminador": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Trena": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Necessaire": {
+      "vistos": 2,
+      "mantidos": 1
+    },
+    "Pasta Profilática": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Faixa Elástica": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Braçadeira": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Cola Para Unha": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Adaptador Nasal": {
+      "vistos": 2,
+      "mantidos": 2
+    },
+    "Escova de Banho": {
+      "vistos": 2,
+      "mantidos": 2
+    },
+    "Queratina": {
+      "vistos": 2,
+      "mantidos": 1
+    },
+    "Esponja Hemostática": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Estetoscópio": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Raspador de Língua": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Mostarda": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Leite de Limpeza Facial": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Sombra de Olho": {
+      "vistos": 2,
+      "mantidos": 1
+    },
+    "Espaçador": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Babador": {
+      "vistos": 2,
+      "mantidos": 0
+    },
+    "Cocada": {
+      "vistos": 1,
+      "mantidos": 1
+    },
+    "Clamp": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Paçoca": {
+      "vistos": 1,
+      "mantidos": 1
+    },
+    "Funil": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Separador de Dedos": {
+      "vistos": 1,
+      "mantidos": 1
+    },
+    "Água Boricada": {
+      "vistos": 1,
+      "mantidos": 1
+    },
+    "Achocolatado": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Goiabada": {
+      "vistos": 1,
+      "mantidos": 1
+    },
+    "Capa Para Videolaparoscopia": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Coletor Menstrual": {
+      "vistos": 1,
+      "mantidos": 1
+    },
+    "Medidor de Glicose": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Saboneteira": {
+      "vistos": 1,
+      "mantidos": 1
+    },
+    "Adstringente": {
+      "vistos": 1,
+      "mantidos": 1
+    },
+    "Teste de Glicemia": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Tatuagem Temporária": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Muleta": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Embalagem Para Esterilização": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Spray Barreira": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Emulsão Reveladora": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Óculos": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Cortador de Comprimidos": {
+      "vistos": 1,
+      "mantidos": 1
+    },
+    "Serra Cirúrgica": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Microscópio": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Açúcar": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Panettone": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Espátula Para Manipulação": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Lenço Barreira": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Cola": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Baralho": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Óleo Cicatrizante": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Papel Toalha": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Óleo de Rícino": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Talher": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Almofada": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Adesivo Facial": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Óleo Massageador": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Inseticida": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Teste Covid": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Gel de Banho": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Cloreto de Magnésio": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Rímel": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Refil de Escova de Dente": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Massageador Corporal": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Ômega 3": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Fita Antropométrica": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Adipômetro": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Escova de Sobrancelha": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Tapioca": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Bateria": {
+      "vistos": 1,
+      "mantidos": 1
+    },
+    "Shampoo para Barba": {
+      "vistos": 1,
+      "mantidos": 1
+    },
+    "Modelador de Seios": {
+      "vistos": 1,
+      "mantidos": 1
+    },
+    "Removedor de Maquiagem": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Modelador de Cacho": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Obturador Provisório": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Emagrecedor": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Escova Cervical": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "BB Cream": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Gancho": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Escova de Mamadeira": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Almofada Ortopédica": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Água Perfumada": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Diluidor de Maquiagem": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Body": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Base de Unha": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Granola": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Tensor de Braço": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Caneca": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Escova de Língua": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Clareador Dental": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Lençol de Papel": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Gel Para Ultrassom": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Óleo Para Banho": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Espelho": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Protetor de Punho": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Protetor de Calcanhar": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Calçadeira": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Gel Para Sobrancelha": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Clareador": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Arroz": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Dedeira": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Cacau": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Testeira": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Gel de Barbear": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Saco de Armazenar Leite": {
+      "vistos": 1,
+      "mantidos": 1
+    },
+    "Moldeira": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Pasta Modeladora": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Cola de Cílios": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Máscara para Inalador": {
+      "vistos": 1,
+      "mantidos": 1
+    },
+    "Fluido Capilar": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Suplemento Capilar": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Massageador": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Afastador Odontológico": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Booster Capilar": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Garrafa": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Fixador de Maquiagem": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Argila": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Glicerina": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Aromatizador": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Aromatizante": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Capa para Travesseiro": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Loção Capilar": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Borrifador": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Contorno Facial": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Máscara Labial": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Vinagre": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Protetor de Orelha": {
+      "vistos": 1,
+      "mantidos": 0
+    },
+    "Manteiga": {
+      "vistos": 1,
+      "mantidos": 0
+    }
+  },
+  "stopped": null,
+  "storeScope": "Drogaria São Paulo Lins (R. XV de Novembro, 234): preço do site com retirada na loja"
+}
