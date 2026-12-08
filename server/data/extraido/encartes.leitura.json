@@ -1,5 +1,5 @@
 {
- "startedAt": "2026-12-08T16:11:50.873Z",
+ "startedAt": "2026-12-08T17:21:44.393Z",
  "pages": [
   {
    "market": "Assaí",
@@ -141,7 +141,7 @@
    "offerId": "encarte-2026-12-08",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004970288.jpg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 4,
    "model": "ocr+gemma-4-31b-it",
    "reader": "ocr+gemma-4-31b-it"
@@ -216,6 +216,114 @@
    "model": "gemini-flash-lite-latest",
    "reader": "gemini",
    "motivoGemini": "gemma-4-31b-it: preço fora do OCR: 16.99 (Desodorante Aero Rexona 150ml)"
+  },
+  {
+   "market": "Avenida",
+   "offerId": "avenida-lins-4078",
+   "url": "https://supermercadosavenida.com.br/uploads/ofertas/4078/CnvlExtdSiU6Pr7bF2Yh.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 30,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "groq:openai/gpt-oss-120b: 0 itens, mas 37 preços no OCR"
+  },
+  {
+   "market": "Avenida",
+   "offerId": "avenida-lins-4078",
+   "url": "https://supermercadosavenida.com.br/uploads/ofertas/4078/PecNTIAGgVSE4QwH7fJl.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 21,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Avenida",
+   "offerId": "avenida-lins-4075",
+   "url": "https://supermercadosavenida.com.br/uploads/ofertas/4075/efadnMbPVl7LouSRq0th.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 12,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Avenida",
+   "offerId": "avenida-lins-4074",
+   "url": "https://supermercadosavenida.com.br/uploads/ofertas/4074/8Fofv_awlBkGC9eq2HEI.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 12,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Avenida",
+   "offerId": "avenida-lins-4073",
+   "url": "https://supermercadosavenida.com.br/uploads/ofertas/4073/U5hZWPMobQgkIT7Vvz91.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 30,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "groq:openai/gpt-oss-120b: 0 itens, mas 39 preços no OCR"
+  },
+  {
+   "market": "Avenida",
+   "offerId": "avenida-lins-4073",
+   "url": "https://supermercadosavenida.com.br/uploads/ofertas/4073/L8REyOu0tgaTH4IXVjzC.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 41,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "groq:openai/gpt-oss-120b: 1 preços nos itens, 32 no OCR (leitura incompleta)",
+   "semAlternativos": true
+  },
+  {
+   "market": "Avenida",
+   "offerId": "avenida-lins-4073",
+   "url": "https://supermercadosavenida.com.br/uploads/ofertas/4073/SgHl9p81hxreR7dWIGF0.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 20,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Avenida",
+   "offerId": "avenida-lins-4073",
+   "url": "https://supermercadosavenida.com.br/uploads/ofertas/4073/8yKgjEDxP_vOaZ6qGubY.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 19,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "The operation was aborted due to timeout",
+   "semAlternativos": true
+  },
+  {
+   "market": "Avenida",
+   "offerId": "avenida-lins-4064",
+   "url": "https://supermercadosavenida.com.br/uploads/ofertas/4064/J0i5SlstPuYA7fhDyLRK.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 15,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "groq:openai/gpt-oss-120b: 9 preços nos itens, 28 no OCR (leitura incompleta)"
+  },
+  {
+   "market": "Avenida",
+   "offerId": "avenida-lins-4063",
+   "url": "https://supermercadosavenida.com.br/uploads/ofertas/4063/TP2z6DKylOEsrenH_I10.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 12,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "The operation was aborted due to timeout"
   },
   {
    "market": "Joanin",
@@ -1212,6 +1320,12 @@
    "vencidos": 0,
    "gravados": 31
   },
+  "Avenida": {
+   "paginas": 10,
+   "lidos": 212,
+   "vencidos": 0,
+   "gravados": 198
+  },
   "Joanin": {
    "paginas": 2,
    "lidos": 0,
@@ -1279,10 +1393,11 @@
    "gravados": 32
   }
  },
- "finishedAt": "2026-12-08T16:14:49.660Z",
- "newReads": 1,
+ "finishedAt": "2026-12-08T17:59:35.526Z",
+ "newReads": 10,
  "readerMode": "ocr-primeiro",
  "porLeitor": {
-  "ocr": 1
+  "gemini": 6,
+  "ocr": 4
  }
 }
