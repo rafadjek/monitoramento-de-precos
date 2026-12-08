@@ -62,7 +62,9 @@ async function testar(s) {
       const cidade = (html.match(/"address":\{[^}]*?"city":"([^"]*)"/) || [])[1] || '';
       const rua = (html.match(/"address":\{[^}]*?"street":"([^"]*)"/) || [])[1] || '';
       const tipo = (html.match(/"specialty_name":"([^"]*)"/) || [])[1] || '';
-      return { slug: s, url: `https://${s}.goomer.app/`, titulo, cidade, rua, tipo };
+      // cardápio abandonado (fotos de 2020/2021, preço velho) não tem assinatura ativa; os que estão em uso têm
+      const ativa = /"mm_feature_subscription_status":"active"/.test(html);
+      return { slug: s, url: `https://${s}.goomer.app/`, titulo, cidade, rua, tipo, ativa };
     } catch { await new Promise((ok) => setTimeout(ok, 3000)); }
   }
   return { slug: s, erro: true };

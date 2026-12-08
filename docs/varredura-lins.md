@@ -41,3 +41,4 @@ Varredura de presença online (3 lotes): 33 lojas do lote de mercados, 48 de far
 ## 5. Limites
 - OpenStreetMap não foi usado: o `overpass-api.de` baniu este IP e os espelhos estavam fora do ar.
 - Microempresas sem nome fantasia (cerca de 85 adegas e muitos mercadinhos) não têm presença online achável.
+- **Goomer (08/12):** varredura por nome (`server/recon/goomer.mjs`, 538 lojas, 1.525 endereços): só a To Go Lins (refeições prontas), fora do escopo.

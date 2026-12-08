@@ -56,7 +56,7 @@ jobs:
         working-directory: server
         env:
           # a lista fixa também é lida pelo vigia (tools/vigia.mjs, coletoresDasFarmacias): manter entre aspas simples
-          COLLECTORS: ${{ inputs.coletores || 'drogariasaopaulo,drogariasaopaulolins,drogal,farmaconde,coopdrogaria,tonybrj,adegatrindade,adegadublin,polipet,clbhortifruti,mixgranel' }}
+          COLLECTORS: ${{ inputs.coletores || 'drogariasaopaulo,drogariasaopaulolins,drogal,farmaconde,coopdrogaria,tonybrj,adegatrindade,adegadublin,polipet,clbhortifruti,mixgranel,armazemsantaterezinha,queijariamineira,jhoypescados' }}
         run: node run-all.mjs
 
       - name: Guardar dados coletados

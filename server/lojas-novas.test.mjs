@@ -125,6 +125,28 @@ test('Goomer: hortifruti por peso vira preço do kg; cesta e aviso saem; sucos s
   assert.equal(fineCategory(by['Feijão carioca Camil (1 kg)']), 'mercearia');
 });
 
+test('Goomer: granel pelo preço do kg; sabores ao mesmo preço viram um; preços diferentes saem', () => {
+  const op = (group_name, name, prices, extra = {}) => ({ ...gm(group_name, name, 0), prices: prices.map(([n, price]) => ({ name: n, price })), ...extra });
+  const { rows, fora } = lerMenu({ products: [
+    op('Oleaginosas', 'Mix de nuts', [['100g', 8.99], ['1kg', 89.9]], { min_price_flag: true }),
+    op('Hortifruti', 'Alho descascado', [['200g', 9.98], ['1kg (5 pacotes)', 49.9]], { min_price_flag: true }),
+    op('Bebidas', 'Isotônico Powerade 500ml', [['Mix de frutas', 5.9], ['Limão', 5.9]]),
+    op('Mercearia', 'Leite condensado 395g', [['Moça', 17.9], ['Piracanjuba', 14.9]], { min_price_flag: true }),
+    op('Temperos', 'Tempero de feijão', [['Pote P 50g', 3.4], ['Pote G 110g', 9]], { min_price_flag: true }),
+  ] }, gcfg);
+  const by = Object.fromEntries(rows.map((r) => [r.name, r]));
+  assert.equal(rows.length, 3);
+  assert.equal(fora.semPreco, 2);
+  assert.equal(by['Mix de nuts'].price, 89.9);
+  assert.equal(by['Mix de nuts'].unitPrice, 'preço por kg');
+  assert.equal(by['Mix de nuts'].size, null);
+  assert.match(by['Mix de nuts'].condition, /granel.*100g, 1kg/);
+  assert.equal(by['Alho descascado'].price, 49.9);
+  assert.equal(by['Isotônico Powerade 500ml'].price, 5.9);
+  assert.equal(by['Isotônico Powerade 500ml'].size, '500ml');
+  assert.equal(by['Isotônico Powerade 500ml'].unitPrice, null);
+});
+
 test('Goomer: resposta fora do formato devolve null', () => {
   assert.equal(lerMenu({ erro: 1 }, gcfg), null);
   assert.equal(lerMenu(null, gcfg), null);

@@ -133,6 +133,10 @@ const LOGOS: Record<string, { src?: string; bg?: string; word?: string; wordCls?
   Polipet: { src: 'logos/polipet.svg', k: 1.1 },
   // hortifruti de bairro (cardápio Goomer), desde 06/12/2026: logo do próprio cardápio, recortado
   'CLB Hortifruti': { src: 'logos/clb-hortifruti.png', bg: '#0a5537', k: 1.5 },
+  // varredura da Goomer (08/12/2026): logo do próprio cardápio; a Jhoy não tem logo nem perfil público
+  'Armazém Santa Terezinha': { src: 'logos/armazem-santa-terezinha.png', k: 1.15 },
+  'A Queijaria Mineira': { src: 'logos/queijaria-mineira.png', bg: '#F2CB05', k: 1.2 },
+  'Jhoy Pescados': { word: 'Jhoy Pescados', bg: '#0B4F6C', wordCls: 'font-display text-[13px] font-extrabold tracking-wide text-white' },
   Swift: { word: 'Swift', bg: '#C8102E', wordCls: 'font-display text-lg font-extrabold italic tracking-wide text-white' },
   'Swift Lins': { word: 'Swift', bg: '#C8102E', wordCls: 'font-display text-lg font-extrabold italic tracking-wide text-white' },
 };

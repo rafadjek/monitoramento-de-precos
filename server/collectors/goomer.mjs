@@ -45,9 +45,18 @@ export function lerMenu(json, { market, scope, site, collectedAt }) {
     if (!name) continue;
     if (GRUPO_FORA.test(grupo)) { fora.grupo++; continue; }
     if (NOME_FORA.test(name)) { fora.nome++; continue; }
-    // mais de um preço (tamanhos) ou preço "a partir de": não dá para saber o que custa o quê
-    if ((p.prices?.length ?? 0) > 1 || p.min_price_flag) { fora.semPreco++; continue; }
-    const price = Number(p.prices?.[0]?.price ?? p.price_tag);
+    // Mais de um preço: sabores ao mesmo preço contam como um; granel ("100g" / "1kg") entra pelo preço do kg.
+    // Fora isso (tamanhos ou marcas com preços diferentes, ou "a partir de" sem opções) não dá para saber o que custa o quê.
+    const opcoes = p.prices ?? [];
+    let price, granel = null;
+    if (opcoes.length > 1) {
+      const valores = new Set(opcoes.map((o) => Number(o.price)));
+      const kg = opcoes.find((o) => { const t = tamanho(o.name); return t?.u === 'g' && t.n === 1000; });
+      if (valores.size === 1) price = [...valores][0];
+      else if (kg) { price = Number(kg.price); granel = opcoes.map((o) => limpa(o.name)).filter(Boolean).join(', '); }
+      else { fora.semPreco++; continue; }
+    } else if (p.min_price_flag) { fora.semPreco++; continue; }
+    else price = Number(opcoes[0]?.price ?? p.price_tag);
     if (!(price > 0)) { fora.semPreco++; continue; }
     const id = String(p.id);
     if (rows.has(id)) continue;
@@ -58,7 +67,11 @@ export function lerMenu(json, { market, scope, site, collectedAt }) {
     const absurdo = GRUPO_PESO.test(grupo) && tam?.u === 'g' && tam.n > 5000;
     const peso = GRUPO_PESO.test(grupo) && tam?.u === 'g' && !absurdo && !/bandeja|pote|unidade|ma[cç]o/i.test(desc);
     let preco = price, unitPrice = null, condition = null, size = tam && !absurdo ? fmtTam(tam) : null, nome = name;
-    if (peso) {
+    if (granel) {
+      unitPrice = 'preço por kg';
+      condition = `preço do kg; vendido a granel (opções do cardápio: ${granel})`;
+      size = null;
+    } else if (peso) {
       // o peso sai do nome ("Tomate italiano (meio kg)" -> "Tomate italiano") para juntar com o tomate por kg dos mercados
       nome = name.replace(/\(?\s*(meio|1\/2|½)\s*(kg|kilo|quilo)s?\s*\)?/gi, ' ')
         .replace(/\(?\s*\d+(?:[.,]\d+)?\s*(kg|kilos?|quilos?|gramas|gr|g)\b\s*\)?/gi, ' ')

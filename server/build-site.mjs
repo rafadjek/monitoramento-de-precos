@@ -17,7 +17,7 @@ const index = { generatedAt: new Date().toISOString(), markets: [], retired: [] 
 // Trava contra preço velho: mercado de catálogo (coletado do site, sem validade por oferta) cuja coleta
 // mais recente passou do limite sai da comparação, em vez de mostrar preço antigo como se fosse de hoje.
 // Encarte e Instagram já saem pela validade de cada oferta. Limite em horas; MAX_AGE_HOURS sobrescreve (teste).
-const CATALOG_MARKETS = new Set(['Atacadão', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Tony BRJ Carnes', 'Swift', 'Adega Trindade', 'Adega Dublin', 'Polipet', 'CLB Hortifruti', 'Kawakami', 'Amigão', 'Drogaria São Paulo Lins', 'Swift Lins', 'Drogal', 'Mix Granel']);
+const CATALOG_MARKETS = new Set(['Atacadão', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Tony BRJ Carnes', 'Swift', 'Adega Trindade', 'Adega Dublin', 'Polipet', 'CLB Hortifruti', 'Kawakami', 'Amigão', 'Drogaria São Paulo Lins', 'Swift Lins', 'Drogal', 'Mix Granel', 'Armazém Santa Terezinha', 'A Queijaria Mineira', 'Jhoy Pescados']);
 const MAX_AGE_HOURS = Number(process.env.MAX_AGE_HOURS) > 0 ? Number(process.env.MAX_AGE_HOURS) : 48;
 const brDate = (t) => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
 
@@ -105,6 +105,10 @@ const STORE_LABEL = {
   Polipet: 'preço do site; a loja de Mauá (Av. Barão de Mauá, 3243) pode cobrar outro',
   // hortifruti de bairro (cardápio Goomer), desde 06/12/2026
   'CLB Hortifruti': 'cardápio de entrega do hortifruti (R. Clodoaldo Portugal Caribé, 673, Vila Assis Brasil, Mauá)',
+  // achados na varredura da Goomer de 08/12/2026 (cardápio de entrega)
+  'Armazém Santa Terezinha': 'cardápio de entrega do empório (Av. da Saudade, 405, Vila N. Sra. das Vitórias, Mauá); granel pelo preço do kg',
+  'A Queijaria Mineira': 'cardápio de entrega da queijaria (Av. Dom José Gaspar, 1762, Matriz, Mauá)',
+  'Jhoy Pescados': 'cardápio de entrega da peixaria (R. Miguel Prisco, 742, Centro, Ribeirão Pires)',
   'Família Lima': 'ofertas do Instagram (@supermercadofamilialima)',
   'Mercado Capital': 'ofertas do Instagram (@mercadocapitalmaua)',
   'Mercadinho Parceiro': 'ofertas do Instagram (@mercadinhoparceiro)',
@@ -129,6 +133,7 @@ const CITIES = {
   'Mercado Baratinho': ['Mauá'], 'Carnes Santana': ['Mauá'],
   'Mercado Tudo Bom': ['Mauá'], 'Max Carnes Oratório': ['Mauá'],
   'Adega Trindade': ['Mauá'], 'Adega Dublin': ['Mauá'], Polipet: ['Mauá'], 'CLB Hortifruti': ['Mauá'],
+  'Armazém Santa Terezinha': ['Mauá'], 'A Queijaria Mineira': ['Mauá'], 'Jhoy Pescados': ['Ribeirão Pires'],
   // Lins (cada cidade é independente no filtro "Cidades" do site)
   Kawakami: ['Lins'], Avenida: ['Lins'], 'Amigão': ['Lins'], 'Drogaria São Paulo Lins': ['Lins'], 'Swift Lins': ['Lins'], Drogal: ['Lins'], 'Mix Granel': ['Lins'],
   // Instagram/Facebook de Lins (social.mjs)
