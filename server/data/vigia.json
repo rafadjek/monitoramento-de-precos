@@ -1,5 +1,5 @@
 {
- "verificadoEm": "2026-12-08T16:17:06.371Z",
+ "verificadoEm": "2026-12-08T18:01:06.945Z",
  "problemas": [],
  "naoConferido": [],
  "alertas": [
@@ -1142,6 +1142,32 @@
      "alimenticios": 239,
      "higiene": 5,
      "limpeza": 9
+    },
+    "d50": 0
+   }
+  ],
+  "kawakami": [
+   {
+    "em": "2026-12-08T17:12:50.113Z",
+    "n": 8504,
+    "cat": {
+     "pet": 164,
+     "alimenticios": 5190,
+     "limpeza": 1041,
+     "higiene": 2109
+    },
+    "d50": 10
+   }
+  ],
+  "amigao": [
+   {
+    "em": "2026-12-08T17:52:32.253Z",
+    "n": 6498,
+    "cat": {
+     "alimenticios": 4503,
+     "higiene": 953,
+     "pet": 527,
+     "limpeza": 515
     },
     "d50": 0
    }
