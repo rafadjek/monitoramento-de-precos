@@ -150,7 +150,11 @@ export function frasesDoOcr(ls) {
       const u = k.ult, h = alt(u), gap = f.y0 - u.y1;
       if (gap < -h * 0.6 || gap > h * 0.8 || alt(f) < h * 0.6 || alt(f) > h * 1.6) return false;
       if (Math.abs(f.x0 - u.x0) > 12 && Math.abs((f.x0 + f.x1) / 2 - (u.x0 + u.x1) / 2) > 12) return false;
-      return !precos.some((p) => p.y0 < u.y1 && p.y1 > u.y0 && p.x0 >= u.x1 - 5 && p.x0 - u.x1 <= 400);
+      // tabela: preço na mesma altura da linha de cima, perto à direita, ou de qualquer lado e longe (margem direita,
+      // preço antes do nome) quando é do tamanho da letra (o preço grande do Assaí, 2 a 3 vezes mais alto, não conta)
+      const perto = (p) => p.y0 < u.y1 && p.y1 > u.y0 && p.x0 >= u.x1 - 5 && p.x0 - u.x1 <= 400;
+      const mesmaFaixa = (p) => { const c = (p.y0 + p.y1) / 2; return c >= u.y0 && c <= u.y1 && alt(p) <= h * 1.6 && (p.x0 >= u.x1 - 5 || p.x1 <= u.x0 + 5); };
+      return !precos.some((p) => perto(p) || mesmaFaixa(p));
     });
     if (b) { b.partes.push(f); b.ult = f; } else blocos.push({ partes: [f], ult: f });
   }
@@ -251,7 +255,8 @@ export function foraDoPadrao(products, ls, lim = 80) {
   }
   // Pedaço do próprio preço no lugar do padrão: o OCR leu só os centavos ("90", com o "18," perdido) e o único preço
   // inteiro igual na página é de outro item (Assaí, 08/12: Carefree R$ 18,90 e o R$ 18,90 do Protex do outro lado).
-  // Vale só o pedaço que não entrou em nenhum preço montado.
+  // Vale só o pedaço que não entrou em nenhum preço montado. Limite aceito: com a parte inteira perdida, um preço errado
+  // com os mesmos centavos também passa (",90" e ",99" são a maioria); na dúvida, não recusa.
   const dentro = (l, b) => l.x0 >= b.x0 && l.x1 <= b.x1 && l.y0 >= b.y0 && l.y1 <= b.y1;
   const pedacoNoLugar = (x) => {
     const cent = Math.round(x.it.price * 100) % 100;

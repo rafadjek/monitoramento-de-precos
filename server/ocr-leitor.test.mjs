@@ -229,6 +229,17 @@ test('posição: lista em tabela (preço na mesma linha do nome) não empilha no
     L('FEIJAO CAMIL 1KG', 100, 114, 290, 126), L('R$ 7,99', 600, 114, 670, 126),
   ]));
   assert.deepEqual(frasesDoOcr(tab).map((f) => f.t), ['ARROZ TIO JOAO 5KG', 'FEIJAO CAMIL 1KG']);
+  // preço na margem direita (longe) e preço antes do nome
+  const larga = normalizarLinhas(pagina([
+    L('ARROZ TIO JOAO 5KG', 100, 100, 300, 112), L('R$ 24,90', 840, 100, 920, 112),
+    L('FEIJAO CAMIL 1KG', 100, 114, 290, 126), L('R$ 7,99', 840, 114, 910, 126),
+  ]));
+  assert.deepEqual(frasesDoOcr(larga).map((f) => f.t), ['ARROZ TIO JOAO 5KG', 'FEIJAO CAMIL 1KG']);
+  const antes = normalizarLinhas(pagina([
+    L('R$ 24,90', 20, 100, 90, 112), L('ARROZ TIO JOAO 5KG', 100, 100, 300, 112),
+    L('R$ 7,99', 20, 114, 85, 126), L('FEIJAO CAMIL 1KG', 100, 114, 290, 126),
+  ]));
+  assert.deepEqual(frasesDoOcr(antes).map((f) => f.t), ['ARROZ TIO JOAO 5KG', 'FEIJAO CAMIL 1KG']);
 });
 test('posição: OCR que leu só os centavos no lugar do preço não acusa o item (Carefree, Assaí 08/12)', () => {
   assert.deepEqual(precosFora(ASSAI_P4_ITENS, ASSAI_P4), []);
