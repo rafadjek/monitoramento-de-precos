@@ -27,6 +27,7 @@ python -I server/recon/cnpj_cidade.py --cidade "Cidade/UF" [--cidade "Outra/UF"]
 
 - Lojas EPP/"demais" e redes: uma busca por nome + cidade (Instagram, Facebook, site, cardápio online).
 - Microempresas: buscas de descoberta por categoria + bairro ("adega <cidade> cardápio", "site:olaclick.com <cidade>", "açougue <bairro> instagram ofertas").
+- **Goomer** (cardápio de entrega de comércio de bairro): as páginas são `noindex` e não há lista pública de lojas, então busca não acha. Rodar `node server/recon/goomer.mjs varreduras/<cidade>/cnpj.csv > varreduras/<cidade>/goomer.jsonl` (~3 min por 500 lojas): testa o endereço `<nome>.goomer.app` de cada loja e confere a cidade na página; usar só as linhas com `"daCidade":true`. Complementar com a busca `"goomer.app" <cidade>`, porque loja com nome diferente do cadastro escapa (a CLB Hortifruti de Mauá foi achada assim).
 - Dá para dividir em 3 ajudantes em paralelo (mercados/atacados/hortifruti/empórios; açougues/pet/farmácias; adegas), cada um com o seu CSV, gravando `presenca-X.jsonl`.
 - Fontes **bloqueadas** (registrar, não contornar): iFood (desafio da Cloudflare), Drogasil/Raia/Onofre/Panvel/Araujo (Akamai), Petz (403 fora do navegador; ver a varredura). 99Food responde 429 com pouco uso.
 
@@ -38,6 +39,7 @@ python -I server/recon/cnpj_cidade.py --cidade "Cidade/UF" [--cidade "Outra/UF"]
 |---|---|
 | Site VTEX | `vtex-farmacia.mjs` (farmácias) ou coletor VTEX de mercado, com a loja/CEP da cidade |
 | Cardápio OlaClick | `collectors/olaclick.mjs` + um arquivo por loja (como `adegatrindade.mjs`) |
+| Cardápio Goomer | `collectors/goomer.mjs` + um arquivo por loja (como `clbhortifruti.mjs`) |
 | Encarte em imagem/PDF | manifesto `<loja>-encartes.json` + leitor `readers/folheto.mjs` |
 | Instagram/Facebook com arte de oferta | `MARKETS` em `collectors/social.mjs`, primeiro com `teste: true`; sobe para o site quando as artes trazem preço legível |
 | Catálogo próprio (API pública) | coletor novo, no molde de `polipet.mjs` ou `tonybrj.mjs` |
