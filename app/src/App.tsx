@@ -17,7 +17,7 @@ import { bateu, migrarAvisos, novo, type Aviso } from './alerts';
 import { AvisoDialog, AvisosFaixa, AvisosPainel } from './components/Avisos';
 import { shardOf } from './history';
 import { groupBySegment, splitLoad, type Segment } from './pharma';
-import { effectiveCities, marketInCities, mercadoNaRegiao, migrateCities, REGIOES, regiaoInicial, selecaoNaRegiao, serializeCities, type Regiao, type Sel } from './cities';
+import { cidadeDoLink, citiesText, effectiveCities, marketInCities, selecaoInicial, serializeCities, type Sel } from './cities';
 
 const SuaCidade = lazy(() => import('./pages/SuaCidade'));
 const SeuMercado = lazy(() => import('./pages/SeuMercado'));
@@ -65,28 +65,25 @@ function Comparador() {
   const params = new URLSearchParams(location.search);
   const [q, setQ] = useState(() => params.get('q') ?? '');
   const dq = useDeferredValue(q);
-  // null = todas as cidades; lista = só essas; lista vazia = nenhuma
+  // null = todas as cidades; lista = só essas; lista vazia = nenhuma. Cada cidade é independente (sem regiões).
   const [rawCities, setCities] = useState<Sel>(() => {
-    try { return migrateCities(localStorage.getItem('bate-cidades2'), localStorage.getItem('bate-cidades'), localStorage.getItem('bate-cidade')); } catch { return null; }
+    try {
+      return selecaoInicial(localStorage.getItem('bate-cidades3'), localStorage.getItem('bate-cidades2'), localStorage.getItem('bate-regiao'),
+        localStorage.getItem('bate-cidades'), localStorage.getItem('bate-cidade'));
+    } catch { return selecaoInicial(null); }
   });
-  // região (cidades que se comparam entre si): a do link (?regiao= ou ?cidade=), senão a guardada no aparelho
-  const [regiao, setRegiaoState] = useState<Regiao>(() => {
-    let guardada: string | null = null;
-    try { guardada = localStorage.getItem('bate-regiao'); } catch { /* sem armazenamento */ }
-    return regiaoInicial(params.get('regiao') ?? params.get('cidade'), guardada);
-  });
-  const setRegiao = (r: Regiao) => { setRegiaoState(r); try { localStorage.setItem('bate-regiao', r.id); } catch { /* sem armazenamento */ } };
+  // link ?cidade=lins (ou o antigo ?regiao=lins): abre só essa cidade quando a lista de cidades chegar
+  const linkCidade = useRef(params.get('cidade') ?? params.get('regiao'));
   useEffect(() => {
-    try { localStorage.setItem('bate-regiao', regiao.id); } catch { /* sem armazenamento */ }
-    // o link com ?regiao= já valeu: tira do endereço para a escolha seguinte (no painel) não ser desfeita ao recarregar
     if (params.has('regiao') || params.has('cidade')) {
       const u = new URL(location.href); u.searchParams.delete('regiao'); u.searchParams.delete('cidade');
       history.replaceState(null, '', u.pathname + u.search + u.hash);
     }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { document.title = `Bate Ofertas — Combate de preços em ${regiao.nome}`; }, [regiao]);
-  // todos os mercados da região no index (inclusive farmácias ainda carregando): a lista que vai para os avisos do app
-  const [mercadosRegiao, setMercadosRegiao] = useState<string[]>([]);
+  // todas as cidades do site (do index, antes de baixar qualquer mercado)
+  const [cityList, setCityList] = useState<string[]>([]);
+  // mercados das cidades marcadas, pelo index (inclusive farmácias ainda carregando): a lista que vai para os avisos do app
+  const [mercadosSel, setMercadosSel] = useState<string[]>([]);
   const [category, setCategory] = useState('');
   // mercados marcados no filtro (nenhum = todos)
   const [sel, setSel] = useState<string[]>([]);
@@ -122,16 +119,23 @@ function Comparador() {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     try {
-      localStorage.setItem('bate-cidades2', serializeCities(rawCities));
-      localStorage.removeItem('bate-cidades'); localStorage.removeItem('bate-cidade'); // chaves antigas, já migradas
+      localStorage.setItem('bate-cidades3', serializeCities(rawCities));
+      for (const k of ['bate-cidades2', 'bate-regiao', 'bate-cidades', 'bate-cidade']) localStorage.removeItem(k); // chaves antigas, já migradas
     } catch { /* sem armazenamento */ }
   }, [rawCities]);
 
   // Carrega o arquivo de cada mercado; o que falhar é ignorado só quando `tolerant` (farmácia, em segundo plano).
+  // o que já veio fica guardado: ligar e desligar cidade não baixa de novo o mesmo mercado
+  const baixados = useRef(new Map<string, Offer[]>());
   const fetchMarket = async (m: MarketInfo) => {
+    const chave = `${m.file}|${m.collectedAt}|${m.products}`;
+    const ja = baixados.current.get(chave);
+    if (ja) return ja;
     const r = await fetch(`${DATA_BASE}data/${m.file}`);
     if (!r.ok) throw new Error(m.name);
-    return (await r.json()) as Offer[];
+    const rows = (await r.json()) as Offer[];
+    baixados.current.set(chave, rows);
+    return rows;
   };
   // oferta vencida some (um folheto pode vencer antes da próxima leitura)
   const prepare = (parts: Offer[][]): Indexed[] => {
@@ -147,13 +151,21 @@ function Comparador() {
     try {
       const idx = await (await fetch(`${DATA_BASE}data/index.json`)).json();
       // peso no celular: farmácias (dezenas de milhares de itens) só depois que a primeira tela já apareceu
-      // só os mercados da região escolhida: preço de outra região não entra na conta nem pesa no celular
-      const daRegiao = (idx.markets as MarketInfo[]).filter((m) => mercadoNaRegiao(m.cities, regiao));
-      const { first, later } = splitLoad<MarketInfo>(daRegiao);
+      // só os mercados das cidades marcadas: preço de cidade desligada não entra na conta nem pesa no celular
+      const todos = idx.markets as MarketInfo[];
+      const disponiveis = [...new Set(todos.flatMap((m) => m.cities ?? []))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      let escolha = rawCities;
+      const doLink = cidadeDoLink(linkCidade.current, disponiveis);
+      linkCidade.current = null;
+      if (doLink && JSON.stringify(rawCities) !== JSON.stringify([doLink])) { setCityList(disponiveis); setCities([doLink]); return; } // recarrega já com a cidade do link
+      escolha = effectiveCities(escolha, disponiveis);
+      const marcados = todos.filter((m) => marketInCities(m.cities, escolha));
+      const { first, later } = splitLoad<MarketInfo>(marcados);
       const parts = await Promise.all(first.map(fetchMarket));
       if (id !== loadId.current) return;
+      setCityList(disponiveis);
       setMarkets(first);
-      setMercadosRegiao(daRegiao.map((m) => m.name));
+      setMercadosSel(marcados.map((m) => m.name));
       setGeneratedAt(idx.generatedAt);
       setHist(idx.hist ?? null);
       if (idx.avisos?.shards) setAvisoShards(idx.avisos.shards);
@@ -179,7 +191,11 @@ function Comparador() {
       if (!silent && id === loadId.current) setStatus('error');
     }
   };
-  useEffect(() => { void loadData(false); }, [attempt, regiao]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { void loadData(false); }, [attempt]); // eslint-disable-line react-hooks/exhaustive-deps
+  // ligar ou desligar cidade: baixa só o que faltar, sem a tela de carregando
+  const cidadesChave = serializeCities(rawCities);
+  const primeiraCarga = useRef(true);
+  useEffect(() => { if (primeiraCarga.current) { primeiraCarga.current = false; return; } void loadData(status === 'ok'); }, [cidadesChave]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // so no app: com o aviso "sem internet" na tela, recarrega quando a rede volta e tenta de novo a cada ~20 s
   const refreshing = useRef(false);
@@ -198,18 +214,18 @@ function Comparador() {
     return () => { clearInterval(t); window.removeEventListener('online', refresh); document.removeEventListener('visibilitychange', onVisible); };
   }, [offline]);
 
-  useEffect(() => setShown(PAGE), [dq, category, sel, rawCities, regiao, sort, onlyFavs]);
-  const cityList = useMemo(() => [...new Set(markets.flatMap((m) => m.cities ?? []))].filter((c) => regiao.cidades.includes(c)).sort((a, b) => a.localeCompare(b, 'pt-BR')), [markets, regiao]);
-  // cidades marcadas que existem de verdade (todas marcadas = sem filtro); escolha guardada de outra região vale como "todas"
-  const cities = useMemo(() => effectiveCities(selecaoNaRegiao(rawCities, regiao), cityList), [rawCities, regiao, cityList]);
+  useEffect(() => setShown(PAGE), [dq, category, sel, rawCities, sort, onlyFavs]);
+  // cidades marcadas que existem de verdade (todas marcadas = sem filtro)
+  const cities = useMemo(() => effectiveCities(rawCities, cityList), [rawCities, cityList]);
+  useEffect(() => { document.title = `Bate Ofertas — Combate de preços em ${citiesText(cities === null ? cityList : cities)}`; }, [cities, cityList]);
   const none = cities !== null && cities.length === 0;
   const inCity = useMemo(() => new Set(markets.filter((m) => marketInCities(m.cities, cities)).map((m) => m.name)), [markets, cities]);
-  // colunas: todos os mercados da região escolhida, do que tem mais produtos para o que tem menos
+  // colunas: todos os mercados das cidades marcadas, do que tem mais produtos para o que tem menos
   const columns = useMemo(() => markets.filter((m) => inCity.has(m.name)).sort((a, b) => b.products - a.products).map((m) => m.name), [markets, inCity]);
   const colGroups = useMemo(() => groupBySegment(columns, markets), [columns, markets]);
   const scopeOf = useMemo(() => new Map(markets.map((m) => [m.name, m.storeScope])), [markets]);
   const productsOf = useMemo(() => new Map(markets.map((m) => [m.name, m.products])), [markets]);
-  // mercado marcado que saiu da região escolhida deixa de valer
+  // mercado marcado cuja cidade foi desligada deixa de valer
   useEffect(() => { if (sel.some((m) => !inCity.has(m))) setSel(sel.filter((m) => inCity.has(m))); }, [inCity, sel]);
 
   const cityOffers = useMemo(() => (cities === null ? all : all.filter((o) => inCity.has(o.market))), [all, cities, inCity]);
@@ -253,11 +269,11 @@ function Comparador() {
   // avisos que bateram e ainda não foram vistos (a faixa some com "Entendi" e só volta se o preço baixar mais)
   const achados = useMemo(() => (status === 'ok' ? avisos.flatMap((a) => { const hit = bateu(a, byId.get(a.g)); return hit && novo(a, hit) ? [{ a, hit }] : []; }) : []), [avisos, byId, status]);
   const marcarVistos = () => setAvisos(avisos.map((a) => { const h = achados.find((x) => x.a.g === a.g); return h ? { ...a, visto: h.hit.preco } : a; }));
-  // no app: a tarefa diária do Android confere estes avisos nos mercados da região escolhida
+  // no app: a tarefa diária do Android confere estes avisos nos mercados das cidades marcadas
   useEffect(() => {
     if (!isApp() || status !== 'ok') return;
-    void sincronizarAvisos(avisos.map((a) => ({ g: a.g, nome: a.nome, alvo: a.alvo, shard: shardOf(a.g, avisoShards), unidade: !!a.unidade })), cities === null ? mercadosRegiao : [...inCity]);
-  }, [avisos, status, cities, inCity, avisoShards, mercadosRegiao]);
+    void sincronizarAvisos(avisos.map((a) => ({ g: a.g, nome: a.nome, alvo: a.alvo, shard: shardOf(a.g, avisoShards), unidade: !!a.unidade })), mercadosSel);
+  }, [avisos, status, avisoShards, mercadosSel]);
   const verProduto = (g: Group) => { clear(); setQ(g.name); requestAnimationFrame(() => results.current?.scrollIntoView({ behavior: 'smooth' })); };
   const toggleFav = (id: string) => { const n = new Set(favs); if (n.has(id)) n.delete(id); else n.add(id); setFavs(n); save('bate-favoritos', [...n]); };
   // ícone do carrinho na etiqueta: põe 1 unidade (m: mercado escolhido; sem m, o carrinho escolhe o mais barato),
@@ -405,9 +421,9 @@ function Comparador() {
                 </h2>
                 {pronto && <span className="num text-sm text-muted lado:mt-1 lado:block">{list.length.toLocaleString('pt-BR')} {list.length === 1 ? 'produto' : 'produtos'}</span>}
               </div>
-              {/* região, mercados e ordem juntos no canto oposto ao título; no celular, uma linha só abaixo dele */}
+              {/* cidades, mercados e ordem juntos no canto oposto ao título; no celular, uma linha só abaixo dele */}
               <FilterBar className="w-full lado:ml-auto lado:w-auto" groups={colGroups} products={productsOf} selected={sel} onChange={setSel}
-                cities={{ available: cityList, selected: cities, onChange: setCities, regioes: REGIOES, regiao, onRegiao: setRegiao }}>
+                cities={{ available: cityList, selected: cities, onChange: setCities }}>
                 <SortMenu value={sort} onChange={setSort}
                   options={SORTS.map((o) => (o.id === 'auto' ? { ...o, dica: terms.length ? 'Na busca, o mais barato primeiro' : 'Os que estão em mais mercados primeiro' } : o))} />
               </FilterBar>
@@ -436,7 +452,7 @@ function Comparador() {
             )}
             {status === 'ok' && none && (
               <div role="status" className="mx-3 mb-3 rounded-xl border border-gold/60 p-6 text-center sm:mx-4">
-                <p className="font-bold">Nenhuma cidade selecionada. Marque uma cidade no filtro de região, ao lado do título da lista, para ver os preços.</p>
+                <p className="font-bold">Nenhuma cidade selecionada. Marque uma cidade no filtro Cidades, ao lado do título da lista, para ver os preços.</p>
                 <button onClick={() => setCities(null)} className="mt-3 rounded-xl bg-gold px-4 py-2 font-bold text-ink hover:brightness-110">Marcar todas</button>
               </div>
             )}

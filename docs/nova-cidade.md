@@ -1,6 +1,6 @@
 # Cidade nova no Bate Ofertas: procedimento completo
 
-Quando o Rafael (ou um cliente) pedir uma cidade, ele informa **só o nome**. Todo o resto é meu: achar todas as lojas de todas as categorias do site, achar a fonte de preço de cada uma e pôr a cidade no ar no mesmo padrão de Mauá e Ribeirão Pires. Feito em 05/12/2026 (Mauá + Ribeirão Pires, `docs/varredura-maua-rp.md`) e 08/12/2026 (Lins, `docs/varredura-lins.md`).
+Quando o Rafael (ou um cliente) pedir uma cidade, ele informa **só o nome**. Todo o resto é meu, **de uma vez e sem perguntar de novo**: varredura completa e tudo o que tem fonte já no ar na mesma entrega, inclusive Instagram e Facebook das lojas (pedido do Rafael em 08/12/2026). Todo o resto: achar todas as lojas de todas as categorias do site, achar a fonte de preço de cada uma e pôr a cidade no ar no mesmo padrão de Mauá e Ribeirão Pires. Feito em 05/12/2026 (Mauá + Ribeirão Pires, `docs/varredura-maua-rp.md`) e 08/12/2026 (Lins, `docs/varredura-lins.md`).
 
 Categorias do site (o que procurar): mercados e supermercados, atacarejos, minimercados, hortifrutis/sacolões, açougues e peixarias, empórios e cerealistas, farmácias, pet shops, adegas e distribuidoras de bebidas.
 
@@ -44,7 +44,7 @@ python -I server/recon/cnpj_cidade.py --cidade "Cidade/UF" [--cidade "Outra/UF"]
 
 ## 5. No ar
 
-- **Região:** cidade vizinha de uma região existente entra nas `cidades` dela; cidade longe vira região nova em `REGIOES` (`app/src/cities.ts`). O site mostra uma região por vez (só baixa os mercados dela) e o link `?regiao=<id>` abre direto nela. Depois, `CITIES` de cada mercado em `build-site.mjs`.
+- **Cidade:** cada cidade é independente (sem regiões): entra sozinha no filtro "Cidades" assim que algum mercado tiver ela em `CITIES` (`build-site.mjs`); o visitante liga e desliga as que quiser, e o site só baixa os mercados das cidades ligadas. Primeira visita: Mauá e Ribeirão Pires (`DEFAULT_CITIES` em `app/src/cities.ts`); o link `?cidade=<nome>` abre só aquela cidade.
 - Rede que já tem coletor numa região e abre loja em outra precisa de outro nome de mercado (o arquivo e o filtro são por nome).
 - Logo de toda loja nova (`app/public/logos` + `LOGOS` em `Parts.tsx`; onde achar: memória `feedback_logo_mercado_novo`).
 - Rodar a coleta no PC, depois na nuvem; conferir no vigia e na conferência de preços.

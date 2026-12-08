@@ -75,28 +75,28 @@ test('rótulo e subtítulo', () => {
   assert.equal(cityLabel(['Mauá']), 'Mauá');
   assert.equal(cityLabel(['Mauá', 'Ribeirão Pires']), 'Mauá + 1');
   assert.equal(cityLabel(two, 2), 'Todas as cidades');
-  assert.equal(citiesText(null), 'Mauá e Ribeirão Pires');
+  assert.equal(citiesText(null), 'todas as cidades');
+  assert.equal(citiesText(['Mauá', 'Ribeirão Pires']), 'Mauá e Ribeirão Pires');
   assert.equal(citiesText(['Mauá']), 'Mauá');
   assert.equal(citiesText(['A', 'B', 'C']), 'A, B e C');
 });
 
-test('regiões: link, guardada e padrão', async () => {
-  const { regiaoInicial, acharRegiao, mercadoNaRegiao, selecaoNaRegiao, REGIOES } = await import('./cities.ts');
-  assert.equal(regiaoInicial(null, null).id, 'abc');
-  assert.equal(regiaoInicial('Lins', null).id, 'lins');
-  assert.equal(regiaoInicial('lins', 'abc').id, 'lins'); // o link vale mais que a guardada
-  assert.equal(regiaoInicial(null, 'lins').id, 'lins');
-  assert.equal(regiaoInicial('Xique-Xique', 'lins').id, 'lins'); // link de cidade que não existe: fica a guardada
-  assert.equal(acharRegiao('ribeirao pires')?.id, 'abc');
-  assert.equal(acharRegiao('MAUÁ')?.id, 'abc');
-  const [abc, lins] = REGIOES;
-  assert.equal(mercadoNaRegiao(['Lins'], lins), true);
-  assert.equal(mercadoNaRegiao(['Lins'], abc), false);
-  assert.equal(mercadoNaRegiao(['Mauá', 'Ribeirão Pires'], abc), true);
-  assert.equal(mercadoNaRegiao([], abc), true);
-  assert.equal(mercadoNaRegiao(undefined, lins), false);
-  assert.equal(selecaoNaRegiao(['Mauá'], lins), null);
-  assert.deepEqual(selecaoNaRegiao(['Mauá'], abc), ['Mauá']);
-  assert.deepEqual(selecaoNaRegiao([], lins), []);
-  assert.equal(selecaoNaRegiao(null, lins), null);
+test('cidades independentes: link e escolha inicial', async () => {
+  const { cidadeDoLink, selecaoInicial } = await import('./cities.ts');
+  const tres = ['Lins', 'Mauá', 'Ribeirão Pires'];
+  assert.equal(cidadeDoLink('lins', tres), 'Lins');
+  assert.equal(cidadeDoLink('ribeirao-pires', tres), 'Ribeirão Pires');
+  assert.equal(cidadeDoLink('MAUÁ', tres), 'Mauá');
+  assert.equal(cidadeDoLink('Xique-Xique', tres), null);
+  assert.equal(cidadeDoLink(null, tres), null);
+  // primeira visita: Mauá e Ribeirão Pires
+  assert.deepEqual(selecaoInicial(null), ['Mauá', 'Ribeirão Pires']);
+  // chave nova manda
+  assert.equal(selecaoInicial('todas', '["Mauá"]', 'lins'), null);
+  assert.deepEqual(selecaoInicial('["Lins","Mauá"]'), ['Lins', 'Mauá']);
+  assert.deepEqual(selecaoInicial('[]'), []);
+  // do tempo das regiões: "todas" era só Mauá e RP; quem estava em Lins fica em Lins
+  assert.deepEqual(selecaoInicial(null, 'todas', 'abc'), ['Mauá', 'Ribeirão Pires']);
+  assert.deepEqual(selecaoInicial(null, '["Mauá"]', 'abc'), ['Mauá']);
+  assert.deepEqual(selecaoInicial(null, 'todas', 'lins'), ['Lins']);
 });

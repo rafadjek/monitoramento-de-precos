@@ -125,7 +125,7 @@ const CITIES = {
   'Mercado Baratinho': ['Mauá'], 'Carnes Santana': ['Mauá'],
   'Mercado Tudo Bom': ['Mauá'], 'Max Carnes Oratório': ['Mauá'],
   'Adega Trindade': ['Mauá'], 'Adega Dublin': ['Mauá'], Polipet: ['Mauá'], 'CLB Hortifruti': ['Mauá'],
-  // Lins: região à parte no site (app/src/cities.ts, REGIOES); não se compara com Mauá e Ribeirão Pires
+  // Lins (cada cidade é independente no filtro "Cidades" do site)
   Kawakami: ['Lins'], Avenida: ['Lins'], 'Amigão': ['Lins'],
 };
 // Mercados sem fonte coletável: aparecem no site só com o caminho para as ofertas.

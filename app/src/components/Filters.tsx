@@ -1,9 +1,9 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Icon, MarketThumb } from './Parts';
 import { CHIP, CHIP_CHEV, CHIP_ICON, CHIP_ROOT, CityPicker, PANEL } from './CityPicker';
-import type { Regiao, Sel } from '../cities';
+import type { Sel } from '../cities';
 
-// Barra de filtros na linha do título da lista: duas etiquetas lado a lado (região e mercados), cada uma abre um painel.
+// Barra de filtros na linha do título da lista: duas etiquetas lado a lado (cidades e mercados), cada uma abre um painel.
 // Mercados com caixinha: nenhuma marcada = todos. A lista começa curta (os maiores) e "Ver mais" mostra o resto;
 // mercado marcado aparece sempre, mesmo com a lista curta. (O anúncio para donos de mercado foi para o cartão único de anúncio.)
 type Group = { id: string; title: string; names: string[] };
@@ -12,7 +12,7 @@ type Props = {
   products: Map<string, number>;
   selected: string[];
   onChange: (sel: string[]) => void;
-  cities: { available: string[]; selected: Sel; onChange: (c: Sel) => void; regioes?: Regiao[]; regiao?: Regiao; onRegiao?: (r: Regiao) => void };
+  cities: { available: string[]; selected: Sel; onChange: (c: Sel) => void };
   className?: string;
   /** o controle de ordem, no fim da mesma linha */
   children?: ReactNode;

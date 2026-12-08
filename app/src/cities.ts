@@ -1,7 +1,6 @@
 // Escolha de cidades (lógica pura, sem React).
 // Seleção: null = todas as cidades (padrão); lista explícita = só essas; lista vazia = nenhuma.
 
-export const DEFAULT_REGION = 'Mauá e Ribeirão Pires';
 export type Sel = string[] | null;
 
 const strs = (v: unknown[]): string[] => [...new Set(v.filter((x): x is string => typeof x === 'string' && x !== ''))];
@@ -69,40 +68,28 @@ export function cityLabel(sel: Sel, total = 0): string {
 
 /** Cidades para o subtítulo: 'Mauá', 'Mauá e Ribeirão Pires', 'A, B e C'. */
 export function citiesText(sel: Sel): string {
-  if (sel === null) return DEFAULT_REGION;
+  if (sel === null) return 'todas as cidades';
   if (sel.length === 0) return 'nenhuma cidade';
   if (sel.length === 1) return sel[0];
   return `${sel.slice(0, -1).join(', ')} e ${sel[sel.length - 1]}`;
 }
 
-// Regiões: cidades próximas que se comparam entre si. O site mostra uma região por vez, porque preço de Lins ao lado
-// do de Mauá (430 km) não serve a ninguém. Cidade nova perto de uma região existente entra nas `cidades` dela.
-export type Regiao = { id: string; nome: string; cidades: string[] };
-export const REGIOES: Regiao[] = [
-  { id: 'abc', nome: DEFAULT_REGION, cidades: ['Mauá', 'Ribeirão Pires'] },
-  { id: 'lins', nome: 'Lins', cidades: ['Lins'] },
-];
+// Cada cidade é independente: o Rafael liga e desliga as que quiser (sem "regiões").
+// Quem chega pela primeira vez vê Mauá e Ribeirão Pires (as cidades originais do site); o link ?cidade=lins abre só Lins.
+export const DEFAULT_CITIES = ['Mauá', 'Ribeirão Pires'];
 const semAcento = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
-/** Região pelo id ou pelo nome de uma das cidades dela ('lins', 'Lins', 'maua', 'Ribeirão Pires'). */
-export function acharRegiao(v: string | null | undefined): Regiao | null {
+/** Cidade do link (?cidade=lins, ?cidade=Ribeirão%20Pires, ?regiao=lins), entre as que existem. */
+export function cidadeDoLink(v: string | null | undefined, available: string[]): string | null {
   if (!v) return null;
-  const k = semAcento(v);
-  return REGIOES.find((r) => r.id === k || semAcento(r.nome) === k || r.cidades.some((c) => semAcento(c) === k)) ?? null;
+  const k = semAcento(v).replace(/[-_]+/g, ' ');
+  return available.find((c) => semAcento(c) === k) ?? null;
 }
 
-/** Região inicial: a do link (?regiao= ou ?cidade=), senão a guardada no aparelho, senão a primeira. */
-export function regiaoInicial(link: string | null, guardada: string | null): Regiao {
-  return acharRegiao(link) ?? acharRegiao(guardada) ?? REGIOES[0];
-}
-
-/** O mercado é da região? (mercado sem cidade conta como da primeira região, a original do site) */
-export function mercadoNaRegiao(marketCities: string[] | undefined, r: Regiao): boolean {
-  if (!marketCities?.length) return r === REGIOES[0];
-  return marketCities.some((c) => r.cidades.includes(c));
-}
-
-/** Seleção de cidades guardada de outra região (ex.: "Mauá" com Lins aberta) volta a "todas". */
-export function selecaoNaRegiao(sel: Sel, r: Regiao): Sel {
-  return sel !== null && sel.length > 0 && !sel.some((c) => r.cidades.includes(c)) ? null : sel;
+/** Escolha inicial: a chave nova 'bate-cidades3'; senão a do tempo das regiões ('bate-cidades2' + 'bate-regiao'),
+ *  onde "todas" queria dizer só Mauá e Ribeirão Pires; senão Mauá e Ribeirão Pires. */
+export function selecaoInicial(raw3: string | null, raw2: string | null = null, regiao: string | null = null, raw1: string | null = null, raw0: string | null = null): Sel {
+  if (raw3 !== null) return migrateCities(raw3);
+  if (regiao === 'lins') return ['Lins'];
+  return migrateCities(raw2, raw1, raw0) ?? [...DEFAULT_CITIES];
 }
