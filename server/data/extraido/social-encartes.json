@@ -1,145 +1,111 @@
 [
   {
-    "market": "Nevada",
-    "offerId": "ig-Dgr6I-SBPBQ",
+    "market": "Bom Preço Lins",
+    "offerId": "ig-DgsBqU7D0CW",
     "validFrom": null,
     "validUntil": null,
-    "validityNote": "post de ofertas (Instagram)",
+    "validityNote": "post do Instagram de 08/12",
+    "fallbackUntil": "2026-12-12T02:59:59.000Z",
+    "fallbackNote": "post de 08/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
     "blockValidity": true,
     "stores": [
-      "Nevada"
+      "Bom Preço Lins"
     ],
-    "storeScope": "Ofertas publicadas no Instagram @redenevada",
-    "postedAt": "2026-12-08T11:34:56.000Z",
+    "storeScope": "Ofertas publicadas no Instagram @bomprecolins",
+    "postedAt": "2026-12-08T12:41:05.000Z",
     "via": "apify",
-    "link": "https://www.instagram.com/p/Dgr6I-SBPBQ/",
+    "link": "https://www.instagram.com/p/DgsBqU7D0CW/",
     "images": [
-      "https://scontent-ams2-1.cdninstagram.com/v/t51.82787-15/952287718_18583296385075787_1517546365185697255_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzU4NDM5MzQ1MDI4NzE4NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMzIwMC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=97QO8QUpSnoQ7kNvwG69mgG&_nc_oc=Adq2GiSPPYyGTwh94Hkzgxy6CofEY1otBgzCRQKAnqM6xIpJm1wIbYnAMBhEWvRUw4MtCH488ifkM9bJaAO7j9hV&_nc_zt=23&_nc_ht=scontent-ams2-1.cdninstagram.com&_nc_gid=eqgk1CLB0CW4mE9KNDRx9A&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWl6bbqREb2H3NWv_-u8EDqvIaOUIo6w-xoR7Q84G9VJw&oe=6B1DDDFA"
+      "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-15/945931684_18653112289065085_773659444975870520_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzYxNjk3NDAyNDI3ODYzNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=UHV-z1POFeIQ7kNvwHDKPik&_nc_oc=AdqFA1DPoUFUMK1UeOJJ7QoUw9PLECPG_n3r5qYlTNv8pTWNDXhect1TUnqTZCvsW6wJDlv_7uZ-Va21iTC0JX4g&_nc_zt=23&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_gid=Lq52uHBe3837AhhNHBwZaQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQW1ake7bF20-cGfpBsRLTnNDeSkRIwUYrkqPfQCr-kHnQ&oe=6B1E0CC4",
+      "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-15/946698081_18653112361065085_382254783320546759_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzYxNzAyNDM1NTk0OTY4OQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=pMd97yCIMYUQ7kNvwEPEkQ2&_nc_oc=AdqSASa8XZHRV4xMioGuribTxP7K_BcA14mPLIhBQ7QXW_XnsD5Nhy9cGmHTjtCzZPgyvg-D_pOHvXpX-mCFdyVd&_nc_zt=23&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_gid=Lq52uHBe3837AhhNHBwZaQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXDWBchz56mHor3K2kA2i4OaePNhT7RlWD2OVKuQHOgYA&oe=6B1E356C",
+      "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-15/950557737_18653112415065085_2243751769712826236_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzYxNzA2NjkxOTc1NjQ2MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=ysxR8CQgdvgQ7kNvwHG_VBd&_nc_oc=AdpIp_7jcntFr7xeLZx6jVEe9LikuZSyqyLhRtGYsWuSohirFhSxiFZjKr5SpXi3dB5aWNdIgy9p3m2buxlyGTPU&_nc_zt=23&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_gid=Lq52uHBe3837AhhNHBwZaQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWcl-IVoX1o31y1J39kT0ToYufR2IA0ZxHX2iUSqdQLOg&oe=6B1E2A3F",
+      "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-15/950731579_18653112508065085_6156437693064310523_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzYxNzE1NjA0ODY5MTk5Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=i-2vamCyhLkQ7kNvwFfV94q&_nc_oc=AdrnhWAFsfrcLQCniM_8NsAmbzg6bNHNN_qCBXrDA20U8v6_QUwQKYa3PvPtQx4QY1FyrT9nvRdYhEK1N6f-yxNn&_nc_zt=23&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_gid=Lq52uHBe3837AhhNHBwZaQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQU90khBU1TFP4plRIZn0KloZFPF1G8L7BKKq4pa8-LhTw&oe=6B1E35EB",
+      "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-15/945607652_18653112559065085_744469686949752516_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzYxNzIwNTI3MzAzODIwNw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=manoK5dLd1MQ7kNvwHYAzvm&_nc_oc=AdoLXR3fblDreqiZKtZLucuMQekLNfYD49cKongn-FlgGJ2-NSHWty7qnTeqFsV0gK2IjIvD7cFD0PrSquySVXFe&_nc_zt=23&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_gid=Lq52uHBe3837AhhNHBwZaQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUtYw4-ePMWxlyBSFmCaOYr01SHsRnnwUPqeqUwu_38AA&oe=6B1E1BA3",
+      "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-15/944948293_18653112598065085_5849071070192819926_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzYxNzI0NTMwMzQ4NjUzNQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=2IShKLoCHMgQ7kNvwH3bLMl&_nc_oc=AdqYS-nrmGIBePjnSKEk2WD8M6rJhrvUB84tbn2x08-hF9QtCh4jVMnzswsPAPx2FCF9ZuPyhbZ9-u7AYwtZhzbZ&_nc_zt=23&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_gid=Lq52uHBe3837AhhNHBwZaQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXN44lfe-G1Yw-sBogdGdLq2k3UBr6EMP33vc3oX1LRRw&oe=6B1E35CE",
+      "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-15/945718115_18653112649065085_8178074548184803315_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzYxNzI4OTEzNDAwNzgxNQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=HztBF7MsWQYQ7kNvwGtFYQK&_nc_oc=Adr6KDNH0VvsAAs9bVB7NON9mSFrfXqWE-NCP6QxkIEbiXlzW9HrjgShU1lZ4sjwT3UYqZA-b7x4abU0uz-xrPs5&_nc_zt=23&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_gid=Lq52uHBe3837AhhNHBwZaQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQX8seV33lrJNucF500fbrNWRr64gS2cneDtRns-a3lgwA&oe=6B1E1B31",
+      "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-15/946095595_18653112673065085_4305622832907936767_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzYxNzMzNjU1NDc2NTQzMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=CFT1kMA307cQ7kNvwFoZO7G&_nc_oc=Adrl-i06hXbEZbZwrn71c8311lNPCrLv_9D5HTO9DiHYiaW52O3-zpC0eTYgmtybDjcrE-d_9IS79NtHYhPvPEBT&_nc_zt=23&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_gid=Lq52uHBe3837AhhNHBwZaQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWvFY2vRyaThHPm_2irNWvBfzOLlMKInkjd4gCcJRXrJg&oe=6B1E0D2B",
+      "https://scontent-lga3-2.cdninstagram.com/v/t51.82787-15/945584791_18653112700065085_1786307273546057915_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzYxNzM3ODA3ODQwMTY3OQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=hITZry6EDlUQ7kNvwHIi4hK&_nc_oc=AdokfEqt14Yceylrk8wpfeXUowIGBBupWazS0Dwwrsf9fMG5oxWCuV7OacTETNi7LOaeSNkscOBYFJ0v8tB7iwCs&_nc_zt=23&_nc_ht=scontent-lga3-2.cdninstagram.com&_nc_gid=Lq52uHBe3837AhhNHBwZaQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUNyR-cQp2LurFYX-wXbokbZXN9S-fw6wlKKMi8vMaF2w&oe=6B1E35FC"
     ],
     "imageKeys": [
-      "ig:Dgr6I-SBPBQ:0"
+      "ig:DgsBqU7D0CW:0",
+      "ig:DgsBqU7D0CW:1",
+      "ig:DgsBqU7D0CW:2",
+      "ig:DgsBqU7D0CW:3",
+      "ig:DgsBqU7D0CW:4",
+      "ig:DgsBqU7D0CW:5",
+      "ig:DgsBqU7D0CW:6",
+      "ig:DgsBqU7D0CW:7",
+      "ig:DgsBqU7D0CW:8"
     ],
-    "collectedAt": "2026-12-08T15:10:28.309Z"
+    "collectedAt": "2026-12-08T18:43:06.132Z"
   },
   {
-    "market": "Nevada",
-    "offerId": "ig-DgsCFwthD-K",
+    "market": "Bom Preço Lins",
+    "offerId": "ig-Dgm1qkKD8Tt",
     "validFrom": null,
     "validUntil": null,
-    "validityNote": "post de ofertas (Instagram)",
+    "validityNote": "post do Instagram de 06/12",
+    "fallbackUntil": "2026-12-10T02:59:59.000Z",
+    "fallbackNote": "post de 06/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
     "blockValidity": true,
     "stores": [
-      "Nevada"
+      "Bom Preço Lins"
     ],
-    "storeScope": "Ofertas publicadas no Instagram @redenevada",
-    "postedAt": "2026-12-08T12:44:10.000Z",
+    "storeScope": "Ofertas publicadas no Instagram @bomprecolins",
+    "postedAt": "2026-12-06T12:20:07.000Z",
     "via": "apify",
-    "link": "https://www.instagram.com/p/DgsCFwthD-K/",
+    "link": "https://www.instagram.com/p/Dgm1qkKD8Tt/",
     "images": [
-      "https://scontent-nrt6-1.cdninstagram.com/v/t39.30808-6/933955882_1616181470552803_6575454651844047238_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzYxOTM1NzA5Mjg4ODQ1OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=g2cdUZYnilgQ7kNvwFNqmyE&_nc_oc=AdrIciy59PEZ3VqMMRsRPrWUW9AO7oRZQicikD5FXN-v0LNLx-B1FbBXnOHEkk5pg1nG3arqfX4tIXJgY8NQdkN2&_nc_zt=23&_nc_ht=scontent-nrt6-1.cdninstagram.com&_nc_gid=3tsYxZcDpZX2EoqeO29Rhw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXYDgYCpYdwpJBvQO3Lx6hiVs_5LDTE4_kY5XpV0pNtbA&oe=6B1DF341"
+      "https://instagram.fcpq5-1.fna.fbcdn.net/v/t51.82787-15/946503415_18652541605065085_4279248845418569437_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NjE1NzMzNjc0NTU5MjA0NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=j2e-tEapOWYQ7kNvwEhQj2R&_nc_oc=AdomEeT6m1eYpIRF6pZ5aOrdtI_yr_7KrecT2pbiWdvJ_U9XRq10oauiA66RZMpoTbQ&_nc_zt=23&_nc_ht=instagram.fcpq5-1.fna&_nc_gid=o9ZavD52K6Gfa8_sXkqVzw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWw9tCVg-7bSqbM7JCR6pZr6j_kxF6sj6Rz8qox3Kou5w&oe=6B1E2900"
     ],
     "imageKeys": [
-      "ig:DgsCFwthD-K:0"
+      "ig:Dgm1qkKD8Tt:0"
     ],
-    "collectedAt": "2026-12-08T15:10:28.309Z"
+    "collectedAt": "2026-12-08T18:43:06.132Z"
   },
   {
-    "market": "STUK",
-    "offerId": "ig-DgqFehgvb0p",
-    "validFrom": null,
-    "validUntil": "2026-12-09T02:59:59.000Z",
-    "validityNote": "jornal de ofertas do dia",
-    "stores": [
-      "STUK"
-    ],
-    "storeScope": "Ofertas publicadas no Instagram @supermercadostuk",
-    "postedAt": "2026-12-07T18:35:25.000Z",
-    "via": "apify",
-    "link": "https://www.instagram.com/p/DgqFehgvb0p/",
-    "images": [
-      "https://scontent-fco2-1.cdninstagram.com/v/t51.82787-15/945989850_18254285029315091_3075881999535043195_n.webp?_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzA3MTMwMjk0NTQ1NTQwMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fMCJ9&_nc_ohc=MNnauHFimI0Q7kNvwGjscAH&_nc_oc=AdphpYgByysZ_a20DIO9E--v4_-MQWXmrlirn6WSvgWf41uhmIGQiDT70STd7ol2Gxfuq_dxmXy8NgUQ5btDFqq9&_nc_zt=23&_nc_ht=scontent-fco2-1.cdninstagram.com&_nc_gid=-2sgfMNPQCwx2jLJoMQKDA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWccRqNpgZPa-Eo_se6FGFA2pb5bubPhXQJ-eQxO6mcfA&oe=6B1DE132"
-    ],
-    "imageKeys": [
-      "ig:DgqFehgvb0p:0"
-    ],
-    "collectedAt": "2026-12-08T15:10:28.309Z"
-  },
-  {
-    "market": "Nevada",
-    "offerId": "ig-Dgr6m4PhFyV",
+    "market": "Carne e Cia Lins",
+    "offerId": "ig-DglE3ccEmsD",
     "validFrom": null,
     "validUntil": null,
-    "validityNote": "post de ofertas (Instagram)",
+    "validityNote": "post do Instagram de 05/12",
+    "fallbackUntil": "2026-12-09T02:59:59.000Z",
+    "fallbackNote": "post de 05/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
     "blockValidity": true,
     "stores": [
-      "Nevada"
+      "Carne e Cia Lins"
     ],
-    "storeScope": "Ofertas publicadas no Instagram @redenevada",
-    "postedAt": "2026-12-08T11:38:46.000Z",
+    "storeScope": "Ofertas publicadas no Instagram @carneecialins",
+    "postedAt": "2026-12-05T19:53:44.000Z",
     "via": "apify",
-    "link": "https://www.instagram.com/p/Dgr6m4PhFyV/",
+    "link": "https://www.instagram.com/p/DglE3ccEmsD/",
     "images": [
-      "https://instagram.fbne5-1.fna.fbcdn.net/v/t39.30808-6/933422737_1616122850558665_7583475387956077256_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzU4NjQzMzY5NDA1MjQzMw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=7jfkvEQDymkQ7kNvwHyyLB9&_nc_oc=AdomY-Y0cPn-0oFdvPuH38NLlS-MoafCMlKQdz4qv5oWyk0dkV8RWi-BBna1XJnmgUCVBkWSPqVaVeGe26PBGosb&_nc_zt=23&_nc_ht=instagram.fbne5-1.fna&_nc_gid=NWGP42RSb07frwSZZkvUvg&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXSc0aJ_GNZL9PkwhxvR7HVlG8WieqwxEadcJbBFYb7_w&oe=6B1E000D",
-      "https://instagram.fbne6-1.fna.fbcdn.net/v/t39.30808-6/933122146_1616122853891998_8812020075520830756_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzU4NjQzMzQ2NzUwNjg5MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=0_u0tfbgJgIQ7kNvwGbdvBn&_nc_oc=Adr1KW0ZNkL4vbA8NvOIyOU71MK0rO-dbfEumAjNQ0EiRfl84oJm5vZyK6CppE851i_czHbSafJNTnpOuNGgO9jI&_nc_zt=23&_nc_ht=instagram.fbne6-1.fna&_nc_gid=NWGP42RSb07frwSZZkvUvg&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWbWxlAqSzdWKPyfr0eWwesqwSmq_6zaft5i0BWRPjBjw&oe=6B1DEC04"
+      "https://instagram.frns1-1.fna.fbcdn.net/v/t51.82787-15/944652972_18496876648129048_468271329467335246_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTY2MDY3MTgzMDA4NjY4NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fOCJ9&_nc_ohc=s5Xa9SPBlPUQ7kNvwH2yDnq&_nc_oc=Adpd8K6T31I6HyWqVT-jDlxMZJKxYxH3MY8cmMSZk6ZlT90I2a7zDLvTrm6KcNc7sYI&_nc_zt=23&_nc_ht=instagram.frns1-1.fna&_nc_gid=Azyem4YxOcgsTkgGGBjtEw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVrFdWooTLQazbfS1P7AnHr71u1wPrRolSTIKFzG3kMAQ&oe=6B1E1BB8",
+      "https://instagram.frns1-1.fna.fbcdn.net/v/t51.82787-15/944528304_18496876615129048_1974136302641216455_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTY2MDY3MzQ1NzQyNTk4NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fOCJ9&_nc_ohc=55R6-zHDVcoQ7kNvwETLMY5&_nc_oc=AdoQprOv3q41fMQkHsqYho9xm9vUtGO2Rh8PEoAesCkCZSwGSN45sxQrlKsADXMVEc4&_nc_zt=23&_nc_ht=instagram.frns1-1.fna&_nc_gid=Azyem4YxOcgsTkgGGBjtEw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVgMjMSIaw0bjtfXK1MXE5AmrYkYWPbXDJSi41TcoDkpg&oe=6B1E2450",
+      "https://instagram.frns1-1.fna.fbcdn.net/v/t51.82787-15/943785796_18496876639129048_2277846520856028556_n.webp?_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTY2MDY3NTgyMjg2Mzg0OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fOCJ9&_nc_ohc=a0lJ-95fCAQQ7kNvwFNWTzG&_nc_oc=AdoICbg7uOANjSd65e3NtbYUOEnq7-nI3U9Cu-TiHZm0_NzWq7LBzIJgEXjHCgqIDx4&_nc_zt=23&_nc_ht=instagram.frns1-1.fna&_nc_gid=Azyem4YxOcgsTkgGGBjtEw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWA6u_tx3jDuenIxfcq49gwdlvEqnpK2gDqXGcAcPkTVA&oe=6B1E3A4A",
+      "https://instagram.frns1-1.fna.fbcdn.net/v/t51.82787-15/943118004_18496876657129048_3720844425895617885_n.webp?_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTY2MDY3ODcwODY1NDQ4Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fOCJ9&_nc_ohc=-DikQ9t-S7kQ7kNvwFj95n4&_nc_oc=AdoNrYtaJs4eI4EFThglKVF1miP4KgcE89ZXy8ldFvMVUbVeW3SGB172rEgay7l5b4M&_nc_zt=23&_nc_ht=instagram.frns1-1.fna&_nc_gid=Azyem4YxOcgsTkgGGBjtEw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWzr8tdFAxU9nm_RiuyW2ogxGdV1IaLpP76LYwZd-XivA&oe=6B1E3B2B",
+      "https://instagram.frns1-1.fna.fbcdn.net/v/t51.82787-15/944440937_18496876666129048_2793593500800538246_n.webp?_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTY2MDY3OTk3NTQxNTczOA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fOCJ9&_nc_ohc=z_Z91SqSeVgQ7kNvwHkyFWn&_nc_oc=AdpeRUoP_yeReDuC8MiIWaeY9Yrr3ERVMB8AtPBUeUI0dmdPKm_TVg3VRuVeQJRKZzY&_nc_zt=23&_nc_ht=instagram.frns1-1.fna&_nc_gid=Azyem4YxOcgsTkgGGBjtEw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUWSYVMmnO6xqfx9WRvFtFaAzrzHTQ89S0guo1Vxj9NkA&oe=6B1E1876"
     ],
     "imageKeys": [
-      "ig:Dgr6m4PhFyV:0",
-      "ig:Dgr6m4PhFyV:1"
+      "ig:DglE3ccEmsD:0",
+      "ig:DglE3ccEmsD:1",
+      "ig:DglE3ccEmsD:2",
+      "ig:DglE3ccEmsD:3",
+      "ig:DglE3ccEmsD:4"
     ],
-    "collectedAt": "2026-12-08T15:10:28.309Z"
-  },
-  {
-    "market": "Nevada",
-    "offerId": "ig-DgqO07XhfXD",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post de ofertas (Instagram)",
-    "blockValidity": true,
-    "stores": [
-      "Nevada"
-    ],
-    "storeScope": "Ofertas publicadas no Instagram @redenevada",
-    "postedAt": "2026-12-07T19:56:59.000Z",
-    "via": "apify",
-    "link": "https://www.instagram.com/p/DgqO07XhfXD/",
-    "images": [
-      "https://instagram.fbne15-1.fna.fbcdn.net/v/t39.30808-6/935921436_1615408677296749_3375911121761301811_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzExMjQyNDk1NTE4MDQ4Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=N-S8w1dTskUQ7kNvwEKLbVK&_nc_oc=AdpGSSnVh4r3tgf_-BhrqLwyPNtoKl81nr46-KvdK1HCB8g6tkguh_oQmnbrEtEHpD0&_nc_zt=23&_nc_ht=instagram.fbne15-1.fna&_nc_gid=HxloM4uuatie8azXrbrptw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWGqS0oeJWKXwI3It0Sgusd-vG57JHQWmN9EyM7B4P75g&oe=6B1DFB52"
-    ],
-    "imageKeys": [
-      "ig:DgqO07XhfXD:0"
-    ],
-    "collectedAt": "2026-12-08T15:10:28.309Z"
-  },
-  {
-    "market": "STUK",
-    "offerId": "ig-DgqglRvG85y",
-    "validFrom": null,
-    "validUntil": "2026-12-09T02:59:59.000Z",
-    "validityNote": "jornal de ofertas do dia",
-    "stores": [
-      "STUK"
-    ],
-    "storeScope": "Ofertas publicadas no Instagram @supermercadostuk",
-    "postedAt": "2026-12-07T22:32:07.000Z",
-    "via": "apify",
-    "link": "https://www.instagram.com/p/DgqglRvG85y/",
-    "images": [
-      "https://instagram.fsvq4-2.fna.fbcdn.net/v/t51.82787-15/945718098_18254299876315091_1036704786019350970_n.webp?_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzE4OTkxNzc5NTU0MzkxNw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fOCJ9&_nc_ohc=dm24AWagS3gQ7kNvwHkitK2&_nc_oc=Adpd_xyNwd8An4i6PcmWCyL3OYIgYABbBraSj_RIGH4mkO4aoj5ruOQ4KunUieqmVUI&_nc_zt=23&_nc_ht=instagram.fsvq4-2.fna&_nc_gid=62UyTKGe32oVbgvjvUVqSA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUr8MPnOIcDsHbS9Xtmogdd9nRC6TjYE2YBGqvEtG9Ygg&oe=6B1DFCF8",
-      "https://instagram.fsvq4-1.fna.fbcdn.net/v/t51.82787-15/945878302_18254299909315091_6823559843330431125_n.webp?_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzE5MDQzNzg5NzY0NjMxOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fOCJ9&_nc_ohc=M75V3mZK0McQ7kNvwFMilrq&_nc_oc=AdogSiITuT3vutWn700_lFTd3LwqN5GrPyPdTcqDCIPk29YmbqjYj162ToOVwUlms4c&_nc_zt=23&_nc_ht=instagram.fsvq4-1.fna&_nc_gid=62UyTKGe32oVbgvjvUVqSA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQU0q0XRwUzE6T53ohRF2kn18_mqdTddrKNy1az4qRs4Tg&oe=6B1DF48C",
-      "https://instagram.fsvq4-1.fna.fbcdn.net/v/t51.82787-15/948482835_18254299894315091_7407157115545529717_n.webp?_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzE5MDQzNzQxOTM3Nzc1MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fOCJ9&_nc_ohc=GtzVGCBy-dEQ7kNvwG3zGei&_nc_oc=AdrTZsTT6LdBWNwDG65xU4ekRGlAy7F5INdkm13tS0U-yMVm-ciJ6lIvx8QAUVzQi6s&_nc_zt=23&_nc_ht=instagram.fsvq4-1.fna&_nc_gid=62UyTKGe32oVbgvjvUVqSA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWnZLV2DV128NS07uBQL7yCpg-YZFi1CGcA5kxFyGe2BA&oe=6B1E01ED",
-      "https://instagram.fsvq4-1.fna.fbcdn.net/v/t51.82787-15/944828795_18254299891315091_7728688855682516185_n.webp?_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzE5MDQzNzQ2OTY5NTk1MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fOCJ9&_nc_ohc=keI_c3LpmzcQ7kNvwH13QlO&_nc_oc=AdrWmIdP7kozz55-PzH7LBz2llXve398ufRtOVCpmos-jYSZwkg6_AbsWxRUP6_8hic&_nc_zt=23&_nc_ht=instagram.fsvq4-1.fna&_nc_gid=62UyTKGe32oVbgvjvUVqSA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUjLyWYg3TPYRCid0B8WzMVHSLllGkZZQ9aWGt3EP-YcA&oe=6B1DE034",
-      "https://instagram.fsvq4-2.fna.fbcdn.net/v/t51.82787-15/944780387_18254299936315091_3395227898217336388_n.webp?_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzE5MDQzODA0MDIxODg5Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fOCJ9&_nc_ohc=8Anh35-1HdoQ7kNvwFmOJN8&_nc_oc=AdpeXf_VMWoArNfN6BDzKJSaDNYHmV8h-JrFhhBON64IDxPJknQWG6epyZdbnFaYcRQ&_nc_zt=23&_nc_ht=instagram.fsvq4-2.fna&_nc_gid=62UyTKGe32oVbgvjvUVqSA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXDQEpQXn3IovTQG6MHmtPkUitvtEnaBShreeusEZSZXQ&oe=6B1DD7DD",
-      "https://instagram.fsvq4-2.fna.fbcdn.net/v/t51.82787-15/944021163_18254299918315091_611975600335878854_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzE5MDQzNzg5NzYxNzg4MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fOCJ9&_nc_ohc=XpVt9En_vnkQ7kNvwEz0xsG&_nc_oc=AdoCSnb5QJOltn32be4E4qSAJli447pYTHIk7QcExu4GiwqgfsiJ6Q5pZprtwLent-o&_nc_zt=23&_nc_ht=instagram.fsvq4-2.fna&_nc_gid=62UyTKGe32oVbgvjvUVqSA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWsep4B_Vl4jAWX6g6W0kbVZOE-DBTbUug14G40lIXw2g&oe=6B1DF124"
-    ],
-    "imageKeys": [
-      "ig:DgqglRvG85y:0",
-      "ig:DgqglRvG85y:1",
-      "ig:DgqglRvG85y:2",
-      "ig:DgqglRvG85y:3",
-      "ig:DgqglRvG85y:4",
-      "ig:DgqglRvG85y:5"
-    ],
-    "collectedAt": "2026-12-08T15:10:28.309Z"
+    "collectedAt": "2026-12-08T18:43:06.132Z"
   },
   {
     "market": "Mercado Baratinho",
@@ -162,182 +128,12 @@
     "via": "apify",
     "link": "https://www.instagram.com/p/DgsIgGqRxwB/",
     "images": [
-      "https://instagram.fcta1-1.fna.fbcdn.net/v/t51.82787-15/948790930_18241191670321030_4219823535358044698_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzY0NzU1NTY0NjMzMTkwNQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5EOSJ9&_nc_ohc=3x8YjPXTRXAQ7kNvwEtcVoi&_nc_oc=AdqrwnbYi9b_CuMii5sBUNiTT9zaPObvPRDCI4HmvHjjppijsBnIWjaktE1yyUpkv4g&_nc_zt=23&_nc_ht=instagram.fcta1-1.fna&_nc_gid=2IpKfwyIm10IOJw3g5P22g&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUaCK5Dg_nBWf_DHY7146cSBeWYnOuejfYhMDLfklp7Xg&oe=6B1E0531"
+      "https://scontent-fco2-1.cdninstagram.com/v/t51.82787-15/948790930_18241191670321030_4219823535358044698_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzY0NzU1NTY0NjMzMTkwNQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5EOSJ9&_nc_ohc=3x8YjPXTRXAQ7kNvwF3Yrld&_nc_oc=AdpWsQlS6DilOcxiPToNx-iYVED1SmC27_3qLn31A-KAIy8WPJufFXKbuYMmyLMbYDk&_nc_zt=23&_nc_ht=scontent-fco2-1.cdninstagram.com&_nc_gid=32AHDykX6-apXgy7m3wAbQ&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUSjwvUxwll64UEH3gdTvv8GnsKocAbHrRRKWX4XOS9Dw&oe=6B1E3D71"
     ],
     "imageKeys": [
       "ig:DgsIgGqRxwB:0"
     ],
-    "collectedAt": "2026-12-08T15:10:28.309Z"
-  },
-  {
-    "market": "Mercadinho Parceiro",
-    "offerId": "ig-Dgqfv_cx_62",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post do Instagram de 07/12",
-    "fallbackUntil": "2026-12-11T02:59:59.000Z",
-    "fallbackNote": "post de 07/12, sem validade impressa",
-    "segment": "bairro",
-    "cidades": [
-      "Mauá"
-    ],
-    "blockValidity": true,
-    "stores": [
-      "Mercadinho Parceiro"
-    ],
-    "storeScope": "Ofertas publicadas no Instagram @mercadinhoparceiro",
-    "postedAt": "2026-12-07T22:25:06.000Z",
-    "via": "apify",
-    "link": "https://www.instagram.com/p/Dgqfv_cx_62/",
-    "images": [
-      "https://scontent-ams2-1.cdninstagram.com/v/t51.82787-15/943804357_18104118917389709_2302114303748907766_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzE4Njg1MjUzMTY2NjYxNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTI0OC5zZHIucmVndWxhcl9waG90by5DMy5fMCJ9&_nc_ohc=rsxNmj_fGJAQ7kNvwFbPFSj&_nc_oc=AdrixvaVbvcdh9DAcuyUQqwlcNY5DaNswzpaH6xJuEoJyPUEeW9V-QhsVu2Sf7eC1Ow&_nc_zt=23&_nc_ht=scontent-ams2-1.cdninstagram.com&_nc_gid=wF6kL4KNLpT-56rCxAmWTw&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXUdE-Ebxw-50fa9ae_VWVQKin7G0darJjiaVH0WofGrw&oe=6B1E01BF"
-    ],
-    "imageKeys": [
-      "ig:Dgqfv_cx_62:0"
-    ],
-    "collectedAt": "2026-12-08T15:10:28.309Z"
-  },
-  {
-    "market": "Mercado Capital",
-    "offerId": "ig-Dgqc2QQkysk",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post do Instagram de 07/12",
-    "fallbackUntil": "2026-12-11T02:59:59.000Z",
-    "fallbackNote": "post de 07/12, sem validade impressa",
-    "segment": "bairro",
-    "cidades": [
-      "Mauá"
-    ],
-    "blockValidity": true,
-    "stores": [
-      "Mercado Capital"
-    ],
-    "storeScope": "Ofertas publicadas no Instagram @mercadocapitalmaua",
-    "postedAt": "2026-12-07T21:59:29.000Z",
-    "via": "apify",
-    "link": "https://www.instagram.com/p/Dgqc2QQkysk/",
-    "images": [
-      "https://scontent-fra5-1.cdninstagram.com/v/t51.82787-15/950506767_18119823107599763_5141120673716989922_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzE3MzU2NjIyNDM5NDQxNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=0OqoVTgpRUsQ7kNvwEnNDP8&_nc_oc=Adq4nRbkCkAnp_6wzBMdybUcRuJ3-5JS0Df9gOammkE9e2oWP410Ucvz813iO3kmEPU&_nc_zt=23&_nc_ht=scontent-fra5-1.cdninstagram.com&_nc_gid=CeBgEFjHAszjZpSRXu8meQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQV5T0v974Cf_Kj1_2--N53H7v1tmzQidRL0jRYFvciqFg&oe=6B1DE248",
-      "https://scontent-fra5-1.cdninstagram.com/v/t51.82787-15/950278060_18119823179599763_1182008443102030204_n.webp?_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzE3MzU5NTg0NDQ3NDE1NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=29iz2nbTQXUQ7kNvwEsVLFl&_nc_oc=AdppEgxEwzCcHvnhBglUypPjJbmHk1s4GCC5j1y8-y70_HtMRbJ_9k1FP4houyZmkck&_nc_zt=23&_nc_ht=scontent-fra5-1.cdninstagram.com&_nc_gid=CeBgEFjHAszjZpSRXu8meQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVGwJU0Qay9WvzhAnEfkYM9rqkls6rcM0B0BJ_xL1GWlA&oe=6B1DE4D1",
-      "https://scontent-fra9-1.cdninstagram.com/v/t51.82787-15/946192620_18119823131599763_2361056499784677574_n.webp?_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzE3MzU3OTIyNjUxMTY4Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=yHrRwX7_cFYQ7kNvwHwK_5u&_nc_oc=AdqDi7aLeCzSskY98lRFcqki68US3K9RfLcER6lmdModdIrlAvpPX1TDIJLdhmm0S0Q&_nc_zt=23&_nc_ht=scontent-fra9-1.cdninstagram.com&_nc_gid=CeBgEFjHAszjZpSRXu8meQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVqIaTyfYPtJJrKJd3R1cQk4U37bKCFT8JaNw96LBBA2w&oe=6B1DE3D6",
-      "https://scontent-fra3-2.cdninstagram.com/v/t51.82787-15/946094033_18119823140599763_1778952653111406171_n.webp?_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzE3MzU4MzE3NzU5ODE5Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=6vSikm9F4zIQ7kNvwFl65j1&_nc_oc=AdqCEH1RlF4z5Z5smANTvEh6q6tSGC_4zsiV9kswGC14fmLpKLAYvVAW2pnfePpkhs4&_nc_zt=23&_nc_ht=scontent-fra3-2.cdninstagram.com&_nc_gid=CeBgEFjHAszjZpSRXu8meQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVUzFvUcz5uSzhzwGraYnL6ZkTs-JfE_N4k3yt-Uv11LA&oe=6B1DD8EB"
-    ],
-    "imageKeys": [
-      "ig:Dgqc2QQkysk:0",
-      "ig:Dgqc2QQkysk:1",
-      "ig:Dgqc2QQkysk:2",
-      "ig:Dgqc2QQkysk:3"
-    ],
-    "collectedAt": "2026-12-08T15:10:28.309Z"
-  },
-  {
-    "market": "Mercado Tudo Bom",
-    "offerId": "fb-1795770889218231",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post do Facebook de 07/12",
-    "fallbackUntil": "2026-12-11T02:59:59.000Z",
-    "fallbackNote": "post de 07/12, sem validade impressa",
-    "segment": "bairro",
-    "cidades": [
-      "Mauá"
-    ],
-    "blockValidity": true,
-    "stores": [
-      "Mercado Tudo Bom"
-    ],
-    "storeScope": "Ofertas publicadas no Facebook MERCADOTUDOBOM",
-    "postedAt": "2026-12-07T20:08:42.000Z",
-    "via": "apify",
-    "link": "https://www.facebook.com/MERCADOTUDOBOM/posts/pfbid0B9YXycVimD9UqSP9QruTLqMFpvP16GPCERvCeBAWdWQhQw5BDr6HsNmWX5FLxKDMl",
-    "images": [
-      "https://scontent-lga3-3.xx.fbcdn.net/v/t39.30808-6/934256756_1795770972551556_6210377831536804705_n.jpg?stp=dst-jpg_tt6&cstp=mx1131x1600&ctp=s590x590&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=MFn2s3WO734Q7kNvwHTzhDY&_nc_oc=Adrg5quEHcS-gWdRxVd_v3NPTeJ2fyoU4Onm7vmpajKtblCMwqGppYD6l4yQE75jQjM&_nc_zt=23&_nc_ht=scontent-lga3-3.xx&_nc_gid=guioxIvSi0zuPam_zvcqHg&_nc_ss=70389&oh=00_AQXzZk-Omz2D2C7yPIiBv1JsN1R3Nywe-kfD2obXSLtPIQ&oe=6B1DF0B4",
-      "https://scontent-lga3-2.xx.fbcdn.net/v/t39.30808-6/936466351_1795770975884889_74245206786189841_n.jpg?stp=dst-jpg_tt6&cstp=mx1131x1600&ctp=s590x590&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=c1hopocK17YQ7kNvwHrmzMp&_nc_oc=Adq_zDxCA7aoARvUzW9UT_JTLZFLB3WYxSse8OAdAZgrr0kgTm9xdO5SxV_6_69-9tU&_nc_zt=23&_nc_ht=scontent-lga3-2.xx&_nc_gid=guioxIvSi0zuPam_zvcqHg&_nc_ss=70389&oh=00_AQWLAm96uRcYK-mdKLcFtrQ-nYj4P2oJubIR-gbsPp1NdQ&oe=6B1DF625"
-    ],
-    "imageKeys": [
-      "fb:1795770889218231:0",
-      "fb:1795770889218231:1"
-    ],
-    "collectedAt": "2026-12-08T15:10:28.309Z"
-  },
-  {
-    "market": "Lourencini",
-    "offerId": "ig-DgkFvTLgUVb",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post de ofertas (Instagram)",
-    "blockValidity": true,
-    "stores": [
-      "Lourencini"
-    ],
-    "storeScope": "Ofertas publicadas no Instagram @lourencinisupermercados",
-    "postedAt": "2026-12-05T10:42:07.000Z",
-    "via": "apify",
-    "link": "https://www.instagram.com/p/DgkFvTLgUVb/",
-    "images": [
-      "https://instagram.fgru6-1.fna.fbcdn.net/v/t39.30808-6/930213076_1583044493851318_6293166265048776311_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTM4MzU4MjI5Njk2MDIyOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=NbcvCE62wJIQ7kNvwHMv0ML&_nc_oc=AdpnaFneZuEwOBA2AqybhI8stGCAG7j1GI5qhGSCzP2ObW8EeHQZLD8jaEO7NYCd87w&_nc_zt=23&_nc_ht=instagram.fgru6-1.fna&_nc_gid=6iNj-hhHx5GKnkHWOhxJpw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUkey_nEbh23o_C8GxW6qo1pfJHbR7ZQD36X6d1hx_Gjg&oe=6B1BFF65",
-      "https://instagram.fgru6-1.fna.fbcdn.net/v/t39.30808-6/934107363_1583044503851317_3698814764384751242_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTM4MzU4MjY3NDQ0ODUxOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=YUIqmHllzd8Q7kNvwEadtIg&_nc_oc=AdqoQ2O8MU8-UHLxp2NcpQX74j0PHRIdTbrli13RcYXGOjMXS2-MR8Qy7H1kPFahMfI&_nc_zt=23&_nc_ht=instagram.fgru6-1.fna&_nc_gid=6iNj-hhHx5GKnkHWOhxJpw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVW5NzDh_NCeWwr8h4YzqDrQIaSY3hTPww_juJLDs04lw&oe=6B1BFAF6",
-      "https://instagram.fgru6-1.fna.fbcdn.net/v/t39.30808-6/931611726_1583044507184650_7727385089230929646_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTM4MzU4NDI4NTAxMzk2Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=4H6mpf1UUQQQ7kNvwGWMUFq&_nc_oc=AdouJs8jXbrtAqXUKEIHNXcBgGT6cpfqSWkN5U4jZ1sicv4zZzcwWBlbBkjRhIZCp98&_nc_zt=23&_nc_ht=instagram.fgru6-1.fna&_nc_gid=6iNj-hhHx5GKnkHWOhxJpw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVuFeeMEWHEK9JZjbVsGvuku_Xf7tVlAFJ8NUM0aR1ppA&oe=6B1BFAE0"
-    ],
-    "imageKeys": [
-      "ig:DgkFvTLgUVb:0",
-      "ig:DgkFvTLgUVb:1",
-      "ig:DgkFvTLgUVb:2"
-    ],
-    "collectedAt": "2026-12-07T03:02:36.753Z"
-  },
-  {
-    "market": "Nevada",
-    "offerId": "ig-DgksAEhBAXo",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post de ofertas (Instagram)",
-    "blockValidity": true,
-    "stores": [
-      "Nevada"
-    ],
-    "storeScope": "Ofertas publicadas no Instagram @redenevada",
-    "postedAt": "2026-12-05T16:16:27.000Z",
-    "via": "apify",
-    "link": "https://www.instagram.com/p/DgksAEhBAXo/",
-    "images": [
-      "https://scontent-lhr11-1.cdninstagram.com/v/t39.30808-6/935065396_1612650114239272_4902805285766204502_n.jpg?stp=c0.0.1079.1326a_dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTU1MTg2NzY5NzUxMjM5Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5GeSJ9&_nc_ohc=QhBiIAvQe94Q7kNvwFv1sGC&_nc_oc=AdpdWBiuWRw-kTmXtqWfm-yEt9EHCb0xH6dtCLaiwPzI5EW0BRtuoxB2NIvVE-JiPtniI0NuoOvcs_jdYFw-o6EO&_nc_zt=23&_nc_ht=scontent-lhr11-1.cdninstagram.com&_nc_gid=sqeTMArPQLJgds_-7D-9Gw&_nc_ss=70389&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQV-CN3U3Dki2ny0ujR9HM6AJFNg6jnbRvTIbdDDwVaUTg&oe=6B1BDFEF",
-      "https://scontent-lhr11-1.cdninstagram.com/v/t39.30808-6/931977693_1612650080905942_2844110386901554811_n.jpg?stp=c0.1.1078.1324a_dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTU1MTg2NzkwNzA2NjY1Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA3OC5zZHIucmVndWxhcl9waG90by5DMy5GeSJ9&_nc_ohc=u0bQcd7s7uAQ7kNvwFOc3Sr&_nc_oc=Adp6n8HsSl0_mT57QF3Cot0YWwsNVPtIHI0YkYLWqGGgxXE2P39ElMJ2q7JcBDgr4VZfIamSUuGB2Hvfp9WKRVMm&_nc_zt=23&_nc_ht=scontent-lhr11-1.cdninstagram.com&_nc_gid=sqeTMArPQLJgds_-7D-9Gw&_nc_ss=70389&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQU6lrEjhARhB0fgDeB3qcPgzf1QM8LhFSCjQGl1EBI50A&oe=6B1BD983"
-    ],
-    "imageKeys": [
-      "ig:DgksAEhBAXo:0",
-      "ig:DgksAEhBAXo:1"
-    ],
-    "collectedAt": "2026-12-07T03:02:36.753Z"
-  },
-  {
-    "market": "Mercadinho Parceiro",
-    "offerId": "fb-122117225162357448",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post do Facebook de 05/12",
-    "fallbackUntil": "2026-12-09T02:59:59.000Z",
-    "fallbackNote": "post de 05/12, sem validade impressa",
-    "segment": "bairro",
-    "cidades": [
-      "Mauá"
-    ],
-    "blockValidity": true,
-    "stores": [
-      "Mercadinho Parceiro"
-    ],
-    "storeScope": "Ofertas publicadas no Facebook mercadinho-Parceiro",
-    "postedAt": "2026-12-05T17:16:53.000Z",
-    "via": "apify",
-    "link": "https://www.facebook.com/reel/1703751204643264/",
-    "images": [
-      "https://scontent-mia5-1.xx.fbcdn.net/v/t15.5256-10/907586015_2184246285537211_8421695118939203864_n.jpg?stp=dst-jpg_tt6&cstp=mx640x1136&ctp=p296x100&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=5fad0e&_nc_ohc=5JptiQp9DYsQ7kNvwE4DPHE&_nc_oc=AdrnymJUO77_YV1ZKBAC8P2jYF1XBHsPXk6rm_tMHngVzb9Hf1cV0D8jqxIUkOsKG5Y&_nc_zt=23&_nc_ht=scontent-mia5-1.xx&_nc_gid=VsBYHG3o-bYm-3clafvy4A&_nc_ss=70389&oh=00_AQWbMi0g5gRhA8tIiFbGgwpUXQJRQjpV43NmcRVgmTgcsg&oe=6B1BF7F3"
-    ],
-    "imageKeys": [
-      "fb:122117225162357448:0"
-    ],
-    "collectedAt": "2026-12-07T03:02:36.753Z"
+    "collectedAt": "2026-12-08T18:43:06.132Z"
   },
   {
     "market": "Mercado Baratinho",
@@ -360,12 +156,12 @@
     "via": "apify",
     "link": "https://www.instagram.com/p/Dgh0a4KMdjF/",
     "images": [
-      "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/940931955_18240849436321030_6994216447897473466_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDc0NDQ4NTc4MDk2OTY2OQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5EOSJ9&_nc_ohc=zisbiqvRcOoQ7kNvwF9t0L-&_nc_oc=AdpvCVi20KGlQQxCOjEQZcsD5P4pokaX3E6eyH2vs6LKG0FPPwYkqeOY5SxxBkr_kjlnAqAyYvg99i__Az4y9vOH&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_gid=T80m1lEY6oBXWfZHp1G6YA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQW34L0UPdmtnlJNBq65siqvcEjcoPBmXuMOK88vxt75Sw&oe=6B1A5FD0"
+      "https://instagram.fein1-2.fna.fbcdn.net/v/t51.82787-15/940931955_18240849436321030_6994216447897473466_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDc0NDQ4NTc4MDk2OTY2OQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5EOSJ9&_nc_ohc=Ca-GasjpVhwQ7kNvwHzfnaA&_nc_oc=Adp-s5IT6GRwl9LjOnapOIzwXhaGpYwasaSqJsDFhRMMUP32DMXVfK1vdtb6lJ2T00s&_nc_zt=23&_nc_ht=instagram.fein1-2.fna&_nc_gid=Ra2FT2TOAhV5nWyqk5XqRg&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVsUxueyOffnbGWq20Cuf4x_BcdqwebZrpASUWVcjf_PA&oe=6B1E1C10"
     ],
     "imageKeys": [
       "ig:Dgh0a4KMdjF:0"
     ],
-    "collectedAt": "2026-12-05T23:58:04.121Z"
+    "collectedAt": "2026-12-08T18:43:06.132Z"
   },
   {
     "market": "Família Lima",
@@ -389,12 +185,250 @@
     "via": "apify",
     "link": "https://www.instagram.com/p/DghRyftpVP1/",
     "images": [
-      "https://scontent-waw2-2.cdninstagram.com/v/t51.82787-15/940932066_18117416009465670_6814401149251759432_n.webp?_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDU5MjE3NzE3MTc0NzgyOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5BTSJ9&_nc_ohc=vJvbb5G6YqsQ7kNvwFVZP9u&_nc_oc=AdqiE5xTJMPsRqc4D8TTcYH8xoSMigjygMRlLRuzr4P-uTpMvpEvcucIjmp97RHpqcY&_nc_zt=23&_nc_ht=scontent-waw2-2.cdninstagram.com&_nc_gid=y3us1WuVWIreKYFTkntZSA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWRO2J2RGNomNBLSHtclDJTdN4TyxVztT_l0Fwc59d33A&oe=6B1A7B02"
+      "https://scontent-mad2-1.cdninstagram.com/v/t51.82787-15/940932066_18117416009465670_6814401149251759432_n.webp?_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDU5MjE3NzE3MTc0NzgyOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5BTSJ9&_nc_ohc=umOid7nKZ9gQ7kNvwEIe1Ed&_nc_oc=AdqrAsGXKHI3Tk7LwZ2CPRR75BpKq-EPVebCv-wTQ4BRpBKoPoIyoWkMK_T7i2TT_3U&_nc_zt=23&_nc_ht=scontent-mad2-1.cdninstagram.com&_nc_gid=ey6N1ObFHMCpEioiZcGVkA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQX1eqL04mS_qzvhx_GqjerOSQ5UAvDkc5Feb4fS0NGZKw&oe=6B1E3742"
     ],
     "imageKeys": [
       "ig:DghRyftpVP1:0"
     ],
-    "collectedAt": "2026-12-05T23:58:04.121Z"
+    "collectedAt": "2026-12-08T18:43:06.132Z"
+  },
+  {
+    "market": "Nevada",
+    "offerId": "ig-Dgr6I-SBPBQ",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post de ofertas (Instagram)",
+    "blockValidity": true,
+    "stores": [
+      "Nevada"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @redenevada",
+    "postedAt": "2026-12-08T11:34:56.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/Dgr6I-SBPBQ/",
+    "images": [
+      "https://instagram.fgdl9-1.fna.fbcdn.net/v/t51.82787-15/952287718_18583296385075787_1517546365185697255_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzU4NDM5MzQ1MDI4NzE4NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMzIwMC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=97QO8QUpSnoQ7kNvwFR1JjX&_nc_oc=Adob1lR07ke173BYXcfWtdwZPQ5Drh80gtwbSxM2fhSi8xHJuaookg5rfndZrUnqeuE&_nc_zt=23&_nc_ht=instagram.fgdl9-1.fna&_nc_gid=_U-kbQo6xOJKppa2j49Jvw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUoXXOIqAlYqQcH4YJfaJE9Jums-boc8IM6NH3agpnu1w&oe=6B1E163A"
+    ],
+    "imageKeys": [
+      "ig:Dgr6I-SBPBQ:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.132Z"
+  },
+  {
+    "market": "Nevada",
+    "offerId": "ig-DgqO07XhfXD",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post de ofertas (Instagram)",
+    "blockValidity": true,
+    "stores": [
+      "Nevada"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @redenevada",
+    "postedAt": "2026-12-07T19:56:59.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/DgqO07XhfXD/",
+    "images": [
+      "https://scontent-den2-1.cdninstagram.com/v/t39.30808-6/935921436_1615408677296749_3375911121761301811_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzExMjQyNDk1NTE4MDQ4Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=N-S8w1dTskUQ7kNvwE7eOJr&_nc_oc=AdrzKpyC1wVJnyqfz8biC044AUPp2Grl8j6cTK5lGMNVxWm7-Cu9U0v0qfxtJIjIguCqF6rU5GLMPYmEAotPvEO7&_nc_zt=23&_nc_ht=scontent-den2-1.cdninstagram.com&_nc_gid=dug15DxIqyfKhepzRJNrtQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXKWHogyQPI1LoHppnTm64zXTkAFTweKMefEcWQu8ByUg&oe=6B1E3392"
+    ],
+    "imageKeys": [
+      "ig:DgqO07XhfXD:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.132Z"
+  },
+  {
+    "market": "Bom Preço Lins",
+    "offerId": "ig-Dgr6JsvFJyr",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Instagram de 08/12",
+    "fallbackUntil": "2026-12-12T02:59:59.000Z",
+    "fallbackNote": "post de 08/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Bom Preço Lins"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @bomprecolins",
+    "postedAt": "2026-12-08T11:34:50.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/Dgr6JsvFJyr/",
+    "images": [
+      "https://scontent-mel1-1.cdninstagram.com/v/t51.82787-15/948605373_18653085400065085_5940534793384360869_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzU4NDIzNzY0OTcwODUzMw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQVVDUXQ3a0hWZ0YifQ%3D%3D&_nc_ohc=duQatOG__VoQ7kNvwEkRGsb&_nc_oc=AdrHoLKREenF5GhbrgxYV4JcY3id8dFfDGPpxKRVMJYjSc6DVivsajAsgUconpHXlWM&_nc_zt=23&_nc_ht=scontent-mel1-1.cdninstagram.com&_nc_gid=usYJKmeq-Q9wn7BNrucGdA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVlDH6VYGC054IIo6xPk2tXJwL4O5xHP5brTuqtKEDNxw&oe=6B1E24E4",
+      "https://scontent-mel1-1.cdninstagram.com/v/t51.82787-15/948605366_18653085436065085_1058871161057037273_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzU4NDMyNDMyMDgxNzI4MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQVVDUXQ3a0hWZ0YifQ%3D%3D&_nc_ohc=SCgrg9v1UgcQ7kNvwHD3POC&_nc_oc=AdoxmLI81BpKXh6YZWchY0VK7AII6TWotmuKuqvnc_Hvg8LQoVrPTeIao8ku5GhsSKI&_nc_zt=23&_nc_ht=scontent-mel1-1.cdninstagram.com&_nc_gid=usYJKmeq-Q9wn7BNrucGdA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQV7nw1GdSjmObPyzPMpPN0-V87Avy50iBAHn4fn9OMoGg&oe=6B1E10E4",
+      "https://scontent-mel1-1.cdninstagram.com/v/t51.82787-15/952329475_18653085466065085_826350503756311713_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzU4NDM0NjM3NDQ1MjY3Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQVVDUXQ3a0hWZ0YifQ%3D%3D&_nc_ohc=o98FwxMvfPYQ7kNvwGk8TR2&_nc_oc=AdopqWz0ExfP5NHbrAZaXICOAuqPaBjdZc4TjuBoAZVOLIhT6FrHC-VLyeqLnWmr7DY&_nc_zt=23&_nc_ht=scontent-mel1-1.cdninstagram.com&_nc_gid=usYJKmeq-Q9wn7BNrucGdA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQW3bgrRGYAHSKQr916d3Kns5KIPo4OYCEpBG-hTCmFKkw&oe=6B1E12A7"
+    ],
+    "imageKeys": [
+      "ig:Dgr6JsvFJyr:0",
+      "ig:Dgr6JsvFJyr:1",
+      "ig:Dgr6JsvFJyr:2"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.132Z"
+  },
+  {
+    "market": "Serve Mais Lins",
+    "offerId": "ig-Dgh47xnPLDF",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Instagram de 04/12",
+    "fallbackUntil": "2026-12-08T02:59:59.000Z",
+    "fallbackNote": "post de 04/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Serve Mais Lins"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @servemais_lins",
+    "postedAt": "2026-12-04T14:11:48.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/Dgh47xnPLDF/",
+    "images": [
+      "https://instagram.fbio3-1.fna.fbcdn.net/v/t51.82787-15/942345487_18111679040309962_4525337301931077913_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDc2NDMzODY4MDgwMzUyNQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5EOSJ9&_nc_ohc=C1_UrvPE_bUQ7kNvwE03dX9&_nc_oc=Ado19XwqieG6NBT-8-SdVGia8asNoTkKUXA9ZnhL1sLeiVX9cTXRilU0txXamKc5ptk&_nc_zt=23&_nc_ht=instagram.fbio3-1.fna&_nc_gid=wiG5WsX3ElnPfw4y9p9qzw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUW1yTB1geV5rOM0UNtjmJPUYKh-bD7GFfXjzwRKzP_gA&oe=6B1E16A9"
+    ],
+    "imageKeys": [
+      "ig:Dgh47xnPLDF:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.132Z"
+  },
+  {
+    "market": "Serve Mais Lins",
+    "offerId": "ig-DgqM91mPqX4",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Instagram de 07/12",
+    "fallbackUntil": "2026-12-11T02:59:59.000Z",
+    "fallbackNote": "post de 07/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Serve Mais Lins"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @servemais_lins",
+    "postedAt": "2026-12-07T19:40:45.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/DgqM91mPqX4/",
+    "images": [
+      "https://instagram.fntr10-1.fna.fbcdn.net/v/t51.82787-15/945584791_18112251827309962_3950576156098668645_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzEwNDI0MTE0MTk4MjcxMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5EOSJ9&_nc_ohc=dac0Le5GBPsQ7kNvwETO0kj&_nc_oc=Adq51NJ_sf1zG7Tf09KaEeFf0VpNx6dSK2hSVl5Q_X8fGtHe5wbSwchSEHs8YKE2bDc&_nc_zt=23&_nc_ht=instagram.fntr10-1.fna&_nc_gid=nP15tMEwbRuHQam1a24Bcg&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWBxFu2NBuFtJwDnKMcTcvkqcS5k8AAwI3ZbS-wJ0KXaw&oe=6B1E259A"
+    ],
+    "imageKeys": [
+      "ig:DgqM91mPqX4:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.132Z"
+  },
+  {
+    "market": "Mercadinho Parceiro",
+    "offerId": "ig-Dgqfv_cx_62",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Instagram de 07/12",
+    "fallbackUntil": "2026-12-11T02:59:59.000Z",
+    "fallbackNote": "post de 07/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Mauá"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Mercadinho Parceiro"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @mercadinhoparceiro",
+    "postedAt": "2026-12-07T22:25:06.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/Dgqfv_cx_62/",
+    "images": [
+      "https://scontent-waw2-2.cdninstagram.com/v/t51.82787-15/943804357_18104118917389709_2302114303748907766_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzE4Njg1MjUzMTY2NjYxNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTI0OC5zZHIucmVndWxhcl9waG90by5DMy5fMCJ9&_nc_ohc=rsxNmj_fGJAQ7kNvwGG65nc&_nc_oc=Adoz7ce4qnfcq3JTp2D51NSbpLJ1A2e048jJ1cUtHd21Zwo-DWuR-Xg19BSsENPdHKA&_nc_zt=23&_nc_ht=scontent-waw2-2.cdninstagram.com&_nc_gid=72p4tZ6hoi8GjHrekItTfw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVk7hxEQrlQCzNUnZr-norcX1jIv_9vgGWmEdmGdkik3w&oe=6B1E39FF"
+    ],
+    "imageKeys": [
+      "ig:Dgqfv_cx_62:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.132Z"
+  },
+  {
+    "market": "Nevada",
+    "offerId": "ig-DgksAEhBAXo",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post de ofertas (Instagram)",
+    "blockValidity": true,
+    "stores": [
+      "Nevada"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @redenevada",
+    "postedAt": "2026-12-05T16:16:27.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/DgksAEhBAXo/",
+    "images": [
+      "https://scontent-mrs2-1.cdninstagram.com/v/t39.30808-6/935065396_1612650114239272_4902805285766204502_n.jpg?stp=c0.0.1079.1326a_dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTU1MTg2NzY5NzUxMjM5Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5GeSJ9&_nc_ohc=QhBiIAvQe94Q7kNvwETRCTd&_nc_oc=AdruYwJqb4C_Qk88gNmFAt29evn2zlT5kd79ThcYqU_ociZh00kHaveKK08HvhMvJts&_nc_zt=23&_nc_ht=scontent-mrs2-1.cdninstagram.com&_nc_gid=VvMGdeO84ToN2HTDZa4Zkw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUv-QnJ8RvC7AsKbHbvcvGjfgUo0fjxuAbpvS3mPeJ8ww&oe=6B1E126F",
+      "https://scontent-mrs2-1.cdninstagram.com/v/t39.30808-6/931977693_1612650080905942_2844110386901554811_n.jpg?stp=c0.1.1078.1324a_dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTU1MTg2NzkwNzA2NjY1Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA3OC5zZHIucmVndWxhcl9waG90by5DMy5GeSJ9&_nc_ohc=u0bQcd7s7uAQ7kNvwEZv9d7&_nc_oc=Adp0jX3rZJF7o-Cw3owPTU73URPSGt4EquAlkpGHc6MgWz8SfeZEpmcDRsOG0SxGW3U&_nc_zt=23&_nc_ht=scontent-mrs2-1.cdninstagram.com&_nc_gid=VvMGdeO84ToN2HTDZa4Zkw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVa57q_K6rny3bHBcEsM7wVaGXzfJRUp_iSozM0ar00gQ&oe=6B1E0C03"
+    ],
+    "imageKeys": [
+      "ig:DgksAEhBAXo:0",
+      "ig:DgksAEhBAXo:1"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.132Z"
+  },
+  {
+    "market": "Serve Mais Lins",
+    "offerId": "ig-Dgcy8FrxWXZ",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Instagram de 02/12",
+    "fallbackUntil": "2026-12-06T02:59:59.000Z",
+    "fallbackNote": "post de 02/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Serve Mais Lins"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @servemais_lins",
+    "postedAt": "2026-12-02T14:43:13.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/Dgcy8FrxWXZ/",
+    "images": [
+      "https://instagram.fpmo1-1.fna.fbcdn.net/v/t51.82787-15/938849163_18111349979309962_8785963522961458920_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MzMzMDU5NzA2OTA4ODIxNw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5EOSJ9&_nc_ohc=QHCDiN_XcSEQ7kNvwEECz9U&_nc_oc=AdobWCL-mnwm9HDaJD7u3xOMyn8VA15rjqbd0XgxvDimrkSuA6twrv5x4ww98pdnO4M&_nc_zt=23&_nc_ht=instagram.fpmo1-1.fna&_nc_gid=7fsb4W1we10l0-GWbqNONA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXmD44Qqm_c-UHG8q5Q6WnAnP0Fj3tvQyAyoG3ZiVEm2w&oe=6B1E1079"
+    ],
+    "imageKeys": [
+      "ig:Dgcy8FrxWXZ:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.132Z"
+  },
+  {
+    "market": "Lourencini",
+    "offerId": "ig-DgkFvTLgUVb",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post de ofertas (Instagram)",
+    "blockValidity": true,
+    "stores": [
+      "Lourencini"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @lourencinisupermercados",
+    "postedAt": "2026-12-05T10:42:07.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/DgkFvTLgUVb/",
+    "images": [
+      "https://scontent-lhr11-1.cdninstagram.com/v/t39.30808-6/930213076_1583044493851318_6293166265048776311_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTM4MzU4MjI5Njk2MDIyOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMyLkFTIn0%3D&_nc_ohc=k5laF53dfHIQ7kNvwHDmn_Q&_nc_oc=AdoSDMJkH2kPD7vwide3tRGZcjLuZwzcbUksP2SB6gEcsPteqFXXoqVqDgpneqiKJyk&_nc_zt=23&_nc_ht=scontent-lhr11-1.cdninstagram.com&_nc_gid=gSMnMKNuIvMzmFy5STZvnA&_nc_ss=70b8c&_nc_ct=FQQ1CCw8FQgVAiUEAAAA&oh=00_AQVd8MPEJ9DWyRuEcH4Us_DnQkbagCgePxCs5gv6xDJ3Ig&oe=6B1E31E5",
+      "https://scontent-lhr11-1.cdninstagram.com/v/t39.30808-6/934107363_1583044503851317_3698814764384751242_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTM4MzU4MjY3NDQ0ODUxOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMyLkFTIn0%3D&_nc_ohc=YUIqmHllzd8Q7kNvwFkG1BQ&_nc_oc=Adotyh_7VEV_nORZ6e-Jim_heW9tJz9TSOWoUfkVoA-kyxms3jPinMiQA1vBXd16UUg&_nc_zt=23&_nc_ht=scontent-lhr11-1.cdninstagram.com&_nc_gid=gSMnMKNuIvMzmFy5STZvnA&_nc_ss=70b8c&_nc_ct=FQQ1CCw8FQgVAiUEAAAA&oh=00_AQVGxAJQlMVV25kyYdeJv5Ytp7_1YFKa8R7FU0Cc6pQhjg&oe=6B1E2D76",
+      "https://scontent-lhr11-1.cdninstagram.com/v/t39.30808-6/931611726_1583044507184650_7727385089230929646_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTM4MzU4NDI4NTAxMzk2Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMyLkFTIn0%3D&_nc_ohc=z5kF1b60gJMQ7kNvwFNuvM_&_nc_oc=Adpi6MZxsb7ZjpeCpAZpdggIba6P2n99DVXXwdUZfbH1CA4-U16VzlGGu_87u2sBUNw&_nc_zt=23&_nc_ht=scontent-lhr11-1.cdninstagram.com&_nc_gid=gSMnMKNuIvMzmFy5STZvnA&_nc_ss=70b8c&_nc_ct=FQQ1CCw8FQgVAiUEAAAA&oh=00_AQV4qvPRrNUdneybvfHRikOeO9bItVhqCwesnjqresy1Qg&oe=6B1E2D60"
+    ],
+    "imageKeys": [
+      "ig:DgkFvTLgUVb:0",
+      "ig:DgkFvTLgUVb:1",
+      "ig:DgkFvTLgUVb:2"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.132Z"
   },
   {
     "market": "Mercadinho Parceiro",
@@ -417,96 +451,12 @@
     "via": "apify",
     "link": "https://www.instagram.com/p/DggMBHOR1Q5/",
     "images": [
-      "https://scontent-itm1-1.cdninstagram.com/v/t51.82787-15/942479122_18103655429389709_5754272838770477763_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDI4NTMxODQxMjA2MzgwMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTI0OC5zZHIucmVndWxhcl9waG90by5DMy5fMCJ9&_nc_ohc=12dSEG4tNI8Q7kNvwHW9Wsu&_nc_oc=Ado33Ywo_q4bazikFBoX6mCW1xk9p907WN2E0hfxT0ogEcDfDxP2eWqDSShKXKQ19Ew&_nc_zt=23&_nc_ht=scontent-itm1-1.cdninstagram.com&_nc_gid=VZLsKOreHuwt3oAL9ffq2Q&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXllsQ7MQWgWzxXXtU0Lc10-MOL0uvechgXwQ93uobJ7Q&oe=6B1A5EC7"
+      "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/942479122_18103655429389709_5754272838770477763_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDI4NTMxODQxMjA2MzgwMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTI0OC5zZHIucmVndWxhcl9waG90by5DMy5fMCJ9&_nc_ohc=BUMiznJYCAEQ7kNvwHbwKBF&_nc_oc=Adp0LyqYHPymbB7GbSQ_EnQsFw2qwl-Y2dgCIzeiDpXM0rK2WTp0FyUNgn6Ud4KIvIM&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=wIgyuXpHeZ3GMxPumcrlVA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVR8kRjPAzUvPh33oAjUuWpKbu4PtEZyNOo21G9ZRZNWA&oe=6B1E1B07"
     ],
     "imageKeys": [
       "ig:DggMBHOR1Q5:0"
     ],
-    "collectedAt": "2026-12-05T23:58:04.121Z"
-  },
-  {
-    "market": "Nevada",
-    "offerId": "ig-Dgh2Rn8hQUj",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post de ofertas (Instagram)",
-    "blockValidity": true,
-    "stores": [
-      "Nevada"
-    ],
-    "storeScope": "Ofertas publicadas no Instagram @redenevada",
-    "postedAt": "2026-12-04T13:48:31.000Z",
-    "via": "apify",
-    "link": "https://www.instagram.com/p/Dgh2Rn8hQUj/",
-    "images": [
-      "https://scontent-waw2-2.cdninstagram.com/v/t39.30808-6/936168595_1611297294374554_7911388458692506981_n.jpg?stp=c0.0.1079.1326a_dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDc1MjYzMjE5ODU2MDU3Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5GeSJ9&_nc_ohc=4gnbjuwi9esQ7kNvwH3uoRf&_nc_oc=AdoBObMsBW45QK77Hrf3jyqiTRCLmi8klfESGw-JqPSIPalU7BeLB96T_X0UgnH23xU&_nc_zt=23&_nc_ht=scontent-waw2-2.cdninstagram.com&_nc_gid=dIIge14JmHxbOOGSBqYVkg&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQU7s27mrVVz7ivGCO1ZGQaK-Xi_CgD4QdQJAdJ5Ogm0Hw&oe=6B1A9359",
-      "https://scontent-waw2-1.cdninstagram.com/v/t39.30808-6/930663231_1611297304374553_8773145885256776983_n.jpg?stp=c0.1.1078.1324a_dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDc1MjYzMjA1NjAzNTY3NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA3OC5zZHIucmVndWxhcl9waG90by5DMy5GeSJ9&_nc_ohc=OOE-AFO2bg4Q7kNvwGwUAdV&_nc_oc=AdrREOcaHtkIiJkv9npGglUBDXbS2yKD5HVxrtJbBdXIsVPFOGxiBrN4BFgGSegqVcc&_nc_zt=23&_nc_ht=scontent-waw2-1.cdninstagram.com&_nc_gid=dIIge14JmHxbOOGSBqYVkg&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVG_bpsuOyzcEHXNTxSfyVt5Jlqn6cCofgAGc-j31FqBQ&oe=6B1A61CC"
-    ],
-    "imageKeys": [
-      "ig:Dgh2Rn8hQUj:0",
-      "ig:Dgh2Rn8hQUj:1"
-    ],
-    "collectedAt": "2026-12-05T23:58:04.121Z"
-  },
-  {
-    "market": "Lourencini",
-    "offerId": "ig-Dgf_1vrlniy",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post de ofertas (Instagram)",
-    "blockValidity": true,
-    "stores": [
-      "Lourencini"
-    ],
-    "storeScope": "Ofertas publicadas no Instagram @lourencinisupermercados",
-    "postedAt": "2026-12-03T20:33:36.000Z",
-    "via": "apify",
-    "link": "https://www.instagram.com/p/Dgf_1vrlniy/",
-    "images": [
-      "https://scontent-ams4-1.cdninstagram.com/v/t39.30808-6/932879025_1581951660627268_248520439552186476_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDIzMTc0NDYzMTAwMDc0OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=T-jmYpWJBjoQ7kNvwEHN7c4&_nc_oc=AdqIaH2njBcA1el8fs2kswMIhir4aHZ8bt8_DtXwUZqs42-dKkkP8JG14baUIRXdJwqL_3iWG2ERaoHBcMJPAJum&_nc_zt=23&_nc_ht=scontent-ams4-1.cdninstagram.com&_nc_gid=06xYrS21K5vqBpRSWJgJRA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWj7Af6l-45E-sObsjqHH6jx_Mxy4_612UJ7Zy_Bg5RYw&oe=6B1A7869",
-      "https://scontent-ams4-1.cdninstagram.com/v/t39.30808-6/933120719_1581951657293935_1971157122404119500_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDIzMTc0NTIwOTgwMTk2Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=YT8uGVUvckgQ7kNvwHzLgga&_nc_oc=AdpnUs9kN5c1GHGYLQZNhAUl7lwVS_XGE5KS2WnI-WtxEp9_UVda7ZifVW7IlKhrr23AbsjRs6NDiiBXu6_cHfpu&_nc_zt=23&_nc_ht=scontent-ams4-1.cdninstagram.com&_nc_gid=06xYrS21K5vqBpRSWJgJRA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWbr3gOH6mUk5AwMkwS31_VsGfOd5ig2k5TbHRbZ0LYOQ&oe=6B1A720E",
-      "https://scontent-ams2-1.cdninstagram.com/v/t39.30808-6/933424323_1581951663960601_6179647838222082288_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDIzMTc0NDUzODY5NTEzOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=GUPNvmeuJSMQ7kNvwHJ1cfT&_nc_oc=Adp1-DninjVIHTY6IAbqYuseelju1ANg0d1Me_nzYgNdWS0UeuyA0H0LyS38w1BMBD9Zmt-qo9Es_fhvfxyk0XZ9&_nc_zt=23&_nc_ht=scontent-ams2-1.cdninstagram.com&_nc_gid=06xYrS21K5vqBpRSWJgJRA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQX7Qq10wE04KdcA5bCCyN5ijSSM6i8UzGnP1RyThLyXGg&oe=6B1A8AA1"
-    ],
-    "imageKeys": [
-      "ig:Dgf_1vrlniy:0",
-      "ig:Dgf_1vrlniy:1",
-      "ig:Dgf_1vrlniy:2"
-    ],
-    "collectedAt": "2026-12-05T23:58:04.121Z"
-  },
-  {
-    "market": "Lourencini",
-    "offerId": "ig-Dgf_ZxalrIz",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post de ofertas (Instagram)",
-    "blockValidity": true,
-    "stores": [
-      "Lourencini"
-    ],
-    "storeScope": "Ofertas publicadas no Instagram @lourencinisupermercados",
-    "postedAt": "2026-12-03T20:29:47.000Z",
-    "via": "apify",
-    "link": "https://www.instagram.com/p/Dgf_ZxalrIz/",
-    "images": [
-      "https://scontent-nrt6-1.cdninstagram.com/v/t39.30808-6/933165630_1581945573961210_434301914924538956_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDIyOTgxODk2NzI4OTM2Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=p2HEdqcrvKcQ7kNvwF_Rzvj&_nc_oc=AdorBVXl6QUHljjXvGINVHefPT9D9exMK7pooEcZQNxrvKUsAwe_RseB2MKN0klYVrWLEOwoQzXjJ5w0v3VSgCy6&_nc_zt=23&_nc_ht=scontent-nrt6-1.cdninstagram.com&_nc_gid=29pa4OndxGkF7R6GYxcxoQ&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWzfhDL-RaPqzyQ3GzLXwRSoDxAA3P1P_c4MNeT2-vDdg&oe=6B1A8E76",
-      "https://scontent-nrt6-1.cdninstagram.com/v/t39.30808-6/933120258_1581945577294543_3088997455432796280_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDIyOTgxOTYzODM3MTE3Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=60hCUpexyN0Q7kNvwHTmPb1&_nc_oc=Adrg7kJOLJEEzrKRcspbqjtlszXkSHCclJa5fXmxWUxrRiOFyjXIO6z19oechFj9DtaUt5UEf9Cj3MOuTH-q5nAA&_nc_zt=23&_nc_ht=scontent-nrt6-1.cdninstagram.com&_nc_gid=29pa4OndxGkF7R6GYxcxoQ&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUlW5IAyrB6-LTeP9MgS4rmD-ULrlfUtipyxMq4LLOyXw&oe=6B1A8A7B",
-      "https://scontent-nrt6-1.cdninstagram.com/v/t39.30808-6/933164458_1581945593961208_982853901068653710_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDIyOTgxOTE2MDIyODU3Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=S9ECCK3OJsoQ7kNvwGAc63q&_nc_oc=AdooOdHkzijGb8ATOEIuZ7gzZ9WNRywYmxcUw2DgPqNwYkLnqfXZpfThnZCFix4tEbyS-FQB6rIHsG1Gz99UssfY&_nc_zt=23&_nc_ht=scontent-nrt6-1.cdninstagram.com&_nc_gid=29pa4OndxGkF7R6GYxcxoQ&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUo7dQSZSkA5h3OzBR6Vwu6KOIPBLwvvO_Mya0nk8bjBg&oe=6B1A5FCD",
-      "https://scontent-nrt6-1.cdninstagram.com/v/t39.30808-6/933424400_1581945613961206_6470445721193466668_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDIyOTgxODQ3MjMzNDQzNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=e3QnBSHtml8Q7kNvwFktDD-&_nc_oc=AdrPZBEVtzimHU3K4qwSOMSqmBMRpKKn-C6B4OYYMMwsJeDhpTCk_U8YMucfgPx3xm4AeOQUjodCT1gIUKUxwmRp&_nc_zt=23&_nc_ht=scontent-nrt6-1.cdninstagram.com&_nc_gid=29pa4OndxGkF7R6GYxcxoQ&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWWQx_hbctwb_mSKKLuRaBz-nvp0n0HpZLLtJLa6dnYLg&oe=6B1A5BA0",
-      "https://scontent-nrt6-1.cdninstagram.com/v/t39.30808-6/933165193_1581945617294539_2310394419685721071_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDIyOTgxOTk3Mzg5NzA0Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=us-NdCkcXYYQ7kNvwG3B3YS&_nc_oc=Adpg_MPmfaUd2vfyRG2jhCRs8tjy4Ah54-ZuKNPg1DvMviJSOxfhF3MJ5gsVlfOwFayjxwUA8soBQo2a80HbDQt-&_nc_zt=23&_nc_ht=scontent-nrt6-1.cdninstagram.com&_nc_gid=29pa4OndxGkF7R6GYxcxoQ&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWLXIQNkRBflJ-OAXz1cLGceHDLD-Z8XE5CoRjFc-s_kg&oe=6B1A7F6D",
-      "https://scontent-nrt6-1.cdninstagram.com/v/t39.30808-6/933166249_1581945633961204_5752458656982224013_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDIyOTgxODc5OTUzMDI2MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=Rr-Gms_fqt4Q7kNvwE7a6w-&_nc_oc=Adrfdk6orO-EiZjXOCOBt6MWB6bRzgIcvi7FUVf7snxR-L9nVZJBuTQKDEA3io9VoI4mA8Nao1MJd_pPuUzIGczX&_nc_zt=23&_nc_ht=scontent-nrt6-1.cdninstagram.com&_nc_gid=29pa4OndxGkF7R6GYxcxoQ&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWb-s6QWuWD-PMS_c8I0xEABP9GpDL_pjXtJ8Dr7S68EQ&oe=6B1A7F0B",
-      "https://scontent-nrt1-1.cdninstagram.com/v/t39.30808-6/933120322_1581945643961203_4655561038132691342_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDIyOTgyMDEwODEyMTg2Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=fcRfto7JMbcQ7kNvwE5hhkN&_nc_oc=AdqBrSaboWMwHoNm2OU_MCNUpIsjdFqCJvzfRjEFtYJfmuvHmfN6oD_0jzCaLV2bjBpsmfvJO0kL9w_cLAv6BHNa&_nc_zt=23&_nc_ht=scontent-nrt1-1.cdninstagram.com&_nc_gid=29pa4OndxGkF7R6GYxcxoQ&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXdS51upJEDcff0QmBrCf0GPVxN9sEzQnuRSUwsdZ38QA&oe=6B1A6FEA"
-    ],
-    "imageKeys": [
-      "ig:Dgf_ZxalrIz:0",
-      "ig:Dgf_ZxalrIz:1",
-      "ig:Dgf_ZxalrIz:2",
-      "ig:Dgf_ZxalrIz:3",
-      "ig:Dgf_ZxalrIz:4",
-      "ig:Dgf_ZxalrIz:5",
-      "ig:Dgf_ZxalrIz:6"
-    ],
-    "collectedAt": "2026-12-05T23:58:04.121Z"
+    "collectedAt": "2026-12-08T18:43:06.132Z"
   },
   {
     "market": "Lourencini",
@@ -523,11 +473,11 @@
     "via": "apify",
     "link": "https://www.instagram.com/p/DgieLSBFX8i/",
     "images": [
-      "https://instagram.fmel20-1.fna.fbcdn.net/v/t39.30808-6/937175747_1583040667185034_1405316318529299797_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDkyODExNzI2NTIwNzU2OQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=VHqEfJn-6ggQ7kNvwFsR_yW&_nc_oc=AdrgKfRQXKROCT5EFat9E8AygGc1MHU0jtFXgLEmmdiKD72hCkktF-RVztn_jOfQeHU&_nc_zt=23&_nc_ht=instagram.fmel20-1.fna&_nc_gid=joq76GZoxKVZZ5CqJQOZAw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUyqNLgaS2kuhNRsuQ80SEIxvOmB6KDDtXh51cGdYczPw&oe=6B1A7F0A",
-      "https://instagram.fmel20-1.fna.fbcdn.net/v/t39.30808-6/934958492_1583040713851696_1692412477374386141_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDkyODExNzUyNTI3MzI0OQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=RDnyK4X2Q4gQ7kNvwESjoCC&_nc_oc=AdrueqHB7uU8wIvBjb0OWtj2htGbFUZTz8SQ3BAV62CrNQIw7ItkdU9s5njLLBsdu2I&_nc_zt=23&_nc_ht=instagram.fmel20-1.fna&_nc_gid=joq76GZoxKVZZ5CqJQOZAw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQU7o9tq--71CAWuxWVLxsgsUIHYtonDIrhKudsR0enDTg&oe=6B1A9160",
-      "https://instagram.fmel20-1.fna.fbcdn.net/v/t39.30808-6/933409240_1583040717185029_4597008112074401581_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDkyODExNzMyMzkzMjY5Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=-aeGRNi4mtQQ7kNvwEbH_8Y&_nc_oc=Ados1SSfxgOYLLf3qhUthgsd8_Qqqo6ExzNXZPrJL2aCIT8ptVMvgTpgEPrMCAdSZcA&_nc_zt=23&_nc_ht=instagram.fmel20-1.fna&_nc_gid=joq76GZoxKVZZ5CqJQOZAw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUXUvyTNXYv9At8LzRXnnbkhD-YK6O0BiOqBNiJDFbyRA&oe=6B1A8FC8",
-      "https://instagram.fmel20-1.fna.fbcdn.net/v/t39.30808-6/932656596_1583040723851695_1428557128613875719_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDkyODExNzI1Njg3MzYwNw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=x7o9k8o80n0Q7kNvwGCAUk3&_nc_oc=AdpaDL20tIMfOtRdg0kMsQMf0nhvN8kqbaWFIO5Q1RDueDLgWih94bF-cWLdTZPIfjQ&_nc_zt=23&_nc_ht=instagram.fmel20-1.fna&_nc_gid=joq76GZoxKVZZ5CqJQOZAw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUtQBndJklMFk_-abxqbAg4QDOGhHlSp7vboSOBPHFdxA&oe=6B1A8377",
-      "https://instagram.fmel20-1.fna.fbcdn.net/v/t39.30808-6/932419193_1583040727185028_3676660270846736770_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDkyODExODEyOTI3NjY3Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=AidQ2eMARIwQ7kNvwFFL88B&_nc_oc=Adq47xUu4O0BQAwWb3eXjgt1HfpYLgCYAVy7Y5bzVNe54fO1C7Fjdcs7Ar9XWzXGJAE&_nc_zt=23&_nc_ht=instagram.fmel20-1.fna&_nc_gid=joq76GZoxKVZZ5CqJQOZAw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWM2tWWXI1LNhz6RTgH_sryEqeuhIORgYrBIe7D_F49RQ&oe=6B1A6479"
+      "https://scontent-atl3-2.cdninstagram.com/v/t39.30808-6/937175747_1583040667185034_1405316318529299797_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDkyODExNzI2NTIwNzU2OQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLiFBVUNRdDdrSFZnRiJ9&_nc_ohc=c11_7-haYAAQ7kNvwGQVMn9&_nc_oc=Adq0Nenay9GcbfJEOVqgS6SbRKQDRTkKVKYM7qQYzD7qi-_2nZ4r2wQS3ZUtSbu5tSTORu85dI8PybYMbZbVdpn6&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&_nc_gid=wYEjizbtYU56pnGYApPGDg&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVMAeNpKogDIIKuig-R6qFHb9OYuY9ntMsJhVX-88AVwg&oe=6B1E3B4A",
+      "https://scontent-atl3-1.cdninstagram.com/v/t39.30808-6/934958492_1583040713851696_1692412477374386141_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDkyODExNzUyNTI3MzI0OQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLiFBVUNRdDdrSFZnRiJ9&_nc_ohc=Zsy0LlhpQg0Q7kNvwHv7VMi&_nc_oc=Adoy15iJDYs9m_2x1zCcqEf1x14ia_VsA_0g10KUWbRTYRnkaBKyz1sJWBvMybc7E1d4uuYJzjJsXad9AN_5QtHQ&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&_nc_gid=wYEjizbtYU56pnGYApPGDg&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXkYiLbANtalFJcU_fX_W_iaFz2jOE274WbqmMStFqRLQ&oe=6B1E1560",
+      "https://scontent-atl3-2.cdninstagram.com/v/t39.30808-6/933409240_1583040717185029_4597008112074401581_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDkyODExNzMyMzkzMjY5Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLiFBVUNRdDdrSFZnRiJ9&_nc_ohc=BG3hNBlsjOkQ7kNvwGFunVx&_nc_oc=AdqTM23O1WzmlnQdTfmrY_k2MZWOkLzsF-NzuZGTNM1r2G2OoD49LoOgf26hoB4J7tIGysZjV7WnZHYpJMCpNGXz&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&_nc_gid=wYEjizbtYU56pnGYApPGDg&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVXMCu4wcxRb0icKtLJhe8ZO1AyAe0F4sV-oi7LUf6PXw&oe=6B1E13C8",
+      "https://scontent-atl3-2.cdninstagram.com/v/t39.30808-6/932656596_1583040723851695_1428557128613875719_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDkyODExNzI1Njg3MzYwNw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLiFBVUNRdDdrSFZnRiJ9&_nc_ohc=0wEmaXAU0jEQ7kNvwHFyBZJ&_nc_oc=Adr5vEYEmoi1D9PZQ69vbQQ4rSh3TnflSLj5xUo3Fw2Oo3LKe_tJ-EF8-yavKUrJPBJVGW1Vq2OdPZPDdbj0YyoQ&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&_nc_gid=wYEjizbtYU56pnGYApPGDg&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQU3wEjEXWkLAGlHx4rMXl7-QXgwn14y_zAFv4zdHCRbAQ&oe=6B1E0777",
+      "https://scontent-atl3-2.cdninstagram.com/v/t39.30808-6/932419193_1583040727185028_3676660270846736770_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDkyODExODEyOTI3NjY3Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLiFBVUNRdDdrSFZnRiJ9&_nc_ohc=lUG4cm2QCEgQ7kNvwHDOsHI&_nc_oc=AdqZksmF5kkRdV4qFoxxyj5IDK-WrqV_iIH07zrky7_8mJdW0_PRsl7M-rToknbmAOeeVBIBRRwVlKsbXhLuIFVz&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&_nc_gid=wYEjizbtYU56pnGYApPGDg&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWGmxLiTiHxw3UPwAQfhuhc3CaXNLpuorEMzkaOmZq_dg&oe=6B1E20B9"
     ],
     "imageKeys": [
       "ig:DgieLSBFX8i:0",
@@ -536,7 +486,346 @@
       "ig:DgieLSBFX8i:3",
       "ig:DgieLSBFX8i:4"
     ],
-    "collectedAt": "2026-12-05T23:58:04.121Z"
+    "collectedAt": "2026-12-08T18:43:06.132Z"
+  },
+  {
+    "market": "Nevada",
+    "offerId": "ig-DgsCFwthD-K",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post de ofertas (Instagram)",
+    "blockValidity": true,
+    "stores": [
+      "Nevada"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @redenevada",
+    "postedAt": "2026-12-08T12:44:10.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/DgsCFwthD-K/",
+    "images": [
+      "https://scontent-fra3-1.cdninstagram.com/v/t39.30808-6/933955882_1616181470552803_6575454651844047238_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzYxOTM1NzA5Mjg4ODQ1OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQVVDUXQ3a0hWZ0YifQ%3D%3D&_nc_ohc=g2cdUZYnilgQ7kNvwEf-czN&_nc_oc=AdqLD1CF0iE8RatyosRzXZ-TiGCQ2KBFqDit_z-i8Ny5ZXrQiAvKXQ8mqGRYZAVCjV98dZ7c9XMiS00IiQtQULxA&_nc_zt=23&_nc_ht=scontent-fra3-1.cdninstagram.com&_nc_gid=Cnkm8RlbKk4nV92FhE10Hw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVMYaCrvezOwd3BR_YWj8d7akVsfOXzxWn7eM0Gp3S5jw&oe=6B1E2B81"
+    ],
+    "imageKeys": [
+      "ig:DgsCFwthD-K:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.132Z"
+  },
+  {
+    "market": "Nevada",
+    "offerId": "ig-Dgh2Rn8hQUj",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post de ofertas (Instagram)",
+    "blockValidity": true,
+    "stores": [
+      "Nevada"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @redenevada",
+    "postedAt": "2026-12-04T13:48:31.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/Dgh2Rn8hQUj/",
+    "images": [
+      "https://scontent-nrt6-1.cdninstagram.com/v/t39.30808-6/936168595_1611297294374554_7911388458692506981_n.jpg?stp=c0.0.1079.1326a_dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDc1MjYzMjE5ODU2MDU3Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5GeSJ9&_nc_ohc=bccZhWZBJxEQ7kNvwFi3Ve_&_nc_oc=AdrcXnT1uJU3GqIAowPIBazQRRXOMusEgyPg6DBBv95pgq0fkJIEVRGBkaN4cYhIDPwD887xE6PGx2Gv_xWiQzCl&_nc_zt=23&_nc_ht=scontent-nrt6-1.cdninstagram.com&_nc_gid=l7j7XAWmRwTmeB8UQHlGIg&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXQebA1NIa7F8bbSO3pWiaOhzShWFTb07Y7nWq7yAMAeQ&oe=6B1E1759",
+      "https://scontent-nrt1-1.cdninstagram.com/v/t39.30808-6/930663231_1611297304374553_8773145885256776983_n.jpg?stp=c0.1.1078.1324a_dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDc1MjYzMjA1NjAzNTY3NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA3OC5zZHIucmVndWxhcl9waG90by5DMy5GeSJ9&_nc_ohc=P7k22oNhsjsQ7kNvwFfFBg_&_nc_oc=AdoA74IuWH1JnXHaPr6qug4TJNWfP9hwVai5YGdCI0layOifIuD6IlzlGwVqrZDtN2qfiD_c2DrufsF0KxFAhlBO&_nc_zt=23&_nc_ht=scontent-nrt1-1.cdninstagram.com&_nc_gid=l7j7XAWmRwTmeB8UQHlGIg&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXCPkJ_cuK5DJjUiBhTrOWls68Qv7kdMlcVkxpu4laouQ&oe=6B1E1E0C"
+    ],
+    "imageKeys": [
+      "ig:Dgh2Rn8hQUj:0",
+      "ig:Dgh2Rn8hQUj:1"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.132Z"
+  },
+  {
+    "market": "Lourencini",
+    "offerId": "ig-Dgf_ZxalrIz",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post de ofertas (Instagram)",
+    "blockValidity": true,
+    "stores": [
+      "Lourencini"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @lourencinisupermercados",
+    "postedAt": "2026-12-03T20:29:47.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/Dgf_ZxalrIz/",
+    "images": [
+      "https://scontent-itm1-1.cdninstagram.com/v/t39.30808-6/933165630_1581945573961210_434301914924538956_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDIyOTgxODk2NzI4OTM2Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=Ynyn41-GkcUQ7kNvwHlSHnL&_nc_oc=Ado2P1V5G8rGJaelP31VrlJXsw5gX2wjmKc6m4ru4pdEnwh71bDOq8-SPuZoMF7gR-s&_nc_zt=23&_nc_ht=scontent-itm1-1.cdninstagram.com&_nc_gid=N346965zv2GHcw8FgvPRvA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXzkkrG4ndhF_rG9Y-dOdEEj-HERaiNlVQHgdtkjAZkzQ&oe=6B1E1276",
+      "https://scontent-itm1-1.cdninstagram.com/v/t39.30808-6/933120258_1581945577294543_3088997455432796280_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDIyOTgxOTYzODM3MTE3Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=bZorYwwhyY0Q7kNvwEH-i9h&_nc_oc=AdqQ-f6hUW9qPof33oGgfuHDIgSr6B0BwbDqfsjwMQQC4ZlVYc-20fvwaAk1cv_89xo&_nc_zt=23&_nc_ht=scontent-itm1-1.cdninstagram.com&_nc_gid=N346965zv2GHcw8FgvPRvA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWG1i335EgMLz2ftCjjBqQbHfW6FSBh3PnwH4PfpzBpxQ&oe=6B1E0E7B",
+      "https://scontent-itm1-1.cdninstagram.com/v/t39.30808-6/933164458_1581945593961208_982853901068653710_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDIyOTgxOTE2MDIyODU3Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=avt-rem-HswQ7kNvwEGKqxA&_nc_oc=AdpFsU0to3_ZdJiQC33IOMzEAoJghE5Fc3k-4upfGvSHPCJ0LuhuqC7zHyz6GKJ_MZE&_nc_zt=23&_nc_ht=scontent-itm1-1.cdninstagram.com&_nc_gid=N346965zv2GHcw8FgvPRvA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQV3pQ3fmR_KlEWrOs7fTZA8bYTbmUfPMgt5uRBdWBYSNw&oe=6B1E1C0D",
+      "https://scontent-itm1-1.cdninstagram.com/v/t39.30808-6/933424400_1581945613961206_6470445721193466668_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDIyOTgxODQ3MjMzNDQzNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=Shp8t2ehOYUQ7kNvwFX9ETp&_nc_oc=AdrrIMgVmW5g7Ky2jLoLCOUs2s7_1FNtbzWxh5PnMubCthUuHhhuL1EPEPEqQfIe49M&_nc_zt=23&_nc_ht=scontent-itm1-1.cdninstagram.com&_nc_gid=N346965zv2GHcw8FgvPRvA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQU8QjWH0eCW2TVaMUAZJ2XXQPMlnxGjTTHhWMP5Yp94tA&oe=6B1E17E0",
+      "https://scontent-itm1-1.cdninstagram.com/v/t39.30808-6/933165193_1581945617294539_2310394419685721071_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDIyOTgxOTk3Mzg5NzA0Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=KzuXx1sN8q8Q7kNvwGf8uJQ&_nc_oc=AdoV63S4m_pRWtGKyvLR9Rs1KaQDIKYQ8iRbWgI47-_JtPIlUQrfIkUaSUdLSZBrKkA&_nc_zt=23&_nc_ht=scontent-itm1-1.cdninstagram.com&_nc_gid=N346965zv2GHcw8FgvPRvA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWCEv8IdM30ZSAP8BvAerMO6c2t9ClBagwYcpxJYHyw2w&oe=6B1E3BAD",
+      "https://scontent-itm1-1.cdninstagram.com/v/t39.30808-6/933166249_1581945633961204_5752458656982224013_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDIyOTgxODc5OTUzMDI2MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=Bs4zI2JbMEYQ7kNvwF0ciB3&_nc_oc=Adq7je6fAStVpNfYJgBTZOmbHW4SJsyeAY-YF3RMRTofMKJy52SeXbRlJk958BZ5GRk&_nc_zt=23&_nc_ht=scontent-itm1-1.cdninstagram.com&_nc_gid=N346965zv2GHcw8FgvPRvA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQX2qS01Swq2MK5QY5BSPu1Y-pcsRAjWZdMMqeZsKBjMEw&oe=6B1E3B4B",
+      "https://scontent-itm1-1.cdninstagram.com/v/t39.30808-6/933120322_1581945643961203_4655561038132691342_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDIyOTgyMDEwODEyMTg2Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=PfoF5QgceNIQ7kNvwGI9V8g&_nc_oc=AdpXmr8fhUy7q5XWvXjh6sktzspDC8rfwUJ31x1fIO53fKKDgRTaeGULt1uzhd3VaWw&_nc_zt=23&_nc_ht=scontent-itm1-1.cdninstagram.com&_nc_gid=N346965zv2GHcw8FgvPRvA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUz4qnRKbin1HqB_FQeWczgHuyztNGM4dZZblTV25baVA&oe=6B1E2C2A"
+    ],
+    "imageKeys": [
+      "ig:Dgf_ZxalrIz:0",
+      "ig:Dgf_ZxalrIz:1",
+      "ig:Dgf_ZxalrIz:2",
+      "ig:Dgf_ZxalrIz:3",
+      "ig:Dgf_ZxalrIz:4",
+      "ig:Dgf_ZxalrIz:5",
+      "ig:Dgf_ZxalrIz:6"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.132Z"
+  },
+  {
+    "market": "Nevada",
+    "offerId": "ig-Dgr6m4PhFyV",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post de ofertas (Instagram)",
+    "blockValidity": true,
+    "stores": [
+      "Nevada"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @redenevada",
+    "postedAt": "2026-12-08T11:38:46.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/Dgr6m4PhFyV/",
+    "images": [
+      "https://scontent-lhr11-1.cdninstagram.com/v/t39.30808-6/933422737_1616122850558665_7583475387956077256_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzU4NjQzMzY5NDA1MjQzMw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=7jfkvEQDymkQ7kNvwEJa0Yl&_nc_oc=AdozSw9xA9Xz4ZUILZvq4ETktryWrOQH42NIlumLib_my8kXHkmWfPIUV6h7OHsRgz4&_nc_zt=23&_nc_ht=scontent-lhr11-1.cdninstagram.com&_nc_gid=wIsOdP5eeolKWGLVH5ZW-Q&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUrClqAVfdT_2IKi2Y-1XiyRQuStfAdgYW1GGQOu3lCow&oe=6B1E384D",
+      "https://scontent-lhr6-1.cdninstagram.com/v/t39.30808-6/933122146_1616122853891998_8812020075520830756_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzU4NjQzMzQ2NzUwNjg5MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=0_u0tfbgJgIQ7kNvwHKppkh&_nc_oc=AdpJLK65LKHKR8HO_U04Wmtog2gSxyr4vghmnSpdzFx5PdNLN07ikp9ckIs1Gnj8Sns&_nc_zt=23&_nc_ht=scontent-lhr6-1.cdninstagram.com&_nc_gid=wIsOdP5eeolKWGLVH5ZW-Q&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUvjCILP9kr36TQcBW_78BWCrpgPnYhRYo0mQtfc628dg&oe=6B1E2444"
+    ],
+    "imageKeys": [
+      "ig:Dgr6m4PhFyV:0",
+      "ig:Dgr6m4PhFyV:1"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.132Z"
+  },
+  {
+    "market": "Lourencini",
+    "offerId": "ig-Dgf_1vrlniy",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post de ofertas (Instagram)",
+    "blockValidity": true,
+    "stores": [
+      "Lourencini"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @lourencinisupermercados",
+    "postedAt": "2026-12-03T20:33:36.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/Dgf_1vrlniy/",
+    "images": [
+      "https://instagram.fmad21-1.fna.fbcdn.net/v/t39.30808-6/932879025_1581951660627268_248520439552186476_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDIzMTc0NDYzMTAwMDc0OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=6mPP_XIiCmQQ7kNvwHsPtrm&_nc_oc=Ado_yGjFsHLVSEZ56bwIVAuY2wPYifpP4xSptHDtGF-7VOW8UP-8qQhLD5mjvYQBQ14&_nc_zt=23&_nc_ht=instagram.fmad21-1.fna&_nc_gid=o_lHndYJ8iZ9_4yt_aOpzA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWY4fRTRPIsb2LEExSs92e5fQGbClz0KBBNqEOGBuOb3g&oe=6B1E34A9",
+      "https://instagram.fmad21-1.fna.fbcdn.net/v/t39.30808-6/933120719_1581951657293935_1971157122404119500_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDIzMTc0NTIwOTgwMTk2Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=7S45KvLJMcUQ7kNvwEECXOc&_nc_oc=Adqe20gBIMMarZen2bVJkQ5LK8HLP7LFYqq4iyFRE055X2mO_RPsp-XGNMJ5c6WxVkM&_nc_zt=23&_nc_ht=instagram.fmad21-1.fna&_nc_gid=o_lHndYJ8iZ9_4yt_aOpzA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQV8LuCt5VCs3CTmyikVzi0yWUUoyL26185jcvO1mlrwxg&oe=6B1E2E4E",
+      "https://instagram.fmad21-1.fna.fbcdn.net/v/t39.30808-6/933424323_1581951663960601_6179647838222082288_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDIzMTc0NDUzODY5NTEzOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuOTAwLnNkci5yZWd1bGFyX3Bob3RvLkMzLkFTIn0%3D&_nc_ohc=GUPNvmeuJSMQ7kNvwG76PJn&_nc_oc=AdqPcO22HtdAbg-UkvrKyIZZoayW_6vzfltL11mzM5p4XtRb6emoknj6nmbiB3GOTRA&_nc_zt=23&_nc_ht=instagram.fmad21-1.fna&_nc_gid=o_lHndYJ8iZ9_4yt_aOpzA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVqI-GUDmJ94oH6A3TDPrrbjKAdOQzTgxx0ys5HagrtYg&oe=6B1E0EA1"
+    ],
+    "imageKeys": [
+      "ig:Dgf_1vrlniy:0",
+      "ig:Dgf_1vrlniy:1",
+      "ig:Dgf_1vrlniy:2"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.132Z"
+  },
+  {
+    "market": "Bandeirantes Supermercados",
+    "offerId": "ig-Dgj6EoSjM5f",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Instagram de 05/12",
+    "fallbackUntil": "2026-12-09T02:59:59.000Z",
+    "fallbackNote": "post de 05/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Bandeirantes Supermercados"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @bandeirantessupermercadoslins",
+    "postedAt": "2026-12-05T09:00:10.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/Dgj6EoSjM5f/",
+    "images": [
+      "https://instagram.fosu2-2.fna.fbcdn.net/v/t39.30808-6/930983826_1687980446446344_8661007527230754973_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTMzMjI3NDUzNDQzNTE4Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTYzOC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=19vkPbD0aS4Q7kNvwHA8iFq&_nc_oc=AdoaSUpmbr9Vf1QllfDQYXm2Eim-yipZoDQPnBnrsbNmi7zHK-yGVvCoCSPsvbNa-zxN--kId-QUsIjuLjYNJrXt&_nc_zt=23&_nc_ht=instagram.fosu2-2.fna&_nc_gid=VN1q43Byjs-Yenb_25gCrw&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXLAgnC9Zd3OblsTok2kNa8oDsRu-qPhVQ33SGxBJgBtg&oe=6B1E2190",
+      "https://instagram.fosu2-1.fna.fbcdn.net/v/t39.30808-6/928307250_1687980449779677_4718969571975858491_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTMzMjI3NTQyMzY2ODQyMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTYzOC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=kQyFlQ5iDfUQ7kNvwFToDXp&_nc_oc=AdooLiwSQMx2mfpMOo3jzibD5RM-zsaS3R5QpnUztfijznSxYJ_sapxHLeXsLhCRaDyLH6kmMymzbkmOrynmZdjr&_nc_zt=23&_nc_ht=instagram.fosu2-1.fna&_nc_gid=VN1q43Byjs-Yenb_25gCrw&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWrHB18EDFnPAX06EvSDThX1QKX8aZhE1rR-cbzbSB_hg&oe=6B1E35AF"
+    ],
+    "imageKeys": [
+      "ig:Dgj6EoSjM5f:0",
+      "ig:Dgj6EoSjM5f:1"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.132Z"
+  },
+  {
+    "market": "STUK",
+    "offerId": "ig-DgncjZlG6e_",
+    "validFrom": null,
+    "validUntil": "2026-12-08T02:59:59.000Z",
+    "validityNote": "jornal de ofertas do dia",
+    "stores": [
+      "STUK"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @supermercadostuk",
+    "postedAt": "2026-12-06T17:59:11.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/DgncjZlG6e_/",
+    "images": [
+      "https://scontent-ams2-1.cdninstagram.com/v/t51.82787-15/944893511_18254190544315091_5473327840264843099_n.webp?_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NjMyODE0MjIwNDE4NjI2MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fOCJ9&_nc_ohc=9933_ZiD23kQ7kNvwFj7Yr4&_nc_oc=AdrlztMDpmOYJMlNR4Ca87MDC_U09qRLA_sL97dGywFtY2PF6ZpDJOonnydF1ezilWpqgw_3kxrGz6qXzLFkwgj9&_nc_zt=23&_nc_ht=scontent-ams2-1.cdninstagram.com&_nc_gid=0AIBprpY22R5uUTGxJ1njA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUjZ2Es0Za3WQzJud8s7M1bPSgV2Y7e5du9ujtawsxi6Q&oe=6B1E2C30",
+      "https://scontent-ams2-1.cdninstagram.com/v/t51.82787-15/943763423_18254190547315091_7429131467513021535_n.webp?_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NjMyODE0NTA4OTkwNTYyMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fOCJ9&_nc_ohc=mgmJHx7QCVUQ7kNvwFsROAe&_nc_oc=AdqYUxofAvKl824UjmTNGw25QLUMAdEeVRhFqOnlbj80HZB__RBit-usK5YtTqZNu7OQI3gL9_KGIILSQogVWSNR&_nc_zt=23&_nc_ht=scontent-ams2-1.cdninstagram.com&_nc_gid=0AIBprpY22R5uUTGxJ1njA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUhRGZGBk_6L6GOer_PObHguTQUeDgxUjNVyPzzeVAjhQ&oe=6B1E1035",
+      "https://scontent-ams2-1.cdninstagram.com/v/t51.82787-15/945351086_18254190556315091_9051371572488455544_n.webp?_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NjMyODE0OTM5MzIyNDI3Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fOCJ9&_nc_ohc=9vhpH8yYGS8Q7kNvwHI6jMo&_nc_oc=AdojXErjJJrwLlgf9pEdY4QE-LuTow4vHdMA1Vo0dBPii-uwGzWqsCfjicbA6BWJmdEvm5123TSUvUrFc-YiYBxQ&_nc_zt=23&_nc_ht=scontent-ams2-1.cdninstagram.com&_nc_gid=0AIBprpY22R5uUTGxJ1njA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUgQUEvvGGpS6hOOIeEx8TNyF09ZgJ5kSQfa5Vd77MnXQ&oe=6B1E1E27"
+    ],
+    "imageKeys": [
+      "ig:DgncjZlG6e_:0",
+      "ig:DgncjZlG6e_:1",
+      "ig:DgncjZlG6e_:2"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Bandeirantes Supermercados",
+    "offerId": "ig-Dgh1IGuFmUD",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Instagram de 04/12",
+    "fallbackUntil": "2026-12-08T02:59:59.000Z",
+    "fallbackNote": "post de 04/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Bandeirantes Supermercados"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @bandeirantessupermercadoslins",
+    "postedAt": "2026-12-04T13:38:29.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/Dgh1IGuFmUD/",
+    "images": [
+      "https://scontent-cdg6-1.cdninstagram.com/v/t39.30808-6/933165500_1687557096488679_885012438236233112_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDc0NzU5Mzc5MTk4ODk5NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQVVDUXQ3a0hWZ0YifQ%3D%3D&_nc_ohc=gPdz85NA4z4Q7kNvwHDjEmB&_nc_oc=AdqHNU8E5sQ3Mx3Gqa0c89NmBxFwKIeFZ0uA10IostUm-Key3faWnmXF-QaMpDui6J7vlzCUTWtvv8wXkK3cIGtM&_nc_zt=23&_nc_ht=scontent-cdg6-1.cdninstagram.com&_nc_gid=TAr5bT-aSlOBHrMocK7gsQ&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVwYkaoM-KdxkLMjnBeQ_zVLj8QHapJXZR6EWSbx03s_w&oe=6B1E1F73"
+    ],
+    "imageKeys": [
+      "ig:Dgh1IGuFmUD:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Casa Hirata",
+    "offerId": "ig-DglMwv7j8F9",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Instagram de 05/12",
+    "fallbackUntil": "2026-12-09T02:59:59.000Z",
+    "fallbackNote": "post de 05/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Casa Hirata"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @casahirata",
+    "postedAt": "2026-12-05T21:02:59.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/DglMwv7j8F9/",
+    "images": [
+      "https://instagram.fmex47-1.fna.fbcdn.net/v/t51.82787-15/944388827_18291619834293574_8755836298502395244_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTY5NTk2NjgyMDQxNzkxNw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=kxDRfskvW_QQ7kNvwGFog-E&_nc_oc=AdrJvON23biYOEo7ORYKUnGRMz4cMEpPE_fhO_4uBo0FhQ-Zmwk7obo8Gjw5gST4jgk&_nc_zt=23&_nc_ht=instagram.fmex47-1.fna&_nc_gid=6uzsvOPTLBD2elIaYoo9Tw&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXGgkKlSCexB8iqOGsztvDw-XXKxFjiO81-F3PjN8HDiw&oe=6B1E3184"
+    ],
+    "imageKeys": [
+      "ig:DglMwv7j8F9:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Supermercado Schiavon",
+    "offerId": "ig-DgqNTBnhd9o",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Instagram de 07/12",
+    "fallbackUntil": "2026-12-11T02:59:59.000Z",
+    "fallbackNote": "post de 07/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Supermercado Schiavon"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @schiavonsupermercado",
+    "postedAt": "2026-12-07T19:43:51.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/DgqNTBnhd9o/",
+    "images": [
+      "https://scontent-lhr6-2.cdninstagram.com/v/t51.82787-15/943639511_18216209515368030_7723881617104137462_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzEwNTY5NzE1NzM0MTAzMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4OC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=eYsY2aNyLSAQ7kNvwGTHz3y&_nc_oc=AdrBdiUXGHmdqnL3avECML568YF_r3oEnJqjvokjPRwd_IQMtPX1faKQNqauZlU3TOg&_nc_zt=23&_nc_ht=scontent-lhr6-2.cdninstagram.com&_nc_gid=P9SVBmnPFNuYsf75-lP9JA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUqhbObyx4ncBrCLcjOxZwjVuxQEb4QIykfnZVI3zcKnQ&oe=6B1E1DC5"
+    ],
+    "imageKeys": [
+      "ig:DgqNTBnhd9o:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Bandeirantes Supermercados",
+    "offerId": "ig-DgdQ8OhlcjX",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Instagram de 02/12",
+    "fallbackUntil": "2026-12-06T02:59:59.000Z",
+    "fallbackNote": "post de 02/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Bandeirantes Supermercados"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @bandeirantessupermercadoslins",
+    "postedAt": "2026-12-02T19:05:20.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/DgdQ8OhlcjX/",
+    "images": [
+      "https://instagram.fqsr1-1.fna.fbcdn.net/v/t39.30808-6/932873454_1685655206678868_4743890089521160181_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MzQ2MjU0Nzk1NzIwNTIwNw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=ethAdKiEcHMQ7kNvwE3FdfT&_nc_oc=Adq6sQY7y6T69OijKuDrK_fOsypa0Mxq1Uz6Y6xlNUEhzeuQoGKXi__QPsdr-3OY_18&_nc_zt=23&_nc_ht=instagram.fqsr1-1.fna&_nc_gid=YH2b6AMFPcyy_BOTSB3b2Q&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUmkBt4B2HUgfpU6yFbzNxmESdobJYSy_Gjg4NdzCvw7Q&oe=6B1E30FE"
+    ],
+    "imageKeys": [
+      "ig:DgdQ8OhlcjX:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "STUK",
+    "offerId": "ig-Dghfx0VvpoS",
+    "validFrom": null,
+    "validUntil": "2026-12-05T02:59:59.000Z",
+    "validityNote": "jornal de ofertas do dia",
+    "stores": [
+      "STUK"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @supermercadostuk",
+    "postedAt": "2026-12-04T10:31:59.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/Dghfx0VvpoS/",
+    "images": [
+      "https://instagram.flil1-1.fna.fbcdn.net/v/t51.82787-15/939967344_18253983184315091_7936044564074384464_n.webp?_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY1MzcwMzI1MTAwODAxOA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fMCJ9&_nc_ohc=99kBBZnQPRAQ7kNvwHDezsM&_nc_oc=AdoGivAkYx5g5ce9tIgaULd_p6sQEGBLyNhq79VPmTHY0Mz4xbm36gSF5247Z4U--Whm_EuNPYHzDM0pyTkh6wMd&_nc_zt=23&_nc_ht=instagram.flil1-1.fna&_nc_gid=VElqSd2_2_RmKt0YNZir8g&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWUMcVc7OCfiI0lpPGbBNUxGnTn0eAgIPRhl5kKN0wB-A&oe=6B1E232F"
+    ],
+    "imageKeys": [
+      "ig:Dghfx0VvpoS:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "STUK",
+    "offerId": "ig-DgqFehgvb0p",
+    "validFrom": null,
+    "validUntil": "2026-12-09T02:59:59.000Z",
+    "validityNote": "jornal de ofertas do dia",
+    "stores": [
+      "STUK"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @supermercadostuk",
+    "postedAt": "2026-12-07T18:35:25.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/DgqFehgvb0p/",
+    "images": [
+      "https://scontent-waw2-1.cdninstagram.com/v/t51.82787-15/945989850_18254285029315091_3075881999535043195_n.webp?_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzA3MTMwMjk0NTQ1NTQwMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fMCJ9&_nc_ohc=MNnauHFimI0Q7kNvwFHnAys&_nc_oc=Adrkq8vMhFqgfVmiHZK2Fxs6n88jS-91iOQf0E-reWaubIO-r0-3dB7RAWRQYPo3UZw&_nc_zt=23&_nc_ht=scontent-waw2-1.cdninstagram.com&_nc_gid=Rxbct3uzKsOa9n9TA4762Q&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXmpl5hXjvvHy2ictCP8p10unGhq468IYiEXiBlMLt9zw&oe=6B1E1972"
+    ],
+    "imageKeys": [
+      "ig:DgqFehgvb0p:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
   },
   {
     "market": "Mercado Capital",
@@ -559,10 +848,10 @@
     "via": "apify",
     "link": "https://www.instagram.com/p/DgcgFhGFYwI/",
     "images": [
-      "https://scontent-cdg4-2.cdninstagram.com/v/t51.82787-15/938870673_18119238491599763_197274009202177096_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MzI0NzI1MDMwNTI2MTE2NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQVN2dFhaNEpMOSJ9&_nc_ohc=SQOoE8cvUuYQ7kNvwG5hRl6&_nc_oc=AdpX6yg91q2D0zVPe3rnuxaHBvmWYtzMJsT1-xGtpQ_gjzUJQwBEbuLUBQlKLq2Seha79xyhgadpTg19IzERF6RR&_nc_zt=23&_nc_ht=scontent-cdg4-2.cdninstagram.com&_nc_gid=E2WmCW6490Gdy0dyTxCgUw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXOE5_xUvnm51wsmFVsCIXi85-Px8fadUdT5bhh5FYyvQ&oe=6B1A6F83",
-      "https://scontent-cdg6-1.cdninstagram.com/v/t51.82787-15/937672053_18119238500599763_9124767239213753200_n.webp?_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MzI0NzI1NDY1ODk1ODE3NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQVN2dFhaNEpMOSJ9&_nc_ohc=gCy_ClULGzoQ7kNvwFdxZKz&_nc_oc=AdqOZTaZxhBWf5Hk4PSO-z_uLZlQmzY-d_aQVhmp19-aJ-ibmPiUvNtw0TRSgGavDplNcRpoyzDpu6ce6-aQVbAl&_nc_zt=23&_nc_ht=scontent-cdg6-1.cdninstagram.com&_nc_gid=E2WmCW6490Gdy0dyTxCgUw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUu_k0mV_4e-by333TWCC582ynlOoy8PDDGTB4pheeKPA&oe=6B1A8F88",
-      "https://scontent-cdg4-1.cdninstagram.com/v/t51.82787-15/938936503_18119238542599763_6877227695602572576_n.webp?_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MzI0NzI2MTQ3MDQ0ODA0Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQVN2dFhaNEpMOSJ9&_nc_ohc=40IrfNSsJI4Q7kNvwH-HvVU&_nc_oc=Adp-5mSnsFu9k-D9e9AmG8wTvCb7MzmmLEnVEYiRi4z9HviusdS3RCYm5TI2TRp7AscjLo0baiS144dkx7UtmnT9&_nc_zt=23&_nc_ht=scontent-cdg4-1.cdninstagram.com&_nc_gid=E2WmCW6490Gdy0dyTxCgUw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQV10CuaRUQ3_1PdzeTcNAJflf0CvIUmIn-rO8pRbeTXmg&oe=6B1A82AA",
-      "https://scontent-cdg4-2.cdninstagram.com/v/t51.82787-15/935792747_18119238551599763_2842652428155238755_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MzI0NzI2NzIyNTAzNTQwNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQVN2dFhaNEpMOSJ9&_nc_ohc=iePfaQh7djIQ7kNvwEwaWWc&_nc_oc=AdrXnSeCqYYLmpBZaeR-CNHZzty65cJ_7bUc0ZorFg-qL9gdIQ9VWfOZ7QaSX4u5viX-3hswOAgRdSR2GItzrc-h&_nc_zt=23&_nc_ht=scontent-cdg4-2.cdninstagram.com&_nc_gid=E2WmCW6490Gdy0dyTxCgUw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVAVvanPC_ZhNefbmzuFPeX-8pMCQduVeTYbB-lETNdGg&oe=6B1A7AE2"
+      "https://instagram.fosu2-1.fna.fbcdn.net/v/t51.82787-15/938870673_18119238491599763_197274009202177096_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MzI0NzI1MDMwNTI2MTE2NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=rqldj33eH7AQ7kNvwElu0j4&_nc_oc=AdpmMoYDl-1IwRgxIOnnnSO76tCr8OjNuYhbLJ2Uke8MrPVZTbaP4PIiwcFZ1Psx5BSYEUolOf3HJ0brFRzxXX0B&_nc_zt=23&_nc_ht=instagram.fosu2-1.fna&_nc_gid=rZjDN2Tue7CVPcFo6l5WtQ&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUDL21TW74PvdZWt3Ss6CJvnZ5SbJtMSqdBJtLLWmXDtw&oe=6B1E2BC3",
+      "https://instagram.fosu2-2.fna.fbcdn.net/v/t51.82787-15/937672053_18119238500599763_9124767239213753200_n.webp?_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MzI0NzI1NDY1ODk1ODE3NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=gCy_ClULGzoQ7kNvwGGS2Sy&_nc_oc=AdqU0tQjOT97mFG_uCav8ianflLfzSUl7X61bkyQoNHdF7r5XQh3Xf4m2i5bAz437P63HV6WJg-qUMZumgc0SY-W&_nc_zt=23&_nc_ht=instagram.fosu2-2.fna&_nc_gid=rZjDN2Tue7CVPcFo6l5WtQ&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQU3l1e34TlC01eo5gYR1Kk7O5m6Gga6ZBzSFW_MeF8tCQ&oe=6B1E1388",
+      "https://instagram.fosu2-1.fna.fbcdn.net/v/t51.82787-15/938936503_18119238542599763_6877227695602572576_n.webp?_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MzI0NzI2MTQ3MDQ0ODA0Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=AJUQ1Z1pysgQ7kNvwHQ672Q&_nc_oc=Adq21VRGoUdNgDmeiTnajiHSGxrZIr0nQfORos7IzrtgIB1oz-LNubDXbe_f-JCvme7GhpEkvpFYo74cg1d6ojvW&_nc_zt=23&_nc_ht=instagram.fosu2-1.fna&_nc_gid=rZjDN2Tue7CVPcFo6l5WtQ&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXaGVWaLM-VBezFqjXyCVaB5aQjuI7JooPTdn8Ijqlv2g&oe=6B1E06AA",
+      "https://instagram.fosu2-2.fna.fbcdn.net/v/t51.82787-15/935792747_18119238551599763_2842652428155238755_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MzI0NzI2NzIyNTAzNTQwNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=H1lsEgAr-0UQ7kNvwFgbD20&_nc_oc=Adp15hI_ahdexbMZOrXKjJmwg7--G-XuBverFBxvd0DceQBVECtCUcpVb9FXg7u1pUAe91aBVmcszwp5IpkHGwAt&_nc_zt=23&_nc_ht=instagram.fosu2-2.fna&_nc_gid=rZjDN2Tue7CVPcFo6l5WtQ&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUCjx9-ZBx_mAACuP3Vgnrf3A0A-qWub7t7eZghdUXS0Q&oe=6B1E3722"
     ],
     "imageKeys": [
       "ig:DgcgFhGFYwI:0",
@@ -570,37 +859,7 @@
       "ig:DgcgFhGFYwI:2",
       "ig:DgcgFhGFYwI:3"
     ],
-    "collectedAt": "2026-12-05T23:58:04.121Z"
-  },
-  {
-    "market": "Mercado Capital",
-    "offerId": "ig-DgfNIaAFVeX",
-    "validFrom": null,
-    "validUntil": null,
-    "validityNote": "post do Instagram de 03/12",
-    "fallbackUntil": "2026-12-07T02:59:59.000Z",
-    "fallbackNote": "post de 03/12, sem validade impressa",
-    "segment": "bairro",
-    "cidades": [
-      "Mauá"
-    ],
-    "blockValidity": true,
-    "stores": [
-      "Mercado Capital"
-    ],
-    "storeScope": "Ofertas publicadas no Instagram @mercadocapitalmaua",
-    "postedAt": "2026-12-03T13:10:30.000Z",
-    "via": "apify",
-    "link": "https://www.instagram.com/p/DgfNIaAFVeX/",
-    "images": [
-      "https://instagram.fvlc9-1.fna.fbcdn.net/v/t51.82787-15/939084433_18119365349599763_8333804822074566079_n.webp?_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDAwODU0MjIwNDkwNTk0OQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=q9vW-zq7opcQ7kNvwFa3ov7&_nc_oc=AdoZEXk50pPDAd5gFj3IFODQ4skLi6dYgR4gieTLX4WDuQ5TJTCXvrdDCr6K9csf3Lc&_nc_zt=23&_nc_ht=instagram.fvlc9-1.fna&_nc_gid=SNqyKpLOCr5LlwTa0MTRMA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVNkG058zKVGJWM8GHVpxGsZJZOv68xUP55SsC9e5mzQw&oe=6B1A8C48",
-      "https://instagram.fvlc10-1.fna.fbcdn.net/v/t51.82787-15/939447244_18119365361599763_2710813136272383758_n.webp?_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDAwODU0NjA0NjkyMDE1Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=sb6MwCJ03CMQ7kNvwFqVByX&_nc_oc=Ado0tua_Tj3P9fo-qXd9lf6cWcCmkgRkqyicHVvFBMcMa0Jxh1284ZZYWbrMqJDFLnI&_nc_zt=23&_nc_ht=instagram.fvlc10-1.fna&_nc_gid=SNqyKpLOCr5LlwTa0MTRMA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVVpxIcHTvEPtFLsbKBU7orgZaUV5nZDtzcO3iqzBdmCg&oe=6B1A6690"
-    ],
-    "imageKeys": [
-      "ig:DgfNIaAFVeX:0",
-      "ig:DgfNIaAFVeX:1"
-    ],
-    "collectedAt": "2026-12-05T23:58:04.121Z"
+    "collectedAt": "2026-12-08T18:43:06.133Z"
   },
   {
     "market": "Mercado Capital",
@@ -623,17 +882,17 @@
     "via": "apify",
     "link": "https://www.instagram.com/p/DghmZ63leTG/",
     "images": [
-      "https://instagram.fnat17-1.fna.fbcdn.net/v/t51.82787-15/940882134_18119453216599763_2415957328367026405_n.webp?_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY3MTgxOTAzNTM4NTcwNw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=HHkLNNKj9UIQ7kNvwHDGBr4&_nc_oc=AdoL0T7tEnkHypwOyoeGaHAqw54I9938qWEGxC6NRM5YsBhSWKZs_v9wsPQLxZCjJdY&_nc_zt=23&_nc_ht=instagram.fnat17-1.fna&_nc_gid=2c_QVfPjyf3MLZEhmddAPA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVyJoi2SVade5V2cHqP7f8ZApb8Im2E1rZsCfRFQTh4Fg&oe=6B1A7F38",
-      "https://instagram.fnat10-1.fna.fbcdn.net/v/t51.82787-15/940242837_18119453207599763_550889853266909640_n.webp?_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY3MTgyMTc3MDA2MTQ2NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=gwrUT_ilLT8Q7kNvwFq65zX&_nc_oc=Ado6SAFLgNZUXnWvMTEqqPUrcQQoQJttMVR5Pf5ltP7uBeJqS9_1-nNSi7XwzQp_EIc&_nc_zt=23&_nc_ht=instagram.fnat10-1.fna&_nc_gid=2c_QVfPjyf3MLZEhmddAPA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVtTiio1nWeJj3uTUP6dBNEOm_rxEkOOn7tF34JUOl0Ag&oe=6B1A5F42",
-      "https://instagram.fnat17-1.fna.fbcdn.net/v/t51.82787-15/943637718_18119453225599763_1690048772465696165_n.webp?_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY3MTgyNzQzMjIwNjYzMw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=ZTfgBJMNmlkQ7kNvwEntcTY&_nc_oc=AdoAuR5Bv3W9ubYO8_eYmIt7G85GrErXu3qgpvrGYKHUeq9sPPwuHjcBDEMOM9CCCAI&_nc_zt=23&_nc_ht=instagram.fnat17-1.fna&_nc_gid=2c_QVfPjyf3MLZEhmddAPA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWM9SfuMiWdrIww8B385GBFloNgKtZtYWR-EcqCwa6ebg&oe=6B1A5BF9",
-      "https://instagram.fnat17-1.fna.fbcdn.net/v/t51.82787-15/942098206_18119453246599763_7292897894568902379_n.webp?_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY3MTgzMzQ3MjIwNDAzMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=VSOuL8YxE3kQ7kNvwFLU1wC&_nc_oc=AdpVeFsqmEaoRFHDggI0i6MIyRM0Sw9VRtHJc70COPAmrNqlpLVcDbdPVYqjH4duics&_nc_zt=23&_nc_ht=instagram.fnat17-1.fna&_nc_gid=2c_QVfPjyf3MLZEhmddAPA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXneTI00h90SgD34rfD5jULKW_1u7nxK_fhk_w18bpnBw&oe=6B1A7807",
-      "https://instagram.fnat17-1.fna.fbcdn.net/v/t51.82787-15/942343885_18119453306599763_799899554049800171_n.webp?_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY3MTg0MDQ1OTgwMTI4OQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=HKKhhTcZBboQ7kNvwFboG_M&_nc_oc=Adp_8tQ5uWve8bFR3Zv3h5MXdoLSHbCrN6eKbrs7gyjTqEdAsCqSSm9HFJE7gTHvCqA&_nc_zt=23&_nc_ht=instagram.fnat17-1.fna&_nc_gid=2c_QVfPjyf3MLZEhmddAPA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWMVkcwTjUM8NWXwyZ7vt5l1x3NnJXcEEaOCV0AwgaMHQ&oe=6B1A5F85",
-      "https://instagram.fnat17-1.fna.fbcdn.net/v/t51.82787-15/938864299_18119453291599763_8494163649040172093_n.webp?_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY3MTg0NDg4ODkzOTgyNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=nm5J2L0kzEkQ7kNvwEAyY8u&_nc_oc=AdrEEVCEr9NmLxlhjCo9-t_A3V7fgCVc7k3Qad08srrRGmHFNUMQHiOpS8DpxjPiR6c&_nc_zt=23&_nc_ht=instagram.fnat17-1.fna&_nc_gid=2c_QVfPjyf3MLZEhmddAPA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWVizNQkhiuFWgLO-xvjmplOUZdy0aASeZd7uZs7hpD6g&oe=6B1A64B4",
-      "https://instagram.fnat10-1.fna.fbcdn.net/v/t51.82787-15/943637724_18119453336599763_8550888451969969478_n.webp?_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY3MTg1MTY2NzAzOTEzNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=zIRRbnTa5VsQ7kNvwH6LjQG&_nc_oc=AdpNEWFjgfbLvfvOFV1eUNZp9vPTFp5d5vyMeW4nJ3bzqSU_ui2uFHaemkcIx8IFito&_nc_zt=23&_nc_ht=instagram.fnat10-1.fna&_nc_gid=2c_QVfPjyf3MLZEhmddAPA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXCsx3G9bKfhbbopRnnCQ1QXQv6szhLem-5GewO4IWnnw&oe=6B1A86DE",
-      "https://instagram.fnat17-1.fna.fbcdn.net/v/t51.82787-15/943422977_18119453345599763_5630737947629258876_n.webp?_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY3MTg1NzQzODQ2NTU1Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=NwWYTZJTvGQQ7kNvwF7LUkD&_nc_oc=AdpeUJdnF4alCnh69cYOS6DhM6nwTse1xYL7WoWxo4wl8nQo6PqxFWzE4Jk7elot7XU&_nc_zt=23&_nc_ht=instagram.fnat17-1.fna&_nc_gid=2c_QVfPjyf3MLZEhmddAPA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVT4H12tt_D39gdHwmq-OrKbnOJ-7osD3aZJ7e-Kf5_rg&oe=6B1A5BF9",
-      "https://instagram.fnat10-1.fna.fbcdn.net/v/t51.82787-15/941079398_18119453378599763_7126775412390053138_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY3MTg2NDI3NTEzNDE2Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=jbMhKX7cMDgQ7kNvwE71OKw&_nc_oc=AdrOQI_S5VhvRUvtDnsHRfT-ZssATIPfxMuYIpq5MgWidXPj57kUG5maLM4XiUU5Zpk&_nc_zt=23&_nc_ht=instagram.fnat10-1.fna&_nc_gid=2c_QVfPjyf3MLZEhmddAPA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQU0Nd51lAghu7qJT5P55qbdDeDNcY6dcHx2bezuUQCZ6Q&oe=6B1A7C53",
-      "https://instagram.fnat17-1.fna.fbcdn.net/v/t51.82787-15/943758200_18119453405599763_5851126120664859986_n.webp?_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY3MTg3MDMxNDg2MjQ2Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=IjZ2RN1p9DgQ7kNvwEYfAh6&_nc_oc=AdpdCmFjGhHE4LRfoboEXbIUfDlDx8c7qrZx8U0R_CY1GYEYVZHzlQDJdwd_5tHw3Rk&_nc_zt=23&_nc_ht=instagram.fnat17-1.fna&_nc_gid=2c_QVfPjyf3MLZEhmddAPA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUXq7QNInDj9cyeuQH8KVT72Vr467wfnr-hPIfQI269rQ&oe=6B1A759C",
-      "https://instagram.fnat10-1.fna.fbcdn.net/v/t51.82787-15/943931346_18119453417599763_3324837274844524561_n.webp?_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY3MTg3NTA3MTEyMjIyOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=nV7TZTVlx6YQ7kNvwFtJwn6&_nc_oc=AdpxRS4zPZbeQvmCkV52oejk2_GhoQGLTnG2wjjRbECwNZN0YtSdd4xQZMO6qTz1MOk&_nc_zt=23&_nc_ht=instagram.fnat10-1.fna&_nc_gid=2c_QVfPjyf3MLZEhmddAPA&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWIVbLzGvLK76ywMdV6B2AUPTIUE8eKvngoXhmBGCn-1Q&oe=6B1A69F6"
+      "https://scontent-cdg6-1.cdninstagram.com/v/t51.82787-15/940882134_18119453216599763_2415957328367026405_n.webp?_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY3MTgxOTAzNTM4NTcwNw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=fFF3Be6kn94Q7kNvwEQQu8W&_nc_oc=Adopoz5OhJ6wwt0_VSMxtQViCwJwwubuvc1h0SLn9DKmNkmkBYlJyMyTPNlTQphwQPY&_nc_zt=23&_nc_ht=scontent-cdg6-1.cdninstagram.com&_nc_gid=F_CSqMh9GEj8b0XmmSIvqw&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWhZbigbUydXJzeK7rMwTuICCNzKlkSqLAR5-pRh2cHSA&oe=6B1E3B78",
+      "https://scontent-cdg6-1.cdninstagram.com/v/t51.82787-15/940242837_18119453207599763_550889853266909640_n.webp?_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY3MTgyMTc3MDA2MTQ2NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=E46dWC0vpT8Q7kNvwEsW3Ty&_nc_oc=AdqT4bjPHDsjG2Fy-uNVFMeLZVoLiWbTsM3KnpOYqLZpaHQoKDVZ7zgLhYzk3tet0JY&_nc_zt=23&_nc_ht=scontent-cdg6-1.cdninstagram.com&_nc_gid=F_CSqMh9GEj8b0XmmSIvqw&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXsYHsZEZNhh0Iy-BKiPX2GdKxKJh_AqAKEFh8DU0anww&oe=6B1E1B82",
+      "https://scontent-cdg4-1.cdninstagram.com/v/t51.82787-15/943637718_18119453225599763_1690048772465696165_n.webp?_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY3MTgyNzQzMjIwNjYzMw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=ZTfgBJMNmlkQ7kNvwHvw8Dp&_nc_oc=AdoNFRuu5ijHkYcL1UudEw60y9y88g6yE7chX9HlSbSz1LVIo8FjDoSJpcToqOgEZS4&_nc_zt=23&_nc_ht=scontent-cdg4-1.cdninstagram.com&_nc_gid=F_CSqMh9GEj8b0XmmSIvqw&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUN3_FoMHAsfuSExherWWFKfikhpnFmrnGv6IcS8fCatw&oe=6B1E1839",
+      "https://scontent-cdg4-2.cdninstagram.com/v/t51.82787-15/942098206_18119453246599763_7292897894568902379_n.webp?_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY3MTgzMzQ3MjIwNDAzMQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=F6EfCX88GmEQ7kNvwEdmfuz&_nc_oc=AdoZybB7KPNeIv3VLPOAkvYcnizicERbJ1wI4UI-m3a-VbgtrEL-CK1616LPXtMMDT8&_nc_zt=23&_nc_ht=scontent-cdg4-2.cdninstagram.com&_nc_gid=F_CSqMh9GEj8b0XmmSIvqw&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVDn0KfiAYb9D2MAHnUEC6j9GbQjuACV8Z6jFJHQXYcrQ&oe=6B1E3447",
+      "https://scontent-cdg6-1.cdninstagram.com/v/t51.82787-15/942343885_18119453306599763_799899554049800171_n.webp?_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY3MTg0MDQ1OTgwMTI4OQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=yH0HKf5AlY0Q7kNvwFPVanr&_nc_oc=AdqlfNOqW0XA7yg6m-NftB2J0uetN3xYoXiJ7q9-38Qrucvto3MC39IYDElE9pFf5-s&_nc_zt=23&_nc_ht=scontent-cdg6-1.cdninstagram.com&_nc_gid=F_CSqMh9GEj8b0XmmSIvqw&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWbAXIwWQq49_c5kA5FnkZO_Y39l2vCsfm_kctYl09eyg&oe=6B1E1BC5",
+      "https://scontent-cdg4-2.cdninstagram.com/v/t51.82787-15/938864299_18119453291599763_8494163649040172093_n.webp?_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY3MTg0NDg4ODkzOTgyNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=exSpCrpT_1EQ7kNvwHh8Ip0&_nc_oc=Ado26wVTeO3-OjHaEsueSg-SZCgNT-KDDtpxOQmsi3AhWzeSAjGc-4XRMS2m1WZbifE&_nc_zt=23&_nc_ht=scontent-cdg4-2.cdninstagram.com&_nc_gid=F_CSqMh9GEj8b0XmmSIvqw&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUUbQDzlrFrlAGzKTQVryOx7e2oNrJcsXHdhH_tEg8vJA&oe=6B1E20F4",
+      "https://scontent-cdg6-1.cdninstagram.com/v/t51.82787-15/943637724_18119453336599763_8550888451969969478_n.webp?_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY3MTg1MTY2NzAzOTEzNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=k9eshc21m00Q7kNvwHeUmjl&_nc_oc=AdqOO6JuR5d9IZAj7VwKA5TDjVhFJFXq4SxAgbw6LNyQEg4a1eETKw0kuEDTXl-B8F4&_nc_zt=23&_nc_ht=scontent-cdg6-1.cdninstagram.com&_nc_gid=F_CSqMh9GEj8b0XmmSIvqw&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVR4x_vssMlZyxRBa-CRPH_7cLqqQoM6II8tjONlIwyhg&oe=6B1E0ADE",
+      "https://scontent-cdg6-1.cdninstagram.com/v/t51.82787-15/943422977_18119453345599763_5630737947629258876_n.webp?_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY3MTg1NzQzODQ2NTU1Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=eGKQIzpJfjcQ7kNvwHaE4Dy&_nc_oc=AdpTGFFNPz_VxBBqZSBVO7p_Cchx_jzoGm0WgGXcMMr5hIfuJPWTDP1N0gE3FPTiKOA&_nc_zt=23&_nc_ht=scontent-cdg6-1.cdninstagram.com&_nc_gid=F_CSqMh9GEj8b0XmmSIvqw&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWnsSgpeDcBXS0QAcyki2QEWwIUacjPl_RRJV2gZdWrDA&oe=6B1E1839",
+      "https://scontent-cdg4-1.cdninstagram.com/v/t51.82787-15/941079398_18119453378599763_7126775412390053138_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY3MTg2NDI3NTEzNDE2Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=ZKEL6qN06ScQ7kNvwFFd4fb&_nc_oc=AdpYIcVcN_W5sMheUJdrlGJyH1f14Vf1Cu8GnC-xU8RK4i8FxhO8E2D5zaMssashoBc&_nc_zt=23&_nc_ht=scontent-cdg4-1.cdninstagram.com&_nc_gid=F_CSqMh9GEj8b0XmmSIvqw&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXkvAK9MQVbve1P278_RNJ0WfDdq1x_DslMUY3RTiGnow&oe=6B1E3893",
+      "https://scontent-cdg4-2.cdninstagram.com/v/t51.82787-15/943758200_18119453405599763_5851126120664859986_n.webp?_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY3MTg3MDMxNDg2MjQ2Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=EklweHun7qIQ7kNvwHhx0sk&_nc_oc=Adq_vahEOrBiP_vjak_wN11WVLIM9p4Bk5_B5OW8nvy1EYHLWyqsjZRMzevDTFRVWl8&_nc_zt=23&_nc_ht=scontent-cdg4-2.cdninstagram.com&_nc_gid=F_CSqMh9GEj8b0XmmSIvqw&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQX0cBcDmjCS1jXZtqxEhsIfqN-JIvMKjLiyOnj2pyn10g&oe=6B1E31DC",
+      "https://scontent-cdg4-1.cdninstagram.com/v/t51.82787-15/943931346_18119453417599763_3324837274844524561_n.webp?_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDY3MTg3NTA3MTEyMjIyOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=tGmJAaftZqMQ7kNvwEuAOIz&_nc_oc=AdrJvngz0zEgs42Det_QNHKzndzGGSSsZ4mvZ09yk4XVZZu6EaA1xm63LvKpInEm4mw&_nc_zt=23&_nc_ht=scontent-cdg4-1.cdninstagram.com&_nc_gid=F_CSqMh9GEj8b0XmmSIvqw&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWB4hwPUIskW0itWX-8JLfQWKgb_3JSZGHKVlzeQw14XA&oe=6B1E2636"
     ],
     "imageKeys": [
       "ig:DghmZ63leTG:0",
@@ -648,37 +907,435 @@
       "ig:DghmZ63leTG:9",
       "ig:DghmZ63leTG:10"
     ],
-    "collectedAt": "2026-12-05T23:58:04.121Z"
+    "collectedAt": "2026-12-08T18:43:06.133Z"
   },
   {
-    "market": "Nevada",
-    "offerId": "fb-1611701314334152",
+    "market": "Mercado Capital",
+    "offerId": "ig-Dgqc2QQkysk",
     "validFrom": null,
     "validUntil": null,
-    "validityNote": "post de ofertas (Facebook)",
+    "validityNote": "post do Instagram de 07/12",
+    "fallbackUntil": "2026-12-11T02:59:59.000Z",
+    "fallbackNote": "post de 07/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Mauá"
+    ],
     "blockValidity": true,
     "stores": [
-      "Nevada"
+      "Mercado Capital"
     ],
-    "storeScope": "Ofertas publicadas no Facebook redenevada",
-    "postedAt": "2026-12-04T21:34:12.000Z",
+    "storeScope": "Ofertas publicadas no Instagram @mercadocapitalmaua",
+    "postedAt": "2026-12-07T21:59:29.000Z",
     "via": "apify",
-    "link": "https://www.facebook.com/redenevada/posts/pfbid02hqLcLKxFcLNrCspvVFCiGz8VSYDkyxfAoy3wx4xh2CGyFDx1aZTm7uyhYatUNzLLl",
+    "link": "https://www.instagram.com/p/Dgqc2QQkysk/",
     "images": [
-      "https://scontent-den2-1.xx.fbcdn.net/v/t39.99422-6/933138301_1483040413793133_8191560949778240275_n.png?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=s590x590&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=uOrp98xACnwQ7kNvwHtEoqn&_nc_oc=AdoT_Z3FiUyuYBpSRaVWSj_V32v4w34RvKuDLQHSmeNjSdFN3FZebnB0pMpryQIV2X4&_nc_zt=14&_nc_ht=scontent-den2-1.xx&_nc_gid=iaG7pgrmG6NWtkvCwV0gsQ&_nc_ss=70389&oh=00_AQX8Gzc2Oj_oABjtVBduu0qNLOt3NiiHOMaxkrSWZmB5Qg&oe=6B1A46FC",
-      "https://scontent-den2-1.xx.fbcdn.net/v/t39.99422-6/932457813_1160708219893635_627232470415753157_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=IawWiqQqMXIQ7kNvwFFFk2N&_nc_oc=AdpKVeBTMDiF0kz7rKbryiitel1BBhPCPL2k0PM5OtZKpk3O2HUbW-YpF2NMBRo-WHw&_nc_zt=14&_nc_ht=scontent-den2-1.xx&_nc_gid=iaG7pgrmG6NWtkvCwV0gsQ&_nc_ss=70389&oh=00_AQVZ2349Ab4IOm_ZqEPAa6GMuMxWgrtIAd7GvwYMry5CCw&oe=6B1A4608",
-      "https://scontent-den2-1.xx.fbcdn.net/v/t39.99422-6/934386765_1566952815267351_3463921502027493879_n.png?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=s590x590&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=3avYoSlWtVoQ7kNvwFdXoRW&_nc_oc=Adqz8TgpXavHhpiC4nsFRIqjIjHVs_xl5O1YOW2eS0V3IuK99sL_EoJJWqhhZAHx46M&_nc_zt=14&_nc_ht=scontent-den2-1.xx&_nc_gid=iaG7pgrmG6NWtkvCwV0gsQ&_nc_ss=70389&oh=00_AQWgvpmOjSurKrXR_qDukpqUMDl-uMiLMaRXNkWhN4tBJg&oe=6B1A396F",
-      "https://scontent-den2-1.xx.fbcdn.net/v/t39.99422-6/933985468_1822764385667184_5077452542550674926_n.png?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=s590x590&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=s-_9iiOPu2AQ7kNvwHFEvUG&_nc_oc=AdrzYV_Q1Z84yyUQnFJbUgZIwcsIklq-JJYwHJ8tQuXmHmfDSaySXQaPaP07mnlLyDk&_nc_zt=14&_nc_ht=scontent-den2-1.xx&_nc_gid=iaG7pgrmG6NWtkvCwV0gsQ&_nc_ss=70389&oh=00_AQVVXh4QIB-xABuRE6Ckx-xkGJ9SrJ5oJTQQmM2PNJ0-rw&oe=6B1A463D",
-      "https://scontent-den2-1.xx.fbcdn.net/v/t39.99422-6/932136318_3718114578338462_6099628879000724266_n.png?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=s590x590&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=jjxym-fUkKkQ7kNvwFIbPaC&_nc_oc=Ado01NuuJ-YUpp3A6_9ssw2Vz1ioUNNOJfmgbBK0hkXdcc0H-JhxbMxNzy9pBJReJIU&_nc_zt=14&_nc_ht=scontent-den2-1.xx&_nc_gid=iaG7pgrmG6NWtkvCwV0gsQ&_nc_ss=70389&oh=00_AQUSLoK5uKIeABmWqHNjbksZRoOaMFZ2Kyelnoodp8xklA&oe=6B1A50E8"
+      "https://instagram.fosu2-1.fna.fbcdn.net/v/t51.82787-15/950506767_18119823107599763_5141120673716989922_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzE3MzU2NjIyNDM5NDQxNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=0OqoVTgpRUsQ7kNvwHL-CUi&_nc_oc=AdpF9DNyfH_EDhgQ3c0I79ZEU2xSaMzNb0rqfW-ySOXrSij9uZCMh6vcJv1Yi9aFvrMA4MO_weatawLogW3C8bEM&_nc_zt=23&_nc_ht=instagram.fosu2-1.fna&_nc_gid=xR1LPs2hPjSwiOFeT9s1qw&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUF6vwaf6XU_eFoU2kae8169EMQpCBeHSAueJHDaP-Lcg&oe=6B1E1A88",
+      "https://instagram.fosu2-2.fna.fbcdn.net/v/t51.82787-15/950278060_18119823179599763_1182008443102030204_n.webp?_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzE3MzU5NTg0NDQ3NDE1NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=29iz2nbTQXUQ7kNvwG-JkAY&_nc_oc=Ado6NF6bgHDt_Vs-hIGPZODkVQX_A9BR9v5iiH3IUXQlIsubUtk7ajcgern36WoCWO_jlKmc5nufe2chXEq9QPzN&_nc_zt=23&_nc_ht=instagram.fosu2-2.fna&_nc_gid=xR1LPs2hPjSwiOFeT9s1qw&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUWzzpDIxoEN_cJazCr10rEms25d-LYldI9m9jqb7GmPg&oe=6B1E1D11",
+      "https://instagram.fosu2-2.fna.fbcdn.net/v/t51.82787-15/946192620_18119823131599763_2361056499784677574_n.webp?_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzE3MzU3OTIyNjUxMTY4Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=yHrRwX7_cFYQ7kNvwG1ZGC7&_nc_oc=AdoH0T4LFYsRV1QJ4MUZcGIT-DPoL-62b63YGliiF8kUeLfnoNriqcBqoTIeQltCiNayEVb09wUak7ptwJRWiCIV&_nc_zt=23&_nc_ht=instagram.fosu2-2.fna&_nc_gid=xR1LPs2hPjSwiOFeT9s1qw&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQW4Rn5MIBG07BfghGdlTlSxTUeYFnr6mf1USKY-_jkVog&oe=6B1E1C16",
+      "https://instagram.fosu2-1.fna.fbcdn.net/v/t51.82787-15/946094033_18119823140599763_1778952653111406171_n.webp?_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzE3MzU4MzE3NzU5ODE5Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=6vSikm9F4zIQ7kNvwF_dL_a&_nc_oc=AdpaoBMCxqoOM5jlaj9FiQiXBxxNyNxWTVwPMMzSupUn4kWykKl3wv0bBOeJF-mvuvhToq7bjrAEktW1etxDn_Rg&_nc_zt=23&_nc_ht=instagram.fosu2-1.fna&_nc_gid=xR1LPs2hPjSwiOFeT9s1qw&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQX4mGOAx_XVv13vP6DQ3W2IMxG02PKBb5ehREh1iqP0-g&oe=6B1E112B"
     ],
     "imageKeys": [
-      "fb:1611701314334152:0",
-      "fb:1611701314334152:1",
-      "fb:1611701314334152:2",
-      "fb:1611701314334152:3",
-      "fb:1611701314334152:4"
+      "ig:Dgqc2QQkysk:0",
+      "ig:Dgqc2QQkysk:1",
+      "ig:Dgqc2QQkysk:2",
+      "ig:Dgqc2QQkysk:3"
     ],
-    "collectedAt": "2026-12-05T19:34:19.215Z"
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Bandeirantes Supermercados",
+    "offerId": "ig-DgpDp92DWw6",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Instagram de 07/12",
+    "fallbackUntil": "2026-12-11T02:59:59.000Z",
+    "fallbackNote": "post de 07/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Bandeirantes Supermercados"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @bandeirantessupermercadoslins",
+    "postedAt": "2026-12-07T09:00:07.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/DgpDp92DWw6/",
+    "images": [
+      "https://instagram.ftls1-1.fna.fbcdn.net/v/t39.30808-6/932329423_1687964466447942_2186551408396605579_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0Njc4MTgwMjYzNDYzMzg5MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTYzOC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=qIzHs7f26OkQ7kNvwF4pgXP&_nc_oc=AdqKPn7ozInRqlq4joHBQJWj8zLvXgCC6lsJrIOZ4lMMDtVmeNpOUwnc33SaQwQQ4ZM&_nc_zt=23&_nc_ht=instagram.ftls1-1.fna&_nc_gid=vJ939n5SDqiK07vEzkdgeg&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXsVznPEOwmRWx1mAYw0HjvPDjEblFEMA4TN9Xhxr00MQ&oe=6B1E3323",
+      "https://instagram.ftls1-1.fna.fbcdn.net/v/t39.30808-6/929224147_1687964439781278_7524219699360513775_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0Njc4MTgwMTM1MTE5OTk3OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTYzOC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=oewze_krizQQ7kNvwE7YrXT&_nc_oc=AdrnBf6K3sPFeCpF0LGKWVyY9ytv1_Yg6tIy0TEEz5yY3_30G88YhVv_WVMPckYsBJk&_nc_zt=23&_nc_ht=instagram.ftls1-1.fna&_nc_gid=vJ939n5SDqiK07vEzkdgeg&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXHN01JXzwpkGiLAGBgxrNhJXXFoLT6O3aEyiVQtJ2sAQ&oe=6B1E18D5"
+    ],
+    "imageKeys": [
+      "ig:DgpDp92DWw6:0",
+      "ig:DgpDp92DWw6:1"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Shopping dos Frios",
+    "offerId": "ig-DgdTLZIBvtA",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Instagram de 02/12",
+    "fallbackUntil": "2026-12-06T02:59:59.000Z",
+    "fallbackNote": "post de 02/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Shopping dos Frios"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @shoppingdosfrios",
+    "postedAt": "2026-12-02T19:24:56.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/DgdTLZIBvtA/",
+    "images": [
+      "https://instagram.fbne3-1.fna.fbcdn.net/v/t51.82787-15/940769590_18256651492308761_4939958891980353862_n.webp?_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MzQ3MjM4NjIyNDc0OTM3Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5BTSJ9&_nc_ohc=FdPZ3OYs2mYQ7kNvwFzkWrq&_nc_oc=AdqlQ6TgP4pTv7nLdwSEsrsNJH-Z16W9bVUd-dlkwa96tpDkBVPUPFE3dZPUwAIsHJ4&_nc_zt=23&_nc_ht=instagram.fbne3-1.fna&_nc_gid=kZBL_FRlFcZM2ISdEmUZrA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWDzFUz9UMnveeFKmh0GeErUBHMHEvCXzxbEW99ukQR8g&oe=6B1E3114"
+    ],
+    "imageKeys": [
+      "ig:DgdTLZIBvtA:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Bandeirantes Supermercados",
+    "offerId": "ig-Dgroc8LirNb",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Instagram de 08/12",
+    "fallbackUntil": "2026-12-12T02:59:59.000Z",
+    "fallbackNote": "post de 08/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Bandeirantes Supermercados"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @bandeirantessupermercadoslins",
+    "postedAt": "2026-12-08T09:00:09.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/Dgroc8LirNb/",
+    "images": [
+      "https://scontent-mxp2-1.cdninstagram.com/v/t39.30808-6/933422656_1691391166105272_2793130668677392986_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzUwNjYwMDc0NjQ2NDA5MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTYzOC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=gR4uVVGNiIEQ7kNvwEpZhi9&_nc_oc=AdoD22ZS7yxrCNAuVcyKAeNGfLxrmc8ls9nCJ6t2HvqThBM1hG4GG_Q-9rSuhJSLqx5s7ik1ab5JaMOLaARlay1X&_nc_zt=23&_nc_ht=scontent-mxp2-1.cdninstagram.com&_nc_gid=4Mcjzkm19aPEzT6pnLNZWg&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXXVL8jdqOnB0VO6TVjiSKiNLGwfgxTgKWEIg2tjsyoDQ&oe=6B1E18DB"
+    ],
+    "imageKeys": [
+      "ig:Dgroc8LirNb:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Casa Hirata",
+    "offerId": "ig-Dgrvk1Kn4uS",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Instagram de 08/12",
+    "fallbackUntil": "2026-12-12T02:59:59.000Z",
+    "fallbackNote": "post de 08/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Casa Hirata"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @casahirata",
+    "postedAt": "2026-12-08T10:02:38.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/Dgrvk1Kn4uS/",
+    "images": [
+      "https://scontent-mxp1-1.cdninstagram.com/v/t51.82787-15/952349767_18291849832293574_6012337321654425959_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzUzNzkyOTI5NjI1MTc5NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=-MvqNZ9u8AwQ7kNvwFhX3TE&_nc_oc=AdraVdxefSQfq1I8HcdubuX0N5x46OhryLxn-xNPDJ1f-7esSM2AjzyELthtrIzIy5o&_nc_zt=23&_nc_ht=scontent-mxp1-1.cdninstagram.com&_nc_gid=8hXpRbCGayMw-HFYxRNXnA&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWfK3IXiJzjYWtL_TH5xQ8H3FcLUtGQivFMK_3yHriSEQ&oe=6B1E143A"
+    ],
+    "imageKeys": [
+      "ig:Dgrvk1Kn4uS:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Casa Hirata",
+    "offerId": "ig-Dgry3Mykila",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Instagram de 08/12",
+    "fallbackUntil": "2026-12-12T02:59:59.000Z",
+    "fallbackNote": "post de 08/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Casa Hirata"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @casahirata",
+    "postedAt": "2026-12-08T10:31:20.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/Dgry3Mykila/",
+    "images": [
+      "https://scontent-ssn1-1.cdninstagram.com/v/t51.82787-15/952350186_18291851848293574_4966617947103321264_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzU1MjM4NTc1MjYzOTgzNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=uQEAZaZvdSEQ7kNvwH6XyGJ&_nc_oc=AdqbTTynRT6P2KRHZkt4BHYjEFWrNwzKCVJreaxlVL3mWbgK7ZgL81SIIIem17i5ijI&_nc_zt=23&_nc_ht=scontent-ssn1-1.cdninstagram.com&_nc_gid=EZ-Qsbru4wZz2IHkxrmc1w&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQX0v4OjtJjs-NSmJ6Lffks0KIuQUy25hUNroSULdJ8fyA&oe=6B1E243E"
+    ],
+    "imageKeys": [
+      "ig:Dgry3Mykila:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "STUK",
+    "offerId": "ig-DgkImclPsnF",
+    "validFrom": null,
+    "validUntil": "2026-12-06T02:59:59.000Z",
+    "validityNote": "jornal de ofertas do dia",
+    "stores": [
+      "STUK"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @supermercadostuk",
+    "postedAt": "2026-12-05T11:07:10.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/DgkImclPsnF/",
+    "images": [
+      "https://instagram.frvy1-1.fna.fbcdn.net/v/t51.82787-15/945584774_18254073415315091_8160534377932278361_n.webp?_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTM5NjE5MTY4NzM5NTc4MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5BTSJ9&_nc_ohc=mFKOtarc6UQQ7kNvwF90Rla&_nc_oc=Adru5z8M1OaFXFYmjkey5neH1lGskbv3U2Nd_FWTSvVb1VP2jvmq2IYSLP73DT5su3s&_nc_zt=23&_nc_ht=instagram.frvy1-1.fna&_nc_gid=Yhauqx-GgF2POyp8LCOATw&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWi94FKDhFS4PV-FHfKk4WrHKyqgUE7yOVmJGfLehAfrA&oe=6B1E1078"
+    ],
+    "imageKeys": [
+      "ig:DgkImclPsnF:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Mercado Capital",
+    "offerId": "ig-DgfNIaAFVeX",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Instagram de 03/12",
+    "fallbackUntil": "2026-12-07T02:59:59.000Z",
+    "fallbackNote": "post de 03/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Mauá"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Mercado Capital"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @mercadocapitalmaua",
+    "postedAt": "2026-12-03T13:10:30.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/DgfNIaAFVeX/",
+    "images": [
+      "https://scontent-mad2-1.cdninstagram.com/v/t51.82787-15/939084433_18119365349599763_8333804822074566079_n.webp?_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDAwODU0MjIwNDkwNTk0OQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=q9vW-zq7opcQ7kNvwHegUhc&_nc_oc=AdpE_mwrvy4uhu8YIz0IJjOL5xzEQn2mhLYJYtqNJMf3qq5j0M5UgfLIKVGzOkJZ8oE&_nc_zt=23&_nc_ht=scontent-mad2-1.cdninstagram.com&_nc_gid=vDiQghMQ9x-Qb7nrzwisbQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQX6L-IG5rb7tBav6vr26a8HeMmBS8G95E4U2o7uV6aHCQ&oe=6B1E1048",
+      "https://scontent-mad1-1.cdninstagram.com/v/t51.82787-15/939447244_18119365361599763_2710813136272383758_n.webp?_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDAwODU0NjA0NjkyMDE1Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=_QZPgZEV4mQQ7kNvwHOJ0yv&_nc_oc=AdoQzxJqObThnfB4dZ_UyhCzXXgkm4sTIyYYkd8cBPiHuQRzaHkLTciF7mNBCU8bIjA&_nc_zt=23&_nc_ht=scontent-mad1-1.cdninstagram.com&_nc_gid=vDiQghMQ9x-Qb7nrzwisbQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWFSZMAeIzVSKgHV2yY2XyBpNqS7jRRzYSVXE7RSKm8dg&oe=6B1E22D0"
+    ],
+    "imageKeys": [
+      "ig:DgfNIaAFVeX:0",
+      "ig:DgfNIaAFVeX:1"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Casa Hirata",
+    "offerId": "ig-DgpOEMkGzve",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Instagram de 07/12",
+    "fallbackUntil": "2026-12-11T02:59:59.000Z",
+    "fallbackNote": "post de 07/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Casa Hirata"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @casahirata",
+    "postedAt": "2026-12-07T10:31:19.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/DgpOEMkGzve/",
+    "images": [
+      "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/946879479_18291760240293574_1905637311622989935_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NjgyNzYwMTE4ODgzMDE3NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=UazcO4sAVUIQ7kNvwFhXEFY&_nc_oc=AdrGJgGTLZFVzj-N7sTBWB0wRPtewSrB6Kv1sGFQg147hiEsvzyI4jIFXmBoGXceKmnsIHg3pJt37d2jzDwInsB5&_nc_zt=23&_nc_ht=scontent-ord5-1.cdninstagram.com&_nc_gid=CdvxRcwRuDw4Y8cA2U55xw&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUe8aWvP6WjYKE0XGWV22qE2oR12t1ppryEZrlUSv5YhA&oe=6B1E1AE4"
+    ],
+    "imageKeys": [
+      "ig:DgpOEMkGzve:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Casa Hirata",
+    "offerId": "ig-Dgpt8oNj09p",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Instagram de 07/12",
+    "fallbackUntil": "2026-12-11T02:59:59.000Z",
+    "fallbackNote": "post de 07/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Casa Hirata"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @casahirata",
+    "postedAt": "2026-12-07T15:09:54.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/Dgpt8oNj09p/",
+    "images": [
+      "https://scontent-ams4-1.cdninstagram.com/v/t51.82787-15/945718099_18291780031293574_402608487159824436_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0Njk2NzgxODYwNzg3Mzg5Nw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=mWhhlUQLXjUQ7kNvwETJR-r&_nc_oc=Adpi4h7_SIKsqcnkLnFDV2_KDoNvT0MPUeDp6Cd--ZTDoBp-bQs6oLijjwAYxgH3e8SWn7HetmfOZAQ3xh9T9FLQ&_nc_zt=23&_nc_ht=scontent-ams4-1.cdninstagram.com&_nc_gid=xeLUyY_5ekJi20KOnGag1Q&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQWU5Ep93hEVESIq-K8EmdSvnGGR39VwLoX0ZMYdoo3bEg&oe=6B1E0B69"
+    ],
+    "imageKeys": [
+      "ig:Dgpt8oNj09p:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "STUK",
+    "offerId": "ig-DgqglRvG85y",
+    "validFrom": null,
+    "validUntil": "2026-12-09T02:59:59.000Z",
+    "validityNote": "jornal de ofertas do dia",
+    "stores": [
+      "STUK"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @supermercadostuk",
+    "postedAt": "2026-12-07T22:32:07.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/DgqglRvG85y/",
+    "images": [
+      "https://instagram.fwaw8-2.fna.fbcdn.net/v/t51.82787-15/945718098_18254299876315091_1036704786019350970_n.webp?_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzE4OTkxNzc5NTU0MzkxNw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fOCJ9&_nc_ohc=dm24AWagS3gQ7kNvwH7KY6K&_nc_oc=AdqVUW674C0mTogCdeKGBKwvwRKHYARQcMiZDxSGER82UCbFGj6sI8-ogvUrKBeZIus&_nc_zt=23&_nc_ht=instagram.fwaw8-2.fna&_nc_gid=KjJ0hggDYutxT3fG1JMT3A&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUV4mYBQWRHAxbi3y8OuK3ZqoUex5HAzPTdmXgxt5O4JQ&oe=6B1E3538",
+      "https://instagram.fwaw7-1.fna.fbcdn.net/v/t51.82787-15/945878302_18254299909315091_6823559843330431125_n.webp?_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzE5MDQzNzg5NzY0NjMxOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fOCJ9&_nc_ohc=M75V3mZK0McQ7kNvwG8EVzW&_nc_oc=Ado9X-driGmejHrL05dRPChBNdAdqa0QbfLVx4RJj2W0EzdAWAigtVIPN8k8esXrTTM&_nc_zt=23&_nc_ht=instagram.fwaw7-1.fna&_nc_gid=KjJ0hggDYutxT3fG1JMT3A&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUQwhDd0a90wJWlb5OfBu_JUfIixIESLBbR2UiSsPnyLA&oe=6B1E2CCC",
+      "https://instagram.fwaw7-1.fna.fbcdn.net/v/t51.82787-15/948482835_18254299894315091_7407157115545529717_n.webp?_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzE5MDQzNzQxOTM3Nzc1MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fOCJ9&_nc_ohc=GtzVGCBy-dEQ7kNvwF9Pzwb&_nc_oc=AdpRd7o7u1rbsIxnOZTIJ4QuA_UDSOrGR9j2njPSKNJJ1PlUTj3RFFTCSTd6EfJteis&_nc_zt=23&_nc_ht=instagram.fwaw7-1.fna&_nc_gid=KjJ0hggDYutxT3fG1JMT3A&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVBZilO4fQ_eyglRj1_l8PiTfi5fcTwyy9bRu3p2RErOQ&oe=6B1E3A2D",
+      "https://instagram.fwaw7-1.fna.fbcdn.net/v/t51.82787-15/944828795_18254299891315091_7728688855682516185_n.webp?_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzE5MDQzNzQ2OTY5NTk1MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fOCJ9&_nc_ohc=keI_c3LpmzcQ7kNvwEUiQsx&_nc_oc=AdoMalp9naaXMq810ZgUmfvPE1Ry9Tw56mjqqgIJnznADvbf_uIZE1Y_JidnOSg2tGw&_nc_zt=23&_nc_ht=instagram.fwaw7-1.fna&_nc_gid=KjJ0hggDYutxT3fG1JMT3A&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVPoL9FaKMx0rUo1-iocVlqYx--Uin3N8zwng_YBXKTVQ&oe=6B1E1874",
+      "https://instagram.fwaw7-1.fna.fbcdn.net/v/t51.82787-15/944780387_18254299936315091_3395227898217336388_n.webp?_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzE5MDQzODA0MDIxODg5Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fOCJ9&_nc_ohc=8Anh35-1HdoQ7kNvwGXooV8&_nc_oc=AdqETm6jn8r2iwTMuHapkXxpXsLJlsD3BP1EiHvY6vqMp2t8LoDsBwPmPELM5fls3hI&_nc_zt=23&_nc_ht=instagram.fwaw7-1.fna&_nc_gid=KjJ0hggDYutxT3fG1JMT3A&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVpbnM9Vgm9D4-nIPJdktkSu_BRC4-z08ehA2QJZuV89A&oe=6B1E101D",
+      "https://instagram.fwaw8-2.fna.fbcdn.net/v/t51.82787-15/944021163_18254299918315091_611975600335878854_n.webp?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzE5MDQzNzg5NzYxNzg4MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMy5fOCJ9&_nc_ohc=XpVt9En_vnkQ7kNvwE15VnR&_nc_oc=Adr0BViVsJedsKdxRtScasg-zQzXWC81yptHYT33PJA11wUIQhpt8OJ8LJ8EVXZhdOQ&_nc_zt=23&_nc_ht=instagram.fwaw8-2.fna&_nc_gid=KjJ0hggDYutxT3fG1JMT3A&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUprer_bgLBv_icUUiEn2aXvs40VUt-SNw0ku6T9eVDng&oe=6B1E2964"
+    ],
+    "imageKeys": [
+      "ig:DgqglRvG85y:0",
+      "ig:DgqglRvG85y:1",
+      "ig:DgqglRvG85y:2",
+      "ig:DgqglRvG85y:3",
+      "ig:DgqglRvG85y:4",
+      "ig:DgqglRvG85y:5"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Casa Hirata",
+    "offerId": "ig-DgnxgxCgGaB",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Instagram de 06/12",
+    "fallbackUntil": "2026-12-10T02:59:59.000Z",
+    "fallbackNote": "post de 06/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Casa Hirata"
+    ],
+    "storeScope": "Ofertas publicadas no Instagram @casahirata",
+    "postedAt": "2026-12-06T21:02:32.000Z",
+    "via": "apify",
+    "link": "https://www.instagram.com/p/DgnxgxCgGaB/",
+    "images": [
+      "https://scontent-icn2-1.cdninstagram.com/v/t51.82787-15/945399841_18291711679293574_9087071576042479749_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NjQyMDU0NjE3MzI5ODMwNQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=GYfICGrzga8Q7kNvwG8hp9J&_nc_oc=AdovSNz1U82J8BU6kA6mqnQCvODWTWAfaPTnDIUNacxO90oULgAZ6-gW83ZixuHfbKg&_nc_zt=23&_nc_ht=scontent-icn2-1.cdninstagram.com&_nc_gid=LnB4m6FNhQWVeStPosv5Lg&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUfex5fee4PXZD2rPb6_bDov4Qz7A-kau59StMAOXOqEg&oe=6B1E3A28"
+    ],
+    "imageKeys": [
+      "ig:DgnxgxCgGaB:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Casa Hirata",
+    "offerId": "fb-2356133568482967",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Facebook de 07/12",
+    "fallbackUntil": "2026-12-11T02:59:59.000Z",
+    "fallbackNote": "post de 07/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Casa Hirata"
+    ],
+    "storeScope": "Ofertas publicadas no Facebook casahirata",
+    "postedAt": "2026-12-07T15:05:48.000Z",
+    "via": "apify",
+    "link": "https://www.facebook.com/casahirata/posts/pfbid02meGk42hdDprNgbwyoeriCuFJNrDf8f7dF71saYNYSAx4SjJcd4vQvEvD4qwWuoydl",
+    "images": [
+      "https://scontent-atl3-2.xx.fbcdn.net/v/t39.99422-6/939601564_30266826472922089_2778358959730750484_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s640x640&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=DHJXokZEOpwQ7kNvwFNKi_t&_nc_oc=AdptaTk9BxIiOWMlnNng7dyG7DMyyfV_9tMBA9N4Hac2g590NFjUw5-FaXmEqtFR7z0&_nc_zt=14&_nc_ht=scontent-atl3-2.xx&_nc_gid=woYa6KmcVhXXNGFNNsIytA&_nc_ss=70389&oh=00_AQUZdRcEUs9Z8TUy2qc-bkxtquiXB7KY6z6Ay3_b95gYkw&oe=6B1E213C"
+    ],
+    "imageKeys": [
+      "fb:2356133568482967:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Mercadinho Parceiro",
+    "offerId": "fb-122117225162357448",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Facebook de 05/12",
+    "fallbackUntil": "2026-12-09T02:59:59.000Z",
+    "fallbackNote": "post de 05/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Mauá"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Mercadinho Parceiro"
+    ],
+    "storeScope": "Ofertas publicadas no Facebook mercadinho-Parceiro",
+    "postedAt": "2026-12-05T17:16:53.000Z",
+    "via": "apify",
+    "link": "https://www.facebook.com/reel/1703751204643264/",
+    "images": [
+      "https://scontent-den2-1.xx.fbcdn.net/v/t15.5256-10/907586015_2184246285537211_8421695118939203864_n.jpg?stp=dst-jpg_tt6&cstp=mx640x1136&ctp=p296x100&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=5fad0e&_nc_ohc=8PPpkrJi7wgQ7kNvwGdgZ7N&_nc_oc=Adrgy5-bBeJGKhiTEeCcX9gs1HU0GBE_GI0_RPpGfkjP1IYeUhT_6y3e8V1TLv8Yj1o&_nc_zt=23&_nc_ht=scontent-den2-1.xx&_nc_gid=Pht0G7A56YYoRF3_VKqudQ&_nc_ss=70389&oh=00_AQWn6I0A0eRPv5ggMkwAr-Du_oHriSZDi8Y0XmA4A5_n6w&oe=6B1E2A73"
+    ],
+    "imageKeys": [
+      "fb:122117225162357448:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Mercado Tudo Bom",
+    "offerId": "fb-1795770889218231",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Facebook de 07/12",
+    "fallbackUntil": "2026-12-11T02:59:59.000Z",
+    "fallbackNote": "post de 07/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Mauá"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Mercado Tudo Bom"
+    ],
+    "storeScope": "Ofertas publicadas no Facebook MERCADOTUDOBOM",
+    "postedAt": "2026-12-07T20:08:42.000Z",
+    "via": "apify",
+    "link": "https://www.facebook.com/MERCADOTUDOBOM/posts/pfbid0B9YXycVimD9UqSP9QruTLqMFpvP16GPCERvCeBAWdWQhQw5BDr6HsNmWX5FLxKDMl",
+    "images": [
+      "https://scontent-mia5-1.xx.fbcdn.net/v/t39.30808-6/934256756_1795770972551556_6210377831536804705_n.jpg?stp=dst-jpg_tt6&cstp=mx1131x1600&ctp=s590x590&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=MFn2s3WO734Q7kNvwHH5tJk&_nc_oc=Ado30OwErW4h-AhLWQNKnF6Sb8KD_OGCxl7s1_T3tNj1Ka9HDtgj3mTz3EjaozL3H6A&_nc_zt=23&_nc_ht=scontent-mia5-1.xx&_nc_gid=JD5oh57rmicE1iI9IpP01A&_nc_ss=70389&oh=00_AQXfF34WRmDbAesTxxCCeFSMHNRIypgi92Tu3b2vSZ04RA&oe=6B1E28F4",
+      "https://scontent-mia5-2.xx.fbcdn.net/v/t39.30808-6/936466351_1795770975884889_74245206786189841_n.jpg?stp=dst-jpg_tt6&cstp=mx1131x1600&ctp=s590x590&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=c1hopocK17YQ7kNvwGMTMkk&_nc_oc=AdpXyYEgspHxBDr4tjLt_3dEX6AamINgel-vDxw52KjH0h145EbbCUeGNsyM_4hJM_4&_nc_zt=23&_nc_ht=scontent-mia5-2.xx&_nc_gid=JD5oh57rmicE1iI9IpP01A&_nc_ss=70389&oh=00_AQX2zvyfAL7DhijCJVImkfBJKpH-Nv006SWPVTBLZKwteQ&oe=6B1E2E65"
+    ],
+    "imageKeys": [
+      "fb:1795770889218231:0",
+      "fb:1795770889218231:1"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
   },
   {
     "market": "Mercado Capital",
@@ -699,13 +1356,13 @@
     "storeScope": "Ofertas publicadas no Facebook Mercado-Capital-Itapark",
     "postedAt": "2026-12-04T19:07:15.000Z",
     "via": "apify",
-    "link": "https://www.facebook.com/permalink.php?story_fbid=pfbid02X2uh8b9teB7MbR4SMZnTpe8UzU3kLpdzQxA64y1vGhGkJNwNJ9vJaqM1daVCB4DZl&id=61572556502031",
+    "link": "https://www.facebook.com/permalink.php?story_fbid=pfbid0TK7VvHFnySZevcFEzb1w5NxePZe2CEUFxaKjMcNcWr3M82ZtmLy5M9kz2LSNgbctl&id=61572556502031",
     "images": [
-      "https://scontent-atl3-1.xx.fbcdn.net/v/t51.82787-15/943102271_18119495573599763_2058249329536782168_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=gkK9m-ZxgR4Q7kNvwHsRMwZ&_nc_oc=AdoEuxTlTx9gr4oIgzQgblDcHjkM-zIxuCUFeDsF7RMU8VACjGn7ZOI8rONnznJokJE&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=BIT-_2hdsCCqW8ZLN6pA2w&_nc_ss=70389&oh=00_AQXQgHk8tXa-JOlp7IglsplYyMi-uqnvu2V3qkIulA7_9w&oe=6B19E9A5",
-      "https://scontent-atl3-2.xx.fbcdn.net/v/t51.82787-15/943080416_18119495591599763_9215943961888966195_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=ETey_vdOZ08Q7kNvwEG_52X&_nc_oc=AdoYTe_mxEzGRzI4wQ44j38zbII-hAZGSKcKljpwM5qAqA3d8CRNL27-h9RuFGS3uHE&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=BIT-_2hdsCCqW8ZLN6pA2w&_nc_ss=70389&oh=00_AQVuDx36fRV-FVLBZ_ygAlLAEA0eC1wI2SJmXpUU3ZxWHg&oe=6B1A0F96",
-      "https://scontent-atl3-2.xx.fbcdn.net/v/t51.82787-15/941081142_18119495624599763_4673901731003017865_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=Ogn-0KLhluwQ7kNvwF8zKG8&_nc_oc=AdpWx261HwnB7Ri-wdhxuYP7NDn2Xji5tqmMBe2AiVe6M68OTs2OColkwanLK2QCYwg&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=BIT-_2hdsCCqW8ZLN6pA2w&_nc_ss=70389&oh=00_AQW8yqZloyAODxKyyffV4L661VFMJpnXFgoy4HUY9qmpzw&oe=6B19EC7B",
-      "https://scontent-atl3-2.xx.fbcdn.net/v/t51.82787-15/942595112_18119495642599763_6361491317531711385_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=rP3Hxn49gjQQ7kNvwG7oAh3&_nc_oc=AdqMlT71punFAHSq28buiLQI8zs0aAVXiWM9pm0gsfb2ExKt5ja9h-Drosdb6ysaKVY&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=BIT-_2hdsCCqW8ZLN6pA2w&_nc_ss=70389&oh=00_AQU4LUV8-iqKhfOOtekw_Wlu89QzkaRhmRY6uWWoLd8phw&oe=6B19E891",
-      "https://scontent-atl3-2.xx.fbcdn.net/v/t51.82787-15/939643217_18119495675599763_6191814028887939346_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=yfwxoRDebo0Q7kNvwGUoy6P&_nc_oc=AdohaA3LOt_yN8tXTXtsSdTlQyLnq4jAN2Mv2h1pZfu8cUuAM8gXrGHRzApaYbmA74w&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=BIT-_2hdsCCqW8ZLN6pA2w&_nc_ss=70389&oh=00_AQUZYs4qrWhDol_6tNhBUVRCLpFc7cP-KWILYbBA3fqQHQ&oe=6B1A1242"
+      "https://scontent-ord5-2.xx.fbcdn.net/v/t51.82787-15/943102271_18119495573599763_2058249329536782168_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=WCONmIC7sygQ7kNvwH1brk4&_nc_oc=AdrRFqCUPwJCaf4PFAbQUCpRiE9zSCscZuye7b7K1yHY5dmPFlXT92Vk84ary2qMAJA&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=v_k5jkKxu1Lug7BH_H3YHQ&_nc_ss=70389&oh=00_AQW88WS8Xvo9MJddQUt8Dn_Q7T38vY_52Y7oPoVqB-a8-Q&oe=6B1E1665",
+      "https://scontent-ord5-2.xx.fbcdn.net/v/t51.82787-15/943080416_18119495591599763_9215943961888966195_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=SSD2PyMFyyIQ7kNvwHFLW1K&_nc_oc=AdrhBaFXW-m3v5SAqVjQuI7lKps-l8_d0_2lN3t5TwflUFax5Re4VHt5Ri9kJdwwOBs&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=v_k5jkKxu1Lug7BH_H3YHQ&_nc_ss=70389&oh=00_AQVJ1c_mvsFkWCntBWexDdnw3mJlG6Ddqcx5TzGtgDeasA&oe=6B1E3C56",
+      "https://scontent-ord5-2.xx.fbcdn.net/v/t51.82787-15/941081142_18119495624599763_4673901731003017865_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=mu08MMcPCNEQ7kNvwG_rOPx&_nc_oc=Ado_Zki1vP7TYfBGb4MITr2vqNonHwjRjHubv5pGEFNGmIuOkTj0gXrPvbYlndOAyFk&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=v_k5jkKxu1Lug7BH_H3YHQ&_nc_ss=70389&oh=00_AQWSONdZgbYiDAA2bgS-zSsFwuzRPzhM4GHs6tpJ_VRQyg&oe=6B1E193B",
+      "https://scontent-ord5-1.xx.fbcdn.net/v/t51.82787-15/942595112_18119495642599763_6361491317531711385_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=i7wROqhykzEQ7kNvwG11d-P&_nc_oc=Adqth8osZPBe0ixONiHF3n9-EUDDx0725OPCenFmIE4gv6C4NA0oi9GOKME3sZ5OBUY&_nc_zt=23&_nc_ht=scontent-ord5-1.xx&_nc_gid=v_k5jkKxu1Lug7BH_H3YHQ&_nc_ss=70389&oh=00_AQXRwl0wyyfAsQ8lJL0eaGqrY2pviDExN8tlrzENEXcO9w&oe=6B1E1551",
+      "https://scontent-ord5-2.xx.fbcdn.net/v/t51.82787-15/939643217_18119495675599763_6191814028887939346_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=x5NMvdxAHcIQ7kNvwHyIGpH&_nc_oc=AdqyHjAWo2Dzvdv3HXoO_j-ZKdVLC1hcoQHEk_QBNeLamCkA5hYzMC1qCflfCXyUpEQ&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=v_k5jkKxu1Lug7BH_H3YHQ&_nc_ss=70389&oh=00_AQVvjMXsAd1FsZ5vOAWeONbAn244soKPciLRKwcHO9_s_g&oe=6B1E06C2"
     ],
     "imageKeys": [
       "fb:122213870264751883:0",
@@ -714,7 +1371,37 @@
       "fb:122213870264751883:3",
       "fb:122213870264751883:4"
     ],
-    "collectedAt": "2026-12-05T15:08:33.992Z"
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Nevada",
+    "offerId": "fb-1611701314334152",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post de ofertas (Facebook)",
+    "blockValidity": true,
+    "stores": [
+      "Nevada"
+    ],
+    "storeScope": "Ofertas publicadas no Facebook redenevada",
+    "postedAt": "2026-12-04T21:34:12.000Z",
+    "via": "apify",
+    "link": "https://www.facebook.com/redenevada/posts/pfbid0ebVwgfdMmL5Rib38XfkcmBHhH1jgU2V5rBZ4acSvEu7sPZhQHhk9oXemHdsyiRiul",
+    "images": [
+      "https://scontent-ord5-2.xx.fbcdn.net/v/t39.99422-6/933138301_1483040413793133_8191560949778240275_n.png?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=s590x590&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=uOrp98xACnwQ7kNvwGgGnfc&_nc_oc=Adoh8i90_WZuMNJbxYqJ9wSwFDp9f-Cnp4nacs0A8Ha55K3Bxw78TjL42JqJ8bInFEw&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=8YhOwLAszpUHfelZlG3wPg&_nc_ss=70389&oh=00_AQVQiTNMqpeEqo6fFC_B1ViHZ5g5KvoHWBPzjtcF6PuqYA&oe=6B1E3B7C",
+      "https://scontent-ord5-2.xx.fbcdn.net/v/t39.99422-6/932457813_1160708219893635_627232470415753157_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=lBA2lpdO6ukQ7kNvwHrYO13&_nc_oc=Adorvid6XVeq37NM0hWprDWZRn5v8Aid309h-OQR6QBPMF1IW5vKTuHo3nFEVUnzNg0&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=8YhOwLAszpUHfelZlG3wPg&_nc_ss=70389&oh=00_AQVSzupqUwMduTYJLABvKC1d-eJfbtCei9GGMctB6bLM6g&oe=6B1E3A88",
+      "https://scontent-ord5-1.xx.fbcdn.net/v/t39.99422-6/934386765_1566952815267351_3463921502027493879_n.png?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=s590x590&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=zsXCOID1qB8Q7kNvwGdLRPN&_nc_oc=Adr4aZ1p4UxXG3rEm5ZY8tQDn29pPvpR5LF4vR9gThGG-OxTevSEaGDA60o_agXxg0c&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=8YhOwLAszpUHfelZlG3wPg&_nc_ss=70389&oh=00_AQXDq57S8UVX_Idx93nDkrEGQHX8PvyQCBM1TULrP_szOA&oe=6B1E2DEF",
+      "https://scontent-ord5-2.xx.fbcdn.net/v/t39.99422-6/933985468_1822764385667184_5077452542550674926_n.png?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=s590x590&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Z2cC85ye67EQ7kNvwEHzMAc&_nc_oc=AdprOAHVPtpIkOkYG7WoXR83QcjgfQ00mn5IkxRHczOYMqaPiZoETtG2uYsABNCMJ-k&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=8YhOwLAszpUHfelZlG3wPg&_nc_ss=70389&oh=00_AQUjfvsMgPHokAi7HtTRlHPdywe9wlHY9fuR18GDwoGU4A&oe=6B1E3ABD",
+      "https://scontent-ord5-2.xx.fbcdn.net/v/t39.99422-6/932136318_3718114578338462_6099628879000724266_n.png?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=s590x590&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=jjxym-fUkKkQ7kNvwHPyuer&_nc_oc=Ado8iwt9bFVb_c1Cp0tsnTycT78B_QklsH-0qmEcLRJYh0jetDPY_vh3VcoVU62X3nc&_nc_zt=14&_nc_ht=scontent-ord5-2.xx&_nc_gid=8YhOwLAszpUHfelZlG3wPg&_nc_ss=70389&oh=00_AQW9sqsoOshCoALkVxfd0gYSlaDhb95iLyBrKg_zf3FnxA&oe=6B1E0D28"
+    ],
+    "imageKeys": [
+      "fb:1611701314334152:0",
+      "fb:1611701314334152:1",
+      "fb:1611701314334152:2",
+      "fb:1611701314334152:3",
+      "fb:1611701314334152:4"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
   },
   {
     "market": "Mercadinho Parceiro",
@@ -735,14 +1422,14 @@
     "storeScope": "Ofertas publicadas no Facebook mercadinho-Parceiro",
     "postedAt": "2026-12-02T22:20:14.000Z",
     "via": "apify",
-    "link": "https://www.facebook.com/permalink.php?story_fbid=pfbid02dodQG9YMDfPgqALfooWzHFQoRcBeyYdXJMfDcUJqg75m83t5BbqDBNvebvgV75z3l&id=61560723461690",
+    "link": "https://www.facebook.com/permalink.php?story_fbid=pfbid02dwGvEWa5QNaoy3WGwegBjXxbrRrMzjXYpmWu1cz5qBvyGJy2SKaak9MAF26gqPkAl&id=61560723461690",
     "images": [
-      "https://scontent-ord5-2.xx.fbcdn.net/v/t51.82787-15/939488919_18103543355389709_5723719936958723717_n.jpg?stp=dst-jpg_tt6&cstp=mx1248x1248&ctp=p526x296&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=BofPDhFHgP0Q7kNvwE96r4h&_nc_oc=AdqiV4J0ABYypxLkSUIuRNerP6Bo4-wyoWpqYhJ7k0wteWRDUlu9KAcL_8v8dMc65fQ-8kms4zH3G2eMmMeV-UzZ&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=bymPI57PQb_gpfBbnlLylg&_nc_ss=70389&oh=00_AQXAPMhvnr5mSEmm3zT-cCQ5OVJDQTxvALTQMt419dNJRA&oe=6B19177F"
+      "https://scontent-atl3-1.xx.fbcdn.net/v/t51.82787-15/939488919_18103543355389709_5723719936958723717_n.jpg?stp=dst-jpg_tt6&cstp=mx1248x1248&ctp=p526x296&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=GJlLVNhVKyYQ7kNvwGBrglu&_nc_oc=Adr7EictpbjqRvXawgoVibGr7zbWIJerxTehumOhi7xu-O7uB11b_XsSwr3jovopwkEK2awXZFcpUGMj1wvqLlea&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=IBMNrdY2vAbITLwkJqZW9A&_nc_ss=70389&oh=00_AQX4kSW7wVIZmS1o_6qDiXbIwgSOrIWMbM6rNrnnEEMtkw&oe=6B1E253F"
     ],
     "imageKeys": [
       "fb:122117041532357448:0"
     ],
-    "collectedAt": "2026-12-05T00:51:27.420Z"
+    "collectedAt": "2026-12-08T18:43:06.133Z"
   },
   {
     "market": "Mercadinho Parceiro",
@@ -763,16 +1450,270 @@
     "storeScope": "Ofertas publicadas no Facebook mercadinho-Parceiro",
     "postedAt": "2026-12-01T22:13:00.000Z",
     "via": "apify",
-    "link": "https://www.facebook.com/permalink.php?story_fbid=pfbid0DBvfm8Ruv2f8L5aZVXiNiGSLq9PzeqgKxzX8cMwS6dg7TeDHjGGwLTcsLdgPXiinl&id=61560723461690",
+    "link": "https://www.facebook.com/permalink.php?story_fbid=pfbid02GsDNef5zwwjwmcGKCxXmr4Qs8DZUjwas6aLNQuADiitBU1EMYVxHitxnipQvtNM1l&id=61560723461690",
     "images": [
-      "https://scontent-ord5-2.xx.fbcdn.net/v/t51.82787-15/939712680_18103424678389709_2151369720124488020_n.jpg?stp=dst-jpg_tt6&cstp=mx1254x1254&ctp=s590x590&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=lXJQHA_FnAsQ7kNvwEyoJxW&_nc_oc=Adp6u4uAl76cWA8SDL2jc0JOG4bQ4gUTm9rUgQU8hulueGHqKt1Yze9fD3OxHhYlTGTiOibab9-W0h5Dk0wBDKsS&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=bymPI57PQb_gpfBbnlLylg&_nc_ss=70389&oh=00_AQWLQt5sM-vXit2YYNFNU7uRTfd8X1q4frSOim1s-xE8cg&oe=6B19246B",
-      "https://scontent-ord5-2.xx.fbcdn.net/v/t51.82787-15/936088109_18103424687389709_2150957623259179711_n.jpg?stp=dst-jpg_tt6&cstp=mx1254x1254&ctp=s590x590&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=qOgL56ihHOIQ7kNvwHPpzVI&_nc_oc=Adrv-oofivafzl4u0u22obFdtuYYPaJTyq5M6inFCkjSNwEQ7bAIdDzvgRcyhwC36OlWBYtDZP-Iwlvq0p2-X-Aa&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=bymPI57PQb_gpfBbnlLylg&_nc_ss=70389&oh=00_AQWaX5I0Eht6mAVqS2isXmMJMjvhKBU9XfisK-z7Vy7feg&oe=6B191F02"
+      "https://scontent-atl3-2.xx.fbcdn.net/v/t51.82787-15/939712680_18103424678389709_2151369720124488020_n.jpg?stp=dst-jpg_tt6&cstp=mx1254x1254&ctp=s590x590&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=5vTQ9AVpJ1EQ7kNvwFGB6sJ&_nc_oc=Ado_La6MVtdlkfvNZCa34xcKH-D9sBRZ9Qprb8uW4Le7d5b3gbfyAoG3f_1cTOrjAdTGQI1TQcnuSZMkV3kZObDl&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=IBMNrdY2vAbITLwkJqZW9A&_nc_ss=70389&oh=00_AQUGBulNakygfZf-PRRDhnebbBpgaXG_t3IlmDktxxDbnw&oe=6B1E322B",
+      "https://scontent-atl3-2.xx.fbcdn.net/v/t51.82787-15/936088109_18103424687389709_2150957623259179711_n.jpg?stp=dst-jpg_tt6&cstp=mx1254x1254&ctp=s590x590&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=XkwfN5PhEpYQ7kNvwGLMaQK&_nc_oc=AdpJ96__fdxSQbrGKwbttGPFQp2EAQlEq0vP8i40tFCHstzGF0psVt_gAO_1dO0OhxRko2Hw1LRaB1Q8hSKJG5xU&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=IBMNrdY2vAbITLwkJqZW9A&_nc_ss=70389&oh=00_AQX--CCN1UxJDWdE75BIHuQyaFxTtIKtyOq2Rj5M-Tx6eQ&oe=6B1E2CC2"
     ],
     "imageKeys": [
       "fb:122116969442357448:0",
       "fb:122116969442357448:1"
     ],
-    "collectedAt": "2026-12-05T00:51:27.420Z"
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Carne e Cia Lins",
+    "offerId": "fb-1852537230210882",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Facebook de 04/12",
+    "fallbackUntil": "2026-12-08T02:59:59.000Z",
+    "fallbackNote": "post de 04/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Carne e Cia Lins"
+    ],
+    "storeScope": "Ofertas publicadas no Facebook carneecialins",
+    "postedAt": "2026-12-04T14:00:45.000Z",
+    "via": "apify",
+    "link": "https://www.facebook.com/reel/1641071061273902/",
+    "images": [
+      "https://scontent-iad6-1.xx.fbcdn.net/v/t51.71878-10/941529468_1873391620635333_7551309722892385926_n.jpg?stp=dst-jpg_tt6&cstp=mx640x1136&ctp=p296x100&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=5fad0e&_nc_ohc=AmwYtad4zOEQ7kNvwE3jm5t&_nc_oc=Ado2UIEtk0P2w0UlGfN8W5bBk88u3IS5bc5FOoCoCu80RTgvUQgdktA7o-EHjzJT4B4&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&_nc_gid=6_G5rQA9Jq5jNwDMd58sIQ&_nc_ss=70389&oh=00_AQXaZJw_0nYejFTGkHVy_U8Tlh5klSicyHHArh2atyM3WA&oe=6B1E1772"
+    ],
+    "imageKeys": [
+      "fb:1852537230210882:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Pavoni Carnes",
+    "offerId": "fb-1789720656489276",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Facebook de 08/12",
+    "fallbackUntil": "2026-12-12T02:59:59.000Z",
+    "fallbackNote": "post de 08/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Pavoni Carnes"
+    ],
+    "storeScope": "Ofertas publicadas no Facebook pavonicarneslins",
+    "postedAt": "2026-12-08T12:00:31.000Z",
+    "via": "apify",
+    "link": "https://www.facebook.com/pavonicarneslins/posts/pfbid0ZFLrX6BRCHJHCsgiVPeEoXX8TMZHXP87pssjfcNwySW9o2J8ZSvwokR49uraFpWAl",
+    "images": [
+      "https://scontent-lga3-3.xx.fbcdn.net/v/t39.30808-6/932863366_1789720629822612_1831035225744910813_n.jpg?stp=dst-jpg_tt6&cstp=mx1620x2025&ctp=s640x640&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=o7mA0UX0RI4Q7kNvwGlc74O&_nc_oc=AdrlFgAKNgHPv9NPkeiVcPeLaTf_CPGu1x9W73Ea0IeyxHpidI-S0resIPKf_1RlCJL-A7AitmdEqm6sSGLRblSg&_nc_zt=23&_nc_ht=scontent-lga3-3.xx&_nc_gid=u6FD2cOuPiY7uxA1IPd3hQ&_nc_ss=70389&oh=00_AQVC56CqKZ_AarluQ5QDvzPjKVa4EZVo2iJFYAHFtomL9Q&oe=6B1E31DC"
+    ],
+    "imageKeys": [
+      "fb:1789720656489276:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Pavoni Carnes",
+    "offerId": "fb-1788382313289777",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Facebook de 07/12",
+    "fallbackUntil": "2026-12-11T02:59:59.000Z",
+    "fallbackNote": "post de 07/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Pavoni Carnes"
+    ],
+    "storeScope": "Ofertas publicadas no Facebook pavonicarneslins",
+    "postedAt": "2026-12-07T12:01:20.000Z",
+    "via": "apify",
+    "link": "https://www.facebook.com/reel/29501636502820953/",
+    "images": [
+      "https://scontent-lga3-2.xx.fbcdn.net/v/t15.5256-10/944792980_2469441277211777_6222094667829345905_n.jpg?stp=dst-jpg_tt6&cstp=mx1080x1920&ctp=p296x100&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=d2b52d&_nc_ohc=4Oe0hiMa7qQQ7kNvwGzFmFP&_nc_oc=AdrbfUdC_GfH60h_1LsZ116XWU_-5EUo-hGNbVis8kXTgCt6l-gUbWlCgjbBw-OD4CriL2xasU70sATd26jOsRh6&_nc_zt=23&_nc_ht=scontent-lga3-2.xx&_nc_gid=u6FD2cOuPiY7uxA1IPd3hQ&_nc_ss=70389&oh=00_AQWgl5-uUQS5o_b5NNZJLjKdC4F28odwPa9GZ52atCuLbA&oe=6B1E3381"
+    ],
+    "imageKeys": [
+      "fb:1788382313289777:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Pavoni Carnes",
+    "offerId": "fb-1784630220331653",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Facebook de 04/12",
+    "fallbackUntil": "2026-12-08T02:59:59.000Z",
+    "fallbackNote": "post de 04/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Pavoni Carnes"
+    ],
+    "storeScope": "Ofertas publicadas no Facebook pavonicarneslins",
+    "postedAt": "2026-12-04T12:01:02.000Z",
+    "via": "apify",
+    "link": "https://www.facebook.com/reel/2290337698197173/",
+    "images": [
+      "https://scontent-lga3-2.xx.fbcdn.net/v/t15.5256-10/941982438_1707907157727528_8002742690334078920_n.jpg?stp=dst-jpg_tt6&cstp=mx576x1024&ctp=p296x100&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=d2b52d&_nc_ohc=lLs_wUsSs3EQ7kNvwExVbuL&_nc_oc=AdpwX93OmmOnXD6UmvZGoSYi7WxRjXmQ8WoXodPUkUA8HdQsDvlyn7exrgTF1kWYjYdJbd-h_5I-pq1jJwrl1kr6&_nc_zt=23&_nc_ht=scontent-lga3-2.xx&_nc_gid=u6FD2cOuPiY7uxA1IPd3hQ&_nc_ss=70389&oh=00_AQWbbdXcrm2PDG9bQTt39Cotc4jtmpGvUf71DzpemuxfbQ&oe=6B1E327E"
+    ],
+    "imageKeys": [
+      "fb:1784630220331653:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Carne e Cia Lins",
+    "offerId": "fb-1852446120219993",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Facebook de 04/12",
+    "fallbackUntil": "2026-12-08T02:59:59.000Z",
+    "fallbackNote": "post de 04/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Carne e Cia Lins"
+    ],
+    "storeScope": "Ofertas publicadas no Facebook carneecialins",
+    "postedAt": "2026-12-04T12:37:33.000Z",
+    "via": "apify",
+    "link": "https://www.facebook.com/reel/1427409445839505/",
+    "images": [
+      "https://scontent-ord5-2.xx.fbcdn.net/v/t51.71878-10/941046750_3095889757419245_5955495433716541955_n.jpg?stp=dst-jpg_tt6&cstp=mx640x1136&ctp=p296x100&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=5fad0e&_nc_ohc=GAU5oPnpynkQ7kNvwGwa_79&_nc_oc=AdoS2GbhdWOUV9Ic-L_oDquNEge2rmsK1hghYeVG__zK5dU0qIWB3zFqcTt2nJqp0rqubik6-HRmfXPgrvkpbp5l&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=wt8sn8UN6y32NgIuhHBqGA&_nc_ss=70389&oh=00_AQVrle7ZyRocKMX18MbZVcy0dMbJi7i1qs4Zf70jnLR5cA&oe=6B1E129C"
+    ],
+    "imageKeys": [
+      "fb:1852446120219993:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Carne e Cia Lins",
+    "offerId": "fb-1851432483654690",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Facebook de 03/12",
+    "fallbackUntil": "2026-12-07T02:59:59.000Z",
+    "fallbackNote": "post de 03/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Carne e Cia Lins"
+    ],
+    "storeScope": "Ofertas publicadas no Facebook carneecialins",
+    "postedAt": "2026-12-03T16:20:05.000Z",
+    "via": "apify",
+    "link": "https://www.facebook.com/reel/1820330085714346/",
+    "images": [
+      "https://scontent-ord5-2.xx.fbcdn.net/v/t51.71878-10/940859363_29344773595181826_8284316120552293593_n.jpg?stp=dst-jpg_tt6&cstp=mx640x1136&ctp=p296x100&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=5fad0e&_nc_ohc=hSdzYifsYFAQ7kNvwHr6Ck_&_nc_oc=Adol0D4AzTo3e_kFH_JdlOPOmu4Lw5JKR-9N0FPDZlKdFpa0ZcSdT0YfPfhU5P8jWO_WDl_LrWifTkXUoivh5KuP&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=wt8sn8UN6y32NgIuhHBqGA&_nc_ss=70389&oh=00_AQUR-KusQ_Fgmcu_XODngLZsjHz2oDanxngJRAc0ayj7sA&oe=6B1E2576"
+    ],
+    "imageKeys": [
+      "fb:1851432483654690:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Carne e Cia Lins",
+    "offerId": "fb-1851373566993915",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Facebook de 03/12",
+    "fallbackUntil": "2026-12-07T02:59:59.000Z",
+    "fallbackNote": "post de 03/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Carne e Cia Lins"
+    ],
+    "storeScope": "Ofertas publicadas no Facebook carneecialins",
+    "postedAt": "2026-12-03T15:24:30.000Z",
+    "via": "apify",
+    "link": "https://www.facebook.com/reel/1158994773533863/",
+    "images": [
+      "https://scontent-ord5-2.xx.fbcdn.net/v/t51.71878-10/941023015_1786042729134861_1191786171382869362_n.jpg?stp=dst-jpg_tt6&cstp=mx640x1136&ctp=p296x100&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=5fad0e&_nc_ohc=sVBEhl8yeFcQ7kNvwGiZdwp&_nc_oc=AdpGiWd6Yqdp51ZgteEOKBnPFQWtOs8HvO5M1vGfXlE70GVq9fIEVhRLABBRcko49fv38PiWnlR5Y7OnVePcrJ0_&_nc_zt=23&_nc_ht=scontent-ord5-2.xx&_nc_gid=wt8sn8UN6y32NgIuhHBqGA&_nc_ss=70389&oh=00_AQUPHT7IatrK7LcW4GYokoZhgNCtTAm-wuxYgj43qqnBsg&oe=6B1E1D86"
+    ],
+    "imageKeys": [
+      "fb:1851373566993915:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Pavoni Carnes",
+    "offerId": "fb-1783420180452657",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Facebook de 03/12",
+    "fallbackUntil": "2026-12-07T02:59:59.000Z",
+    "fallbackNote": "post de 03/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Pavoni Carnes"
+    ],
+    "storeScope": "Ofertas publicadas no Facebook pavonicarneslins",
+    "postedAt": "2026-12-03T12:00:38.000Z",
+    "via": "apify",
+    "link": "https://www.facebook.com/pavonicarneslins/posts/pfbid02N4rRPfJcwgK6BUb7owaLk4agyDXsotvXCRDQRqBT2RJXKZu5KNp56YLoGWjvDaXsl",
+    "images": [
+      "https://scontent-det1-1.xx.fbcdn.net/v/t39.30808-6/923026679_1783420047119337_7105952916898286825_n.jpg?stp=dst-jpg_tt6&cstp=mx1620x2025&ctp=s590x590&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=RbcWQFe3Q1UQ7kNvwH6nc0r&_nc_oc=Ado92UresLQPGxJqWY7WGjxibSJchIOF8C5oj8xGSUz1R-WMQBPYE5VuIapKS6eFOnI&_nc_zt=23&_nc_ht=scontent-det1-1.xx&_nc_gid=BySYNYCjhzmKRIITBzlCpQ&_nc_ss=70389&oh=00_AQXdFqPMZ_cI0KVH8ikHDBlgV1WwwCkYJvxp_lX1H_Z1iQ&oe=6B1E199C",
+      "https://scontent-det1-1.xx.fbcdn.net/v/t39.30808-6/923396760_1783420137119328_4018020586998889723_n.jpg?stp=dst-jpg_tt6&cstp=mx1620x2025&ctp=s590x590&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=ZyHc3ozK9K8Q7kNvwEVB_g2&_nc_oc=AdpC9OMrGnkIDWC_dOZUh50TDgJbMTEHO8DoMLxc-OmQeeu17fcCZr649ptpGt0C4vU&_nc_zt=23&_nc_ht=scontent-det1-1.xx&_nc_gid=BySYNYCjhzmKRIITBzlCpQ&_nc_ss=70389&oh=00_AQVb2JAZVdEz5Yv82zu16eFR9RFNKwJL9zVYcKPCaXd6wg&oe=6B1E1E10"
+    ],
+    "imageKeys": [
+      "fb:1783420180452657:0",
+      "fb:1783420180452657:1"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
+  },
+  {
+    "market": "Pavoni Carnes",
+    "offerId": "fb-1782189623909046",
+    "validFrom": null,
+    "validUntil": null,
+    "validityNote": "post do Facebook de 02/12",
+    "fallbackUntil": "2026-12-06T02:59:59.000Z",
+    "fallbackNote": "post de 02/12, sem validade impressa",
+    "segment": "bairro",
+    "cidades": [
+      "Lins"
+    ],
+    "blockValidity": true,
+    "stores": [
+      "Pavoni Carnes"
+    ],
+    "storeScope": "Ofertas publicadas no Facebook pavonicarneslins",
+    "postedAt": "2026-12-02T12:01:11.000Z",
+    "via": "apify",
+    "link": "https://www.facebook.com/reel/29473829165591646/",
+    "images": [
+      "https://scontent-det1-1.xx.fbcdn.net/v/t15.5256-10/939084827_2363379844464083_7205400485853101909_n.jpg?stp=dst-jpg_tt6&cstp=mx576x1024&ctp=p296x100&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=d2b52d&_nc_ohc=elkcW-TDKRMQ7kNvwHQmEUi&_nc_oc=AdoCQVGVvhl0iyRIaKruQNaivQVKX339fKU7OiP2Dz2t1Wtzum6utfp82283qxTwp60&_nc_zt=23&_nc_ht=scontent-det1-1.xx&_nc_gid=BySYNYCjhzmKRIITBzlCpQ&_nc_ss=70389&oh=00_AQUyC-iQcsBzdnGD5LEymN_XzcPKN1nT1vTo2wGvvfXtcQ&oe=6B1E3798"
+    ],
+    "imageKeys": [
+      "fb:1782189623909046:0"
+    ],
+    "collectedAt": "2026-12-08T18:43:06.133Z"
   },
   {
     "market": "Mercado Baratinho",

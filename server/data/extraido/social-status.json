@@ -1,26 +1,27 @@
 {
- "em": "2026-12-08T18:21:02.090Z",
+ "em": "2026-12-08T18:40:39.795Z",
  "servicos": [
   {
    "net": "ig",
-   "pulado": "menos de 4 h"
+   "name": "apify",
+   "posts": 78,
+   "dias": 7
   },
   {
    "net": "fb",
-   "pulado": "menos de 4 h"
+   "name": "apify",
+   "posts": 39,
+   "dias": 7
   },
   {
    "teste": "socialcrawl",
    "net": "ig",
-   "exemploData": null,
-   "posts": 0,
-   "recentes": 0,
-   "comImagem": 0
+   "erro": "HTTP 402 {\"success\":false,\"error\":{\"type\":\"INSUFFICIENT_CREDITS\",\"message\":\"Your account has 0 credits remaining. This endpoint requires 1 credits (under 1p at the Growt"
   }
  ],
  "ultima": {
   "ig": {
-   "em": "2026-12-08T15:10:06.610Z",
+   "em": "2026-12-08T18:42:44.683Z",
    "alvos": [
     "Nevada",
     "STUK",
@@ -41,11 +42,35 @@
     "Empório FHG",
     "São Jorge Atacadista",
     "Super Texas Carnes",
-    "Drogarias Campeã"
+    "Drogarias Campeã",
+    "Serve Mais Lins",
+    "Supermercado Schiavon",
+    "Bandeirantes Supermercados",
+    "Casa Hirata",
+    "Bom Preço Lins",
+    "Mercado Soberano",
+    "Supermercado Yasi",
+    "Armazém Cravo e Canela",
+    "Shopping dos Frios",
+    "Atos Distribuidora",
+    "Ultra Popular Lins",
+    "Drogaria Vida Lins",
+    "Farmelhor Lins",
+    "Farmácia Paulista Lins",
+    "Carne e Cia Lins",
+    "Boi Brabo Lins",
+    "Garramax Pet Shop",
+    "Parada Animal",
+    "Mundo Animal Pet Store",
+    "Animal Mix Lins",
+    "Ponto Pet Lins",
+    "Armazém das Bebidas",
+    "Chopp Brahma Express Lins",
+    "Líder Distribuidora"
    ]
   },
   "fb": {
-   "em": "2026-12-08T15:10:28.309Z",
+   "em": "2026-12-08T18:43:06.132Z",
    "alvos": [
     "Nevada",
     "STUK",
@@ -55,7 +80,56 @@
     "Mercadinho Parceiro",
     "Mercado Tudo Bom",
     "Max Carnes Oratório",
-    "Santa Adega"
+    "Santa Adega",
+    "Casa Hirata",
+    "Yassuda Supermercados",
+    "Epa Supermercado Lins",
+    "Bom Preço Lins",
+    "Shopping dos Frios",
+    "Lins Frios",
+    "SOS da Sussu",
+    "Mini Mercado Cardoso",
+    "Mercearia do Marcinho",
+    "Mercado Renascer",
+    "Mercado 2 Irmãos",
+    "Mercado São Benedito",
+    "Quitanda Casa das Frutas",
+    "Frutaria Lins",
+    "Quitanda Nossa Senhora de Fátima",
+    "Drogaria Vida Lins",
+    "Farmelhor Lins",
+    "Drogaria São Lucas",
+    "Drogaria Popular Lins",
+    "Farmácia Nossa Senhora de Fátima",
+    "Poupaqui Lins",
+    "RM Farma Lins",
+    "Drogaria Total Boa Vista",
+    "VitaPharma Lins",
+    "Carne e Cia Lins",
+    "Diabase Casa de Carnes",
+    "Pavoni Carnes",
+    "Casa de Carnes Nelore",
+    "Boi Brabo Lins",
+    "Frangolândia Lins",
+    "Casa de Carnes Central",
+    "Parada Animal",
+    "Happy Animal",
+    "Pet Shop Curupira",
+    "Pet Mais Lins",
+    "LL Rações",
+    "SDD Rações e Pesca",
+    "Multimarcas Rações",
+    "Armazém das Bebidas",
+    "Chopp Brahma Express Lins",
+    "SOS Meia Noite",
+    "Mega Chopp Lins",
+    "SOS do Camargo",
+    "Empório Bom Viver",
+    "Disk Chopp Colina",
+    "Líder Distribuidora",
+    "Depósito Proibido",
+    "RV Distribuidora",
+    "Conveniência Levels"
    ]
   }
  }
