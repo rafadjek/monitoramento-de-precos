@@ -1,0 +1,28 @@
+{
+  "startedAt": "2026-12-08T17:12:46.209Z",
+  "finishedAt": "2026-12-08T17:17:04.201Z",
+  "total": 8504,
+  "perDept": {
+    "ANIMAIS": 164,
+    "BEBIDAS": 738,
+    "BISCOITO E CHOCOLATE": 1018,
+    "CARNES": 178,
+    "CEREAIS E FARINÁCEOS": 232,
+    "CONGELADOS": 192,
+    "FRIOS E LATICÍNIOS": 470,
+    "MATINAIS E SOBREMESAS": 1123,
+    "HORTIFRUTI": 80,
+    "PADARIA": 135,
+    "MERCEARIA": 1024,
+    "LIMPEZA": 1041,
+    "PERFUMARIA E HIGIENE": 2109
+  },
+  "skippedDepartments": [
+    "BAZAR E UTILIDADES"
+  ],
+  "unavailable": 10094,
+  "discarded": 0,
+  "requests": 195,
+  "storeScope": "Kawakami Lins - Rua João Moreira da Silva, 377, Jardim Americano, Lins/SP, CEP 16400660 (preço do site com retirada na loja; centro de distribuição 10)",
+  "storeId": 10
+}

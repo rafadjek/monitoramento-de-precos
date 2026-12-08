@@ -79,3 +79,24 @@ test('rótulo e subtítulo', () => {
   assert.equal(citiesText(['Mauá']), 'Mauá');
   assert.equal(citiesText(['A', 'B', 'C']), 'A, B e C');
 });
+
+test('regiões: link, guardada e padrão', async () => {
+  const { regiaoInicial, acharRegiao, mercadoNaRegiao, selecaoNaRegiao, REGIOES } = await import('./cities.ts');
+  assert.equal(regiaoInicial(null, null).id, 'abc');
+  assert.equal(regiaoInicial('Lins', null).id, 'lins');
+  assert.equal(regiaoInicial('lins', 'abc').id, 'lins'); // o link vale mais que a guardada
+  assert.equal(regiaoInicial(null, 'lins').id, 'lins');
+  assert.equal(regiaoInicial('Xique-Xique', 'lins').id, 'lins'); // link de cidade que não existe: fica a guardada
+  assert.equal(acharRegiao('ribeirao pires')?.id, 'abc');
+  assert.equal(acharRegiao('MAUÁ')?.id, 'abc');
+  const [abc, lins] = REGIOES;
+  assert.equal(mercadoNaRegiao(['Lins'], lins), true);
+  assert.equal(mercadoNaRegiao(['Lins'], abc), false);
+  assert.equal(mercadoNaRegiao(['Mauá', 'Ribeirão Pires'], abc), true);
+  assert.equal(mercadoNaRegiao([], abc), true);
+  assert.equal(mercadoNaRegiao(undefined, lins), false);
+  assert.equal(selecaoNaRegiao(['Mauá'], lins), null);
+  assert.deepEqual(selecaoNaRegiao(['Mauá'], abc), ['Mauá']);
+  assert.deepEqual(selecaoNaRegiao([], lins), []);
+  assert.equal(selecaoNaRegiao(null, lins), null);
+});

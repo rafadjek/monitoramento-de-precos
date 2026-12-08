@@ -46,7 +46,7 @@ const PAUSA_MS = 1100;
 // price.mjs diz que preço de cooperado conta (só pede ser cooperado). Mude para false se o Rafael decidir
 // que o preço de cooperado (Coop) não vale como "menor preço".
 const COOPERADO_CONTA = true;
-const TODOS = ['Spani', 'Atacadão', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria'];
+const TODOS = ['Spani', 'Atacadão', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Kawakami'];
 // leitores que usam só API (sem navegador)
 const SEM_NAVEGADOR = new Set(['Atacadão', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria']);
 const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -205,6 +205,31 @@ const LEITORES = {
         loja = /Retirar na loja:[\s|]*([^|]+)/i.exec(txt)?.[1]?.trim() ?? null;
         // Sem loja: guarda o começo da página, para saber o que o site mostra (falha só na rodada da madrugada).
         if (!loja || !/Barão de Mauá, 2005/i.test(loja)) throw new Error(`loja errada na página do Spani (lida: ${loja || 'nenhuma'})${loja ? '' : `; página: "${txt.replace(/\s+/g, ' ').slice(0, 300)}"`}`);
+        const bloco = recorte(txt, 'Adicionar a lista', ['Compare', 'Avaliações']);
+        if (/Produto indispon[ií]vel/i.test(bloco || txt.slice(0, 3000))) return { sumiu: 'página diz "Produto indisponível"' };
+        if (bloco === null) return /n[ãa]o encontrad/i.test(txt) ? { sumiu: 'página do produto não existe mais' } : { inconclusivo: 'bloco do produto não encontrado na página' };
+        return { precos: extrairPrecos(bloco), loja };
+      },
+      loja: () => loja,
+      fechar: () => ctx.close(),
+    };
+  },
+
+  // Kawakami (VipCommerce, como o Spani): loja de retirada de Lins (centro de distribuição 10), pelo localStorage.
+  async Kawakami(ctxNav) {
+    let cd = 10;
+    try { cd = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/extraido/kawakami.meta.json'), 'utf8')).storeId || 10; } catch { /* usa 10 */ }
+    const ctx = await ctxNav.browser.newContext({ locale: 'pt-BR', userAgent: ctxNav.UA, viewport: { width: 1366, height: 900 } });
+    await ctx.addInitScript((id) => { try { localStorage.setItem('cdSelecionado', String(id)); localStorage.setItem('formaEntregaSelecionada', '2'); } catch { /* */ } }, cd);
+    const page = await ctx.newPage();
+    await poupar(page);
+    let loja = null;
+    return {
+      metodo: 'página do produto',
+      async ler(o) {
+        const { txt } = await abrirPagina(page, o.productUrl, /Adicionar a lista|n[ãa]o encontrad|indispon/, 1500);
+        loja = /Retirar na loja:[\s|]*([^|]+)/i.exec(txt)?.[1]?.trim() ?? null;
+        if (!loja || !/Jo[ãa]o Moreira da Silva/i.test(loja)) throw new Error(`loja errada na página do Kawakami (lida: ${loja || 'nenhuma'})`);
         const bloco = recorte(txt, 'Adicionar a lista', ['Compare', 'Avaliações']);
         if (/Produto indispon[ií]vel/i.test(bloco || txt.slice(0, 3000))) return { sumiu: 'página diz "Produto indisponível"' };
         if (bloco === null) return /n[ãa]o encontrad/i.test(txt) ? { sumiu: 'página do produto não existe mais' } : { inconclusivo: 'bloco do produto não encontrado na página' };

@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Icon, MarketThumb } from './Parts';
 import { CHIP, CHIP_CHEV, CHIP_ICON, CHIP_ROOT, CityPicker, PANEL } from './CityPicker';
-import type { Sel } from '../cities';
+import type { Regiao, Sel } from '../cities';
 
 // Barra de filtros na linha do título da lista: duas etiquetas lado a lado (região e mercados), cada uma abre um painel.
 // Mercados com caixinha: nenhuma marcada = todos. A lista começa curta (os maiores) e "Ver mais" mostra o resto;
@@ -12,7 +12,7 @@ type Props = {
   products: Map<string, number>;
   selected: string[];
   onChange: (sel: string[]) => void;
-  cities: { available: string[]; selected: Sel; onChange: (c: Sel) => void };
+  cities: { available: string[]; selected: Sel; onChange: (c: Sel) => void; regioes?: Regiao[]; regiao?: Regiao; onRegiao?: (r: Regiao) => void };
   className?: string;
   /** o controle de ordem, no fim da mesma linha */
   children?: ReactNode;
@@ -90,7 +90,7 @@ function MarketPicker({ groups, products, selected, onChange }: Omit<Props, 'cit
 export function FilterBar({ cities, className = '', children, ...markets }: Props) {
   return (
     <div role="group" aria-label="Filtros" className={`relative flex items-center gap-1.5 fila:gap-2 ${className}`}>
-      <CityPicker available={cities.available} selected={cities.selected} onChange={cities.onChange} />
+      <CityPicker {...cities} />
       <MarketPicker {...markets} />
       {children}
     </div>

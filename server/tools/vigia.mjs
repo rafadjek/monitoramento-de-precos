@@ -36,6 +36,7 @@ export const CATALOGOS = {
   atacadao: 'Atacadão', spani: 'Spani', coop: 'Coop', nagumo: 'Nagumo', semar: 'Semar', extra: 'Extra',
   drogariasaopaulo: 'Drogaria São Paulo', farmaconde: 'Farma Conde', coopdrogaria: 'Coop Drogaria', tonybrj: 'Tony BRJ Carnes', swift: 'Swift',
   adegatrindade: 'Adega Trindade', adegadublin: 'Adega Dublin', polipet: 'Polipet', clbhortifruti: 'CLB Hortifruti',
+  kawakami: 'Kawakami',
 };
 const WORKFLOWS = ['atualizar.yml', 'farmacias.yml', 'fichas.yml'];
 // Token fino do GitHub guardado no Worker bate-ofertas-disparo, criado em 28/11/2026 com validade de 1 ano.

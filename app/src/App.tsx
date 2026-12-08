@@ -17,7 +17,7 @@ import { bateu, migrarAvisos, novo, type Aviso } from './alerts';
 import { AvisoDialog, AvisosFaixa, AvisosPainel } from './components/Avisos';
 import { shardOf } from './history';
 import { groupBySegment, splitLoad, type Segment } from './pharma';
-import { effectiveCities, marketInCities, migrateCities, serializeCities, type Sel } from './cities';
+import { effectiveCities, marketInCities, mercadoNaRegiao, migrateCities, REGIOES, regiaoInicial, selecaoNaRegiao, serializeCities, type Regiao, type Sel } from './cities';
 
 const SuaCidade = lazy(() => import('./pages/SuaCidade'));
 const SeuMercado = lazy(() => import('./pages/SeuMercado'));
@@ -69,6 +69,24 @@ function Comparador() {
   const [rawCities, setCities] = useState<Sel>(() => {
     try { return migrateCities(localStorage.getItem('bate-cidades2'), localStorage.getItem('bate-cidades'), localStorage.getItem('bate-cidade')); } catch { return null; }
   });
+  // região (cidades que se comparam entre si): a do link (?regiao= ou ?cidade=), senão a guardada no aparelho
+  const [regiao, setRegiaoState] = useState<Regiao>(() => {
+    let guardada: string | null = null;
+    try { guardada = localStorage.getItem('bate-regiao'); } catch { /* sem armazenamento */ }
+    return regiaoInicial(params.get('regiao') ?? params.get('cidade'), guardada);
+  });
+  const setRegiao = (r: Regiao) => { setRegiaoState(r); try { localStorage.setItem('bate-regiao', r.id); } catch { /* sem armazenamento */ } };
+  useEffect(() => {
+    try { localStorage.setItem('bate-regiao', regiao.id); } catch { /* sem armazenamento */ }
+    // o link com ?regiao= já valeu: tira do endereço para a escolha seguinte (no painel) não ser desfeita ao recarregar
+    if (params.has('regiao') || params.has('cidade')) {
+      const u = new URL(location.href); u.searchParams.delete('regiao'); u.searchParams.delete('cidade');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { document.title = `Bate Ofertas — Combate de preços em ${regiao.nome}`; }, [regiao]);
+  // todos os mercados da região no index (inclusive farmácias ainda carregando): a lista que vai para os avisos do app
+  const [mercadosRegiao, setMercadosRegiao] = useState<string[]>([]);
   const [category, setCategory] = useState('');
   // mercados marcados no filtro (nenhum = todos)
   const [sel, setSel] = useState<string[]>([]);
@@ -129,10 +147,13 @@ function Comparador() {
     try {
       const idx = await (await fetch(`${DATA_BASE}data/index.json`)).json();
       // peso no celular: farmácias (dezenas de milhares de itens) só depois que a primeira tela já apareceu
-      const { first, later } = splitLoad<MarketInfo>(idx.markets);
+      // só os mercados da região escolhida: preço de outra região não entra na conta nem pesa no celular
+      const daRegiao = (idx.markets as MarketInfo[]).filter((m) => mercadoNaRegiao(m.cities, regiao));
+      const { first, later } = splitLoad<MarketInfo>(daRegiao);
       const parts = await Promise.all(first.map(fetchMarket));
       if (id !== loadId.current) return;
       setMarkets(first);
+      setMercadosRegiao(daRegiao.map((m) => m.name));
       setGeneratedAt(idx.generatedAt);
       setHist(idx.hist ?? null);
       if (idx.avisos?.shards) setAvisoShards(idx.avisos.shards);
@@ -158,7 +179,7 @@ function Comparador() {
       if (!silent && id === loadId.current) setStatus('error');
     }
   };
-  useEffect(() => { void loadData(false); }, [attempt]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { void loadData(false); }, [attempt, regiao]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // so no app: com o aviso "sem internet" na tela, recarrega quando a rede volta e tenta de novo a cada ~20 s
   const refreshing = useRef(false);
@@ -177,10 +198,10 @@ function Comparador() {
     return () => { clearInterval(t); window.removeEventListener('online', refresh); document.removeEventListener('visibilitychange', onVisible); };
   }, [offline]);
 
-  useEffect(() => setShown(PAGE), [dq, category, sel, rawCities, sort, onlyFavs]);
-  const cityList = useMemo(() => [...new Set(markets.flatMap((m) => m.cities ?? []))].filter((c) => c === 'Mauá' || c === 'Ribeirão Pires').sort((a, b) => a.localeCompare(b, 'pt-BR')), [markets]);
-  // cidades marcadas que existem de verdade (todas marcadas = sem filtro)
-  const cities = useMemo(() => effectiveCities(rawCities, cityList), [rawCities, cityList]);
+  useEffect(() => setShown(PAGE), [dq, category, sel, rawCities, regiao, sort, onlyFavs]);
+  const cityList = useMemo(() => [...new Set(markets.flatMap((m) => m.cities ?? []))].filter((c) => regiao.cidades.includes(c)).sort((a, b) => a.localeCompare(b, 'pt-BR')), [markets, regiao]);
+  // cidades marcadas que existem de verdade (todas marcadas = sem filtro); escolha guardada de outra região vale como "todas"
+  const cities = useMemo(() => effectiveCities(selecaoNaRegiao(rawCities, regiao), cityList), [rawCities, regiao, cityList]);
   const none = cities !== null && cities.length === 0;
   const inCity = useMemo(() => new Set(markets.filter((m) => marketInCities(m.cities, cities)).map((m) => m.name)), [markets, cities]);
   // colunas: todos os mercados da região escolhida, do que tem mais produtos para o que tem menos
@@ -235,8 +256,8 @@ function Comparador() {
   // no app: a tarefa diária do Android confere estes avisos nos mercados da região escolhida
   useEffect(() => {
     if (!isApp() || status !== 'ok') return;
-    void sincronizarAvisos(avisos.map((a) => ({ g: a.g, nome: a.nome, alvo: a.alvo, shard: shardOf(a.g, avisoShards), unidade: !!a.unidade })), cities === null ? [] : [...inCity]);
-  }, [avisos, status, cities, inCity, avisoShards]);
+    void sincronizarAvisos(avisos.map((a) => ({ g: a.g, nome: a.nome, alvo: a.alvo, shard: shardOf(a.g, avisoShards), unidade: !!a.unidade })), cities === null ? mercadosRegiao : [...inCity]);
+  }, [avisos, status, cities, inCity, avisoShards, mercadosRegiao]);
   const verProduto = (g: Group) => { clear(); setQ(g.name); requestAnimationFrame(() => results.current?.scrollIntoView({ behavior: 'smooth' })); };
   const toggleFav = (id: string) => { const n = new Set(favs); if (n.has(id)) n.delete(id); else n.add(id); setFavs(n); save('bate-favoritos', [...n]); };
   // ícone do carrinho na etiqueta: põe 1 unidade (m: mercado escolhido; sem m, o carrinho escolhe o mais barato),
@@ -386,7 +407,7 @@ function Comparador() {
               </div>
               {/* região, mercados e ordem juntos no canto oposto ao título; no celular, uma linha só abaixo dele */}
               <FilterBar className="w-full lado:ml-auto lado:w-auto" groups={colGroups} products={productsOf} selected={sel} onChange={setSel}
-                cities={{ available: cityList, selected: cities, onChange: setCities }}>
+                cities={{ available: cityList, selected: cities, onChange: setCities, regioes: REGIOES, regiao, onRegiao: setRegiao }}>
                 <SortMenu value={sort} onChange={setSort}
                   options={SORTS.map((o) => (o.id === 'auto' ? { ...o, dica: terms.length ? 'Na busca, o mais barato primeiro' : 'Os que estão em mais mercados primeiro' } : o))} />
               </FilterBar>

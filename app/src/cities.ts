@@ -74,3 +74,35 @@ export function citiesText(sel: Sel): string {
   if (sel.length === 1) return sel[0];
   return `${sel.slice(0, -1).join(', ')} e ${sel[sel.length - 1]}`;
 }
+
+// Regiões: cidades próximas que se comparam entre si. O site mostra uma região por vez, porque preço de Lins ao lado
+// do de Mauá (430 km) não serve a ninguém. Cidade nova perto de uma região existente entra nas `cidades` dela.
+export type Regiao = { id: string; nome: string; cidades: string[] };
+export const REGIOES: Regiao[] = [
+  { id: 'abc', nome: DEFAULT_REGION, cidades: ['Mauá', 'Ribeirão Pires'] },
+  { id: 'lins', nome: 'Lins', cidades: ['Lins'] },
+];
+const semAcento = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+
+/** Região pelo id ou pelo nome de uma das cidades dela ('lins', 'Lins', 'maua', 'Ribeirão Pires'). */
+export function acharRegiao(v: string | null | undefined): Regiao | null {
+  if (!v) return null;
+  const k = semAcento(v);
+  return REGIOES.find((r) => r.id === k || semAcento(r.nome) === k || r.cidades.some((c) => semAcento(c) === k)) ?? null;
+}
+
+/** Região inicial: a do link (?regiao= ou ?cidade=), senão a guardada no aparelho, senão a primeira. */
+export function regiaoInicial(link: string | null, guardada: string | null): Regiao {
+  return acharRegiao(link) ?? acharRegiao(guardada) ?? REGIOES[0];
+}
+
+/** O mercado é da região? (mercado sem cidade conta como da primeira região, a original do site) */
+export function mercadoNaRegiao(marketCities: string[] | undefined, r: Regiao): boolean {
+  if (!marketCities?.length) return r === REGIOES[0];
+  return marketCities.some((c) => r.cidades.includes(c));
+}
+
+/** Seleção de cidades guardada de outra região (ex.: "Mauá" com Lins aberta) volta a "todas". */
+export function selecaoNaRegiao(sel: Sel, r: Regiao): Sel {
+  return sel !== null && sel.length > 0 && !sel.some((c) => r.cidades.includes(c)) ? null : sel;
+}

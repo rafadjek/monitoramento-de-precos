@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Icon } from './Parts';
-import { cityLabel, isAll, isChecked, toggleAll, toggleCity, type Sel } from '../cities';
+import { cityLabel, isAll, isChecked, toggleAll, toggleCity, type Regiao, type Sel } from '../cities';
 
 type Props = {
   available: string[];
@@ -10,6 +10,10 @@ type Props = {
   className?: string;
   /** painel alinhado à esquerda ou à direita do botão */
   align?: 'left' | 'right';
+  /** regiões (uma por vez): cada uma compara só as cidades dela */
+  regioes?: Regiao[];
+  regiao?: Regiao;
+  onRegiao?: (r: Regiao) => void;
 };
 
 // Botão em forma de etiqueta da barra de filtros e o painel que abre embaixo. O painel fica preso à barra
@@ -21,8 +25,9 @@ export const CHIP_CHEV = 'hidden h-4 w-4 shrink-0 text-ink/70 transition-transfo
 export const CHIP_ROOT = 'min-w-0 flex-auto lado:flex-none';
 export const PANEL = 'absolute top-full z-40 mt-2 max-w-[calc(100vw-2rem)] rounded-2xl border border-edge bg-panel p-2 shadow-[0_14px_36px_rgba(21,32,51,.18)]';
 
-/** Botão "Minha região" com painel de caixinhas. null = todas; lista vazia = nenhuma. */
-export function CityPicker({ available, selected, onChange, className = '', align = 'left' }: Props) {
+/** Botão "Minha região" com painel: a região (uma por vez) e, se ela tiver mais de uma cidade, as caixinhas das cidades.
+ *  Cidades: null = todas; lista vazia = nenhuma. */
+export function CityPicker({ available, selected, onChange, className = '', align = 'left', regioes = [], regiao, onRegiao }: Props) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const btn = useRef<HTMLButtonElement>(null);
@@ -39,6 +44,11 @@ export function CityPicker({ available, selected, onChange, className = '', alig
 
   const row = 'flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-bold hover:bg-sky/10 focus-within:bg-sky/10';
   const box = 'h-5 w-5 shrink-0 accent-gold';
+  const escolheRegiao = regioes.length > 1 && !!regiao && !!onRegiao;
+  const variasCidades = available.length > 1;
+  const rotulo = cityLabel(selected, available.length);
+  // região de uma cidade só mostra o nome dela; com várias, "Cidades" quando estão todas marcadas
+  const texto = !variasCidades && regiao ? regiao.nome : rotulo === 'Todas as cidades' ? 'Cidades' : rotulo;
 
   return (
     <div ref={root} className={`${CHIP_ROOT} ${className}`}>
@@ -48,11 +58,11 @@ export function CityPicker({ available, selected, onChange, className = '', alig
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls={id}
-        aria-label={`Minha região: ${cityLabel(selected, available.length)}`}
+        aria-label={`Minha região: ${regiao && !variasCidades ? regiao.nome : rotulo}`}
         className={`${CHIP} ${open ? 'border-sky/70 bg-sky/10' : ''}`}
       >
         <Icon name="pin" className={CHIP_ICON} />
-        <span className="min-w-0 flex-1 truncate text-left">{cityLabel(selected, available.length) === 'Todas as cidades' ? 'Cidades' : cityLabel(selected, available.length)}</span>
+        <span className="min-w-0 flex-1 truncate text-left">{texto}</span>
         <Icon name="chev" className={`${CHIP_CHEV} ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
@@ -62,19 +72,36 @@ export function CityPicker({ available, selected, onChange, className = '', alig
           aria-label="Escolha as cidades"
           className={`${PANEL} w-72 ${align === 'right' ? 'right-0' : 'left-0'}`}
         >
-          <label className={row}>
-            <input type="checkbox" className={box} checked={isAll(selected, available)} onChange={() => onChange(toggleAll(selected, available))} />
-            Todas
-          </label>
-          <div className="my-1 h-px bg-edge" />
-          <div className="max-h-[50vh] overflow-y-auto">
-            {available.map((c) => (
-              <label key={c} className={row}>
-                <input type="checkbox" className={box} checked={isChecked(selected, c)} onChange={() => onChange(toggleCity(selected, c, available))} />
-                {c}
+          {escolheRegiao && (
+            <div role="radiogroup" aria-label="Região">
+              <p className="px-3 pb-1 pt-1.5 text-xs font-bold text-muted">Região</p>
+              {regioes.map((r) => (
+                <label key={r.id} className={row}>
+                  <input type="radio" name={`${id}-regiao`} className={box} checked={r.id === regiao!.id} onChange={() => { onRegiao!(r); if (r.cidades.length === 1) setOpen(false); }} />
+                  {r.nome}
+                </label>
+              ))}
+              {variasCidades && <div className="my-1 h-px bg-edge" />}
+            </div>
+          )}
+          {variasCidades && (
+            <>
+              {escolheRegiao && <p className="px-3 pb-1 pt-1.5 text-xs font-bold text-muted">Cidades de {regiao!.nome}</p>}
+              <label className={row}>
+                <input type="checkbox" className={box} checked={isAll(selected, available)} onChange={() => onChange(toggleAll(selected, available))} />
+                Todas
               </label>
-            ))}
-          </div>
+              <div className="my-1 h-px bg-edge" />
+              <div className="max-h-[50vh] overflow-y-auto">
+                {available.map((c) => (
+                  <label key={c} className={row}>
+                    <input type="checkbox" className={box} checked={isChecked(selected, c)} onChange={() => onChange(toggleCity(selected, c, available))} />
+                    {c}
+                  </label>
+                ))}
+              </div>
+            </>
+          )}
           <div className="my-1 h-px bg-edge" />
           <a href="#/sua-cidade" onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2.5 text-sm font-bold text-gold-ink hover:bg-gold/10 focus:bg-gold/10 focus:outline-none">
             Quero o Bate Ofertas na minha cidade →
