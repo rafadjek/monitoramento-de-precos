@@ -1,4 +1,6 @@
 name: Coletar farmácias e açougue
+# Nova tentativa pedida pelo vigia aparece com outro título; o vigia usa isso para achar a última execução completa.
+run-name: "${{ inputs.coletores && format('Refazer coleta: {0}', inputs.coletores) || 'Coletar farmácias e açougue' }}"
 
 # Fase 14: as farmácias têm dezenas de milhares de itens e não cabem no tempo da coleta principal
 # (atualizar.yml já leva ~3 h). Este workflow só coleta e grava os JSON em server/data/extraido;
@@ -6,7 +8,18 @@ name: Coletar farmácias e açougue
 on:
   # Disparado pelo Worker `bate-ofertas-disparo` às 06h30 de Brasília (às 05h10 a Drogaria São Paulo veio incompleta em 01/12/2026). O schedule do GitHub (22h47) rodava só perto das
   # 07h, depois das duas coletas, e os preços chegavam ao site com quase um dia de atraso.
+  # O vigia também dispara, com `coletores` (só os que falharam) e `espera` (minutos antes de coletar: a loja pode
+  # estar fora do ar naquela hora, como a Farma Conde às 06h30 de 07/12/2026).
   workflow_dispatch:
+    inputs:
+      coletores:
+        description: Só estes coletores, separados por vírgula (vazio = todos)
+        required: false
+        default: ''
+      espera:
+        description: Minutos de espera antes de coletar
+        required: false
+        default: '0'
 
 permissions:
   contents: write
@@ -31,10 +44,17 @@ jobs:
       - name: Instalar dependências
         run: npm ci --prefix server
 
+      - name: Esperar antes de tentar de novo
+        if: inputs.espera != '' && inputs.espera != '0'
+        env:
+          ESPERA: ${{ inputs.espera }}
+        run: sleep $(( ${ESPERA//[^0-9]/} * 60 ))
+
       - name: Coletar farmácias, açougue, adegas, pet shop e hortifruti
         working-directory: server
         env:
-          COLLECTORS: drogariasaopaulo,farmaconde,coopdrogaria,tonybrj,adegatrindade,adegadublin,polipet,clbhortifruti
+          # a lista fixa também é lida pelo vigia (tools/vigia.mjs, coletoresDasFarmacias): manter entre aspas simples
+          COLLECTORS: ${{ inputs.coletores || 'drogariasaopaulo,farmaconde,coopdrogaria,tonybrj,adegatrindade,adegadublin,polipet,clbhortifruti' }}
         run: node run-all.mjs
 
       - name: Guardar dados coletados

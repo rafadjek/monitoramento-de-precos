@@ -10,8 +10,9 @@
 //   6. conferência com a loja: 30% ou mais divergem, ou mais de 10% em duas conferências seguidas;
 //   7. idade: catálogo coletado há mais de 30 h;
 //   8. encartes: ofertas lidas que não venceram e não foram gravadas, ou 4 ou mais imagens sem nenhuma oferta.
-// Conserta sozinho só o item 1 (pede uma nova execução, no máximo uma a cada 20 h por workflow, para poupar as cotas
-// grátis). O resto depende de olhar a loja e o código: fica em data/vigia.json para o Claude corrigir.
+// Conserta sozinho o item 1 (pede uma nova execução, no máximo uma a cada 20 h por workflow, para poupar as cotas
+// grátis) e a farmácia que falhou dentro de uma execução "verde" (refaz só ela, ver coletoresParaRefazer).
+// O resto depende de olhar a loja e o código: fica em data/vigia.json.
 //
 // Uso (a partir de server/):
 //   node tools/vigia.mjs                só mostra (não grava nada); termina com código 1 se houver problema
@@ -148,6 +149,33 @@ export function avaliarExecucoes(wf, runs, redisparoEm, agora) {
   return { problemas: [{ tipo: 'execucao', mercado: null, texto }], redisparar: !rodando && podeTentar };
 }
 
+// farmacias.yml roda uma vez por dia e termina "verde" mesmo quando um coletor falha (o run-all mantém os dados
+// anteriores): em 07/12 a Farma Conde ficou sem retirada às 06h30 e só voltou à noite. Coletor cujos dados são mais
+// velhos que o início da última execução completa falhou nela: o vigia pede uma nova tentativa só dele, uma vez
+// por execução completa (a nova tentativa espera um pouco antes de coletar). Falhou de novo: vira problema.
+export const REFAZER = 'Refazer coleta:';
+export function coletoresParaRefazer(nomes, emPorColetor, runs, redisparos = {}) {
+  const nada = { refazer: [], problemas: [] };
+  if (runs.some((r) => r.status !== 'completed')) return nada;
+  const completa = runs.find((r) => r.event !== 'push' && r.conclusion === 'success' && !String(r.display_title || '').startsWith(REFAZER));
+  const inicio = Date.parse(completa?.run_started_at || completa?.created_at);
+  if (!(inicio > 0)) return nada;
+  for (const nome of nomes) {
+    if (Date.parse(emPorColetor[nome]) >= inicio) continue;
+    const mercado = CATALOGOS[nome] || nome;
+    if (Date.parse(redisparos[`farmacias:${nome}`]) > inicio) {
+      nada.problemas.push({ tipo: 'coletor', mercado, texto: `${mercado}: a coleta das farmácias falhou e a nova tentativa também` });
+    } else nada.refazer.push(nome);
+  }
+  return nada;
+}
+
+// lista de coletores do farmacias.yml (linha COLLECTORS), para não repetir a lista aqui
+export function coletoresDasFarmacias(yml) {
+  const m = /COLLECTORS:.*'([a-z0-9,]+)'/.exec(yml);
+  return m ? m[1].split(',') : [];
+}
+
 // Alertas dos últimos 14 dias. Um erro que continua vira o "normal" depois de algumas coletas e para de ser apontado;
 // aqui ele segue visível até alguém investigar.
 export function lembrarAlertas(lista, problemas, agoraIso) {
@@ -162,6 +190,7 @@ export function lembrarAlertas(lista, problemas, agoraIso) {
 
 // ---------- leitura ----------
 const lerJson = (f, padrao) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return padrao; } };
+lerJson.texto = (f) => { try { return fs.readFileSync(f, 'utf8'); } catch { return ''; } };
 
 async function buscar(url, extra = {}) {
   const r = await fetch(url, { headers: { 'User-Agent': 'bate-ofertas-vigia', ...extra }, signal: AbortSignal.timeout(30000) });
@@ -197,11 +226,14 @@ async function main() {
   const problemas = [];
   const naoConferido = [];
   const redisparar = [];
+  const emPorColetor = {};
+  let refazer = [];
 
   for (const [arq, mercado] of Object.entries(CATALOGOS)) {
     const rows = lerJson(path.join(IN, `${arq}.json`), null);
     if (!Array.isArray(rows) || !rows.length) { problemas.push({ tipo: 'sem-dados', mercado, texto: `${mercado}: arquivo de dados vazio ou ilegível` }); continue; }
     const r = resumir(rows);
+    emPorColetor[arq] = r.em;
     const lista = (estado.coletas[arq] ??= []);
     // a própria coleta de agora não entra na conta do "normal"
     problemas.push(...avaliarColeta(mercado, lista.filter((x) => x.em < r.em), r));
@@ -238,6 +270,13 @@ async function main() {
       const r = avaliarExecucoes(wf, j.workflow_runs, estado.redisparos[wf], agora);
       problemas.push(...r.problemas);
       if (r.redisparar) redisparar.push(wf);
+      if (wf === 'farmacias.yml' && !r.redisparar) {
+        const nomes = coletoresDasFarmacias(lerJson.texto(path.join(ROOT, '../.github/workflows/farmacias.yml')));
+        if (!nomes.length) naoConferido.push('farmacias.yml: lista COLLECTORS não encontrada');
+        const c = coletoresParaRefazer(nomes, emPorColetor, j.workflow_runs, estado.redisparos);
+        problemas.push(...c.problemas);
+        refazer = c.refazer;
+      }
     } catch (e) { naoConferido.push(`${wf}: GitHub não respondeu (${e.message})`); }
   }
 
@@ -245,6 +284,7 @@ async function main() {
   for (const t of naoConferido) console.log(`${gravar ? '::warning::' : 'NÃO CONFERIDO '}${t}`);
   if (!problemas.length) console.log(naoConferido.length ? 'Vigia: nenhum problema no que deu para conferir.' : 'Vigia: tudo certo.');
   if (redisparar.length) console.log(`${gravar ? 'Vai pedir' : 'O vigia da nuvem pediria'} nova execução de: ${redisparar.join(', ')}`);
+  if (refazer.length) console.log(`${gravar ? 'Vai refazer' : 'O vigia da nuvem refaria'} a coleta (falhou na execução das farmácias): ${refazer.join(', ')}`);
 
   const alertas = lembrarAlertas(estado.alertas, problemas, new Date(agora).toISOString());
   const antigos = alertas.filter((a) => !problemas.some((p) => p.texto === a.texto));
@@ -254,8 +294,9 @@ async function main() {
   if (gravar) {
     estado.alertas = alertas;
     for (const wf of redisparar) estado.redisparos[wf] = new Date(agora).toISOString();
+    for (const nome of refazer) estado.redisparos[`farmacias:${nome}`] = new Date(agora).toISOString();
     fs.writeFileSync(ESTADO, JSON.stringify({ verificadoEm: new Date(agora).toISOString(), problemas, naoConferido, ...semResumo(estado) }, null, 1));
-    if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `problemas=${problemas.length}\nredisparar=${redisparar.join(' ')}\n`);
+    if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `problemas=${problemas.length}\nredisparar=${redisparar.join(' ')}\nrefazer=${refazer.join(',')}\n`);
   } else if (problemas.length) process.exitCode = 1;
 }
 const semResumo = ({ alertas, coletas, conferencias, redisparos }) => ({ alertas, coletas, conferencias, redisparos });

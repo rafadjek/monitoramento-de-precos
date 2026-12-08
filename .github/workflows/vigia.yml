@@ -78,6 +78,15 @@ jobs:
             gh workflow run "$wf" -R "$GITHUB_REPOSITORY" --ref main || echo "::error::$wf: não foi possível pedir nova execução"
           done
 
+      # Farmácia que falhou dentro de uma coleta "verde": refaz só ela, depois de 60 min.
+      - name: Refazer a farmácia que falhou
+        if: steps.vigia.outputs.refazer != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LISTA: ${{ steps.vigia.outputs.refazer }}
+        run: |
+          gh workflow run farmacias.yml -R "$GITHUB_REPOSITORY" --ref main -f coletores="$LISTA" -f espera=60 || echo "::error::farmacias.yml: não foi possível pedir nova tentativa de $LISTA"
+
       - name: Avisar (execução vermelha) se houver problema
         if: steps.vigia.outputs.problemas != '0'
         run: |

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { avaliarColeta, avaliarConferencia, avaliarEncartes, avaliarExecucoes, conferenciasQueFalharam, lembrarAlertas, quedasEmBloco, resumir, resumirConferencia } from './tools/vigia.mjs';
+import { avaliarColeta, avaliarConferencia, avaliarEncartes, avaliarExecucoes, coletoresDasFarmacias, coletoresParaRefazer, conferenciasQueFalharam, lembrarAlertas, quedasEmBloco, resumir, resumirConferencia } from './tools/vigia.mjs';
 
 const col = (over = {}) => ({ em: '2026-11-29', n: 6794, cat: { alimenticios: 5000, limpeza: 624 }, d50: 0, ...over });
 const tipos = (l) => l.map((p) => p.tipo);
@@ -114,4 +114,28 @@ test('alerta fica guardado 14 dias, sem repetir quando só o número muda', () =
   assert.deepEqual([b[0].primeiro, b[0].ultimo], ['2026-11-28T10:00:00Z', '2026-11-29T10:00:00Z']);
   assert.equal(lembrarAlertas(b, [], '2026-12-10T10:00:00Z').length, 1);
   assert.equal(lembrarAlertas(b, [], '2026-12-14T10:00:00Z').length, 0);
+});
+
+test('farmácia que falhou numa coleta "verde" é refeita uma vez; de novo vira problema', () => {
+  const completa = { status: 'completed', conclusion: 'success', display_title: 'Coletar farmácias e açougue', run_started_at: '2026-12-07T09:30:12Z' };
+  const nova = { ...completa, display_title: 'Refazer coleta: farmaconde', run_started_at: '2026-12-07T11:00:00Z' };
+  const em = { drogariasaopaulo: '2026-12-07T09:50:00Z', farmaconde: '2026-12-06T10:04:00Z' };
+  const nomes = ['drogariasaopaulo', 'farmaconde'];
+  assert.deepEqual(coletoresParaRefazer(nomes, em, [completa]), { refazer: ['farmaconde'], problemas: [] });
+  // a nova tentativa (só farmaconde) não faz a DSP parecer atrasada, e uma tentativa já feita não se repete
+  const r = coletoresParaRefazer(nomes, em, [nova, completa], { 'farmacias:farmaconde': '2026-12-07T10:00:00.000Z' });
+  assert.deepEqual([r.refazer, tipos(r.problemas)], [[], ['coletor']]);
+  // tentativa pedida ontem não conta para a coleta de hoje
+  assert.deepEqual(coletoresParaRefazer(nomes, em, [completa], { 'farmacias:farmaconde': '2026-12-06T10:00:00Z' }).refazer, ['farmaconde']);
+  // deu certo na nova tentativa: nada a fazer
+  assert.deepEqual(coletoresParaRefazer(nomes, { ...em, farmaconde: '2026-12-07T12:00:00Z' }, [nova, completa]), { refazer: [], problemas: [] });
+  // com execução rodando ou sem execução completa boa, espera
+  assert.deepEqual(coletoresParaRefazer(nomes, em, [{ status: 'queued' }, completa]).refazer, []);
+  assert.deepEqual(coletoresParaRefazer(nomes, em, [{ ...completa, conclusion: 'failure' }]).refazer, []);
+});
+
+test('lista de coletores lida do farmacias.yml', async () => {
+  const fs = await import('node:fs');
+  const nomes = coletoresDasFarmacias(fs.readFileSync(new URL('../.github/workflows/farmacias.yml', import.meta.url), 'utf8'));
+  assert.ok(nomes.includes('farmaconde') && nomes.includes('drogariasaopaulo'), nomes.join());
 });
