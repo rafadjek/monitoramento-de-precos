@@ -292,7 +292,8 @@ async function readPage(url, referer, key = url, blockValidity = false) {
 // encarte (um bloco nunca dura mais que o tabloide) e com início <= fim; do contrário usa a validade geral.
 // geral = { validFrom, validUntil } em ISO (já convertidas por startIso/endIso). Devolve { validFrom, validUntil }.
 export function itemValidity(it, geral) {
-  let from = startIso(it.validFrom), until = endIso(it.validUntil);
+  const [f, u] = validadeComAno(it.validFrom, it.validUntil);
+  let from = startIso(f), until = endIso(u);
   const gF = geral.validFrom ? Date.parse(geral.validFrom) : -Infinity, gU = geral.validUntil ? Date.parse(geral.validUntil) : Infinity;
   if (from && (Date.parse(from) < gF || Date.parse(from) > gU)) from = null;
   if (until && (Date.parse(until) > gU || Date.parse(until) < gF)) until = null;
@@ -302,18 +303,30 @@ export function itemValidity(it, geral) {
 
 // "2026-11-09" em horário de Brasília: início às 00:00, fim às 23:59:59.
 const ISO_DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
-// Virada do ano: encarte "de 28/12 a 03/01" sem o ano impresso. O modelo tende a usar o ano corrente e a oferta
-// sairia vencida (03/01 do ano que passou) ou começaria no ano seguinte. Vale o ano que deixa a data mais perto
-// de hoje (validade de encarte nunca fica a mais de 6 meses da leitura).
-export function anoMaisProximo(s, agora = Date.now()) {
-  const m = ISO_DAY.exec(s ?? '');
-  if (!m) return s;
+// Virada do ano: encarte "de 28/12 a 03/01" sem o ano impresso. O modelo usa o ano corrente e a oferta sairia
+// vencida (03/01 do ano que passou) ou começaria no ano seguinte. Só mexe em data com o ano corrente (ano impresso
+// diferente fica como está) e trata o par junto: o fim vai para o ano mais perto de hoje se estiver a mais de
+// ~6 meses; o início fica no maior ano que não passe do fim.
+export function validadeComAno(from, until, agora = Date.now()) {
   const ano = new Date(agora).getUTCFullYear();
-  const melhor = [ano - 1, ano, ano + 1].reduce((a, b) => (Math.abs(Date.UTC(b, m[2] - 1, +m[3]) - agora) < Math.abs(Date.UTC(a, m[2] - 1, +m[3]) - agora) ? b : a));
-  return `${melhor}-${m[2]}-${m[3]}`;
+  const md = (s) => { const m = ISO_DAY.exec(s ?? ''); return m && +m[1] === ano ? [m[2], m[3]] : null; };
+  const em = (a, [mm, dd]) => Date.UTC(a, mm - 1, +dd);
+  const iso = (a, [mm, dd]) => `${a}-${mm}-${dd}`;
+  const anos = [ano - 1, ano, ano + 1];
+  const u = md(until);
+  if (u && Math.abs(em(ano, u) - agora) > 183 * 864e5) {
+    until = iso(anos.reduce((a, b) => (Math.abs(em(b, u) - agora) < Math.abs(em(a, u) - agora) ? b : a)), u);
+  }
+  const f = md(from), fim = ISO_DAY.exec(until ?? '');
+  if (f && fim) {
+    const limite = Date.UTC(+fim[1], fim[2] - 1, +fim[3]);
+    const cabe = anos.filter((a) => em(a, f) <= limite);
+    if (cabe.length) from = iso(Math.max(...cabe), f);
+  }
+  return [from, until];
 }
-const startIso = (s) => { const m = ISO_DAY.exec(anoMaisProximo(s) ?? ''); return m ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3], 3)).toISOString() : null; };
-const endIso = (s) => { const m = ISO_DAY.exec(anoMaisProximo(s) ?? ''); return m ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3] + 1, 2, 59, 59)).toISOString() : null; };
+const startIso = (s) => { const m = ISO_DAY.exec(s ?? ''); return m ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3], 3)).toISOString() : null; };
+const endIso = (s) => { const m = ISO_DAY.exec(s ?? ''); return m ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3] + 1, 2, 59, 59)).toISOString() : null; };
 const mode = (xs) => { const c = new Map(); for (const x of xs.filter(Boolean)) c.set(x, (c.get(x) ?? 0) + 1); return [...c].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null; };
 
 // Frase de cálculo ("neste(a) pacote, o(a) quilo sai por", "nesta caixa a unidade sai por", "este pacote de 2,5kg sai por")
@@ -442,9 +455,10 @@ async function main() {
         const itens = dropDerived(p.products.filter(ok).map(normalize));
         conta.paginas++;
         conta.lidos += itens.length;
-        const validFrom = enc.validFrom ?? startIso(p.validFrom ?? encFrom);
+        const [vf, vu] = validadeComAno(p.validFrom ?? encFrom, p.validUntil ?? encUntil);
+        const validFrom = enc.validFrom ?? startIso(vf);
         // comércio de bairro (social.mjs): arte sem data impressa vale até fallbackUntil (3 dias após o post)
-        const printed = endIso(p.validUntil ?? encUntil);
+        const printed = endIso(vu);
         const validUntil = enc.validUntil ?? printed ?? enc.fallbackUntil ?? null;
         const usouFallback = !enc.validUntil && !printed && !!enc.fallbackUntil;
         if (!validUntil) { console.warn(`  sem validade, descartando a página ${p.url}`); continue; }

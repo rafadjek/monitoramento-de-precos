@@ -141,6 +141,8 @@ export function avaliarEncartes(porMercado) {
 
 // runs: execuções do workflow, da mais nova para a mais antiga. Cancelada não conta. Execução por push também não:
 // ela publica a tela sem coletar os catálogos, então não prova que a coleta funciona nem justifica gastar cota com outra.
+// fichas.yml para sozinho perto do limite de propósito (fichas.mjs --minutos=300): só o estouro conta como falha.
+const SEM_AVISO_DE_TEMPO = ['fichas.yml'];
 // timeoutMin (do yml): execução "cancelled" que durou o limite inteiro estourou o tempo; isso é falha, não cancelamento.
 const minutos = (r) => (Date.parse(r.updated_at) - Date.parse(r.run_started_at || r.created_at)) / 60e3;
 export function avaliarExecucoes(wf, runs, redisparoEm, agora, timeoutMin = 0) {
@@ -154,7 +156,7 @@ export function avaliarExecucoes(wf, runs, redisparoEm, agora, timeoutMin = 0) {
   if (prontas[0] && prontas[0].conclusion !== 'success') texto = `${wf}: a última execução terminou com ${prontas[0].conclusion} (${prontas[0].html_url})`;
   else if (horas === null || !(horas <= 26)) texto = `${wf}: ${horas === null ? 'nenhuma execução boa encontrada' : `última execução boa há ${horas} h`}; conferir o Worker bate-ofertas-disparo`;
   // a última boa chegou perto do limite de tempo: a próxima pode estourar
-  if (!texto && timeoutMin > 0 && boa && minutos(boa) > timeoutMin * 0.85) {
+  if (!texto && timeoutMin > 0 && !SEM_AVISO_DE_TEMPO.includes(wf) && boa && minutos(boa) > timeoutMin * 0.85) {
     return { problemas: [{ tipo: 'tempo', mercado: null, texto: `${wf}: a última execução levou ${Math.round(minutos(boa))} de ${timeoutMin} min; aumentar timeout-minutes ou dividir a coleta` }], redisparar: false };
   }
   if (!texto) return { problemas: [], redisparar: false };

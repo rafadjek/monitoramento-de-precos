@@ -167,3 +167,8 @@ test('chave do Cloudflare: vencendo ou desativada vira problema', () => {
   assert.equal(avaliarChaveCloudflare({ result: { status: 'active', expires_on: '2026-12-10T00:00:00Z' } }, AGORA).length, 1);
   assert.equal(avaliarChaveCloudflare({ result: { status: 'expired' } }, AGORA).length, 1);
 });
+
+test('fichas.yml usa o tempo todo de propósito: sem aviso de tempo', () => {
+  const longa = { status: 'completed', conclusion: 'success', run_started_at: '2026-11-30T05:00:00Z', updated_at: '2026-11-30T10:05:00Z', html_url: 'x' };
+  assert.deepEqual(avaliarExecucoes('fichas.yml', [longa], undefined, AGORA, 340).problemas, []);
+});

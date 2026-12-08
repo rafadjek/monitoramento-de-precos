@@ -1,18 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { anoMaisProximo, itemValidity } from './readers/folheto.mjs';
+import { validadeComAno, itemValidity } from './readers/folheto.mjs';
 
-test('virada do ano: a data sem o ano certo fica no ano mais perto da leitura', () => {
+test('virada do ano: o par de datas fica no ano certo', () => {
   const dez29 = Date.parse('2026-12-29T12:00:00Z');
-  assert.equal(anoMaisProximo('2026-01-03', dez29), '2027-01-03'); // "a 03/01" lido em dezembro
-  assert.equal(anoMaisProximo('2026-12-28', dez29), '2026-12-28');
+  assert.deepEqual(validadeComAno('2026-12-28', '2026-01-03', dez29), ['2026-12-28', '2027-01-03']); // lido em dezembro
   const jan02 = Date.parse('2027-01-02T12:00:00Z');
-  assert.equal(anoMaisProximo('2027-12-28', jan02), '2026-12-28'); // "de 28/12" lido em janeiro
-  assert.equal(anoMaisProximo('2027-01-03', jan02), '2027-01-03');
-  // datas normais não mudam; texto inválido passa igual
-  assert.equal(anoMaisProximo('2026-11-09', Date.parse('2026-11-05T12:00:00Z')), '2026-11-09');
-  assert.equal(anoMaisProximo(null), null);
-  assert.equal(anoMaisProximo('03/01'), '03/01');
+  assert.deepEqual(validadeComAno('2027-12-28', '2027-01-03', jan02), ['2026-12-28', '2027-01-03']); // lido em janeiro
+  const set10 = Date.parse('2026-09-10T12:00:00Z');
+  assert.deepEqual(validadeComAno(null, '2027-03-31', set10), [null, '2027-03-31']); // ano impresso diferente: não mexe
+  assert.deepEqual(validadeComAno('2026-03-01', '2026-09-30', set10), ['2026-03-01', '2026-09-30']); // validade longa
+  assert.deepEqual(validadeComAno('2026-11-03', '2026-11-09', Date.parse('2026-11-05T12:00:00Z')), ['2026-11-03', '2026-11-09']);
+  assert.deepEqual(validadeComAno(null, null), [null, null]);
 });
 
 test('validade de bloco continua funcionando com datas do ano atual', () => {
