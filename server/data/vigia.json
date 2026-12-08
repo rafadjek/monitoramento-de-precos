@@ -1,15 +1,15 @@
 {
- "verificadoEm": "2026-12-08T19:34:19.426Z",
+ "verificadoEm": "2026-12-08T19:56:13.823Z",
  "problemas": [
-  {
-   "tipo": "encarte",
-   "mercado": "Carne e Cia Lins",
-   "texto": "Carne e Cia Lins: 9 imagens de encarte lidas e nenhuma oferta encontrada"
-  },
   {
    "tipo": "encarte",
    "mercado": "Pavoni Carnes",
    "texto": "Pavoni Carnes: 6 imagens de encarte lidas e nenhuma oferta encontrada"
+  },
+  {
+   "tipo": "encarte",
+   "mercado": "Carne e Cia Lins",
+   "texto": "Carne e Cia Lins: 9 imagens de encarte lidas e nenhuma oferta encontrada"
   }
  ],
  "naoConferido": [],
@@ -65,13 +65,13 @@
   {
    "chave": "encarte|Carne e Cia Lins: # imagens de encarte lidas e nenhuma oferta encontrada",
    "primeiro": "2026-12-08T19:34:19.426Z",
-   "ultimo": "2026-12-08T19:34:19.426Z",
+   "ultimo": "2026-12-08T19:56:13.823Z",
    "texto": "Carne e Cia Lins: 9 imagens de encarte lidas e nenhuma oferta encontrada"
   },
   {
    "chave": "encarte|Pavoni Carnes: # imagens de encarte lidas e nenhuma oferta encontrada",
    "primeiro": "2026-12-08T19:34:19.426Z",
-   "ultimo": "2026-12-08T19:34:19.426Z",
+   "ultimo": "2026-12-08T19:56:13.823Z",
    "texto": "Pavoni Carnes: 6 imagens de encarte lidas e nenhuma oferta encontrada"
   }
  ],
