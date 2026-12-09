@@ -33,7 +33,10 @@ export function linha(p, { departamento, collectedAt }) {
   // tarja 0, Ondansetrona e Domperidona com tarja vazia, Engov com 0), então todo outro medicamento vira 'talvez':
   // fica fora das ofertas como o de receita e o site diz "confira se precisa de receita". Vitamina e suplemento não.
   const certo = p.tipoClassificacao !== 'O' && (Number(p.tarja) === 1 || /venda controlada|sob prescri/i.test(aviso));
-  const medicamento = (p.tipoClassificacao === 'M' || /^medicamentos/i.test(departamento)) && !SUPLEMENTO.test(name);
+  // vitamina D de dose alta (7.000 UI ou mais) costuma pedir receita: não sai como suplemento
+  const ui = Number(name.replace(/\./g, '').match(/(\d+)\s*UI\b/i)?.[1]);
+  const vitDAlta = /vitamina d|\bd3\b/i.test(name) && ui >= 7000;
+  const medicamento = (p.tipoClassificacao === 'M' || /^medicamentos/i.test(departamento)) && (!SUPLEMENTO.test(name) || vitDAlta);
   const rx = certo ? true : medicamento ? 'talvez' : null;
   const sizeM = [...name.matchAll(/(\d+(?:[.,]\d+)?)\s?(kg|g|mg|ml|l|un)\b/gi)].pop();
   // data sem fuso é horário de Brasília (no GitHub o relógio é UTC)

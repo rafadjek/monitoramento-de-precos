@@ -118,6 +118,8 @@ test('Unimed Lins: receita pela tarja, genérico pelo tipo, riscado, esgotado e 
   assert.equal(linhaUnimed(sku({ availibilityCount: 0 }), at), null);
   assert.equal(linhaUnimed(sku({ tarja: 0, produtoRestricao: { mensagem: [{ titulo: 'ATENÇÃO, ESTE PRODUTO POSSUI VENDA CONTROLADA' }] } }), at).rx, true);
   assert.equal(linhaUnimed(sku({ tarja: null }), { ...at, departamento: 'Perfumaria' }).category, 'higiene');
+  assert.equal(linhaUnimed(sku({ nomeCompleto: 'VITAMINA D3 50.000UI C/12 CAP', tarja: null, tipoClassificacao: 'O' }), at).rx, 'talvez');
+  assert.equal(linhaUnimed(sku({ nomeCompleto: 'VITAMINA D3 2.000 UI 30 CAP', tarja: null, tipoClassificacao: 'O' }), at).rx, undefined);
   assert.equal(linhaUnimed(sku({ nomeCompleto: 'PIRANHA GRANDE', tipoClassificacao: 'O' }), { ...at, departamento: 'Perfumaria' }).rx, undefined);
 });
 
