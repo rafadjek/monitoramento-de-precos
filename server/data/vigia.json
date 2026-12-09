@@ -1,5 +1,5 @@
 {
- "verificadoEm": "2026-12-09T10:41:29.910Z",
+ "verificadoEm": "2026-12-09T12:17:54.733Z",
  "problemas": [
   {
    "tipo": "encarte",
@@ -12,11 +12,7 @@
    "texto": "Pavoni Carnes: 6 imagens de encarte lidas e nenhuma oferta encontrada"
   }
  ],
- "naoConferido": [
-  "Spani: conferência com a loja falhou (0 conferidos, loja errada na página do Spani (lida: nenhuma); página: \"Ir para o conteúdo prin)",
-  "Coop: conferência com a loja falhou (3 conferidos, loja errada na página da Coop (lida: nenhuma))",
-  "Kawakami: conferência com a loja falhou (0 conferidos, loja errada na página do Kawakami (lida: nenhuma))"
- ],
+ "naoConferido": [],
  "alertas": [
   {
    "chave": "conferencia|Atacadão: # da amostra não bate com a loja",
@@ -69,29 +65,18 @@
   {
    "chave": "encarte|Carne e Cia Lins: # imagens de encarte lidas e nenhuma oferta encontrada",
    "primeiro": "2026-12-08T19:34:19.426Z",
-   "ultimo": "2026-12-09T10:41:29.910Z",
+   "ultimo": "2026-12-09T12:17:54.733Z",
    "texto": "Carne e Cia Lins: 9 imagens de encarte lidas e nenhuma oferta encontrada"
   },
   {
    "chave": "encarte|Pavoni Carnes: # imagens de encarte lidas e nenhuma oferta encontrada",
    "primeiro": "2026-12-08T19:34:19.426Z",
-   "ultimo": "2026-12-09T10:41:29.910Z",
+   "ultimo": "2026-12-09T12:17:54.733Z",
    "texto": "Pavoni Carnes: 6 imagens de encarte lidas e nenhuma oferta encontrada"
   }
  ],
  "coletas": {
   "atacadao": [
-   {
-    "em": "2026-12-05T10:45:44.332Z",
-    "n": 6831,
-    "cat": {
-     "higiene": 1145,
-     "alimenticios": 5027,
-     "limpeza": 609,
-     "outros": 50
-    },
-    "d50": 0
-   },
    {
     "em": "2026-12-06T05:35:31.083Z",
     "n": 6822,
@@ -168,19 +153,20 @@
      "outros": 49
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-09T10:54:21.577Z",
+    "n": 6633,
+    "cat": {
+     "higiene": 1132,
+     "alimenticios": 4847,
+     "limpeza": 604,
+     "outros": 50
+    },
+    "d50": 0
    }
   ],
   "spani": [
-   {
-    "em": "2026-12-05T10:44:24.214Z",
-    "n": 3309,
-    "cat": {
-     "alimenticios": 2349,
-     "higiene": 595,
-     "limpeza": 365
-    },
-    "d50": 7
-   },
    {
     "em": "2026-12-06T05:34:18.026Z",
     "n": 3300,
@@ -250,19 +236,19 @@
      "limpeza": 365
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-09T10:52:35.355Z",
+    "n": 3323,
+    "cat": {
+     "alimenticios": 2363,
+     "higiene": 595,
+     "limpeza": 365
+    },
+    "d50": 5
    }
   ],
   "coop": [
-   {
-    "em": "2026-12-05T10:59:21.014Z",
-    "n": 4469,
-    "cat": {
-     "alimenticios": 3468,
-     "limpeza": 491,
-     "higiene": 510
-    },
-    "d50": 1
-   },
    {
     "em": "2026-12-06T05:48:23.048Z",
     "n": 4402,
@@ -332,20 +318,19 @@
      "limpeza": 472
     },
     "d50": 2
+   },
+   {
+    "em": "2026-12-09T11:09:40.101Z",
+    "n": 4415,
+    "cat": {
+     "alimenticios": 3434,
+     "higiene": 505,
+     "limpeza": 476
+    },
+    "d50": 2
    }
   ],
   "nagumo": [
-   {
-    "em": "2026-12-06T05:32:11.141Z",
-    "n": 8688,
-    "cat": {
-     "alimenticios": 6011,
-     "outros": 313,
-     "higiene": 1508,
-     "limpeza": 856
-    },
-    "d50": 13
-   },
    {
     "em": "2026-12-06T10:42:15.958Z",
     "n": 8690,
@@ -420,6 +405,17 @@
      "outros": 142,
      "higiene": 1466,
      "limpeza": 853
+    },
+    "d50": 5
+   },
+   {
+    "em": "2026-12-09T10:45:03.150Z",
+    "n": 8506,
+    "cat": {
+     "alimenticios": 6012,
+     "outros": 177,
+     "higiene": 1465,
+     "limpeza": 852
     },
     "d50": 5
    }
@@ -516,16 +512,6 @@
   ],
   "extra": [
    {
-    "em": "2026-12-05T10:41:38.904Z",
-    "n": 6301,
-    "cat": {
-     "alimenticios": 4641,
-     "limpeza": 935,
-     "higiene": 725
-    },
-    "d50": 20
-   },
-   {
     "em": "2026-12-06T05:31:28.140Z",
     "n": 6149,
     "cat": {
@@ -594,6 +580,16 @@
      "higiene": 685
     },
     "d50": 23
+   },
+   {
+    "em": "2026-12-09T10:41:46.214Z",
+    "n": 5797,
+    "cat": {
+     "alimenticios": 4300,
+     "limpeza": 812,
+     "higiene": 685
+    },
+    "d50": 24
    }
   ],
   "drogariasaopaulo": [
@@ -820,14 +816,6 @@
   ],
   "swift": [
    {
-    "em": "2026-12-05T11:25:39.099Z",
-    "n": 945,
-    "cat": {
-     "alimenticios": 945
-    },
-    "d50": 0
-   },
-   {
     "em": "2026-12-06T06:14:14.817Z",
     "n": 947,
     "cat": {
@@ -877,6 +865,14 @@
    },
    {
     "em": "2026-12-09T06:33:49.672Z",
+    "n": 953,
+    "cat": {
+     "alimenticios": 953
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-09T11:25:09.261Z",
     "n": 953,
     "cat": {
      "alimenticios": 953
@@ -1254,6 +1250,17 @@
      "limpeza": 506
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-09T11:00:16.207Z",
+    "n": 6451,
+    "cat": {
+     "alimenticios": 4481,
+     "higiene": 948,
+     "pet": 516,
+     "limpeza": 506
+    },
+    "d50": 0
    }
   ],
   "drogariasaopaulolins": [
@@ -1292,6 +1299,14 @@
     "n": 798,
     "cat": {
      "alimenticios": 798
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-09T11:26:11.588Z",
+    "n": 797,
+    "cat": {
+     "alimenticios": 797
     },
     "d50": 0
    }
@@ -1407,21 +1422,6 @@
  },
  "conferencias": [
   {
-   "em": "2026-12-05T12:00:19.677Z",
-   "pct": {
-    "Spani": 0,
-    "Atacadão": 0,
-    "Coop": 0,
-    "Nagumo": 0,
-    "Semar": 0,
-    "Extra": 0,
-    "Drogaria São Paulo": 7,
-    "Farma Conde": 0,
-    "Coop Drogaria": 0
-   },
-   "falhas": {}
-  },
-  {
    "em": "2026-12-06T06:26:12.104Z",
    "pct": {
     "Atacadão": 0,
@@ -1531,6 +1531,23 @@
     "Coop": "3 conferidos, loja errada na página da Coop (lida: nenhuma)",
     "Kawakami": "0 conferidos, loja errada na página do Kawakami (lida: nenhuma)"
    }
+  },
+  {
+   "em": "2026-12-09T11:56:05.612Z",
+   "pct": {
+    "Spani": 0,
+    "Atacadão": 0,
+    "Coop": 0,
+    "Nagumo": 0,
+    "Semar": 0,
+    "Extra": 0,
+    "Drogaria São Paulo": 0,
+    "Farma Conde": 0,
+    "Coop Drogaria": 0,
+    "Kawakami": 0,
+    "Drogaria São Paulo Lins": 0
+   },
+   "falhas": {}
   }
  ],
  "redisparos": {}
