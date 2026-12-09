@@ -201,7 +201,7 @@ for (const [market, rows] of porMercado) {
       ...(folheto ?? {}), // page + box (y0, x0, y1, x1 em milésimos): o site mostra a página com o produto marcado
       // farmácia: segmento, remédio de receita (aviso no site, fora de ofertas) e genérico
       ...((o.segment ?? (o.section === 'farmacia' ? 'farmacia' : null)) ? { segment: o.segment ?? 'farmacia' } : {}), // section: tabloide Drogarias Joanin
-      ...(o.rx ? { rx: 1 } : {}),
+      ...(o.rx ? { rx: o.rx === 'talvez' ? 2 : 1 } : {}), // 'talvez': a loja não diz se é de receita (pharma.ts RX_TALVEZ)
       ...(o.generic ? { generic: 1 } : {}),
       ...(best.condition ? { condition: best.condition } : {}),
     });

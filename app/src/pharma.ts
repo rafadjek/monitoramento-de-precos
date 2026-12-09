@@ -4,6 +4,10 @@ export type Segment = 'farmacia' | 'bairro' | 'pet';
 export type SegInfo = { name: string; segment?: Segment };
 
 export const RX_AVISO = 'Venda sob prescrição médica';
+/** rx 2: medicamento que a loja não diz se é de receita (Farmácia Unimed Lins); fica fora das ofertas do mesmo jeito. */
+export const RX_TALVEZ = 'Medicamento: confira se precisa de receita';
+/** Aviso do grupo: receita confirmada em algum item vale mais que o "confira". */
+export const avisoRx = (items: { rx?: unknown }[]): string | null => (items.some((i) => i.rx === 1 || i.rx === true) ? RX_AVISO : items.some((i) => !!i.rx) ? RX_TALVEZ : null);
 
 /** Remédio de venda sob prescrição: aparece com preço, mas nunca como oferta ou destaque. */
 export const isRx = (o: { rx?: unknown }) => !!o.rx;

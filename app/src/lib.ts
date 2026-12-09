@@ -14,7 +14,7 @@ export type Offer = {
   condition?: string | null;
   units?: number; // caixa/fardo: quantas unidades vêm
   g?: string;
-  rx?: number; // remédio de venda sob prescrição
+  rx?: number; // 1: remédio de venda sob prescrição; 2: medicamento sem essa informação na loja (pharma.ts)
   generic?: number; // medicamento genérico
   segment?: 'farmacia' | 'bairro' | 'pet';
   page?: string; // folheto: página inteira (img/p-*.webp), aberta no site com o produto marcado

@@ -16,6 +16,7 @@ const AMOSTRA = Number(process.env.UNIMED_PAGINAS) || 0;
 const FORA = /vacina/i; // serviço, não produto
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+const SUPLEMENTO = /vitamin|suplement|polivit|multivit|complexo b|melaton|col[aá]geno|[oô]mega ?3|pr[oó]polis|whey|creatina|lavitan|centrum|cabelos e unhas/i;
 const HIGIENE = /perfum|higiene|beleza|cabelo|bucal|banho|fralda|beb[eê]|infantil|m[aã]os e p[eé]s|protetor solar|dermocosm|tintura|desodorante/i;
 /** Linha no formato dos coletores a partir do produto da API (função pura, testada). */
 export function linha(p, { departamento, collectedAt }) {
@@ -27,8 +28,13 @@ export function linha(p, { departamento, collectedAt }) {
   if (!name) return null;
   // receita: tarja 1 vem com o aviso "este produto possui venda controlada" na página (Glifage, Dexametasona)
   const aviso = (p.produtoRestricao?.mensagem ?? []).map((m) => `${m.titulo ?? ''} ${m.mensagem ?? ''}`).join(' ');
-  // só item que o site classifica como medicamento (M): o prendedor "Piranha Grande" vinha com tarja 1
-  const rx = p.tipoClassificacao !== 'O' && (Number(p.tarja) === 1 || /venda controlada|sob prescri/i.test(aviso));
+  // Receita: tarja 1 (com o aviso "venda controlada") só em item classificado como medicamento (M; o prendedor
+  // "Piranha Grande" vinha com tarja 1). O resto do campo não é confiável (09/12/2026: Pantoprazol e Bisoprolol com
+  // tarja 0, Ondansetrona e Domperidona com tarja vazia, Engov com 0), então todo outro medicamento vira 'talvez':
+  // fica fora das ofertas como o de receita e o site diz "confira se precisa de receita". Vitamina e suplemento não.
+  const certo = p.tipoClassificacao !== 'O' && (Number(p.tarja) === 1 || /venda controlada|sob prescri/i.test(aviso));
+  const medicamento = (p.tipoClassificacao === 'M' || /^medicamentos/i.test(departamento)) && !SUPLEMENTO.test(name);
+  const rx = certo ? true : medicamento ? 'talvez' : null;
   const sizeM = [...name.matchAll(/(\d+(?:[.,]\d+)?)\s?(kg|g|mg|ml|l|un)\b/gi)].pop();
   // data sem fuso é horário de Brasília (no GitHub o relógio é UTC)
   const vig = p.precoPromoVigenciaFim ? String(p.precoPromoVigenciaFim) : null;
@@ -47,7 +53,7 @@ export function linha(p, { departamento, collectedAt }) {
     listPrice: old > price ? old : null,
     category: HIGIENE.test(categoryRaw) ? 'higiene' : 'outros',
     categoryRaw,
-    ...(rx ? { rx: true } : {}),
+    ...(rx ? { rx } : {}),
     ...(p.tipoMedicamento === 'G' ? { generic: true } : {}), // R referência, G genérico, S similar
     stores: ['Lins'],
     imageUrl: p.images?.[0]?.medium || p.images?.[0]?.big || null,
@@ -143,7 +149,7 @@ async function main() {
   const dir = AMOSTRA ? `${os.tmpdir()}/` : fileURLToPath(new URL('../data/extraido/', import.meta.url));
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(`${dir}unimedlins.json`, JSON.stringify(rows));
-  console.log(`unimedlins: ${rows.length} itens à venda (de ${produtos.size}) | rx ${rows.filter((r) => r.rx).length} | genéricos ${rows.filter((r) => r.generic).length} | ${Math.round((Date.now() - started) / 6000) / 10} min`);
+  console.log(`unimedlins: ${rows.length} itens à venda (de ${produtos.size}) | rx ${rows.filter((r) => r.rx === true).length} | talvez ${rows.filter((r) => r.rx === 'talvez').length} | genéricos ${rows.filter((r) => r.generic).length} | ${Math.round((Date.now() - started) / 6000) / 10} min`);
   if (AMOSTRA) console.log(`amostra gravada em ${dir}unimedlins.json`);
 }
 

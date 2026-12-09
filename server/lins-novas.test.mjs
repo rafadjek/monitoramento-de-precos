@@ -93,6 +93,7 @@ test('Nissei: preço, riscado, Club Nissei, receita pela categoria e esgotado', 
   assert.equal(fineCategory(b), 'farmacia');
   const c = linhaNissei(p('3', 'Antibiótico X'), preco(20, 20, { is_retencao_receita: true }), { ...at, caminhos: new Set(['saude/outros']) });
   assert.equal(c.rx, true);
+  assert.equal(linhaNissei(p('6', 'Prednisona 20Mg 10 Comprimidos'), preco(8, 8), { ...at, caminhos: new Set(['medicamentos/isentos-de-prescricao']) }).rx, true);
   assert.equal(linhaNissei(p('4', 'Esgotado'), preco(5, 5, { qtd_estoque: 0 }), { ...at, caminhos: new Set(['mercearia']) }), null);
   const d = linhaNissei(p('5', 'Shampoo Seda 325ml'), preco(12, 12), { ...at, caminhos: new Set(['higiene-pessoal', 'higiene-pessoal/banho']) });
   assert.equal(d.categoryRaw, 'higiene pessoal > banho');
@@ -110,7 +111,7 @@ test('Unimed Lins: receita pela tarja, genérico pelo tipo, riscado, esgotado e 
   assert.equal(a.listPrice, null);
   assert.equal(a.imageUrl, 'https://img/m.jpg');
   const b = linhaUnimed(sku({ tarja: null, tipoMedicamento: 'G', nomeCompleto: 'PANTOPRAZOL 40MG', newPrice: 10, oldPrice: 15, precoPromoVigenciaFim: '2099-12-31T23:59:00' }), at);
-  assert.equal(b.rx, undefined);
+  assert.equal(b.rx, 'talvez'); // Pantoprazol com tarja vazia: a loja não diz, fica fora das ofertas
   assert.equal(b.generic, true);
   assert.equal(b.listPrice, 15);
   assert.equal(b.validUntil, '2100-01-01T02:59:00.000Z'); // 23:59 de Brasília, rode onde rodar

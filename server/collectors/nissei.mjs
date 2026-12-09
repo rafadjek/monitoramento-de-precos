@@ -45,6 +45,8 @@ export function filhas(html, caminho) {
 }
 
 const RX_FORA = /^medicamentos\/(isentos-de-prescricao|vitaminas-e-minerais)/;
+// receita mesmo quando o site põe em "isentos de prescrição" (Prednisona 20 mg, 09/12/2026)
+const RX_SEMPRE = /\b(prednis|dexametas|betametas|amoxicil|azitromic|cefalex|ciproflox)/i;
 /** Linha no formato dos coletores a partir do produto e do preço (função pura, testada). */
 export function linha(prod, preco, { caminhos, collectedAt }) {
   const pub = preco?.publico;
@@ -59,7 +61,7 @@ export function linha(prod, preco, { caminhos, collectedAt }) {
   }
   const cats = [...caminhos];
   const remedio = cats.some((c) => c.startsWith('medicamentos/')) && !cats.some((c) => RX_FORA.test(c));
-  const rx = remedio || !!pub.is_controlado || !!pub.is_retencao_receita;
+  const rx = remedio || !!pub.is_controlado || !!pub.is_retencao_receita || (cats.some((c) => c.startsWith('medicamentos/')) && RX_SEMPRE.test(prod.name));
   const caminho = cats.sort((a, b) => b.split('/').length - a.split('/').length)[0] ?? '';
   const categoryRaw = caminho.split('/').map((p) => p.replace(/-/g, ' ')).join(' > ') || null;
   const higiene = /higiene|beleza|dermocosm|infantil|fralda|banho|desodorante|bucal|protecao solar|cabelo|pele/.test(categoryRaw ?? '');
@@ -125,7 +127,8 @@ async function percorrer(caminho) {
   if (subs.length) { for (const s of subs) await percorrer(s); return; }
   let vistos = 0;
   for (let p = 0, pagina = html; ; p++) {
-    if (p > 0) { const r = await http(`${BASE}/categorias/${caminho}?pagina=${p}`); if (!r) break; pagina = await r.text(); }
+    // a página sem parâmetro é a 1 (?pagina=1 repete a mesma); as seguintes são ?pagina=2, 3...
+    if (p > 0) { const r = await http(`${BASE}/categorias/${caminho}?pagina=${p + 1}`); if (!r) break; pagina = await r.text(); }
     const novos = lerVitrine(pagina).filter((x) => !(caminhosDe.get(x.id)?.has(caminho)));
     if (!novos.length) break;
     for (const x of novos) {

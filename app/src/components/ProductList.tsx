@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { ScrollRow } from './ScrollRow';
 import { HistoryPanel } from './HistoryPanel';
 import type { HistMeta } from '../history';
-import { isRx, RX_AVISO } from '../pharma';
+import { avisoRx, isRx } from '../pharma';
 import type { Aviso } from '../alerts';
 import { AvisoBotao } from './Avisos';
 
@@ -127,7 +127,7 @@ export function ProductList({ groups, only, favs, onFav, line, onPick, picked, o
               {(g.items.some(isRx) || g.items.some((i) => i.generic)) && (
                 <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs">
                   {g.items.some((i) => i.generic) && <span className="rounded-md border border-sky/60 px-1.5 py-0.5 font-bold text-sky">Genérico</span>}
-                  {g.items.some(isRx) && <span className="inline-flex items-center gap-1 text-muted" title={RX_AVISO}><Icon name="alert" className="h-3.5 w-3.5 text-gold-ink" />{RX_AVISO}</span>}
+                  {avisoRx(g.items) && <span className="inline-flex items-center gap-1 text-muted" title={avisoRx(g.items) ?? ''}><Icon name="alert" className="h-3.5 w-3.5 text-gold-ink" />{avisoRx(g.items)}</span>}
                 </p>
               )}
               {(alone || g.suspect || g.saving <= 0.004) && (
