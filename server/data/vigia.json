@@ -1,5 +1,5 @@
 {
- "verificadoEm": "2026-12-09T07:06:04.971Z",
+ "verificadoEm": "2026-12-09T10:11:20.110Z",
  "problemas": [
   {
    "tipo": "encarte",
@@ -69,13 +69,13 @@
   {
    "chave": "encarte|Carne e Cia Lins: # imagens de encarte lidas e nenhuma oferta encontrada",
    "primeiro": "2026-12-08T19:34:19.426Z",
-   "ultimo": "2026-12-09T07:06:04.971Z",
+   "ultimo": "2026-12-09T10:11:20.110Z",
    "texto": "Carne e Cia Lins: 9 imagens de encarte lidas e nenhuma oferta encontrada"
   },
   {
    "chave": "encarte|Pavoni Carnes: # imagens de encarte lidas e nenhuma oferta encontrada",
    "primeiro": "2026-12-08T19:34:19.426Z",
-   "ultimo": "2026-12-09T07:06:04.971Z",
+   "ultimo": "2026-12-09T10:11:20.110Z",
    "texto": "Pavoni Carnes: 6 imagens de encarte lidas e nenhuma oferta encontrada"
   }
  ],
@@ -598,16 +598,6 @@
   ],
   "drogariasaopaulo": [
    {
-    "em": "2026-12-02T09:47:13.837Z",
-    "n": 5842,
-    "cat": {
-     "farmacia": 2216,
-     "higiene": 2586,
-     "outros": 1040
-    },
-    "d50": 342
-   },
-   {
     "em": "2026-12-03T09:47:56.497Z",
     "n": 5836,
     "cat": {
@@ -676,18 +666,19 @@
      "outros": 1039
     },
     "d50": 319
+   },
+   {
+    "em": "2026-12-09T10:10:56.784Z",
+    "n": 5773,
+    "cat": {
+     "farmacia": 2185,
+     "higiene": 2550,
+     "outros": 1038
+    },
+    "d50": 325
    }
   ],
   "farmaconde": [
-   {
-    "em": "2026-12-01T23:23:36.718Z",
-    "n": 6115,
-    "cat": {
-     "outros": 4508,
-     "higiene": 1607
-    },
-    "d50": 415
-   },
    {
     "em": "2026-12-02T09:52:47.306Z",
     "n": 6074,
@@ -750,17 +741,18 @@
      "higiene": 1605
     },
     "d50": 427
+   },
+   {
+    "em": "2026-12-09T09:53:04.736Z",
+    "n": 6090,
+    "cat": {
+     "outros": 4495,
+     "higiene": 1595
+    },
+    "d50": 426
    }
   ],
   "tonybrj": [
-   {
-    "em": "2026-12-03T09:47:57.824Z",
-    "n": 176,
-    "cat": {
-     "alimenticios": 176
-    },
-    "d50": 0
-   },
    {
     "em": "2026-12-04T09:49:24.451Z",
     "n": 176,
@@ -811,6 +803,14 @@
    },
    {
     "em": "2026-12-08T09:50:26.485Z",
+    "n": 176,
+    "cat": {
+     "alimenticios": 176
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-09T10:06:31.811Z",
     "n": 176,
     "cat": {
      "alimenticios": 176
@@ -886,15 +886,6 @@
   ],
   "coopdrogaria": [
    {
-    "em": "2026-12-02T20:24:33.932Z",
-    "n": 50,
-    "cat": {
-     "outros": 42,
-     "higiene": 8
-    },
-    "d50": 18
-   },
-   {
     "em": "2026-12-03T10:02:09.384Z",
     "n": 8319,
     "cat": {
@@ -956,6 +947,15 @@
      "higiene": 2722
     },
     "d50": 424
+   },
+   {
+    "em": "2026-12-09T10:06:30.473Z",
+    "n": 8987,
+    "cat": {
+     "outros": 6205,
+     "higiene": 2782
+    },
+    "d50": 422
    }
   ],
   "adegatrindade": [
@@ -1012,6 +1012,15 @@
      "outros": 1
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-09T10:06:32.122Z",
+    "n": 96,
+    "cat": {
+     "alimenticios": 95,
+     "outros": 1
+    },
+    "d50": 0
    }
   ],
   "adegadublin": [
@@ -1053,6 +1062,15 @@
    },
    {
     "em": "2026-12-08T09:50:27.358Z",
+    "n": 53,
+    "cat": {
+     "alimenticios": 52,
+     "outros": 1
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-09T10:06:32.459Z",
     "n": 53,
     "cat": {
      "alimenticios": 52,
@@ -1109,19 +1127,17 @@
      "pet": 2428
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-09T10:06:37.108Z",
+    "n": 2428,
+    "cat": {
+     "pet": 2428
+    },
+    "d50": 0
    }
   ],
   "clbhortifruti": [
-   {
-    "em": "2026-12-06T00:27:34.792Z",
-    "n": 279,
-    "cat": {
-     "alimenticios": 264,
-     "higiene": 6,
-     "limpeza": 9
-    },
-    "d50": 0
-   },
    {
     "em": "2026-12-06T00:38:17.547Z",
     "n": 279,
@@ -1191,6 +1207,16 @@
      "limpeza": 9
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-09T10:06:33.553Z",
+    "n": 253,
+    "cat": {
+     "alimenticios": 239,
+     "higiene": 5,
+     "limpeza": 9
+    },
+    "d50": 0
    }
   ],
   "kawakami": [
@@ -1240,6 +1266,16 @@
      "higiene": 1897
     },
     "d50": 280
+   },
+   {
+    "em": "2026-12-09T10:07:53.745Z",
+    "n": 4454,
+    "cat": {
+     "farmacia": 1796,
+     "outros": 770,
+     "higiene": 1888
+    },
+    "d50": 280
    }
   ],
   "swiftlins": [
@@ -1269,11 +1305,28 @@
      "higiene": 3862
     },
     "d50": 1077
+   },
+   {
+    "em": "2026-12-09T10:00:02.179Z",
+    "n": 14678,
+    "cat": {
+     "outros": 10754,
+     "higiene": 3924
+    },
+    "d50": 1055
    }
   ],
   "mixgranel": [
    {
     "em": "2026-12-08T18:33:36.444Z",
+    "n": 629,
+    "cat": {
+     "alimenticios": 629
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-09T10:06:34.022Z",
     "n": 629,
     "cat": {
      "alimenticios": 629
@@ -1297,6 +1350,14 @@
      "alimenticios": 882
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-09T10:06:35.459Z",
+    "n": 882,
+    "cat": {
+     "alimenticios": 882
+    },
+    "d50": 0
    }
   ],
   "queijariamineira": [
@@ -1315,11 +1376,27 @@
      "alimenticios": 244
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-09T10:06:36.238Z",
+    "n": 244,
+    "cat": {
+     "alimenticios": 244
+    },
+    "d50": 0
    }
   ],
   "jhoypescados": [
    {
     "em": "2026-12-08T22:49:15.168Z",
+    "n": 14,
+    "cat": {
+     "alimenticios": 14
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-09T10:06:37.026Z",
     "n": 14,
     "cat": {
      "alimenticios": 14
