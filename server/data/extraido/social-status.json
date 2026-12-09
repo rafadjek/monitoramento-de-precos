@@ -1,16 +1,42 @@
 {
- "em": "2026-12-08T23:49:07.384Z",
+ "em": "2026-12-09T05:31:51.027Z",
  "servicos": [
   {
    "net": "ig",
    "name": "apify",
-   "posts": 18,
+   "erro": "HTTP 403 {\n  \"error\": {\n    \"type\": \"platform-feature-disabled\",\n    \"message\": \"You've used the $5.00 of monthly usage included in the Free plan, so Actor runs and othe"
+  },
+  {
+   "net": "ig",
+   "name": "brightdata",
+   "posts": 25,
    "dias": 1
   },
   {
    "net": "fb",
    "name": "apify",
-   "posts": 5,
+   "erro": "HTTP 403 {\n  \"error\": {\n    \"type\": \"platform-feature-disabled\",\n    \"message\": \"You've used the $5.00 of monthly usage included in the Free plan, so Actor runs and othe"
+  },
+  {
+   "net": "fb",
+   "name": "brightdata",
+   "erro": "snapshot sd_mxfph5bq2lif7oe70r ainda em andamento depois de 3 min"
+  },
+  {
+   "net": "fb",
+   "name": "scrapecreators",
+   "erro": "HTTP 402 {\"success\":false,\"message\":\"Looks like you're out of credits :( You'll need to buy more to continue using the service.\"}"
+  },
+  {
+   "net": "fb",
+   "name": "socialcrawl",
+   "posts": 0,
+   "dias": 1
+  },
+  {
+   "net": "fb",
+   "name": "crawlbase",
+   "posts": 0,
    "dias": 1
   },
   {
@@ -21,7 +47,7 @@
  ],
  "ultima": {
   "ig": {
-   "em": "2026-12-08T23:57:56.885Z",
+   "em": "2026-12-09T05:46:49.959Z",
    "alvos": [
     "Nevada",
     "STUK",
