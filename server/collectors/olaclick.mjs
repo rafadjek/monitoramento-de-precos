@@ -8,8 +8,8 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
-const SECAO_FORA = /tabac|cigarr|cop[aã]o|combo|caixa|narguil/i;
-const NOME_FORA = /\bcombo|\bkit\b|cigarr|\bseda\b|ess[eê]ncia|narguil|isqueiro|piteira|tabaco|carv[aã]o de narguil|rosh|papel de enrolar/i;
+export const SECAO_FORA = /tabac|cigarr|cop[aã]o|combo|caixa|narguil/i;
+export const NOME_FORA = /\bcombo|\bkit\b|cigarr|\bseda\b|ess[eê]ncia|narguil|isqueiro|piteira|tabaco|carv[aã]o de narguil|rosh|papel de enrolar/i;
 
 const limpa = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 const sem = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -19,8 +19,10 @@ const TIPOS = [[/vinho/, 'Vinho'], [/tequila/, 'Tequila'], [/licor/, 'Licor'], [
 export function nomeComTipo(name, secao) {
   const t = TIPOS.find(([re]) => re.test(sem(secao)));
   if (!t) return name;
-  const palavra = sem(t[1]).slice(0, 5);
-  return sem(name).includes(palavra) ? name : `${t[1]} ${name}`;
+  // o nome já diz um tipo (o da seção ou outro: "Vodka Askov" em "Cachaça e Destilados", "Rum Bacardi" em "Gin e Run")
+  const n = sem(name);
+  if (TIPOS.some(([, tipo]) => n.includes(sem(tipo).slice(0, 5))) || /\b(rum|run)\b/.test(n)) return name;
+  return `${t[1]} ${name}`;
 }
 
 /** Lê o JSON-LD do cardápio e devolve as linhas no formato dos coletores (função pura, testada). */
