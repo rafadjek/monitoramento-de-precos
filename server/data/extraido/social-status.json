@@ -1,16 +1,9 @@
 {
- "em": "2026-12-09T16:49:42.721Z",
+ "em": "2026-12-09T20:21:08.966Z",
  "servicos": [
   {
    "net": "ig",
-   "name": "apify",
-   "erro": "HTTP 403 {\n  \"error\": {\n    \"type\": \"platform-feature-disabled\",\n    \"message\": \"Monthly usage hard limit exceeded\"\n  }\n}"
-  },
-  {
-   "net": "ig",
-   "name": "brightdata",
-   "posts": 29,
-   "dias": 1
+   "pulado": "menos de 4 h"
   },
   {
    "net": "fb",
@@ -20,7 +13,7 @@
   {
    "net": "fb",
    "name": "brightdata",
-   "erro": "snapshot sd_mxgdfrbxfkj0282w7 ainda em andamento depois de 3 min"
+   "erro": "snapshot sd_mxgkpjle26nsjz8im6 ainda em andamento depois de 3 min"
   },
   {
    "net": "fb",
