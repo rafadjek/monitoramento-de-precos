@@ -1,10 +1,10 @@
 {
- "verificadoEm": "2026-12-09T20:57:10.116Z",
+ "verificadoEm": "2026-12-09T21:17:28.763Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Semar",
-   "texto": "Semar: dados coletados há 34 h"
+   "texto": "Semar: dados coletados há 35 h"
   }
  ],
  "naoConferido": [],
@@ -72,8 +72,8 @@
   {
    "chave": "idade|Semar: dados coletados há # h",
    "primeiro": "2026-12-09T17:37:13.793Z",
-   "ultimo": "2026-12-09T20:57:10.116Z",
-   "texto": "Semar: dados coletados há 34 h"
+   "ultimo": "2026-12-09T21:17:28.763Z",
+   "texto": "Semar: dados coletados há 35 h"
   }
  ],
  "coletas": {
@@ -1429,11 +1429,29 @@
      "higiene": 7644
     },
     "d50": 555
+   },
+   {
+    "em": "2026-12-09T20:46:37.267Z",
+    "n": 15041,
+    "cat": {
+     "outros": 7373,
+     "higiene": 7668
+    },
+    "d50": 555
    }
   ],
   "unimedlins": [
    {
     "em": "2026-12-09T19:40:37.980Z",
+    "n": 9796,
+    "cat": {
+     "higiene": 4865,
+     "outros": 4931
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-09T21:16:58.098Z",
     "n": 9796,
     "cat": {
      "higiene": 4865,
@@ -1450,11 +1468,28 @@
      "alimenticios": 38
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-09T20:20:30.101Z",
+    "n": 38,
+    "cat": {
+     "alimenticios": 38
+    },
+    "d50": 0
    }
   ],
   "geladao": [
    {
     "em": "2026-12-09T17:28:56.650Z",
+    "n": 12,
+    "cat": {
+     "alimenticios": 11,
+     "outros": 1
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-09T20:20:30.585Z",
     "n": 12,
     "cat": {
      "alimenticios": 11,
