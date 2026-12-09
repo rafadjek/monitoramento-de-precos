@@ -1,6 +1,12 @@
 {
- "verificadoEm": "2026-12-09T16:49:02.978Z",
- "problemas": [],
+ "verificadoEm": "2026-12-09T17:37:13.793Z",
+ "problemas": [
+  {
+   "tipo": "idade",
+   "mercado": "Semar",
+   "texto": "Semar: dados coletados há 31 h"
+  }
+ ],
  "naoConferido": [],
  "alertas": [
   {
@@ -62,6 +68,12 @@
    "primeiro": "2026-12-08T19:34:19.426Z",
    "ultimo": "2026-12-09T12:17:54.733Z",
    "texto": "Pavoni Carnes: 6 imagens de encarte lidas e nenhuma oferta encontrada"
+  },
+  {
+   "chave": "idade|Semar: dados coletados há # h",
+   "primeiro": "2026-12-09T17:37:13.793Z",
+   "ultimo": "2026-12-09T17:37:13.793Z",
+   "texto": "Semar: dados coletados há 31 h"
   }
  ],
  "coletas": {
