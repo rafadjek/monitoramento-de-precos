@@ -1,15 +1,15 @@
 {
- "verificadoEm": "2026-12-08T23:08:06.392Z",
+ "verificadoEm": "2026-12-09T00:12:19.381Z",
  "problemas": [
-  {
-   "tipo": "encarte",
-   "mercado": "Carne e Cia Lins",
-   "texto": "Carne e Cia Lins: 9 imagens de encarte lidas e nenhuma oferta encontrada"
-  },
   {
    "tipo": "encarte",
    "mercado": "Pavoni Carnes",
    "texto": "Pavoni Carnes: 6 imagens de encarte lidas e nenhuma oferta encontrada"
+  },
+  {
+   "tipo": "encarte",
+   "mercado": "Carne e Cia Lins",
+   "texto": "Carne e Cia Lins: 9 imagens de encarte lidas e nenhuma oferta encontrada"
   }
  ],
  "naoConferido": [],
@@ -65,13 +65,13 @@
   {
    "chave": "encarte|Carne e Cia Lins: # imagens de encarte lidas e nenhuma oferta encontrada",
    "primeiro": "2026-12-08T19:34:19.426Z",
-   "ultimo": "2026-12-08T23:08:06.392Z",
+   "ultimo": "2026-12-09T00:12:19.381Z",
    "texto": "Carne e Cia Lins: 9 imagens de encarte lidas e nenhuma oferta encontrada"
   },
   {
    "chave": "encarte|Pavoni Carnes: # imagens de encarte lidas e nenhuma oferta encontrada",
    "primeiro": "2026-12-08T19:34:19.426Z",
-   "ultimo": "2026-12-08T23:08:06.392Z",
+   "ultimo": "2026-12-09T00:12:19.381Z",
    "texto": "Pavoni Carnes: 6 imagens de encarte lidas e nenhuma oferta encontrada"
   }
  ],
@@ -1177,6 +1177,16 @@
      "limpeza": 9
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-08T23:06:05.026Z",
+    "n": 253,
+    "cat": {
+     "alimenticios": 239,
+     "higiene": 5,
+     "limpeza": 9
+    },
+    "d50": 0
    }
   ],
   "kawakami": [
@@ -1256,11 +1266,27 @@
      "alimenticios": 883
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-08T23:06:03.699Z",
+    "n": 882,
+    "cat": {
+     "alimenticios": 882
+    },
+    "d50": 0
    }
   ],
   "queijariamineira": [
    {
     "em": "2026-12-08T22:49:14.309Z",
+    "n": 244,
+    "cat": {
+     "alimenticios": 244
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-08T23:06:06.091Z",
     "n": 244,
     "cat": {
      "alimenticios": 244
