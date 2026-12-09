@@ -67,6 +67,12 @@ const LOGOS: Record<string, { src?: string; bg?: string; word?: string; wordCls?
   'Drogaria São Paulo Lins': { src: 'logos/drogaria-sao-paulo.png', k: 1.35 },
   Drogal: { src: 'logos/drogal.png', k: 1.3 }, // logo do cabeçalho do site (08/12/2026)
   'Mix Granel': { src: 'logos/mix-granel.png', bg: '#000000', k: 1.3 },
+  // Lins, coletores de 09/12/2026: logo do site (Nissei, Unimed, Drogaria Total) ou do cardápio UaiRango
+  Nissei: { src: 'logos/nissei.png', k: 1.3 },
+  'Farmácia Unimed Lins': { src: 'logos/farmacia-unimed-lins.png', bg: '#00995d', k: 1.3 },
+  'Drogaria Total': { src: 'logos/drogaria-total.png', k: 1.3 },
+  'Bardega Conveniência': { src: 'logos/bardega.png', k: 1.2 },
+  'Geladão Bebidas': { src: 'logos/geladao.png', k: 1.2 },
   // Lins, Instagram/Facebook (08/12/2026): foto de perfil da própria página
   'Serve Mais Lins': { src: 'logos/serve-mais-lins.png', k: 1.2 },
   'Supermercado Schiavon': { src: 'logos/supermercado-schiavon.png', k: 1.2 },

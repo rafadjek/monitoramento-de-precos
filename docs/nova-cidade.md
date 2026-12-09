@@ -40,6 +40,9 @@ python -I server/recon/cnpj_cidade.py --cidade "Cidade/UF" [--cidade "Outra/UF"]
 | Site VTEX | `vtex-farmacia.mjs` (farmácias) ou coletor VTEX de mercado, com a loja/CEP da cidade |
 | Cardápio OlaClick | `collectors/olaclick.mjs` + um arquivo por loja (como `adegatrindade.mjs`) |
 | Cardápio Goomer | `collectors/goomer.mjs` + um arquivo por loja (como `clbhortifruti.mjs`) |
+| Cardápio UaiRango (`uairango.com/delivery/<cidade-uf>`, a página da cidade lista todas as lojas) | `collectors/uairango.mjs` + um arquivo por loja (como `bardega.mjs`) |
+| Jornal de rede em PDF (WordPress: `wp-json/wp/v2/media?mime_type=application/pdf`) | manifesto como `drogariatotal.mjs`; farmácia com `semRemedio` |
+| Site cuja API não aceita pedido de fora do navegador (ex.: VSM, cabeçalho `x-app`) | Chrome pelo Playwright, clicando nas páginas como visitante (`unimedlins.mjs`) |
 | Encarte em imagem/PDF | manifesto `<loja>-encartes.json` + leitor `readers/folheto.mjs` |
 | Instagram/Facebook com arte de oferta | `MARKETS` em `collectors/social.mjs`, primeiro com `teste: true`; sobe para o site quando as artes trazem preço legível |
 | Catálogo próprio (API pública) | coletor novo, no molde de `polipet.mjs` ou `tonybrj.mjs` |

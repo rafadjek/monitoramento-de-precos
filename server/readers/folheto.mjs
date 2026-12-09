@@ -453,7 +453,8 @@ async function main() {
       const conta = (report.porMercado[key] ??= { paginas: 0, lidos: 0, vencidos: 0, gravados: 0 });
       if (enc.segment === 'bairro') conta.bairro = true; // posts de rede social: muitos não têm preço (vigia)
       for (const p of pages) {
-        const itens = dropDerived(p.products.filter(ok).map(normalize));
+        // semRemedio (jornal de farmácia): remédio sai, porque o jornal não diz qual é de receita (ver drogariatotal.mjs)
+        const itens = dropDerived(p.products.filter(ok).map(normalize)).filter((it) => !enc.semRemedio || (it.category ?? 'outros') !== 'outros');
         conta.paginas++;
         conta.lidos += itens.length;
         const [vf, vu] = validadeComAno(p.validFrom ?? encFrom, p.validUntil ?? encUntil);

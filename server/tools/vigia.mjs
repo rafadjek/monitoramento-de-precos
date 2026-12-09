@@ -38,6 +38,7 @@ export const CATALOGOS = {
   adegatrindade: 'Adega Trindade', adegadublin: 'Adega Dublin', polipet: 'Polipet', clbhortifruti: 'CLB Hortifruti',
   armazemsantaterezinha: 'Armazém Santa Terezinha', queijariamineira: 'A Queijaria Mineira', jhoypescados: 'Jhoy Pescados',
   kawakami: 'Kawakami', amigao: 'Amigão', drogariasaopaulolins: 'Drogaria São Paulo Lins', swiftlins: 'Swift Lins', drogal: 'Drogal', mixgranel: 'Mix Granel',
+  nissei: 'Nissei', unimedlins: 'Farmácia Unimed Lins', bardega: 'Bardega Conveniência', geladao: 'Geladão Bebidas',
 };
 const WORKFLOWS = ['atualizar.yml', 'farmacias.yml', 'fichas.yml'];
 // Token fino do GitHub guardado no Worker bate-ofertas-disparo, criado em 28/11/2026 com validade de 1 ano.

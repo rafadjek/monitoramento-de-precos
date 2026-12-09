@@ -17,7 +17,7 @@ const index = { generatedAt: new Date().toISOString(), markets: [], retired: [] 
 // Trava contra preço velho: mercado de catálogo (coletado do site, sem validade por oferta) cuja coleta
 // mais recente passou do limite sai da comparação, em vez de mostrar preço antigo como se fosse de hoje.
 // Encarte e Instagram já saem pela validade de cada oferta. Limite em horas; MAX_AGE_HOURS sobrescreve (teste).
-const CATALOG_MARKETS = new Set(['Atacadão', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Tony BRJ Carnes', 'Swift', 'Adega Trindade', 'Adega Dublin', 'Polipet', 'CLB Hortifruti', 'Kawakami', 'Amigão', 'Drogaria São Paulo Lins', 'Swift Lins', 'Drogal', 'Mix Granel', 'Armazém Santa Terezinha', 'A Queijaria Mineira', 'Jhoy Pescados']);
+const CATALOG_MARKETS = new Set(['Atacadão', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Tony BRJ Carnes', 'Swift', 'Adega Trindade', 'Adega Dublin', 'Polipet', 'CLB Hortifruti', 'Kawakami', 'Amigão', 'Drogaria São Paulo Lins', 'Swift Lins', 'Drogal', 'Mix Granel', 'Armazém Santa Terezinha', 'A Queijaria Mineira', 'Jhoy Pescados', 'Nissei', 'Farmácia Unimed Lins', 'Bardega Conveniência', 'Geladão Bebidas']);
 const MAX_AGE_HOURS = Number(process.env.MAX_AGE_HOURS) > 0 ? Number(process.env.MAX_AGE_HOURS) : 48;
 const brDate = (t) => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
 
@@ -120,6 +120,12 @@ const STORE_LABEL = {
   Kawakami: 'preço do site com retirada na loja de Lins (R. João Moreira da Silva, 377)',
   'Amigão': 'preço do site com retirada na loja de Lins (R. Olavo Bilac, 62)',
   Avenida: 'encarte das 2 lojas de Lins (R. Floriano Peixoto, 2074 e R. Emilce Junqueira Ferreira Villela, 101)',
+  // Lins, coletores de 09/12/2026
+  Nissei: 'preço da loja online (um preço só para todas as lojas), com retirada na loja de Lins (R. Floriano Peixoto, 733)',
+  'Farmácia Unimed Lins': 'preço da loja online da farmácia (R. Floriano Peixoto, 1040, Lins), com retirada ou entrega',
+  'Drogaria Total': 'jornal de ofertas do mês da rede (4 lojas em Lins); o jornal pede para consultar as lojas participantes; só higiene, beleza e alimentos (remédios ficam de fora)',
+  'Bardega Conveniência': 'cardápio de entrega no UaiRango (R. Voluntário Mário de Camargo, 669, Lins)',
+  'Geladão Bebidas': 'cardápio de entrega no UaiRango (R. Machado Bittencourt, 272, Lins)',
 };
 // Cidades das lojas usadas por mercado (filtro do site).
 const CITIES = {
@@ -136,6 +142,7 @@ const CITIES = {
   'Armazém Santa Terezinha': ['Mauá'], 'A Queijaria Mineira': ['Mauá'], 'Jhoy Pescados': ['Ribeirão Pires'],
   // Lins (cada cidade é independente no filtro "Cidades" do site)
   Kawakami: ['Lins'], Avenida: ['Lins'], 'Amigão': ['Lins'], 'Drogaria São Paulo Lins': ['Lins'], 'Swift Lins': ['Lins'], Drogal: ['Lins'], 'Mix Granel': ['Lins'],
+  Nissei: ['Lins'], 'Farmácia Unimed Lins': ['Lins'], 'Drogaria Total': ['Lins'], 'Bardega Conveniência': ['Lins'], 'Geladão Bebidas': ['Lins'],
   // Instagram/Facebook de Lins (social.mjs)
   'Serve Mais Lins': ['Lins'], 'Supermercado Schiavon': ['Lins'], 'Bandeirantes Supermercados': ['Lins'], 'Casa Hirata': ['Lins'], 'Yassuda Supermercados': ['Lins'], 'Epa Supermercado Lins': ['Lins'], 'Bom Preço Lins': ['Lins'], 'Mercado Soberano': ['Lins'], 'Supermercado Yasi': ['Lins'], 'Armazém Cravo e Canela': ['Lins'], 'Shopping dos Frios': ['Lins'], 'Lins Frios': ['Lins'], 'SOS da Sussu': ['Lins'], 'Mini Mercado Cardoso': ['Lins'], 'Mercearia do Marcinho': ['Lins'], 'Mercado Renascer': ['Lins'], 'Mercado 2 Irmãos': ['Lins'], 'Mercado São Benedito': ['Lins'], 'Quitanda Casa das Frutas': ['Lins'], 'Frutaria Lins': ['Lins'], 'Quitanda Nossa Senhora de Fátima': ['Lins'], 'Atos Distribuidora': ['Lins'], 'Ultra Popular Lins': ['Lins'], 'Drogaria Vida Lins': ['Lins'], 'Farmelhor Lins': ['Lins'], 'Farmácia Paulista Lins': ['Lins'], 'Drogaria São Lucas': ['Lins'], 'Drogaria Popular Lins': ['Lins'], 'Farmácia Nossa Senhora de Fátima': ['Lins'], 'Poupaqui Lins': ['Lins'], 'RM Farma Lins': ['Lins'], 'Drogaria Total Boa Vista': ['Lins'], 'VitaPharma Lins': ['Lins'], 'Carne e Cia Lins': ['Lins'], 'Diabase Casa de Carnes': ['Lins'], 'Pavoni Carnes': ['Lins'], 'Casa de Carnes Nelore': ['Lins'], 'Boi Brabo Lins': ['Lins'], 'Frangolândia Lins': ['Lins'], 'Casa de Carnes Central': ['Lins'], 'Garramax Pet Shop': ['Lins'], 'Parada Animal': ['Lins'], 'Mundo Animal Pet Store': ['Lins'], 'Animal Mix Lins': ['Lins'], 'Ponto Pet Lins': ['Lins'], 'Happy Animal': ['Lins'], 'Pet Shop Curupira': ['Lins'], 'Pet Mais Lins': ['Lins'], 'LL Rações': ['Lins'], 'SDD Rações e Pesca': ['Lins'], 'Multimarcas Rações': ['Lins'], 'Armazém das Bebidas': ['Lins'], 'Chopp Brahma Express Lins': ['Lins'], 'SOS Meia Noite': ['Lins'], 'Mega Chopp Lins': ['Lins'], 'SOS do Camargo': ['Lins'], 'Empório Bom Viver': ['Lins'], 'Disk Chopp Colina': ['Lins'], 'Líder Distribuidora': ['Lins'], 'Depósito Proibido': ['Lins'], 'RV Distribuidora': ['Lins'], 'Conveniência Levels': ['Lins'],
 };

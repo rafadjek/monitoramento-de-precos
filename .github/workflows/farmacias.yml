@@ -56,7 +56,9 @@ jobs:
         working-directory: server
         env:
           # a lista fixa também é lida pelo vigia (tools/vigia.mjs, coletoresDasFarmacias): manter entre aspas simples
-          COLLECTORS: ${{ inputs.coletores || 'drogariasaopaulo,drogariasaopaulolins,drogal,farmaconde,coopdrogaria,tonybrj,adegatrindade,adegadublin,polipet,clbhortifruti,mixgranel,armazemsantaterezinha,queijariamineira,jhoypescados' }}
+          COLLECTORS: ${{ inputs.coletores || 'drogariasaopaulo,drogariasaopaulolins,drogal,farmaconde,coopdrogaria,tonybrj,adegatrindade,adegadublin,polipet,clbhortifruti,mixgranel,armazemsantaterezinha,queijariamineira,jhoypescados,nissei,unimedlins,bardega,geladao' }}
+          # Farmácia Unimed Lins (unimedlins.mjs) abre o site no Chrome do próprio runner
+          CHROME_PATH: /usr/bin/google-chrome
         run: node run-all.mjs
 
       - name: Guardar dados coletados

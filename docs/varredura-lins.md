@@ -26,19 +26,24 @@ Procedimento em `docs/nova-cidade.md`. Dados brutos em `varreduras/lins/` (fora 
 
 Varredura de presença online (3 lotes): 33 lojas do lote de mercados, 48 de farmácias/açougues/pet shops e 13 de adegas acharam presença online. Instagram e Facebook não mostram posts sem login: a data do último post e se a arte traz preço só aparecem quando o coletor (serviço pago) ler.
 
-## 4. Achadas e ainda fora (precisam de coletor novo)
+## 4. Entraram em 09/12/2026 (coletores novos)
 
-| Loja | Fonte | Situação |
+| Loja | Fonte | Coletor |
 |---|---|---|
-| Farmácia Unimed Lins (R. Floriano Peixoto, 1040) | loja online própria (farmaciaunimedlins.com.br), retirada ou entrega no dia | preço só com navegador completo: coletor com Playwright |
-| Nissei (R. Floriano Peixoto, 733) | site com retirada na loja | não é VTEX (catálogo responde 404): reconhecer com `kit.mjs api` |
-| Drogaria Total (2 lojas) | jornal de ofertas mensal em PDF, Lins na escolha de cidade | manifesto de encarte + leitor de folhetos |
-| Bardega Conveniência, Geladão Bebidas | cardápio UaiRango com preço | plataforma nova: coletor no molde do OlaClick |
-| Amigão (outras 3 lojas e o atacado) | mesmo site | só a loja da Olavo Bilac aparece como ponto de retirada |
-| Drogasil/Raia (3), PetCamp, Rede Bem (iFood) | site | bloqueio (Akamai, 403, iFood): fora |
-| Confiança de Lins | — | não é a rede de Bauru (o site dela não tem loja em Lins); sem site |
+| **Nissei** (R. Floriano Peixoto, 733) | loja online sem escolha de região: um preço só, com retirada nas lojas. Páginas `/categorias/...` (até 1.000 por categoria, então desce às subcategorias) + `POST /pegar/preco` (60 ids por vez). Club Nissei (CPF) vira o preço principal; receita pela árvore do site (Medicamentos, menos isentos de prescrição e vitaminas) ou pelo preço (controlado, receita retida) | `nissei.mjs`, ~40 min (páginas de ~2 MB) |
+| **Farmácia Unimed Lins** (R. Floriano Peixoto, 1040) | plataforma VSM; a API pede um código gerado pela página (`x-app`) e o servidor ignora pedido alterado. O coletor abre o site no Chrome e clica em "Próximo" em cada departamento (12 por página). Receita: `tarja` 1 ("venda controlada"); genérico: `tipoMedicamento` G | `unimedlins.mjs` (Chrome; no GitHub `CHROME_PATH`) |
+| **Drogaria Total** (4 lojas associadas em Lins, mapa `wp-json/matrixmap/v1/locations.geojson`) | jornal mensal da rede em PDF só de imagem (`/ofertas/`, campo `source` do leitor dFlip), lido pelo `readers/folheto.mjs` na nuvem. O jornal diz "consulte as unidades participantes". **Remédio fica de fora** (`semRemedio`): o jornal não diz qual é de receita | `drogariatotal.mjs` (manifesto) |
+| **Bardega Conveniência**, **Geladão Bebidas** | cardápio UaiRango: a página traz o cardápio no fluxo de dados do React Router (`streamController.enqueue`); cada opção (350ml, 2L) é um produto | `uairango.mjs` + `bardega.mjs`, `geladao.mjs` |
 
-## 5. Limites
+## 5. Ainda fora
+
+| Loja | Situação |
+|---|---|
+| Amigão (outras 3 lojas e o atacado) | só a loja da Olavo Bilac aparece como ponto de retirada |
+| Drogasil/Raia (3), PetCamp, Rede Bem (iFood) | bloqueio (Akamai, 403, iFood): fora |
+| Confiança de Lins | não é a rede de Bauru (o site dela não tem loja em Lins); sem site |
+
+## 6. Limites
 - OpenStreetMap não foi usado: o `overpass-api.de` baniu este IP e os espelhos estavam fora do ar.
 - Microempresas sem nome fantasia (cerca de 85 adegas e muitos mercadinhos) não têm presença online achável.
 - **Goomer (08/12):** varredura por nome (`server/recon/goomer.mjs`, 538 lojas, 1.525 endereços): só a To Go Lins (refeições prontas), fora do escopo.
