@@ -1,82 +1,30 @@
 {
- "geradoEm": "2026-12-08T11:46:30.822Z",
- "semente": 1434061930,
+ "geradoEm": "2026-12-09T06:52:07.669Z",
+ "semente": 1502798776,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3304,
-   "coletadoEm": "2026-12-08T10:44:40.810Z",
-   "loja": "Av. Barão de Mauá, 2005",
-   "conferidos": 15,
-   "batem": 15,
+   "produtosNoSite": 3324,
+   "coletadoEm": "2026-12-09T05:41:51.324Z",
+   "loja": null,
+   "conferidos": 0,
+   "batem": 0,
    "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
-   "erro": null,
+   "erro": "loja errada na página do Spani (lida: nenhuma); página: \"Ir para o conteúdo principal | Ir para a navegação | Supermercados Online – Loja Virtual | Pular para conteúdo | Produtos | Contato | Atualizações do sistema | Área de injeção de componentes dinâmicos. | © 2025 Supermercados Online. Todos os direitos reservados.\"",
    "divergencias": [],
    "inconclusivosLista": []
   },
   "Atacadão": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 6682,
-   "coletadoEm": "2026-12-08T10:46:24.619Z",
+   "produtosNoSite": 6736,
+   "coletadoEm": "2026-12-09T05:50:34.049Z",
    "loja": "Mauá Itapark",
-   "conferidos": 15,
-   "batem": 13,
-   "divergentes": 2,
-   "inconclusivos": 0,
-   "bloqueado": false,
-   "erro": null,
-   "divergencias": [
-    {
-     "id": "atacadao:39072",
-     "nome": "Iogurte Pense Zero Batavo Mamão 170g",
-     "url": "https://www.atacadao.com.br/iogurte-pense-zero-batavo-mamao-88410-39072/p",
-     "nossoPreco": 2.99,
-     "listPrice": 3.29,
-     "condicao": "a partir de 3 un",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 3.29,
-       "rotulo": "1 unidade · R$ 3,29"
-      }
-     ],
-     "menorNaLoja": 3.29,
-     "diferencaPct": -9.1,
-     "motivo": "a loja não mostra R$ 2,99; o menor que ela mostra é R$ 3,29"
-    },
-    {
-     "id": "atacadao:24280",
-     "nome": "Steak de Frango Aurora Congelado 100g",
-     "url": "https://www.atacadao.com.br/steak-de-frango-aurora-congelado-46305-24280/p",
-     "nossoPreco": 1.85,
-     "listPrice": 1.99,
-     "condicao": "a partir de 3 un",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 1.99,
-       "rotulo": "1 unidade · R$ 1,99"
-      }
-     ],
-     "menorNaLoja": 1.99,
-     "diferencaPct": -7,
-     "motivo": "a loja não mostra R$ 1,85; o menor que ela mostra é R$ 1,99"
-    }
-   ],
-   "inconclusivosLista": []
-  },
-  "Coop": {
-   "metodo": "página do produto",
-   "noSite": true,
-   "produtosNoSite": 4355,
-   "coletadoEm": "2026-12-08T10:59:44.233Z",
-   "loja": "Barão de Mauá",
    "conferidos": 15,
    "batem": 15,
    "divergentes": 0,
@@ -86,11 +34,26 @@
    "divergencias": [],
    "inconclusivosLista": []
   },
+  "Coop": {
+   "metodo": "página do produto",
+   "noSite": true,
+   "produtosNoSite": 4333,
+   "coletadoEm": "2026-12-09T05:58:53.913Z",
+   "loja": null,
+   "conferidos": 3,
+   "batem": 3,
+   "divergentes": 0,
+   "inconclusivos": 0,
+   "bloqueado": false,
+   "erro": "loja errada na página da Coop (lida: nenhuma)",
+   "divergencias": [],
+   "inconclusivosLista": []
+  },
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8515,
-   "coletadoEm": "2026-12-08T10:42:35.107Z",
+   "produtosNoSite": 8475,
+   "coletadoEm": "2026-12-09T05:34:36.341Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -104,23 +67,42 @@
   "Semar": {
    "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
    "noSite": true,
-   "produtosNoSite": 9754,
+   "produtosNoSite": 9737,
    "coletadoEm": "2026-12-08T10:42:05.109Z",
    "loja": "loja 1705 (06 Mauá)",
    "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
+   "batem": 14,
+   "divergentes": 1,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
+   "divergencias": [
+    {
+     "id": "semar:7977014",
+     "nome": "Desinfetante para Uso Geral Original Lysoform Frasco 500ml Borrifador",
+     "url": "https://www.semarentrega.com.br/loja-06-maua/produto/desinfetante-para-uso-geral-original-lysoform-frasco-500ml-borrifador",
+     "nossoPreco": 21.98,
+     "listPrice": null,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 17.99,
+       "rotulo": "preço de tabela"
+      }
+     ],
+     "menorNaLoja": 17.99,
+     "diferencaPct": 22.2,
+     "motivo": "a loja não mostra R$ 21,98; o menor que ela mostra é R$ 17,99"
+    }
+   ],
    "inconclusivosLista": []
   },
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6251,
-   "coletadoEm": "2026-12-08T10:41:48.912Z",
+   "produtosNoSite": 5785,
+   "coletadoEm": "2026-12-09T05:31:30.810Z",
    "loja": "loja 1643",
    "conferidos": 15,
    "batem": 15,
@@ -167,6 +149,36 @@
    "produtosNoSite": 8860,
    "coletadoEm": "2026-12-08T10:07:39.814Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
+   "conferidos": 15,
+   "batem": 15,
+   "divergentes": 0,
+   "inconclusivos": 0,
+   "bloqueado": false,
+   "erro": null,
+   "divergencias": [],
+   "inconclusivosLista": []
+  },
+  "Kawakami": {
+   "metodo": "página do produto",
+   "noSite": true,
+   "produtosNoSite": 8504,
+   "coletadoEm": "2026-12-08T17:12:50.113Z",
+   "loja": null,
+   "conferidos": 0,
+   "batem": 0,
+   "divergentes": 0,
+   "inconclusivos": 0,
+   "bloqueado": false,
+   "erro": "loja errada na página do Kawakami (lida: nenhuma)",
+   "divergencias": [],
+   "inconclusivosLista": []
+  },
+  "Drogaria São Paulo Lins": {
+   "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
+   "noSite": true,
+   "produtosNoSite": 4471,
+   "coletadoEm": "2026-12-08T18:32:03.013Z",
+   "loja": "site (retirada na loja de Lins)",
    "conferidos": 15,
    "batem": 15,
    "divergentes": 0,
