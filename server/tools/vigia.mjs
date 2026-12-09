@@ -137,7 +137,8 @@ export function avaliarEncartes(porMercado) {
     if (x.gravados) return [];
     const semMotivo = x.lidos - x.vencidos;
     if (semMotivo >= 5) return [{ tipo: 'encarte', mercado: m, texto: `${m}: ${semMotivo} ofertas lidas no encarte não venceram e nenhuma foi gravada` }];
-    if (x.paginas >= 4 && !x.lidos) return [{ tipo: 'encarte', mercado: m, texto: `${m}: ${x.paginas} imagens de encarte lidas e nenhuma oferta encontrada` }];
+    // comércio de bairro posta dica, receita e foto sem preço (Pavoni e Carne e Cia Lins, 09/12/2026: 15 imagens, nenhuma com preço)
+    if (x.paginas >= 4 && !x.lidos && !x.bairro) return [{ tipo: 'encarte', mercado: m, texto: `${m}: ${x.paginas} imagens de encarte lidas e nenhuma oferta encontrada` }];
     return [];
   });
 }

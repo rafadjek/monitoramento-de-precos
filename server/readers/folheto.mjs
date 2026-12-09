@@ -451,6 +451,7 @@ async function main() {
       // validade: a do manifesto; senão a impressa na página; senão a mais comum entre as páginas do encarte
       const encFrom = mode(pages.map((p) => p.validFrom)), encUntil = mode(pages.map((p) => p.validUntil));
       const conta = (report.porMercado[key] ??= { paginas: 0, lidos: 0, vencidos: 0, gravados: 0 });
+      if (enc.segment === 'bairro') conta.bairro = true; // posts de rede social: muitos não têm preço (vigia)
       for (const p of pages) {
         const itens = dropDerived(p.products.filter(ok).map(normalize));
         conta.paginas++;

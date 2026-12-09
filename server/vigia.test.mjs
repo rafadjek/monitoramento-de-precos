@@ -77,6 +77,8 @@ test('encarte: oferta vencida não é problema; oferta que some sem motivo ou le
   assert.match(avaliarEncartes({ Joanin: m({ lidos: 40, vencidos: 10 }) })[0].texto, /30 ofertas/);
   assert.match(avaliarEncartes({ Joanin: m({ paginas: 4 }) })[0].texto, /nenhuma oferta/);
   assert.deepEqual(avaliarEncartes({ Parceiro: m({ paginas: 3 }) }), []); // posts sem oferta são comuns no comércio de bairro
+  assert.deepEqual(avaliarEncartes({ 'Pavoni Carnes': m({ paginas: 6, bairro: true }) }), []);
+  assert.match(avaliarEncartes({ Bairro: m({ lidos: 8, bairro: true }) })[0].texto, /8 ofertas/); // oferta lida que some continua sendo problema
 });
 
 test('execução por push (só a tela) não prova que a coleta funciona nem pede outra', () => {
