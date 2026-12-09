@@ -1,26 +1,26 @@
 {
- "em": "2026-12-09T10:41:59.341Z",
+ "em": "2026-12-09T16:49:42.721Z",
  "servicos": [
   {
    "net": "ig",
    "name": "apify",
-   "erro": "HTTP 403 {\n  \"error\": {\n    \"type\": \"platform-feature-disabled\",\n    \"message\": \"You've used the $5.00 of monthly usage included in the Free plan, so Actor runs and othe"
+   "erro": "HTTP 403 {\n  \"error\": {\n    \"type\": \"platform-feature-disabled\",\n    \"message\": \"Monthly usage hard limit exceeded\"\n  }\n}"
   },
   {
    "net": "ig",
    "name": "brightdata",
-   "posts": 25,
+   "posts": 29,
    "dias": 1
   },
   {
    "net": "fb",
    "name": "apify",
-   "erro": "HTTP 403 {\n  \"error\": {\n    \"type\": \"platform-feature-disabled\",\n    \"message\": \"You've used the $5.00 of monthly usage included in the Free plan, so Actor runs and othe"
+   "erro": "HTTP 403 {\n  \"error\": {\n    \"type\": \"platform-feature-disabled\",\n    \"message\": \"Monthly usage hard limit exceeded\"\n  }\n}"
   },
   {
    "net": "fb",
    "name": "brightdata",
-   "erro": "snapshot sd_mxg0i5to20dmy655tt ainda em andamento depois de 3 min"
+   "erro": "snapshot sd_mxgdfrbxfkj0282w7 ainda em andamento depois de 3 min"
   },
   {
    "net": "fb",
@@ -31,13 +31,13 @@
    "net": "fb",
    "name": "socialcrawl",
    "posts": 0,
-   "dias": 1
+   "dias": 2
   },
   {
    "net": "fb",
    "name": "crawlbase",
    "posts": 0,
-   "dias": 1
+   "dias": 2
   },
   {
    "teste": "socialcrawl",
@@ -47,7 +47,7 @@
  ],
  "ultima": {
   "ig": {
-   "em": "2026-12-09T10:55:32.895Z",
+   "em": "2026-12-09T16:57:35.970Z",
    "alvos": [
     "Nevada",
     "STUK",
