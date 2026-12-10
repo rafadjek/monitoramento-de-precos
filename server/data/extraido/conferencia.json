@@ -1,82 +1,15 @@
 {
- "geradoEm": "2026-12-10T06:33:43.572Z",
- "semente": 1588094680,
+ "geradoEm": "2026-12-10T11:50:18.042Z",
+ "semente": 1607089150,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3324,
-   "coletadoEm": "2026-12-10T05:42:23.304Z",
-   "loja": null,
-   "conferidos": 0,
-   "batem": 0,
-   "divergentes": 0,
-   "inconclusivos": 0,
-   "bloqueado": false,
-   "erro": "loja errada na página do Spani (lida: nenhuma); página: \"Ir para o conteúdo principal | Ir para a navegação | Supermercados Online – Loja Virtual | Pular para conteúdo | Produtos | Contato | Atualizações do sistema | Área de injeção de componentes dinâmicos. | © 2025 Supermercados Online. Todos os direitos reservados.\"",
-   "divergencias": [],
-   "inconclusivosLista": []
-  },
-  "Atacadão": {
-   "metodo": "página do produto",
-   "noSite": true,
-   "produtosNoSite": 6736,
-   "coletadoEm": "2026-12-10T05:48:46.644Z",
-   "loja": "Mauá Itapark",
-   "conferidos": 15,
-   "batem": 13,
-   "divergentes": 2,
-   "inconclusivos": 0,
-   "bloqueado": false,
-   "erro": null,
-   "divergencias": [
-    {
-     "id": "atacadao:47881",
-     "nome": "Iogurte Probio2 Batavo Ameixa 1,15kg",
-     "url": "https://www.atacadao.com.br/iogurte-probio2-batavo-ameixa-97857-47881/p",
-     "nossoPreco": 14.9,
-     "listPrice": 15.9,
-     "condicao": "a partir de 2 un",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 15.9,
-       "rotulo": "1 unidade · R$ 15,90"
-      }
-     ],
-     "menorNaLoja": 15.9,
-     "diferencaPct": -6.3,
-     "motivo": "a loja não mostra R$ 14,90; o menor que ela mostra é R$ 15,90"
-    },
-    {
-     "id": "atacadao:45853",
-     "nome": "Macarrão Grano Duro Da Roz Conchiglione 500g",
-     "url": "https://www.atacadao.com.br/macarrao-grano-duro-da-roz-conchiglione-95796-45853/p",
-     "nossoPreco": 8.49,
-     "listPrice": 8.69,
-     "condicao": "a partir de 3 un",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 8.69,
-       "rotulo": "1 unidade · R$ 8,69"
-      }
-     ],
-     "menorNaLoja": 8.69,
-     "diferencaPct": -2.3,
-     "motivo": "a loja não mostra R$ 8,49; o menor que ela mostra é R$ 8,69"
-    }
-   ],
-   "inconclusivosLista": []
-  },
-  "Coop": {
-   "metodo": "página do produto",
-   "noSite": true,
-   "produtosNoSite": 4395,
-   "coletadoEm": "2026-12-10T05:57:34.556Z",
-   "loja": "Barão de Mauá",
+   "produtosNoSite": 3323,
+   "coletadoEm": "2026-12-10T10:52:17.563Z",
+   "loja": "Av. Barão de Mauá, 2005",
    "conferidos": 15,
    "batem": 15,
    "divergentes": 0,
@@ -86,11 +19,49 @@
    "divergencias": [],
    "inconclusivosLista": []
   },
+  "Atacadão": {
+   "metodo": "página do produto",
+   "noSite": true,
+   "produtosNoSite": 6849,
+   "coletadoEm": "2026-12-10T10:53:34.939Z",
+   "loja": "Mauá Itapark",
+   "conferidos": 15,
+   "batem": 15,
+   "divergentes": 0,
+   "inconclusivos": 0,
+   "bloqueado": false,
+   "erro": null,
+   "divergencias": [],
+   "inconclusivosLista": []
+  },
+  "Coop": {
+   "metodo": "página do produto",
+   "noSite": true,
+   "produtosNoSite": 4455,
+   "coletadoEm": "2026-12-10T11:06:33.598Z",
+   "loja": "Barão de Mauá",
+   "conferidos": 14,
+   "batem": 14,
+   "divergentes": 0,
+   "inconclusivos": 1,
+   "bloqueado": false,
+   "erro": null,
+   "divergencias": [],
+   "inconclusivosLista": [
+    {
+     "id": "coop:40939372",
+     "nome": "Desinfetante Floral Pinho Sol 1L",
+     "url": "https://www.coopsupermercado.com.br/desinfetante-floral-pinho-sol-1l/p",
+     "nossoPreco": 14.69,
+     "motivo": "bloco do produto não encontrado na página"
+    }
+   ]
+  },
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8456,
-   "coletadoEm": "2026-12-10T05:34:41.512Z",
+   "produtosNoSite": 8453,
+   "coletadoEm": "2026-12-10T10:44:44.796Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -102,25 +73,30 @@
    "inconclusivosLista": []
   },
   "Semar": {
-   "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
-   "noSite": true,
-   "produtosNoSite": 9624,
-   "coletadoEm": "2026-12-08T10:42:05.109Z",
-   "loja": "loja 1705 (06 Mauá)",
-   "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
+   "metodo": null,
+   "noSite": false,
+   "produtosNoSite": 0,
+   "coletadoEm": null,
+   "loja": null,
+   "conferidos": 0,
+   "batem": 0,
+   "divergentes": 1,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
+   "divergencias": [
+    {
+     "tipo": "mercado-fora-do-site",
+     "motivo": "Semar não aparece nos dados publicados (app/public/data); a coleta falhou ou o mercado foi retirado"
+    }
+   ],
    "inconclusivosLista": []
   },
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
    "produtosNoSite": 6292,
-   "coletadoEm": "2026-12-10T05:31:36.275Z",
+   "coletadoEm": "2026-12-10T10:41:31.577Z",
    "loja": "loja 1643",
    "conferidos": 15,
    "batem": 15,
@@ -134,8 +110,8 @@
   "Drogaria São Paulo": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 5773,
-   "coletadoEm": "2026-12-09T10:10:56.784Z",
+   "produtosNoSite": 5778,
+   "coletadoEm": "2026-12-10T10:42:08.215Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
    "batem": 15,
@@ -149,8 +125,8 @@
   "Farma Conde": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 6090,
-   "coletadoEm": "2026-12-09T09:53:04.736Z",
+   "produtosNoSite": 6186,
+   "coletadoEm": "2026-12-10T10:27:18.396Z",
    "loja": "site (retirada nas lojas de Mauá)",
    "conferidos": 15,
    "batem": 15,
@@ -164,8 +140,8 @@
   "Coop Drogaria": {
    "metodo": "simulação de retirada em cada loja (preço que o site mostra ao escolher a loja)",
    "noSite": true,
-   "produtosNoSite": 8987,
-   "coletadoEm": "2026-12-09T10:06:30.473Z",
+   "produtosNoSite": 9028,
+   "coletadoEm": "2026-12-10T10:02:59.713Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
    "batem": 15,
@@ -181,22 +157,7 @@
    "noSite": true,
    "produtosNoSite": 8504,
    "coletadoEm": "2026-12-08T17:12:50.113Z",
-   "loja": null,
-   "conferidos": 0,
-   "batem": 0,
-   "divergentes": 0,
-   "inconclusivos": 0,
-   "bloqueado": false,
-   "erro": "loja errada na página do Kawakami (lida: nenhuma)",
-   "divergencias": [],
-   "inconclusivosLista": []
-  },
-  "Drogaria São Paulo Lins": {
-   "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
-   "noSite": true,
-   "produtosNoSite": 4454,
-   "coletadoEm": "2026-12-09T10:07:53.745Z",
-   "loja": "site (retirada na loja de Lins)",
+   "loja": "Rua João Moreira da Silva, 377",
    "conferidos": 15,
    "batem": 15,
    "divergentes": 0,
@@ -204,6 +165,40 @@
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
+   "inconclusivosLista": []
+  },
+  "Drogaria São Paulo Lins": {
+   "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
+   "noSite": true,
+   "produtosNoSite": 4466,
+   "coletadoEm": "2026-12-10T10:35:14.236Z",
+   "loja": "site (retirada na loja de Lins)",
+   "conferidos": 15,
+   "batem": 14,
+   "divergentes": 1,
+   "inconclusivos": 0,
+   "bloqueado": false,
+   "erro": null,
+   "divergencias": [
+    {
+     "id": "drogaria-sao-paulo-lins:263222",
+     "nome": "Miosan Caf Cloridrato de Ciclobenzaprina 5mg + Cafeína 30mg 15 Comprimidos",
+     "url": "https://www.drogariasaopaulo.com.br/miosan-caf-5mg30mg-apsen-15-comprimidos/p",
+     "nossoPreco": 26.68,
+     "listPrice": 32.02,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 27.72,
+       "rotulo": "preço (Drogaria São Paulo)"
+      }
+     ],
+     "menorNaLoja": 27.72,
+     "diferencaPct": -3.8,
+     "motivo": "a loja não mostra R$ 26,68; o menor que ela mostra é R$ 27,72"
+    }
+   ],
    "inconclusivosLista": []
   }
  }
