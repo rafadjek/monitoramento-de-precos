@@ -166,7 +166,7 @@ async function main() {
   console.log('TOTAL', list.length, JSON.stringify({ unavailable, discarded, requests: reqs }));
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === fileURLToPath(new URL(`file:///${process.argv[1].replace(/\\/g, '/')}`))) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((e) => {
     if (e instanceof Blocked) {
       fs.mkdirSync(OUT, { recursive: true });
