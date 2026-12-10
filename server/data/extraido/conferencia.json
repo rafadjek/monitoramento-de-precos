@@ -1,44 +1,81 @@
 {
- "geradoEm": "2026-12-09T11:56:05.612Z",
- "semente": 1521036720,
+ "geradoEm": "2026-12-10T06:33:43.572Z",
+ "semente": 1588094680,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3323,
-   "coletadoEm": "2026-12-09T10:52:35.355Z",
-   "loja": "Av. Barão de Mauá, 2005",
-   "conferidos": 15,
-   "batem": 15,
+   "produtosNoSite": 3324,
+   "coletadoEm": "2026-12-10T05:42:23.304Z",
+   "loja": null,
+   "conferidos": 0,
+   "batem": 0,
    "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
-   "erro": null,
+   "erro": "loja errada na página do Spani (lida: nenhuma); página: \"Ir para o conteúdo principal | Ir para a navegação | Supermercados Online – Loja Virtual | Pular para conteúdo | Produtos | Contato | Atualizações do sistema | Área de injeção de componentes dinâmicos. | © 2025 Supermercados Online. Todos os direitos reservados.\"",
    "divergencias": [],
    "inconclusivosLista": []
   },
   "Atacadão": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 6714,
-   "coletadoEm": "2026-12-09T10:59:18.175Z",
+   "produtosNoSite": 6736,
+   "coletadoEm": "2026-12-10T05:48:46.644Z",
    "loja": "Mauá Itapark",
    "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
+   "batem": 13,
+   "divergentes": 2,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
+   "divergencias": [
+    {
+     "id": "atacadao:47881",
+     "nome": "Iogurte Probio2 Batavo Ameixa 1,15kg",
+     "url": "https://www.atacadao.com.br/iogurte-probio2-batavo-ameixa-97857-47881/p",
+     "nossoPreco": 14.9,
+     "listPrice": 15.9,
+     "condicao": "a partir de 2 un",
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 15.9,
+       "rotulo": "1 unidade · R$ 15,90"
+      }
+     ],
+     "menorNaLoja": 15.9,
+     "diferencaPct": -6.3,
+     "motivo": "a loja não mostra R$ 14,90; o menor que ela mostra é R$ 15,90"
+    },
+    {
+     "id": "atacadao:45853",
+     "nome": "Macarrão Grano Duro Da Roz Conchiglione 500g",
+     "url": "https://www.atacadao.com.br/macarrao-grano-duro-da-roz-conchiglione-95796-45853/p",
+     "nossoPreco": 8.49,
+     "listPrice": 8.69,
+     "condicao": "a partir de 3 un",
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 8.69,
+       "rotulo": "1 unidade · R$ 8,69"
+      }
+     ],
+     "menorNaLoja": 8.69,
+     "diferencaPct": -2.3,
+     "motivo": "a loja não mostra R$ 8,49; o menor que ela mostra é R$ 8,69"
+    }
+   ],
    "inconclusivosLista": []
   },
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4415,
-   "coletadoEm": "2026-12-09T11:09:40.101Z",
+   "produtosNoSite": 4395,
+   "coletadoEm": "2026-12-10T05:57:34.556Z",
    "loja": "Barão de Mauá",
    "conferidos": 15,
    "batem": 15,
@@ -52,8 +89,8 @@
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8506,
-   "coletadoEm": "2026-12-09T10:45:03.150Z",
+   "produtosNoSite": 8456,
+   "coletadoEm": "2026-12-10T05:34:41.512Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -67,7 +104,7 @@
   "Semar": {
    "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
    "noSite": true,
-   "produtosNoSite": 9737,
+   "produtosNoSite": 9624,
    "coletadoEm": "2026-12-08T10:42:05.109Z",
    "loja": "loja 1705 (06 Mauá)",
    "conferidos": 15,
@@ -82,8 +119,8 @@
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 5797,
-   "coletadoEm": "2026-12-09T10:41:46.214Z",
+   "produtosNoSite": 6292,
+   "coletadoEm": "2026-12-10T05:31:36.275Z",
    "loja": "loja 1643",
    "conferidos": 15,
    "batem": 15,
@@ -144,13 +181,13 @@
    "noSite": true,
    "produtosNoSite": 8504,
    "coletadoEm": "2026-12-08T17:12:50.113Z",
-   "loja": "Rua João Moreira da Silva, 377",
-   "conferidos": 15,
-   "batem": 15,
+   "loja": null,
+   "conferidos": 0,
+   "batem": 0,
    "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
-   "erro": null,
+   "erro": "loja errada na página do Kawakami (lida: nenhuma)",
    "divergencias": [],
    "inconclusivosLista": []
   },
