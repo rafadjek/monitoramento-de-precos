@@ -1,18 +1,21 @@
 {
- "verificadoEm": "2026-12-10T05:23:14.503Z",
+ "verificadoEm": "2026-12-10T06:51:51.046Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Semar",
-   "texto": "Semar: dados coletados há 43 h"
+   "texto": "Semar: dados coletados há 44 h"
   },
   {
    "tipo": "idade",
    "mercado": "Kawakami",
-   "texto": "Kawakami: dados coletados há 36 h"
+   "texto": "Kawakami: dados coletados há 38 h"
   }
  ],
- "naoConferido": [],
+ "naoConferido": [
+  "Spani: conferência com a loja falhou (0 conferidos, loja errada na página do Spani (lida: nenhuma); página: \"Ir para o conteúdo prin)",
+  "Kawakami: conferência com a loja falhou (0 conferidos, loja errada na página do Kawakami (lida: nenhuma))"
+ ],
  "alertas": [
   {
    "chave": "conferencia|Atacadão: # da amostra não bate com a loja",
@@ -77,29 +80,18 @@
   {
    "chave": "idade|Semar: dados coletados há # h",
    "primeiro": "2026-12-09T17:37:13.793Z",
-   "ultimo": "2026-12-10T05:23:14.503Z",
-   "texto": "Semar: dados coletados há 43 h"
+   "ultimo": "2026-12-10T06:51:51.046Z",
+   "texto": "Semar: dados coletados há 44 h"
   },
   {
    "chave": "idade|Kawakami: dados coletados há # h",
    "primeiro": "2026-12-10T05:23:14.503Z",
-   "ultimo": "2026-12-10T05:23:14.503Z",
-   "texto": "Kawakami: dados coletados há 36 h"
+   "ultimo": "2026-12-10T06:51:51.046Z",
+   "texto": "Kawakami: dados coletados há 38 h"
   }
  ],
  "coletas": {
   "atacadao": [
-   {
-    "em": "2026-12-06T05:35:31.083Z",
-    "n": 6822,
-    "cat": {
-     "higiene": 1136,
-     "alimenticios": 5027,
-     "limpeza": 609,
-     "outros": 50
-    },
-    "d50": 0
-   },
    {
     "em": "2026-12-06T10:45:35.958Z",
     "n": 6751,
@@ -176,19 +168,20 @@
      "outros": 50
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-10T05:43:34.355Z",
+    "n": 6610,
+    "cat": {
+     "higiene": 1132,
+     "alimenticios": 4825,
+     "limpeza": 603,
+     "outros": 50
+    },
+    "d50": 0
    }
   ],
   "spani": [
-   {
-    "em": "2026-12-06T05:34:18.026Z",
-    "n": 3300,
-    "cat": {
-     "alimenticios": 2341,
-     "higiene": 595,
-     "limpeza": 364
-    },
-    "d50": 0
-   },
    {
     "em": "2026-12-06T10:44:17.874Z",
     "n": 3301,
@@ -258,19 +251,19 @@
      "limpeza": 365
     },
     "d50": 5
+   },
+   {
+    "em": "2026-12-10T05:42:23.304Z",
+    "n": 3324,
+    "cat": {
+     "alimenticios": 2367,
+     "higiene": 592,
+     "limpeza": 365
+    },
+    "d50": 0
    }
   ],
   "coop": [
-   {
-    "em": "2026-12-06T05:48:23.048Z",
-    "n": 4402,
-    "cat": {
-     "alimenticios": 3415,
-     "limpeza": 485,
-     "higiene": 502
-    },
-    "d50": 1
-   },
    {
     "em": "2026-12-06T10:58:26.840Z",
     "n": 4444,
@@ -340,20 +333,19 @@
      "limpeza": 476
     },
     "d50": 2
+   },
+   {
+    "em": "2026-12-10T05:57:34.556Z",
+    "n": 4395,
+    "cat": {
+     "alimenticios": 3420,
+     "higiene": 500,
+     "limpeza": 475
+    },
+    "d50": 1
    }
   ],
   "nagumo": [
-   {
-    "em": "2026-12-06T10:42:15.958Z",
-    "n": 8690,
-    "cat": {
-     "alimenticios": 6010,
-     "outros": 316,
-     "higiene": 1508,
-     "limpeza": 856
-    },
-    "d50": 13
-   },
    {
     "em": "2026-12-06T12:04:38.521Z",
     "n": 8689,
@@ -430,6 +422,17 @@
      "limpeza": 852
     },
     "d50": 5
+   },
+   {
+    "em": "2026-12-10T05:34:41.512Z",
+    "n": 8456,
+    "cat": {
+     "alimenticios": 6000,
+     "higiene": 1450,
+     "limpeza": 849,
+     "outros": 157
+    },
+    "d50": 7
    }
   ],
   "semar": [
@@ -524,16 +527,6 @@
   ],
   "extra": [
    {
-    "em": "2026-12-06T05:31:28.140Z",
-    "n": 6149,
-    "cat": {
-     "alimenticios": 4512,
-     "limpeza": 917,
-     "higiene": 720
-    },
-    "d50": 14
-   },
-   {
     "em": "2026-12-06T10:41:33.885Z",
     "n": 6147,
     "cat": {
@@ -602,6 +595,16 @@
      "higiene": 685
     },
     "d50": 24
+   },
+   {
+    "em": "2026-12-10T05:31:36.275Z",
+    "n": 6292,
+    "cat": {
+     "alimenticios": 4689,
+     "limpeza": 894,
+     "higiene": 709
+    },
+    "d50": 21
    }
   ],
   "drogariasaopaulo": [
@@ -828,14 +831,6 @@
   ],
   "swift": [
    {
-    "em": "2026-12-06T06:14:14.817Z",
-    "n": 947,
-    "cat": {
-     "alimenticios": 947
-    },
-    "d50": 0
-   },
-   {
     "em": "2026-12-06T11:24:14.554Z",
     "n": 947,
     "cat": {
@@ -888,6 +883,14 @@
     "n": 953,
     "cat": {
      "alimenticios": 953
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-10T06:26:26.196Z",
+    "n": 946,
+    "cat": {
+     "alimenticios": 946
     },
     "d50": 0
    }
@@ -1273,6 +1276,17 @@
      "limpeza": 506
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-10T05:49:37.376Z",
+    "n": 6488,
+    "cat": {
+     "alimenticios": 4519,
+     "higiene": 954,
+     "pet": 515,
+     "limpeza": 500
+    },
+    "d50": 0
    }
   ],
   "drogariasaopaulolins": [
@@ -1316,6 +1330,14 @@
    },
    {
     "em": "2026-12-09T11:26:11.588Z",
+    "n": 797,
+    "cat": {
+     "alimenticios": 797
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-10T06:27:27.210Z",
     "n": 797,
     "cat": {
      "alimenticios": 797
@@ -1512,22 +1534,6 @@
  },
  "conferencias": [
   {
-   "em": "2026-12-06T06:26:12.104Z",
-   "pct": {
-    "Atacadão": 0,
-    "Coop": 0,
-    "Nagumo": 0,
-    "Semar": 0,
-    "Extra": 7,
-    "Drogaria São Paulo": 0,
-    "Farma Conde": 0,
-    "Coop Drogaria": 0
-   },
-   "falhas": {
-    "Spani": "0 conferidos, loja errada na página do Spani (lida: nenhuma)"
-   }
-  },
-  {
    "em": "2026-12-06T12:25:31.369Z",
    "pct": {
     "Spani": 0,
@@ -1638,6 +1644,24 @@
     "Drogaria São Paulo Lins": 0
    },
    "falhas": {}
+  },
+  {
+   "em": "2026-12-10T06:33:43.572Z",
+   "pct": {
+    "Atacadão": 13,
+    "Coop": 0,
+    "Nagumo": 0,
+    "Semar": 0,
+    "Extra": 0,
+    "Drogaria São Paulo": 0,
+    "Farma Conde": 0,
+    "Coop Drogaria": 0,
+    "Drogaria São Paulo Lins": 0
+   },
+   "falhas": {
+    "Spani": "0 conferidos, loja errada na página do Spani (lida: nenhuma); página: \"Ir para o conteúdo prin",
+    "Kawakami": "0 conferidos, loja errada na página do Kawakami (lida: nenhuma)"
+   }
   }
  ],
  "redisparos": {}
