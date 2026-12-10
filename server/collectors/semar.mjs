@@ -95,10 +95,14 @@ const rows = new Map();
 const first = await search('categories=&from=0&search=');
 const depts = (first.extraData?.categories || []).map((c) => c.key).filter((k) => !k.includes(' > ') && !/Campanhas/i.test(k));
 console.log('departamentos:', depts.map((d) => d.split(':')[1]).join(', '));
+// A API decodifica o parâmetro duas vezes: o "%" do nome ("VINHOS ... ATÉ 30% DE DESCONTO", 10/12/2026) vai como %2525.
+const catParam = (dept) => encodeURIComponent(dept).replace(/%25/g, '%2525');
+const falhas = [];
 for (const dept of depts) {
   let from = 0, total = 0, got = 0;
+  try {
   do {
-    const j = await search(`categories=${encodeURIComponent(dept)}&from=${from}&search=`);
+    const j = await search(`categories=${catParam(dept)}&from=${from}&search=`);
     total = Math.min(j.total ?? 0, 10000);
     for (const h of j.hits || []) {
       // PRODUCT (por unidade) e VARIABLE (peso variável, vendido por kg: carnes, hortifrúti)
@@ -141,6 +145,15 @@ for (const dept of depts) {
     from += PAGE;
     if (!j.hasNext) break;
   } while (from < total);
+  } catch (e) {
+    // bloqueio e teto de requisições param tudo; departamento que a API recusa é pulado (os produtos dele
+    // costumam estar também nos departamentos de verdade) e só derruba a coleta se forem vários
+    if (/bloqueio|teto/.test(e.message)) throw e;
+    falhas.push(dept.split(':')[1]);
+    console.error(`semar: departamento "${dept.split(':')[1]}" pulado (${e.message})`);
+    if (falhas.length > 2) throw new Error(`${falhas.length} departamentos falharam: ${falhas.join(', ')}`);
+    continue;
+  }
   console.log(`${dept.split(':')[1]}: ${got} lidos (site informa ${total}); únicos ${rows.size}; requisições ${requests}`);
 }
 await browser.close();
