@@ -1,10 +1,15 @@
 {
- "verificadoEm": "2026-12-09T21:17:28.763Z",
+ "verificadoEm": "2026-12-10T05:23:14.503Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Semar",
-   "texto": "Semar: dados coletados há 35 h"
+   "texto": "Semar: dados coletados há 43 h"
+  },
+  {
+   "tipo": "idade",
+   "mercado": "Kawakami",
+   "texto": "Kawakami: dados coletados há 36 h"
   }
  ],
  "naoConferido": [],
@@ -72,8 +77,14 @@
   {
    "chave": "idade|Semar: dados coletados há # h",
    "primeiro": "2026-12-09T17:37:13.793Z",
-   "ultimo": "2026-12-09T21:17:28.763Z",
-   "texto": "Semar: dados coletados há 35 h"
+   "ultimo": "2026-12-10T05:23:14.503Z",
+   "texto": "Semar: dados coletados há 43 h"
+  },
+  {
+   "chave": "idade|Kawakami: dados coletados há # h",
+   "primeiro": "2026-12-10T05:23:14.503Z",
+   "ultimo": "2026-12-10T05:23:14.503Z",
+   "texto": "Kawakami: dados coletados há 36 h"
   }
  ],
  "coletas": {
