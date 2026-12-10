@@ -1,5 +1,5 @@
 {
- "startedAt": "2026-12-10T10:53:14.524Z",
+ "startedAt": "2026-12-10T14:50:10.845Z",
  "pages": [
   {
    "market": "Assaí",
@@ -49,7 +49,7 @@
    "offerId": "177954-1045",
    "url": "https://d2q57q7k4hzryv.cloudfront.net/RPA/v3/177954/campanha-177954-cluster-1045-pagina-1.jpeg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 9,
    "model": "ocr+groq:openai/gpt-oss-120b",
    "reader": "ocr+groq:openai/gpt-oss-120b"
@@ -59,7 +59,7 @@
    "offerId": "177954-1045",
    "url": "https://d2q57q7k4hzryv.cloudfront.net/RPA/v3/177954/campanha-177954-cluster-1045-pagina-2.jpeg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 23,
    "model": "gemini-flash-lite-latest",
    "reader": "gemini",
@@ -69,8 +69,12 @@
    "market": "Assaí",
    "offerId": "177955-1045",
    "url": "https://d2q57q7k4hzryv.cloudfront.net/RPA/v3/177955/campanha-177955-cluster-1045-pagina-1.jpeg",
-   "ok": false,
-   "error": "gemini: limite de uso atingido (gemini-flash-lite-latest 503 { \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\", \"statu) | reserva: openrouter: google/gemma-4-31b-it:free HTTP 429; nvidia/nemotron-3.5-super-vl:free sem JSON"
+   "ok": true,
+   "cached": false,
+   "products": 21,
+   "model": "gemini-3.5-flash-lite",
+   "reader": "gemini",
+   "motivoGemini": "groq:openai/gpt-oss-120b: 3 preços nos itens, 19 no OCR (leitura incompleta)"
   },
   {
    "market": "Baronesa",
@@ -172,6 +176,87 @@
    "model": "gemini-flash-lite-latest",
    "reader": "gemini",
    "motivoGemini": "gemma-4-31b-it: preço fora do OCR: 16.99 (Desodorante Aero Rexona 150ml)"
+  },
+  {
+   "market": "Baronesa",
+   "offerId": "encarte-2026-12-10",
+   "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004974406.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 3,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Baronesa",
+   "offerId": "encarte-2026-12-10",
+   "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004974407.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 4,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Baronesa",
+   "offerId": "encarte-2026-12-10",
+   "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004974408.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 4,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Baronesa",
+   "offerId": "encarte-2026-12-10",
+   "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004975461.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 4,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Baronesa",
+   "offerId": "encarte-2026-12-10",
+   "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004975462.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 4,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Baronesa",
+   "offerId": "encarte-2026-12-10",
+   "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004975463.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 2,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Baronesa",
+   "offerId": "encarte-2026-12-10",
+   "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004975464.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 4,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "gemma-4-31b-it: preço fora do OCR: 2.79 (PÃO DE COCO)"
+  },
+  {
+   "market": "Avenida",
+   "offerId": "avenida-lins-4090",
+   "url": "https://supermercadosavenida.com.br/uploads/ofertas/4090/DJ0t43h1NXKUq2c8Qnrp.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 1,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
   },
   {
    "market": "Avenida",
@@ -387,6 +472,169 @@
    "model": "gemini-flash-lite-latest",
    "reader": "gemini",
    "motivoGemini": "groq:openai/gpt-oss-120b: 2 preços nos itens, 20 no OCR (leitura incompleta)"
+  },
+  {
+   "market": "Pavoni Carnes",
+   "offerId": "fb-1792241089570566",
+   "url": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.30808-6/936232989_1792241042903904_53371719236166703_n.jpg?stp=dst-jpg_tt6&cstp=mx1620x2025&ctp=s640x640&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=wrhbY06Z408Q7kNvwFCfipK&_nc_oc=AdqVaKxgGb2IJxPv-G1fwlkmcI6WufM94yGfOdjlGd1i8UInQQHnGYi_-HftekPTUWk&_nc_zt=23&_nc_ht=scontent-lax3-1.xx&_nc_gid=p1JjbJb8mCWTCkMdx2MvvA&_nc_ss=7a389&oh=00_AQUMpbMV2fmc7w1sA9fQ2aY4cnKEGXnzCrjm4Szu3tr3Mg&oe=6B207702",
+   "ok": true,
+   "cached": false,
+   "products": 0,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "fb-122213870264751883",
+   "url": "https://scontent-iad3-2.xx.fbcdn.net/v/t51.82787-15/943102271_18119495573599763_2058249329536782168_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s1080x1350&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=WCONmIC7sygQ7kNvwG1ICOc&_nc_oc=Ado9l282pBICn9_i3DHcFhrbk3ZPkuqHU_Cmh3MrAW4xm8VkUJbbBvfBpw3oiE9CMfs&_nc_zt=23&_nc_ht=scontent-iad3-2.xx&_nc_gid=0ZlGv9EvPHL5u27W3OYeXA&_nc_ss=7a389&oh=00_AQWIBs6B8guV23AfrRegwP9hcYB3ON3kOTcCdoOTHF705w&oe=6B208125",
+   "ok": true,
+   "cached": true,
+   "products": 0,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "fb-122213870264751883",
+   "url": "https://scontent-iad3-1.xx.fbcdn.net/v/t51.82787-15/943080416_18119495591599763_9215943961888966195_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s1080x1350&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=eWZ12K7xaNcQ7kNvwG2IAtb&_nc_oc=Adob9q4GcDls3XE2v6sd_n-CAz6OB6saU0XqWwPU-1xSPVItYia2TgArxX_ZVQmQBbs&_nc_zt=23&_nc_ht=scontent-iad3-1.xx&_nc_gid=0ZlGv9EvPHL5u27W3OYeXA&_nc_ss=7a389&oh=00_AQUtZujd7M7yVkBUseVI97gjqX4bEtLEAKJaBYdBbuYZEw&oe=6B20A716",
+   "ok": true,
+   "cached": true,
+   "products": 0,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "fb-122213870264751883",
+   "url": "https://scontent-iad3-1.xx.fbcdn.net/v/t51.82787-15/941081142_18119495624599763_4673901731003017865_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s1080x1350&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=mu08MMcPCNEQ7kNvwEaSqzz&_nc_oc=AdrgZfVpbdBfoopYaS1vCWsnFTHzixmIvzqS-xJnXN0NrnpNCgZvEz_hhh12khnETMU&_nc_zt=23&_nc_ht=scontent-iad3-1.xx&_nc_gid=0ZlGv9EvPHL5u27W3OYeXA&_nc_ss=7a389&oh=00_AQXc_LQThIVT9HGNTXGf54PMgnhrPetU6lKiGP4S4d-dqg&oe=6B2083FB",
+   "ok": true,
+   "cached": true,
+   "products": 1,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "fb-122213870264751883",
+   "url": "https://scontent-iad3-1.xx.fbcdn.net/v/t51.82787-15/942595112_18119495642599763_6361491317531711385_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s1080x1350&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=i7wROqhykzEQ7kNvwFuggYC&_nc_oc=AdrBPpdOfuX0qNKC2GAlx6CuAJTq58QvdEtnXiwALdLN8jCvEifqWX6vKCR184wmuJE&_nc_zt=23&_nc_ht=scontent-iad3-1.xx&_nc_gid=0ZlGv9EvPHL5u27W3OYeXA&_nc_ss=7a389&oh=00_AQXbrzuIlM5HOTVYvk_4hb8a23M-of0V8KKKHE56cyYTgw&oe=6B208011",
+   "ok": true,
+   "cached": true,
+   "products": 1,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Mercado Capital",
+   "offerId": "fb-122213870264751883",
+   "url": "https://scontent-iad6-1.xx.fbcdn.net/v/t51.82787-15/939643217_18119495675599763_6191814028887939346_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s1080x1350&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=aE7JMSZf9I8Q7kNvwF-tDes&_nc_oc=AdpQngn6KK9ZbrI5dSuBfsKGx8uvXNg0E9GxrbJ4PSFWZtYixqmZAd8SKHa970mAgGA&_nc_zt=23&_nc_ht=scontent-iad6-1.xx&_nc_gid=0ZlGv9EvPHL5u27W3OYeXA&_nc_ss=7a389&oh=00_AQWf0O3Bs28N6QmYoVGj6tkwajOvG_pzGmcAJu3Zw8mb0A&oe=6B20A9C2",
+   "ok": true,
+   "cached": true,
+   "products": 1,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Pavoni Carnes",
+   "offerId": "fb-1789720656489276",
+   "url": "https://scontent-msp1-1.xx.fbcdn.net/v/t39.30808-6/932863366_1789720629822612_1831035225744910813_n.jpg?stp=dst-jpg_tt6&cstp=mx1620x2025&ctp=s640x640&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=o7mA0UX0RI4Q7kNvwEEsRyV&_nc_oc=AdoNPuoj3ruQmc1_JIK-zrHY2u6lQ__0amKeonujihck6EY0SM2s5VZwZ2HjfZCip98&_nc_zt=23&_nc_ht=scontent-msp1-1.xx&_nc_gid=OIvWLaLJoGo4n-B7OMsqeQ&_nc_ss=79389&oh=00_AQVzQtJWtBE6Jy9GVcP64_3cj6HcMmUox1Z1czQnrMg-OQ&oe=6B209C9C",
+   "ok": true,
+   "cached": true,
+   "products": 0,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Carne e Cia Lins",
+   "offerId": "fb-1852477363550202",
+   "url": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.30808-1/523079969_1372105994920677_7691561107366338227_n.jpg?stp=c364.0.1684.1684a_dst-jpg_tt6&cstp=mx1684x1684&ctp=s200x200&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=2d3e12&_nc_ohc=e-MGQkdOKCMQ7kNvwGJmFo-&_nc_oc=AdrrrjNX1Xu989bKlwtRbQLg9D98iIB3-tt102rG468AWhd8F24JY6QRdJ735cR9_aw&_nc_zt=24&_nc_ht=scontent-lax3-2.xx&_nc_gid=0I2MvKGKk-sg_ziAVarywg&_nc_ss=7a389&oh=00_AQVzOxkvxsnjiUOobK_M73TcBmaeXhLgW4ZnOumV1lrLZA&oe=6B20928E",
+   "ok": true,
+   "cached": false,
+   "products": 0,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "OCR sem texto na página"
+  },
+  {
+   "market": "Carne e Cia Lins",
+   "offerId": "fb-1852477363550202",
+   "url": "https://scontent-lax7-1.xx.fbcdn.net/v/t51.71878-10/941046750_3095889757419245_5955495433716541955_n.jpg?stp=dst-jpg_tt6&cstp=mx640x1136&ctp=p296x100&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=5fad0e&_nc_ohc=WNMfh9dl0-QQ7kNvwHQqlf-&_nc_oc=AdrC92zy9XRlAERphA96diQgFbCS__HPHlTRy4EECogT-tq_AbvXufT2I7inadTmyPg&_nc_zt=23&_nc_ht=scontent-lax7-1.xx&_nc_gid=4uaG0OciwlX5bg_waazexQ&_nc_ss=7b389&oh=00_AQU_F-GgdGl4PzcjfdFe0ScRZdoPpoa679n47x91YNdKVw&oe=6B207D5C",
+   "ok": true,
+   "cached": false,
+   "products": 0,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "OCR sem texto na página"
+  },
+  {
+   "market": "Carne e Cia Lins",
+   "offerId": "fb-1852477363550202",
+   "url": "https://scontent-lax7-1.xx.fbcdn.net/v/t39.30808-6/491812086_1287875043343773_3419578638046746215_n.jpg?stp=cp6_dst-jpg_tt6&cstp=mx960x721&ctp=s960x721&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=dFaTg91lOHYQ7kNvwESDQqK&_nc_oc=AdrtuQpCxrtp9_JiMjR2X4wf50bgH1hXJGUmV0GavHd0y9-4NKaRpQvwKjyyAJniw4g&_nc_zt=23&_nc_ht=scontent-lax7-1.xx&_nc_gid=0I2MvKGKk-sg_ziAVarywg&_nc_ss=7a389&oh=00_AQXAwc0k1xy8xADHDh8KVIAKXclrfuVr_lK93mYOtD2m5Q&oe=6B20A29A",
+   "ok": true,
+   "cached": false,
+   "products": 0,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "OCR sem texto na página"
+  },
+  {
+   "market": "Casa Hirata",
+   "offerId": "fb-2356133568482967",
+   "url": "https://scontent-dfw5-3.xx.fbcdn.net/v/t39.99422-6/939601564_30266826472922089_2778358959730750484_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s640x640&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=toBDgKpdxqQQ7kNvwH8sLWb&_nc_oc=AdqsExnJ03ksnNfALyirCCnXHS8L58noCa2NBQMGzk5x6jOO2y_rMg4HJ6xsDJrMFQY&_nc_zt=14&_nc_ht=scontent-dfw5-3.xx&_nc_gid=IfTDGD-pUVrDJ7vVC29GEw&_nc_ss=7a389&oh=00_AQWlFR0f0LILNZ_GTymI6pHDj2nvI_LYGnKlhclR5Mm8yA&oe=6B208BFC",
+   "ok": true,
+   "cached": true,
+   "products": 5,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Nevada",
+   "offerId": "fb-1611701314334152",
+   "url": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.99422-6/933138301_1483040413793133_8191560949778240275_n.png?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=s1080x1080&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=KY33yzX1ny0Q7kNvwEla96c&_nc_oc=AdoPXauBjPof7hkSfWODVYTokdSbcbpSRJLV7HSFM0uETUOWQ5ZsUoXUpDVG8ferbuA&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=gW_Fr1ng1eVQe3iGFR1crA&_nc_ss=79389&oh=00_AQXYTQg-CWnVgO8ZUFzr0knjyHjqMxh0cjPLh9ackgV5Gw&oe=6B20A63C",
+   "ok": true,
+   "cached": true,
+   "products": 3,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Nevada",
+   "offerId": "fb-1611701314334152",
+   "url": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.99422-6/932457813_1160708219893635_627232470415753157_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s1080x1350&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=JvykPhlmN8wQ7kNvwG8ri07&_nc_oc=AdoRlz_JnCMeESiC42L3X7_L2XfdgT7_4v3V0Hzr6zSCzr6aWSMs2u_7-Gqu7hMXUqE&_nc_zt=14&_nc_ht=scontent-lax3-2.xx&_nc_gid=gW_Fr1ng1eVQe3iGFR1crA&_nc_ss=79389&oh=00_AQXUlv9zaS59HsblYKS45gs1_6gyKLnO_uTmsBwCeW3OvQ&oe=6B20A548",
+   "ok": true,
+   "cached": true,
+   "products": 1,
+   "model": "ocr+groq:openai/gpt-oss-120b",
+   "reader": "ocr+groq:openai/gpt-oss-120b"
+  },
+  {
+   "market": "Nevada",
+   "offerId": "fb-1611701314334152",
+   "url": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.99422-6/934386765_1566952815267351_3463921502027493879_n.png?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=s1080x1080&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=zsXCOID1qB8Q7kNvwFClkrV&_nc_oc=AdpTyTEl4bAi_C8h2uxhCYtPeXujCW6BaR8wPnBrxWQJyDPrWxePZykJPuS8kXifog4&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=gW_Fr1ng1eVQe3iGFR1crA&_nc_ss=79389&oh=00_AQVU2Mo9TU-XyH8sLuNh_P-d17Athasm0Io18ygfg-5LEQ&oe=6B2098AF",
+   "ok": true,
+   "cached": true,
+   "products": 3,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Nevada",
+   "offerId": "fb-1611701314334152",
+   "url": "https://scontent-lax3-2.xx.fbcdn.net/v/t39.99422-6/933985468_1822764385667184_5077452542550674926_n.png?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=s1080x1080&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Z2cC85ye67EQ7kNvwH5WNQR&_nc_oc=Ado26c8RTTpydOUWPoc9k66BZffUY2AacY10zeoo454YkYNdN199D-gHhDTz9QYduUU&_nc_zt=14&_nc_ht=scontent-lax3-2.xx&_nc_gid=gW_Fr1ng1eVQe3iGFR1crA&_nc_ss=79389&oh=00_AQXbD8PhAwjaGYxsWSu1k4gMS1vM7fYtjkGu_gUQmtVeaQ&oe=6B20A57D",
+   "ok": true,
+   "cached": true,
+   "products": 0,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Nevada",
+   "offerId": "fb-1611701314334152",
+   "url": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.99422-6/932136318_3718114578338462_6099628879000724266_n.png?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=s1080x1080&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=QdtBnFNzhQ8Q7kNvwG5UjFu&_nc_oc=AdosTDRoYixYhF5M6TdShjDZQcyaNN9TNznd0OzQpGPokQTjjiksZiig9goKo7CeBrs&_nc_zt=14&_nc_ht=scontent-lax3-1.xx&_nc_gid=gW_Fr1ng1eVQe3iGFR1crA&_nc_ss=79389&oh=00_AQWCbFA583sZ06r2iz6xwV6hTCZJygQ9Gbnx2Zkfvlh5Vw&oe=6B2077E8",
+   "ok": true,
+   "cached": true,
+   "products": 3,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
   },
   {
    "market": "Bandeirantes Supermercados",
@@ -809,7 +1057,7 @@
    "offerId": "ig-Dgw8d1iB7OQ",
    "url": "https://scontent-muc2-1.cdninstagram.com/v/t51.82787-15/946906786_18241374361321030_7355643358355527453_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTAwMTk5ODE0MDgxNDIyNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMi5EOSJ9&_nc_ohc=2bX0jNKTatAQ7kNvwGNZ98T&_nc_oc=AdoYLxjQtX3yJ7B_yMZVgFXL5kWeXPd7ykMPgRBl14carjeowcKzpmL7yiVyrdS_u40&_nc_zt=23&_nc_ht=scontent-muc2-1.cdninstagram.com&_nc_gid=tzI36PG5sZitQz77KHC5yA&_nc_ss=7ab8c&_nc_ct=FQQlABUILDwVCBUCJQQAAAA&oh=00_AQVKsNZ9siZ2wrpswrRq2BfPzMH-bWh7H__lrwVXnTfAZg&oe=6B206A90",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 11,
    "model": "ocr+gemma-4-31b-it",
    "reader": "ocr+gemma-4-31b-it"
@@ -899,7 +1147,7 @@
    "offerId": "ig-Dgw6Gk_gMrh",
    "url": "https://scontent-dfw6-2.cdninstagram.com/v/t51.82787-15/950557765_18292060618293574_7719509687078393330_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0ODk5MTQ0Njk0OTc4Mzg3MQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=5DxZrUVI6WgQ7kNvwFGupqA&_nc_oc=Adpw0cGHHm5y3DNOwmISzZqg6qQ8Y-S_SUD72S94oB0wlywWR07l_yZDF9A4947kG14&_nc_zt=23&_nc_ht=scontent-dfw6-2.cdninstagram.com&_nc_gid=rg15FzMyaTlj8s27nCtRJw&_nc_ss=7a789&_nc_ct=FQQlABUKLDwVCBUCJQQAAAA&oh=00_AQWEpgQgCUPkmXX8i4_3Kn9a4lfn5yz1bUCL-WyRWWTUWg&oe=6B205E0F",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 17,
    "model": "gemini-flash-lite-latest",
    "reader": "gemini",
@@ -910,7 +1158,7 @@
    "offerId": "ig-Dgw6Gk_gMrh",
    "url": "https://scontent-dfw6-1.cdninstagram.com/v/t51.82787-15/952361633_18292060648293574_2399527782463978048_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0ODk5MTQ4Mzc2NzcwNzYxMg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=PBA_OuxbnrcQ7kNvwGaYPxb&_nc_oc=Adr0ywBO51_MnNGbeJRD8Wu85n9mIBrJJACHBbE7T5ewPXM_Pb9FxkV6hcEE_fYzIs4&_nc_zt=23&_nc_ht=scontent-dfw6-1.cdninstagram.com&_nc_gid=rg15FzMyaTlj8s27nCtRJw&_nc_ss=7a789&_nc_ct=FQQlABUKLDwVCBUCJQQAAAA&oh=00_AQUFJ1jF9R715avng3LuSbXSPsZcdui4xMyuQ-opzKvdFA&oe=6B206E73",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 18,
    "model": "gemini-3.5-flash-lite",
    "reader": "gemini",
@@ -1161,16 +1409,6 @@
    "reader": "ocr+gemma-4-31b-it"
   },
   {
-   "market": "Pavoni Carnes",
-   "offerId": "fb-1789720656489276",
-   "url": "https://scontent-lax3-1.xx.fbcdn.net/v/t39.30808-6/932863366_1789720629822612_1831035225744910813_n.jpg?stp=dst-jpg_tt6&cstp=mx1620x2025&ctp=s640x640&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=o7mA0UX0RI4Q7kNvwFtof6B&_nc_oc=AdpB6te_hAHDQossYJkGndHZxV8dNjbdewhh6T-njJz79LvtA3wk-eJP_RoHS6wWTSI&_nc_zt=23&_nc_ht=scontent-lax3-1.xx&_nc_gid=op44QM4QiRD0rHeZe7dRXg&_nc_ss=70389&oh=00_AQXeDlcmq_bxB56fy-Kzw6ai0FJ7zYckX8SuRWSEI2gPaQ&oe=6B1E6A1C",
-   "ok": true,
-   "cached": true,
-   "products": 0,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
    "market": "Casa Hirata",
    "offerId": "ig-DgnxgxCgGaB",
    "url": "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/945399841_18291711679293574_9087071576042479749_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NjQyMDU0NjE3MzI5ODMwNQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=GYfICGrzga8Q7kNvwGtLTpt&_nc_oc=AdoLE9Y9cNugmkSY_DHF-_YWek0xrGAY4zNE2GMvRpSkGR79usKa1HNJC08ekcooiak&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&_nc_gid=PBCiKQCq_1OB0SwXI_Qqbg&_nc_ss=70789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUYnM6dvVk8uwHsAYkqtm1MifbjRFe1FzYzou5QZGzygA&oe=6B1E3A28",
@@ -1327,26 +1565,6 @@
    "ok": true,
    "cached": true,
    "products": 10,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "ig-DgfNIaAFVeX",
-   "url": "https://instagram.fmel18-1.fna.fbcdn.net/v/t51.82787-15/939084433_18119365349599763_8333804822074566079_n.webp?_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDAwODU0MjIwNDkwNTk0OQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=q9vW-zq7opcQ7kNvwFMKTbG&_nc_oc=AdoI5ZEM46TmR7_cgBcSYv1DLLwMKOsbFp_2QVopm83Di8ZRnBT0l8RAx5c6mgGHoPRUItZoLjto7e0w5rY3mUkX&_nc_zt=23&_nc_ht=instagram.fmel18-1.fna&_nc_gid=F0Riss8hctBYCt2U_QRthQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQW3qKm6EmOZe60PU7RYzY9S-Z_f0zxtffswjGp8oHicZw&oe=6B1E4888",
-   "ok": true,
-   "cached": true,
-   "products": 0,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "ig-DgfNIaAFVeX",
-   "url": "https://instagram.fmel18-1.fna.fbcdn.net/v/t51.82787-15/939447244_18119365361599763_2710813136272383758_n.webp?_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDAwODU0NjA0NjkyMDE1Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=_QZPgZEV4mQQ7kNvwEMRmNw&_nc_oc=AdpP2vnD-Ii5fuCvGJdJS5hsICDhvXvyfiNQjpVVfRk8IuEPQyDmAo8vleFCWFi-Rr9WEvhJZyNVhLV-DZKTDdIl&_nc_zt=23&_nc_ht=instagram.fmel18-1.fna&_nc_gid=F0Riss8hctBYCt2U_QRthQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQVox3UDmH_2R0a85HGzRgECbEdqQ_7YC1J2hzn62JBdkg&oe=6B1E22D0",
-   "ok": true,
-   "cached": true,
-   "products": 0,
    "model": "ocr+gemma-4-31b-it",
    "reader": "ocr+gemma-4-31b-it"
   },
@@ -1605,16 +1823,6 @@
    "reader": "ocr+groq:openai/gpt-oss-120b"
   },
   {
-   "market": "Casa Hirata",
-   "offerId": "fb-2356133568482967",
-   "url": "https://scontent-atl3-2.xx.fbcdn.net/v/t39.99422-6/939601564_30266826472922089_2778358959730750484_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s640x640&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=DHJXokZEOpwQ7kNvwHWsb2d&_nc_oc=AdpYRUgdiAqvjFg8N1PbbKle9wY8KCIZ8PvkMM10FNLPoy1ChkxaNYbQ5aITlGCpy-o&_nc_zt=14&_nc_ht=scontent-atl3-2.xx&_nc_gid=NfG2rcbjPXRAMu4wfbccUQ&_nc_ss=70389&oh=00_AQUL5GYW2Qbc4I5PCARpdc1iRiWgpXsxxKneIkGRuGEIKg&oe=6B1E213C",
-   "ok": true,
-   "cached": true,
-   "products": 5,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
    "market": "Mercadinho Parceiro",
    "offerId": "fb-122117225162357448",
    "url": "https://scontent-atl3-2.xx.fbcdn.net/v/t15.5256-10/907586015_2184246285537211_8421695118939203864_n.jpg?stp=dst-jpg_tt6&cstp=mx640x1136&ctp=p296x100&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=5fad0e&_nc_ohc=8PPpkrJi7wgQ7kNvwFhRLFQ&_nc_oc=AdqMaZ7x0dCFOj7EeRvbkBcfUgKtVDbaahXIukDZteXJyvfJ7kHU1mfkzmY-t2Kasc4&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=el3ZNqrFZEabrb-9_Hb9wg&_nc_ss=70389&oh=00_AQXdCTzj2ZKDylY2sHSeax6PiKyzBuo-tcVfBTZEkBOd_w&oe=6B1E2A73",
@@ -1680,56 +1888,6 @@
    "reader": "ocr+gemma-4-31b-it"
   },
   {
-   "market": "Nevada",
-   "offerId": "fb-1611701314334152",
-   "url": "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/933138301_1483040413793133_8191560949778240275_n.png?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=s590x590&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=KY33yzX1ny0Q7kNvwHAXevt&_nc_oc=AdqunmuyOcP8p_lKV_sUUcxkq8sSl0cfAigTvUVzJRawh6sN2vEQWZp98jwd9R3ZyyU-2LDYX6Pw4ty8udy6shdt&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=wBlHw1JrgrJEw9NvyP_49w&_nc_ss=70389&oh=00_AQXb5PeK7U63HKuswBud77buYflQ6JXoErWUacsAAleANA&oe=6B1E3B7C",
-   "ok": true,
-   "cached": true,
-   "products": 3,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Nevada",
-   "offerId": "fb-1611701314334152",
-   "url": "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/932457813_1160708219893635_627232470415753157_n.png?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=lBA2lpdO6ukQ7kNvwHMBT18&_nc_oc=Adrl-kOs0i2tqxWom1rUlq2o7GHfY5IMQL7j8pt5NFADBimqGvsvy8U9eJS0Ai1ZuX6yeLCev4MT8BYSkljfyVoR&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=wBlHw1JrgrJEw9NvyP_49w&_nc_ss=70389&oh=00_AQUWuoEXA1j1dnLzQgc5-oGQe-FgOOTUXx0bx4Qs8x3F_Q&oe=6B1E3A88",
-   "ok": true,
-   "cached": true,
-   "products": 1,
-   "model": "ocr+groq:openai/gpt-oss-120b",
-   "reader": "ocr+groq:openai/gpt-oss-120b"
-  },
-  {
-   "market": "Nevada",
-   "offerId": "fb-1611701314334152",
-   "url": "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/934386765_1566952815267351_3463921502027493879_n.png?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=s590x590&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=zsXCOID1qB8Q7kNvwEPZpY1&_nc_oc=AdpalVS_2WOYIwqDJD8UlXZbuYoaiNdtXe0tCtOyBxxHuFwmCtSYSIQvvkYWHs_qvEB7voOxqcymCo2TO6MSHcrs&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=wBlHw1JrgrJEw9NvyP_49w&_nc_ss=70389&oh=00_AQWf-Ew0fBV4JyLj359RuSvcnTcqv5EOX1g1WpqfnlJVjw&oe=6B1E2DEF",
-   "ok": true,
-   "cached": true,
-   "products": 3,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Nevada",
-   "offerId": "fb-1611701314334152",
-   "url": "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/933985468_1822764385667184_5077452542550674926_n.png?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=s590x590&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Z2cC85ye67EQ7kNvwEE3uOj&_nc_oc=AdrA05ua_ziBZcrYMtfPHg7NpHW5cb-cOPNJWDVfBqb-cDjAEi9XybXQy6w5r2lXUaNSf0qo6YO_xplcUUyiuM9_&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=wBlHw1JrgrJEw9NvyP_49w&_nc_ss=70389&oh=00_AQUNtAVZ7XdGb2HD-8D7jD8vL4eWgVQxwNog19io5eqY9A&oe=6B1E3ABD",
-   "ok": true,
-   "cached": true,
-   "products": 0,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Nevada",
-   "offerId": "fb-1611701314334152",
-   "url": "https://scontent-atl3-1.xx.fbcdn.net/v/t39.99422-6/932136318_3718114578338462_6099628879000724266_n.png?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=s590x590&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_ohc=QdtBnFNzhQ8Q7kNvwGV_Ud0&_nc_oc=AdqJfZkivyJwCPYPbG0dXhNrVn59WSBNLCGhTWLFS3uYd8yT3Jrl27fU3yowYC2DFAdJHiag3G4CSUKcFoK0DQ7T&_nc_zt=14&_nc_ht=scontent-atl3-1.xx&_nc_gid=wBlHw1JrgrJEw9NvyP_49w&_nc_ss=70389&oh=00_AQWP7EUbENCUtcmCyAppg_ngmneAAokyy37Gna1UYjPSmg&oe=6B1E4568",
-   "ok": true,
-   "cached": true,
-   "products": 3,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
    "market": "Carne e Cia Lins",
    "offerId": "fb-1852446120219993",
    "url": "https://scontent.xx.fbcdn.net/v/t51.71878-10/941046750_3095889757419245_5955495433716541955_n.jpg?stp=dst-jpg_tt6&cstp=mx640x1136&ctp=p296x100&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=5fad0e&_nc_ohc=GAU5oPnpynkQ7kNvwHr7NnA&_nc_oc=AdqfQCz3dTcLljTJv4r7qF4luSK_lkut82TRR6mdNUku-bLJXdO5EfES6B8ZZnLWWiU&_nc_zt=23&_nc_ht=scontent.fcae1-1.fna&_nc_gid=ZPq69DCVug-gNoQHB23Llg&_nc_ss=70389&oh=00_AQUZb5HPgGne449R6u9OhmPpuPdYmEPft40cCzByNXCb2w&oe=6B1E4ADC",
@@ -1755,76 +1913,6 @@
    "market": "Carne e Cia Lins",
    "offerId": "fb-1851373566993915",
    "url": "https://scontent.xx.fbcdn.net/v/t51.71878-10/941023015_1786042729134861_1191786171382869362_n.jpg?stp=dst-jpg_tt6&cstp=mx640x1136&ctp=p296x100&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=5fad0e&_nc_ohc=sVBEhl8yeFcQ7kNvwGw8PYR&_nc_oc=Adqw5zwcvpWy7Kidq2xR_BdI2EBRLoHByuXUx_JD4kdchFt7xmFeLaLVM4Q8DVAb8vY&_nc_zt=23&_nc_ht=scontent.fcae1-1.fna&_nc_gid=ZPq69DCVug-gNoQHB23Llg&_nc_ss=70389&oh=00_AQWsoR3HQELL3n-NeuvpT7TEdRJx28QYMUAxTTB5MS3ppg&oe=6B1E1D86",
-   "ok": true,
-   "cached": true,
-   "products": 0,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "fb-122213870264751883",
-   "url": "https://scontent.xx.fbcdn.net/v/t51.82787-15/943102271_18119495573599763_2058249329536782168_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=WCONmIC7sygQ7kNvwHMSBSl&_nc_oc=AdoppH0eKFaP-hMXKCn-xaiSO5M3iIsYYZNXqYxRJYNkS32VxS547Ow2q35WdlzVJHMZwcyZSy_SYjs18qkGFBG-&_nc_zt=23&_nc_ht=scontent.fsac1-2.fna&_nc_gid=m9S24IsyXj-0YmPspQJPrQ&_nc_ss=70389&oh=00_AQXiNEBUsdtdQsqutyupWN0RkiUEG70PQnv_qIiIcvwbxA&oe=6B1E1665",
-   "ok": true,
-   "cached": true,
-   "products": 0,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "fb-122213870264751883",
-   "url": "https://scontent.xx.fbcdn.net/v/t51.82787-15/943080416_18119495591599763_9215943961888966195_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=SSD2PyMFyyIQ7kNvwG6nW6R&_nc_oc=AdqrhWBK94Mi3j9NqPPYJR_3Ox27_APXf2YiTrWOBsl2CW9EIxuCcTbcNz-b4t357x2A9Kd75xO23k06FoFugdcL&_nc_zt=23&_nc_ht=scontent.fsac1-2.fna&_nc_gid=m9S24IsyXj-0YmPspQJPrQ&_nc_ss=70389&oh=00_AQWs8-xOxAT8P9WO22YX1adpPSlfJEcqcdLVfcUZ7vDxzg&oe=6B1E3C56",
-   "ok": true,
-   "cached": true,
-   "products": 0,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "fb-122213870264751883",
-   "url": "https://scontent.xx.fbcdn.net/v/t51.82787-15/941081142_18119495624599763_4673901731003017865_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=mu08MMcPCNEQ7kNvwG4iUAO&_nc_oc=AdroLExaY3830mQDbCT9nziy8ZHZRynxSPB7mmsEgIQK_JSSNLmFSjd-LPBWxbOcVnz3zl0Xk3Grd722kArQL7UI&_nc_zt=23&_nc_ht=scontent.fsac1-2.fna&_nc_gid=m9S24IsyXj-0YmPspQJPrQ&_nc_ss=70389&oh=00_AQXT16La-gRV1MmM91YHrCw0xe4vvL5090rOFNcGrbIn9Q&oe=6B1E193B",
-   "ok": true,
-   "cached": true,
-   "products": 1,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "fb-122213870264751883",
-   "url": "https://scontent.xx.fbcdn.net/v/t51.82787-15/942595112_18119495642599763_6361491317531711385_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=i7wROqhykzEQ7kNvwEzP93C&_nc_oc=AdpQYo__Y9o5oin3-2wu7iDMDuSbvojIMw-jPfjnVfg2ccXMlPRD3XNC4RXNSYr8ZPMrgo7cJz8MffkxD8-x7J4e&_nc_zt=23&_nc_ht=scontent.fsac1-2.fna&_nc_gid=m9S24IsyXj-0YmPspQJPrQ&_nc_ss=70389&oh=00_AQUzN-ZjOkragOQos9uoj-YnhFuVf-VZ6lJNZ1PAYcGg_A&oe=6B1E1551",
-   "ok": true,
-   "cached": true,
-   "products": 1,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Mercado Capital",
-   "offerId": "fb-122213870264751883",
-   "url": "https://scontent.xx.fbcdn.net/v/t51.82787-15/939643217_18119495675599763_6191814028887939346_n.webp?stp=dst-jpg_tt6&cstp=mx1080x1350&ctp=s590x590&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=x5NMvdxAHcIQ7kNvwH7eYCw&_nc_oc=Ado9308fMZbLOeBxKhyP-Wult16kULBDLBvcl1r6-yj2_O4VU4wbnSIQW8S3B-10CfQQOT7DsPdEe2ECfVKtu8D1&_nc_zt=23&_nc_ht=scontent.fsac1-1.fna&_nc_gid=m9S24IsyXj-0YmPspQJPrQ&_nc_ss=70389&oh=00_AQUEts1sk5GhBEiXTSCRegymgeOrbSLUPDVPJGpMJ_kAlg&oe=6B1E3F02",
-   "ok": true,
-   "cached": true,
-   "products": 1,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Pavoni Carnes",
-   "offerId": "fb-1783420180452657",
-   "url": "https://scontent-den2-1.xx.fbcdn.net/v/t39.30808-6/923026679_1783420047119337_7105952916898286825_n.jpg?stp=dst-jpg_tt6&cstp=mx1620x2025&ctp=s590x590&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=RbcWQFe3Q1UQ7kNvwGPQeZ5&_nc_oc=AdoVLMFnYzdtf2ng3anwZNIVl97d1XkL4__w-mCgoZPcHTZXf9My5iwnOE77vz8NjCE3B_U_voHO6mYogKlmM9_j&_nc_zt=23&_nc_ht=scontent-den2-1.xx&_nc_gid=FXUMtmR3tx31B9qQmMvu0w&_nc_ss=70389&oh=00_AQVZMpWxuq5h7ZxDBBGtfLJWQrNvvsuzFOK0v1cxTcI-cQ&oe=6B1E199C",
-   "ok": true,
-   "cached": true,
-   "products": 0,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Pavoni Carnes",
-   "offerId": "fb-1783420180452657",
-   "url": "https://scontent-den2-1.xx.fbcdn.net/v/t39.30808-6/923396760_1783420137119328_4018020586998889723_n.jpg?stp=dst-jpg_tt6&cstp=mx1620x2025&ctp=s590x590&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=ZyHc3ozK9K8Q7kNvwE-SWeA&_nc_oc=AdqCxVQlWbfKYZgf4S8IFPTV73TRFpxF2eLAKje2j35pnkICGe7y2db_aE0JBOjfUujrmHrMack5hPOcoQ8a5fKZ&_nc_zt=23&_nc_ht=scontent-den2-1.xx&_nc_gid=FXUMtmR3tx31B9qQmMvu0w&_nc_ss=70389&oh=00_AQUb54foXsjINrjnb8KUqyOSTuZzJfsfLyQXXvfBHx215A&oe=6B1E1E10",
    "ok": true,
    "cached": true,
    "products": 0,
@@ -2051,22 +2139,22 @@
  ],
  "porMercado": {
   "Assaí": {
-   "paginas": 6,
-   "lidos": 123,
+   "paginas": 7,
+   "lidos": 144,
    "vencidos": 0,
-   "gravados": 123
+   "gravados": 144
   },
   "Baronesa": {
-   "paginas": 10,
-   "lidos": 17,
+   "paginas": 17,
+   "lidos": 42,
    "vencidos": 0,
-   "gravados": 17
+   "gravados": 42
   },
   "Avenida": {
-   "paginas": 13,
-   "lidos": 216,
+   "paginas": 14,
+   "lidos": 217,
    "vencidos": 24,
-   "gravados": 178
+   "gravados": 179
   },
   "Joanin": {
    "paginas": 2,
@@ -2080,18 +2168,45 @@
    "vencidos": 0,
    "gravados": 169
   },
+  "Pavoni Carnes": {
+   "paginas": 4,
+   "lidos": 0,
+   "vencidos": 0,
+   "gravados": 0,
+   "bairro": true
+  },
+  "Mercado Capital": {
+   "paginas": 26,
+   "lidos": 21,
+   "vencidos": 21,
+   "gravados": 0,
+   "bairro": true
+  },
+  "Carne e Cia Lins": {
+   "paginas": 12,
+   "lidos": 0,
+   "vencidos": 0,
+   "gravados": 0,
+   "bairro": true
+  },
+  "Casa Hirata": {
+   "paginas": 10,
+   "lidos": 68,
+   "vencidos": 23,
+   "gravados": 44,
+   "bairro": true
+  },
+  "Nevada": {
+   "paginas": 15,
+   "lidos": 37,
+   "vencidos": 20,
+   "gravados": 15
+  },
   "Bandeirantes Supermercados": {
    "paginas": 7,
    "lidos": 109,
    "vencidos": 91,
    "gravados": 17,
-   "bairro": true
-  },
-  "Mercado Capital": {
-   "paginas": 28,
-   "lidos": 21,
-   "vencidos": 21,
-   "gravados": 0,
    "bairro": true
   },
   "Mercadinho Parceiro": {
@@ -2128,12 +2243,6 @@
    "gravados": 0,
    "bairro": true
   },
-  "Nevada": {
-   "paginas": 15,
-   "lidos": 37,
-   "vencidos": 20,
-   "gravados": 15
-  },
   "Lourencini": {
    "paginas": 24,
    "lidos": 55,
@@ -2145,27 +2254,6 @@
    "lidos": 41,
    "vencidos": 30,
    "gravados": 11,
-   "bairro": true
-  },
-  "Carne e Cia Lins": {
-   "paginas": 9,
-   "lidos": 0,
-   "vencidos": 0,
-   "gravados": 0,
-   "bairro": true
-  },
-  "Casa Hirata": {
-   "paginas": 10,
-   "lidos": 68,
-   "vencidos": 23,
-   "gravados": 44,
-   "bairro": true
-  },
-  "Pavoni Carnes": {
-   "paginas": 5,
-   "lidos": 0,
-   "vencidos": 0,
-   "gravados": 0,
    "bairro": true
   },
   "Supermercado Schiavon": {
@@ -2195,11 +2283,11 @@
    "gravados": 126
   }
  },
- "finishedAt": "2026-12-10T11:20:59.542Z",
- "newReads": 6,
+ "finishedAt": "2026-12-10T15:12:15.372Z",
+ "newReads": 13,
  "readerMode": "ocr-primeiro",
  "porLeitor": {
-  "ocr": 2,
-  "gemini": 3
+  "gemini": 5,
+  "ocr": 8
  }
 }

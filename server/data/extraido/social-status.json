@@ -1,16 +1,9 @@
 {
- "em": "2026-12-10T10:41:54.805Z",
+ "em": "2026-12-10T14:46:40.408Z",
  "servicos": [
   {
    "net": "ig",
-   "name": "apify",
-   "erro": "HTTP 403 {\n  \"error\": {\n    \"type\": \"platform-feature-disabled\",\n    \"message\": \"Monthly usage hard limit exceeded\"\n  }\n}"
-  },
-  {
-   "net": "ig",
-   "name": "brightdata",
-   "posts": 28,
-   "dias": 1
+   "pulado": "menos de 4 h"
   },
   {
    "net": "fb",
@@ -20,24 +13,8 @@
   {
    "net": "fb",
    "name": "brightdata",
-   "erro": "snapshot sd_mxhfq6nb1zipsq7qnx ainda em andamento depois de 3 min"
-  },
-  {
-   "net": "fb",
-   "name": "scrapecreators",
-   "erro": "HTTP 402 {\"success\":false,\"message\":\"Looks like you're out of credits :( You'll need to buy more to continue using the service.\"}"
-  },
-  {
-   "net": "fb",
-   "name": "socialcrawl",
-   "posts": 0,
-   "dias": 2
-  },
-  {
-   "net": "fb",
-   "name": "crawlbase",
-   "posts": 0,
-   "dias": 2
+   "posts": 27,
+   "dias": 3
   },
   {
    "teste": "socialcrawl",
@@ -96,7 +73,7 @@
    ]
   },
   "fb": {
-   "em": "2026-12-08T23:58:35.245Z",
+   "em": "2026-12-10T14:50:05.469Z",
    "alvos": [
     "Nevada",
     "STUK",
