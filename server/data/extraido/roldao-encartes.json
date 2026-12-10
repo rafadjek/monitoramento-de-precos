@@ -1,6 +1,54 @@
 [
   {
     "market": "Roldão",
+    "offerId": "5244-10.12",
+    "validFrom": null,
+    "validUntil": "2026-12-11T02:59:59.000Z",
+    "validityNote": "Quinta da Carne: 10.12",
+    "stores": [
+      "todas as lojas Roldão"
+    ],
+    "storeScope": "Encarte \"Quinta da Carne\" da rede (vale em Mauá)",
+    "referer": "https://roldao.com.br/ofertas/",
+    "images": [
+      "https://roldao.com.br/wp-content/uploads/2026/12/ROLDAO-QUINTA-DA-CARNE-10-12-2026.pdf"
+    ],
+    "collectedAt": "2026-12-10T05:31:40.709Z"
+  },
+  {
+    "market": "Roldão",
+    "offerId": "5248-10.12-13.12",
+    "validFrom": null,
+    "validUntil": "2026-12-14T02:59:59.000Z",
+    "validityNote": "Fim de Semana Arrasador: 10.12 a 13.12",
+    "stores": [
+      "Roldão Mauá"
+    ],
+    "storeScope": "Encarte \"Fim de Semana Arrasador\" das lojas que incluem Mauá",
+    "referer": "https://roldao.com.br/ofertas/",
+    "images": [
+      "https://roldao.com.br/wp-content/uploads/2026/12/FDS-ARRASADOR-REDE-10-A-13-12-2026-2.pdf"
+    ],
+    "collectedAt": "2026-12-10T05:31:40.709Z"
+  },
+  {
+    "market": "Roldão",
+    "offerId": "5260-10.12-13.12",
+    "validFrom": null,
+    "validUntil": "2026-12-14T02:59:59.000Z",
+    "validityNote": "Mercearia: 10.12 a 13.12",
+    "stores": [
+      "todas as lojas Roldão"
+    ],
+    "storeScope": "Encarte \"Mercearia\" da rede (vale em Mauá)",
+    "referer": "https://roldao.com.br/ofertas/",
+    "images": [
+      "https://roldao.com.br/wp-content/uploads/2026/12/ROLDAO-MERCEARIA-10-A-13-12-2026.pdf"
+    ],
+    "collectedAt": "2026-12-10T05:31:40.709Z"
+  },
+  {
+    "market": "Roldão",
     "offerId": "5257-09.12-15.12",
     "validFrom": null,
     "validUntil": "2026-12-16T02:59:59.000Z",
@@ -13,6 +61,22 @@
     "images": [
       "https://roldao.com.br/wp-content/uploads/2026/12/ROLDAO-YPE-09-A-15-12-2026.pdf"
     ],
-    "collectedAt": "2026-12-09T20:21:06.534Z"
+    "collectedAt": "2026-12-10T05:31:40.709Z"
+  },
+  {
+    "market": "Roldão",
+    "offerId": "5263-10.12-16.12",
+    "validFrom": null,
+    "validUntil": "2026-12-17T02:59:59.000Z",
+    "validityNote": "Pepsico: 10.12 a 16.12",
+    "stores": [
+      "todas as lojas Roldão"
+    ],
+    "storeScope": "Encarte \"Pepsico\" da rede (vale em Mauá)",
+    "referer": "https://roldao.com.br/ofertas/",
+    "images": [
+      "https://roldao.com.br/wp-content/uploads/2026/12/ROLDAO-PEPSICO-10-A-16-12-2026.pdf"
+    ],
+    "collectedAt": "2026-12-10T05:31:40.709Z"
   }
 ]
