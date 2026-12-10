@@ -1,14 +1,14 @@
 {
- "geradoEm": "2026-12-10T11:50:18.042Z",
- "semente": 1607089150,
+ "geradoEm": "2026-12-10T15:37:07.482Z",
+ "semente": 1620698589,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3323,
-   "coletadoEm": "2026-12-10T10:52:17.563Z",
+   "produtosNoSite": 3319,
+   "coletadoEm": "2026-12-10T15:04:24.545Z",
    "loja": "Av. Barão de Mauá, 2005",
    "conferidos": 15,
    "batem": 15,
@@ -22,8 +22,8 @@
   "Atacadão": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 6849,
-   "coletadoEm": "2026-12-10T10:53:34.939Z",
+   "produtosNoSite": 6846,
+   "coletadoEm": "2026-12-10T15:06:04.526Z",
    "loja": "Mauá Itapark",
    "conferidos": 15,
    "batem": 15,
@@ -37,31 +37,23 @@
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4455,
-   "coletadoEm": "2026-12-10T11:06:33.598Z",
+   "produtosNoSite": 4452,
+   "coletadoEm": "2026-12-10T15:19:32.536Z",
    "loja": "Barão de Mauá",
-   "conferidos": 14,
-   "batem": 14,
+   "conferidos": 15,
+   "batem": 15,
    "divergentes": 0,
-   "inconclusivos": 1,
+   "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": [
-    {
-     "id": "coop:40939372",
-     "nome": "Desinfetante Floral Pinho Sol 1L",
-     "url": "https://www.coopsupermercado.com.br/desinfetante-floral-pinho-sol-1l/p",
-     "nossoPreco": 14.69,
-     "motivo": "bloco do produto não encontrado na página"
-    }
-   ]
+   "inconclusivosLista": []
   },
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8453,
-   "coletadoEm": "2026-12-10T10:44:44.796Z",
+   "produtosNoSite": 8435,
+   "coletadoEm": "2026-12-10T14:49:49.468Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -73,30 +65,25 @@
    "inconclusivosLista": []
   },
   "Semar": {
-   "metodo": null,
-   "noSite": false,
-   "produtosNoSite": 0,
-   "coletadoEm": null,
-   "loja": null,
-   "conferidos": 0,
-   "batem": 0,
-   "divergentes": 1,
+   "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
+   "noSite": true,
+   "produtosNoSite": 9738,
+   "coletadoEm": "2026-12-10T14:46:46.957Z",
+   "loja": "loja 1705 (06 Mauá)",
+   "conferidos": 15,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "tipo": "mercado-fora-do-site",
-     "motivo": "Semar não aparece nos dados publicados (app/public/data); a coleta falhou ou o mercado foi retirado"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   },
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6292,
-   "coletadoEm": "2026-12-10T10:41:31.577Z",
+   "produtosNoSite": 6441,
+   "coletadoEm": "2026-12-10T14:46:23.988Z",
    "loja": "loja 1643",
    "conferidos": 15,
    "batem": 15,
@@ -128,14 +115,22 @@
    "produtosNoSite": 6186,
    "coletadoEm": "2026-12-10T10:27:18.396Z",
    "loja": "site (retirada nas lojas de Mauá)",
-   "conferidos": 15,
-   "batem": 15,
+   "conferidos": 14,
+   "batem": 14,
    "divergentes": 0,
-   "inconclusivos": 0,
+   "inconclusivos": 1,
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": []
+   "inconclusivosLista": [
+    {
+     "id": "farma-conde:288543",
+     "nome": "Retoque Instantanêo Above Louro 75ml",
+     "url": "https://www.farmaconde.com.br/retoque-instantaneo-above-louro-75ml/p",
+     "nossoPreco": 28.99,
+     "motivo": "API respondeu HTTP 500"
+    }
+   ]
   },
   "Coop Drogaria": {
    "metodo": "simulação de retirada em cada loja (preço que o site mostra ao escolher a loja)",
@@ -143,20 +138,28 @@
    "produtosNoSite": 9028,
    "coletadoEm": "2026-12-10T10:02:59.713Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
-   "conferidos": 15,
-   "batem": 15,
+   "conferidos": 14,
+   "batem": 14,
    "divergentes": 0,
-   "inconclusivos": 0,
+   "inconclusivos": 1,
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": []
+   "inconclusivosLista": [
+    {
+     "id": "coop-drogaria:3066",
+     "nome": "Pediletan 10mg Loção 60ml",
+     "url": "https://www.coopdrogaria.com.br/pediletan-10mg-locao-60ml/p",
+     "nossoPreco": 32.3,
+     "motivo": "simulação respondeu HTTP 500 (Ribeirão Pires Centro)"
+    }
+   ]
   },
   "Kawakami": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8504,
-   "coletadoEm": "2026-12-08T17:12:50.113Z",
+   "produtosNoSite": 8551,
+   "coletadoEm": "2026-12-10T14:57:36.065Z",
    "loja": "Rua João Moreira da Silva, 377",
    "conferidos": 15,
    "batem": 15,
@@ -174,31 +177,12 @@
    "coletadoEm": "2026-12-10T10:35:14.236Z",
    "loja": "site (retirada na loja de Lins)",
    "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "drogaria-sao-paulo-lins:263222",
-     "nome": "Miosan Caf Cloridrato de Ciclobenzaprina 5mg + Cafeína 30mg 15 Comprimidos",
-     "url": "https://www.drogariasaopaulo.com.br/miosan-caf-5mg30mg-apsen-15-comprimidos/p",
-     "nossoPreco": 26.68,
-     "listPrice": 32.02,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 27.72,
-       "rotulo": "preço (Drogaria São Paulo)"
-      }
-     ],
-     "menorNaLoja": 27.72,
-     "diferencaPct": -3.8,
-     "motivo": "a loja não mostra R$ 26,68; o menor que ela mostra é R$ 27,72"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   }
  }
