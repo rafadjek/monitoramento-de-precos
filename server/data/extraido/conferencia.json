@@ -1,14 +1,14 @@
 {
- "geradoEm": "2026-12-10T15:37:07.482Z",
- "semente": 1620698589,
+ "geradoEm": "2026-12-11T11:33:18.344Z",
+ "semente": 1692469452,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3319,
-   "coletadoEm": "2026-12-10T15:04:24.545Z",
+   "produtosNoSite": 3315,
+   "coletadoEm": "2026-12-11T10:57:45.486Z",
    "loja": "Av. Barão de Mauá, 2005",
    "conferidos": 15,
    "batem": 15,
@@ -22,38 +22,54 @@
   "Atacadão": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 6846,
-   "coletadoEm": "2026-12-10T15:06:04.526Z",
+   "produtosNoSite": 6872,
+   "coletadoEm": "2026-12-11T11:01:56.073Z",
    "loja": "Mauá Itapark",
-   "conferidos": 15,
-   "batem": 15,
+   "conferidos": 14,
+   "batem": 14,
    "divergentes": 0,
-   "inconclusivos": 0,
+   "inconclusivos": 1,
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": []
+   "inconclusivosLista": [
+    {
+     "id": "atacadao:fc6f445fdd58",
+     "nome": "Gin Bombay Sapphire Garrafa com 750ml",
+     "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1wNiNPmmrUvVbYc1XI4eJCP4i5VjTGaLg",
+     "nossoPreco": 94.9,
+     "motivo": "erro na leitura: page.goto: Download is starting"
+    }
+   ]
   },
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4452,
-   "coletadoEm": "2026-12-10T15:19:32.536Z",
+   "produtosNoSite": 4495,
+   "coletadoEm": "2026-12-11T11:08:32.879Z",
    "loja": "Barão de Mauá",
-   "conferidos": 15,
-   "batem": 15,
+   "conferidos": 14,
+   "batem": 14,
    "divergentes": 0,
-   "inconclusivos": 0,
+   "inconclusivos": 1,
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": []
+   "inconclusivosLista": [
+    {
+     "id": "coop:40925858",
+     "nome": "Amaciante 3 em 1 Mon Bijou 1,7 Litro",
+     "url": "https://www.coopsupermercado.com.br/amaciante-3-em-1-mon-bijou-1-7-litro/p",
+     "nossoPreco": 10.99,
+     "motivo": "bloco do produto não encontrado na página"
+    }
+   ]
   },
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8435,
-   "coletadoEm": "2026-12-10T14:49:49.468Z",
+   "produtosNoSite": 8506,
+   "coletadoEm": "2026-12-11T10:44:52.430Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -67,8 +83,8 @@
   "Semar": {
    "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
    "noSite": true,
-   "produtosNoSite": 9738,
-   "coletadoEm": "2026-12-10T14:46:46.957Z",
+   "produtosNoSite": 9737,
+   "coletadoEm": "2026-12-11T10:42:03.842Z",
    "loja": "loja 1705 (06 Mauá)",
    "conferidos": 15,
    "batem": 15,
@@ -82,23 +98,46 @@
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6441,
-   "coletadoEm": "2026-12-10T14:46:23.988Z",
+   "produtosNoSite": 5815,
+   "coletadoEm": "2026-12-11T10:41:49.627Z",
    "loja": "loja 1643",
    "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
+   "batem": 14,
+   "divergentes": 1,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
+   "divergencias": [
+    {
+     "id": "extra:37244",
+     "nome": "Maçã Red Importado Granel 750g (Aprox. 3 a 4 Unid)",
+     "url": "https://www.extramercado.com.br/produto/37244/maca-red-importado-granel-750g-aprox-3-a-4-unid",
+     "nossoPreco": 17.99,
+     "listPrice": null,
+     "condicao": "preço por kg; porção de aprox. 750 g por R$ 13,49",
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 13.49,
+       "rotulo": "preço da loja"
+      },
+      {
+       "valor": 13.49,
+       "rotulo": "preço de venda"
+      }
+     ],
+     "menorNaLoja": 13.49,
+     "diferencaPct": 33.4,
+     "motivo": "a loja não mostra R$ 17,99; o menor que ela mostra é R$ 13,49"
+    }
+   ],
    "inconclusivosLista": []
   },
   "Drogaria São Paulo": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 5778,
-   "coletadoEm": "2026-12-10T10:42:08.215Z",
+   "produtosNoSite": 5721,
+   "coletadoEm": "2026-12-11T10:22:05.083Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
    "batem": 15,
@@ -112,55 +151,9 @@
   "Farma Conde": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 6186,
-   "coletadoEm": "2026-12-10T10:27:18.396Z",
+   "produtosNoSite": 6133,
+   "coletadoEm": "2026-12-11T10:20:48.128Z",
    "loja": "site (retirada nas lojas de Mauá)",
-   "conferidos": 14,
-   "batem": 14,
-   "divergentes": 0,
-   "inconclusivos": 1,
-   "bloqueado": false,
-   "erro": null,
-   "divergencias": [],
-   "inconclusivosLista": [
-    {
-     "id": "farma-conde:288543",
-     "nome": "Retoque Instantanêo Above Louro 75ml",
-     "url": "https://www.farmaconde.com.br/retoque-instantaneo-above-louro-75ml/p",
-     "nossoPreco": 28.99,
-     "motivo": "API respondeu HTTP 500"
-    }
-   ]
-  },
-  "Coop Drogaria": {
-   "metodo": "simulação de retirada em cada loja (preço que o site mostra ao escolher a loja)",
-   "noSite": true,
-   "produtosNoSite": 9028,
-   "coletadoEm": "2026-12-10T10:02:59.713Z",
-   "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
-   "conferidos": 14,
-   "batem": 14,
-   "divergentes": 0,
-   "inconclusivos": 1,
-   "bloqueado": false,
-   "erro": null,
-   "divergencias": [],
-   "inconclusivosLista": [
-    {
-     "id": "coop-drogaria:3066",
-     "nome": "Pediletan 10mg Loção 60ml",
-     "url": "https://www.coopdrogaria.com.br/pediletan-10mg-locao-60ml/p",
-     "nossoPreco": 32.3,
-     "motivo": "simulação respondeu HTTP 500 (Ribeirão Pires Centro)"
-    }
-   ]
-  },
-  "Kawakami": {
-   "metodo": "página do produto",
-   "noSite": true,
-   "produtosNoSite": 8551,
-   "coletadoEm": "2026-12-10T14:57:36.065Z",
-   "loja": "Rua João Moreira da Silva, 377",
    "conferidos": 15,
    "batem": 15,
    "divergentes": 0,
@@ -170,11 +163,41 @@
    "divergencias": [],
    "inconclusivosLista": []
   },
+  "Coop Drogaria": {
+   "metodo": "simulação de retirada em cada loja (preço que o site mostra ao escolher a loja)",
+   "noSite": true,
+   "produtosNoSite": 8933,
+   "coletadoEm": "2026-12-11T10:09:42.724Z",
+   "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
+   "conferidos": 15,
+   "batem": 15,
+   "divergentes": 0,
+   "inconclusivos": 0,
+   "bloqueado": false,
+   "erro": null,
+   "divergencias": [],
+   "inconclusivosLista": []
+  },
+  "Kawakami": {
+   "metodo": "página do produto",
+   "noSite": true,
+   "produtosNoSite": 8558,
+   "coletadoEm": "2026-12-11T10:52:09.844Z",
+   "loja": null,
+   "conferidos": 13,
+   "batem": 13,
+   "divergentes": 0,
+   "inconclusivos": 0,
+   "bloqueado": false,
+   "erro": "loja errada na página do Kawakami (lida: nenhuma)",
+   "divergencias": [],
+   "inconclusivosLista": []
+  },
   "Drogaria São Paulo Lins": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 4466,
-   "coletadoEm": "2026-12-10T10:35:14.236Z",
+   "produtosNoSite": 4424,
+   "coletadoEm": "2026-12-11T10:18:02.200Z",
    "loja": "site (retirada na loja de Lins)",
    "conferidos": 15,
    "batem": 15,
