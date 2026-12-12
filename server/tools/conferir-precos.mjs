@@ -229,8 +229,12 @@ const LEITORES = {
       metodo: 'página do produto',
       async ler(o) {
         const { txt } = await abrirPagina(page, o.productUrl, /Adicionar a lista|n[ãa]o encontrad|indispon/, 1500);
-        loja = /Retirar na loja:[\s|]*([^|]+)/i.exec(txt)?.[1]?.trim() ?? null;
-        if (!loja || !/Jo[ãa]o Moreira da Silva/i.test(loja)) throw new Error(`loja errada na página do Kawakami (lida: ${loja || 'nenhuma'})`);
+        const lida = /Retirar na loja:[\s|]*([^|]+)/i.exec(txt)?.[1]?.trim() ?? null;
+        // página que veio sem a linha da loja (lenta ou manutenção no meio da conferência, 11/12/2026: 13 de 13
+        // batiam e a 14ª veio sem ela): só esse item fica inconclusivo; loja diferente continua parando tudo
+        if (!lida) return { inconclusivo: 'página sem a loja de retirada (não dá para saber de qual loja é o preço)' };
+        loja = lida;
+        if (!/Jo[ãa]o Moreira da Silva/i.test(loja)) throw new Error(`loja errada na página do Kawakami (lida: ${loja})`);
         const bloco = recorte(txt, 'Adicionar a lista', ['Compare', 'Avaliações']);
         if (/Produto indispon[ií]vel/i.test(bloco || txt.slice(0, 3000))) return { sumiu: 'página diz "Produto indisponível"' };
         if (bloco === null) return /n[ãa]o encontrad/i.test(txt) ? { sumiu: 'página do produto não existe mais' } : { inconclusivo: 'bloco do produto não encontrado na página' };
