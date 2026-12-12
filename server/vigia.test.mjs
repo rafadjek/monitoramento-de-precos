@@ -198,6 +198,11 @@ test('redes sociais: todos os serviços falharam vira problema; Bright Data sem 
   assert.deepEqual(fb([{ net: 'ig', name: 'apify', erro: 'x' }, { net: 'ig', name: 'socialcrawl', posts: 4, dias: 1 }]), []);
   assert.deepEqual(fb([{ net: 'fb', pulado: 'menos de 4 h' }]), []);
   assert.deepEqual(fb([{ teste: 'socialcrawl', net: 'ig', erro: 'HTTP 402' }]), [], 'diagnóstico à parte não conta');
+  const j = { net: 'ig', name: 'janela', posts: 20, perfis: 10, pedidos: 103, vazios: [] };
+  assert.deepEqual(fb([j]), []);
+  assert.match(fb([{ ...j, recusou: true }])[0].texto, /Instagram.*10 de 103/, 'recusa de parte dos perfis não passa em silêncio');
+  assert.equal(fb([{ net: 'ig', name: 'janela', erro: 'x' }, { net: 'ig', name: 'brightdata', posts: 3 }]).length, 1, 'reserva viva não esconde a recusa');
+  assert.equal(fb([{ net: 'ig', name: 'janela', erro: 'x' }]).length, 1);
   assert.deepEqual(avaliarSocial(null), []);
 });
 

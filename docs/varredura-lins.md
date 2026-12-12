@@ -53,7 +53,7 @@ Entraram no site: **Vineteria** (UaiRango, 18 itens), **Boa Vista Conveniência*
 
 ## 8. Fechamento da varredura (12/12/2026)
 
-Destino de cada cadastro em `varreduras/razao-lins.csv` (no PC, fora do Git). Total 984: 41 com preço no site; 64 cadastradas sem preço agora; 762 sem página na internet; 68 fora do ramo; 43 com página parada, sem preço ou bloqueada; 4 com preço que não serve; 2 a fazer (os dois são a Essências do Campo).
+Destino de cada cadastro em `varreduras/razao-lins.csv` (no PC, fora do Git). Total 984: 41 com preço no site; 64 cadastradas sem preço agora; 762 sem página na internet; 68 fora do ramo; 43 com página parada, sem preço ou bloqueada; 4 com preço que não serve; os 2 cadastros da Essências do Campo entraram logo depois.
 
 - **Essências do Campo:** entrou em 12/12 pela nuvem (a rede do PC barra o site): só comida, sem decoração, quadro e utensílio.
 - **Perfis:** entraram Petland Lins e Master 014 Adega, entre outros; saíram as páginas que não existem mais ou estão paradas há mais de 12 meses.

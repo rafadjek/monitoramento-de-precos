@@ -476,42 +476,47 @@ const PERFIS = readJson(STATUS_FILE, {}).perfis || {};
 }
 const vezDe = (net, k) => (FORCE ? { dias: DAYS, posts: 6 } : vez(PERFIS[`${net}|${k}`], { sempre: MARKETS[k].segment !== 'bairro', minHoras: MIN_HORAS, maxDias: DAYS }));
 // Janela de incorporação: grátis, então todo perfil é lido uma vez por dia (redes de mercado, a cada MIN_HORAS).
-// Devolve os posts, ou null se a Meta recusou (aí vale a cadeia de reserva, no ritmo que cabe na cota dela).
+// Devolve { posts, faltam }: faltam = quem ficou sem leitura porque a Meta recusou (aí vale a cadeia de reserva, no
+// ritmo que cabe na cota dela). Começa por quem está há mais tempo sem tentativa, para a recusa não cair sempre nos mesmos.
 const USA_JANELA = !MOCK && !SKIP.has('janela');
 async function pelaJanela(net, comPerfil) {
   const rede = net === 'ig' ? 'instagram' : 'facebook';
   const passou = (k) => { const s = PERFIS[`${net}|${k}`]; return (Date.now() - (Date.parse(s?.fechado ?? s?.janela) || 0)) / 3600e3; };
-  const naVez = Object.fromEntries(comPerfil.filter(([k, m]) => FORCE || passou(k) >= (m.segment === 'bairro' ? 16 : MIN_HORAS)));
-  if (!Object.keys(naVez).length) { console.log(`  ${rede}: todos os perfis lidos há pouco`); STATUS.servicos.push({ net, pulado: 'nenhum perfil na vez' }); return []; }
+  const tentado = (k) => Date.parse(PERFIS[`${net}|${k}`]?.tentado) || 0;
+  const naVez = Object.fromEntries(comPerfil.filter(([k, m]) => FORCE || passou(k) >= (m.segment === 'bairro' ? 16 : MIN_HORAS)).sort(([a], [b]) => tentado(a) - tentado(b)));
+  const pedidos = Object.keys(naVez);
+  const tentou = (ks, em) => { for (const k of ks) (PERFIS[`${net}|${k}`] ??= {}).tentado = em; };
+  if (!pedidos.length) { console.log(`  ${rede}: todos os perfis lidos há pouco`); STATUS.servicos.push({ net, pulado: 'nenhum perfil na vez' }); return { posts: [], faltam: [] }; }
   try {
-    const { posts, lidos, vazios, recusou } = await coletarJanela(net, naVez, CHROME);
+    const { posts, lidos, vazios, recusou } = await coletarJanela(net, naVez, CHROME, { jaFechados: new Set(pedidos.filter((k) => PERFIS[`${net}|${k}`]?.fechado)) });
     const em = new Date().toISOString();
+    tentou([...lidos, ...vazios], em);
     for (const k of lidos) { const s = (PERFIS[`${net}|${k}`] ??= {}); s.janela = em; s.visto = em; delete s.fechado; }
     if (!recusou) for (const k of vazios) (PERFIS[`${net}|${k}`] ??= {}).fechado = em; // não mostrado a visitante: vai para a reserva
     for (const p of posts) { const s = PERFIS[`${net}|${p.market}`]; if (!(s.post >= p.when)) s.post = p.when; }
     const novos = posts.filter((p) => recent(p.when));
-    ULTIMA_NOVA[net] = { em, alvos: lidos };
-    console.log(`  ${rede}: janela leu ${lidos.length} de ${Object.keys(naVez).length} perfis, ${novos.length} posts recentes${vazios.length ? `; sem conteúdo: ${vazios.join(', ')}` : ''}${recusou ? '; parou por recusa, o resto fica para a próxima' : ''}`);
-    STATUS.servicos.push({ net, name: 'janela', posts: novos.length, perfis: lidos.length, vazios });
-    return novos.map((p) => ({ ...p, via: 'janela' }));
+    if (lidos.length) ULTIMA_NOVA[net] = { em, alvos: lidos };
+    console.log(`  ${rede}: janela leu ${lidos.length} de ${pedidos.length} perfis, ${novos.length} posts recentes${vazios.length ? `; sem conteúdo: ${vazios.join(', ')}` : ''}${recusou ? '; parou por recusa, o resto vai para as reservas' : ''}`);
+    STATUS.servicos.push({ net, name: 'janela', posts: novos.length, perfis: lidos.length, pedidos: pedidos.length, vazios, ...(recusou ? { recusou } : {}) });
+    return { posts: novos.map((p) => ({ ...p, via: 'janela' })), faltam: recusou ? pedidos.filter((k) => !lidos.includes(k)) : [] };
   } catch (e) {
+    tentou(e.vazios ?? [], new Date().toISOString());
     console.warn(`  ${rede}: janela falhou (${e.message}); usando as reservas`);
     STATUS.servicos.push({ net, name: 'janela', erro: String(e.message).slice(0, 200) });
-    return null;
+    return { posts: [], faltam: pedidos };
   }
 }
 async function collect(net) {
   // todos os mercados com perfil nesta rede; os de bairro no Instagram só se a pré-checagem achou post novo
   const comPerfil = Object.entries(MARKETS).filter(([, m]) => (net === 'ig' ? m.ig : m.fb));
   if (!USA_JANELA) return reserva(net, comPerfil);
-  const p = await pelaJanela(net, comPerfil);
-  if (!p) return reserva(net, comPerfil);
+  const { posts, faltam } = await pelaJanela(net, comPerfil);
   // perfil fechado a visitante, e sem a outra rede aberta: só esses gastam a cota dos serviços
   const outra = net === 'ig' ? 'fb' : 'ig';
-  const fechados = comPerfil.filter(([k, m]) => PERFIS[`${net}|${k}`]?.fechado && !(m[outra] && !PERFIS[`${outra}|${k}`]?.fechado));
+  const fechados = comPerfil.filter(([k, m]) => faltam.includes(k) || PERFIS[`${net}|${k}`]?.fechado && !(m[outra] && !PERFIS[`${outra}|${k}`]?.fechado));
   const r = fechados.length ? await reserva(net, fechados) : [];
   TARGETS = Object.fromEntries(comPerfil);
-  return [...p, ...r];
+  return [...posts, ...r];
 }
 async function reserva(net, comPerfil) {
   const rede = net === 'ig' ? 'instagram' : 'facebook';
@@ -522,11 +527,13 @@ async function reserva(net, comPerfil) {
   JANELA = Date.now() - Math.max(...alvos.map((k) => VEZ[k].dias)) * 86400e3;
   console.log(`  ${rede}: ${alvos.length} de ${comPerfil.length} perfis na vez (${alvos.reduce((n, k) => n + VEZ[k].posts, 0)} posts no máximo)`);
   // pacote pendente: a coleta vale desde a hora em que foi pedido, e só para quem foi pedido nele
-  const marcar = (n) => {
-    if (!n) return;
+  // resposta sem erro de serviço confiável conta como consulta mesmo sem post: senão os mesmos perfis gastam cota toda rodada
+  const marcar = (n, confiavel) => {
+    if (!n && !confiavel) return;
     const em = PEDIDO_EM[net] || new Date().toISOString();
-    ULTIMA_NOVA[net] = { em, alvos: PEDIDO_ALVOS[net] || alvos };
-    for (const k of ULTIMA_NOVA[net].alvos) if (MARKETS[k]) (PERFIS[`${net}|${k}`] ??= {}).visto = em;
+    const quem = PEDIDO_ALVOS[net] || alvos;
+    if (n) ULTIMA_NOVA[net] = { em, alvos: quem };
+    for (const k of quem) if (MARKETS[k]) (PERFIS[`${net}|${k}`] ??= {}).visto = em;
   };
   const anotar = (posts) => { for (const p of posts) if (p.market && p.when && !p.noDate) { const s = (PERFIS[`${net}|${p.market}`] ??= {}); if (!(s.post >= p.when)) s.post = p.when; } return posts; };
   if (MOCK) { const ps = readJson(MOCK, []).filter((p) => p.net === net && TARGETS[p.market] && recent(p.when) && Date.parse(p.when) >= JANELA).map((p) => ({ ...p, via: 'mock' })); marcar(ps.length); return ps; }
@@ -536,7 +543,7 @@ async function reserva(net, comPerfil) {
       const posts = anotar(await fn(net)).filter((p) => p.market && recent(p.when));
       console.log(`  ${rede}: ${name} trouxe ${posts.length} posts recentes`);
       STATUS.servicos.push({ net, name, posts: posts.length, perfis: alvos.length });
-      marcar(posts.length);
+      marcar(posts.length, CONFIAVEIS.has(name));
       if (posts.length || CONFIAVEIS.has(name)) return posts.map((p) => ({ ...p, via: name }));
     } catch (e) {
       console.warn(`  ${net === 'ig' ? 'instagram' : 'facebook'}: ${name} falhou (${e.message}); tentando o próximo`);
@@ -557,7 +564,7 @@ const dailyUntil = (iso) => {
 };
 // Pré-checagem dos perfis de bairro (grátis). SOCIAL_SEM_PRECHECK=1 desliga (volta a chamar o serviço sempre).
 const bairroHandles = Object.entries(MARKETS).filter(([k, m]) => m.segment === 'bairro' && m.ig && vezDe('ig', k)).map(([, m]) => m.ig);
-if (bairroHandles.length && !USA_JANELA && !process.env.SOCIAL_SEM_PRECHECK) {
+if (bairroHandles.length && (!USA_JANELA || process.env.SOCIAL_PRECHECK_ONLY) && !process.env.SOCIAL_SEM_PRECHECK) {
   PRE = await precheck(bairroHandles);
   for (const [market, m] of Object.entries(MARKETS)) {
     if (m.segment !== 'bairro' || !m.ig || !PRE[m.ig]) continue;

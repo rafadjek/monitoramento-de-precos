@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { enderecoFb, lerFacebook, lerInstagram, paginaFechada } from './collectors/social-janela.mjs';
+import { coletarJanela, enderecoFb, lerFacebook, lerInstagram, paginaFechada } from './collectors/social-janela.mjs';
 
 const T = 1797076722; // 12/12/2026 11h58 UTC
 const pagina = (midias) => `<script>x({"isProfileEmbed":true,"contextJSON":${JSON.stringify(JSON.stringify({ context: { username: 'loja', graphql_media: midias.map((m) => ({ shortcode_media: m })) } }))}})</script>`;
@@ -38,4 +38,16 @@ test('Facebook: endereço /people/ vira profile.php; página sem publicações �
   assert.equal(paginaFechada('<b>Supermercado Stuk</b><div>10.561 seguidores</div>'), true);
   assert.equal(paginaFechada('<b>Nevada</b><div>1.200 seguidores</div>"timelinePosts":[]'), false);
   for (const h of [null, '', '<title>Facebook</title>', 'Entrar no Facebook']) assert.equal(paginaFechada(h), false);
+});
+
+test('coletarJanela: recusa depois de 5 vazios seguidos; perfil já sabido fechado não conta; só fechados na vez não é erro', async () => {
+  const alvos = Object.fromEntries(['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((k) => [k, { ig: k }]));
+  const abre = (...ks) => async (m) => (ks.includes(m.ig) ? [] : null);
+  const r = await coletarJanela('ig', alvos, null, { abrirTeste: abre('a'), pausa: 0 });
+  assert.deepEqual([r.lidos, r.vazios, r.recusou], [['a'], ['b', 'c', 'd', 'e', 'f'], true]);
+  const s = await coletarJanela('ig', alvos, null, { abrirTeste: abre('a', 'g'), pausa: 0, jaFechados: new Set(['c']) });
+  assert.deepEqual([s.lidos, s.recusou], [['a', 'g'], false]);
+  await assert.rejects(coletarJanela('ig', alvos, null, { abrirTeste: abre(), pausa: 0 }), (e) => e.vazios.length === 5);
+  const f = await coletarJanela('ig', { a: { ig: 'a' } }, null, { abrirTeste: abre(), pausa: 0, jaFechados: new Set(['a']) });
+  assert.deepEqual([f.lidos, f.vazios, f.recusou], [[], ['a'], false]);
 });

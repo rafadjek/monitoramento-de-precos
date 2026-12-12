@@ -48,29 +48,30 @@ export function lerFacebook(html, pagina) {
 /** Page Plugin que mostra a loja (nome e seguidores) sem as publicações. Pura, testada. */
 export const paginaFechada = (html) => { const s = String(html ?? ''); return !s.includes('"timelinePosts":') && /\d\s+(seguidor|curtida|pessoa)/i.test(s.replace(/<[^>]+>/g, ' ')); };
 
-/** Lê os perfis um a um. alvos = { mercado: { ig, fb } }. Devolve { posts, lidos, vazios, recusou }; lança erro se a Meta recusou todos. */
-export async function coletarJanela(net, alvos, chrome) {
+/** Lê os perfis um a um. alvos = { mercado: { ig, fb } }; jaFechados = quem já não abria antes (não conta como recusa).
+ *  Devolve { posts, lidos, vazios, recusou }; lança erro (com .vazios) se a Meta recusou todos. abrirTeste: só para teste. */
+export async function coletarJanela(net, alvos, chrome, { jaFechados = new Set(), abrirTeste, pausa = 2500 } = {}) {
   const posts = [], lidos = [], vazios = [];
-  let browser, seguidas = 0, fechada = false;
+  let browser, seguidas = 0, recusas = 0, fechada = false;
   try {
-    let abrir;
-    if (net === 'ig') {
+    let abrir = abrirTeste;
+    if (abrir) ; else if (net === 'ig') {
       const { chromium } = await import('playwright-core');
       browser = await chromium.launch({ executablePath: chrome, headless: true, args: ['--disable-gpu'] });
       const page = await (await browser.newContext({ locale: 'pt-BR' })).newPage();
       await page.route('**/*', (r) => (r.request().resourceType() === 'document' ? r.continue() : r.abort()));
       abrir = async (m) => lerInstagram(await (await page.goto(IG(m.ig), { waitUntil: 'commit', timeout: 30000 })).text());
     } else {
-      abrir = async (m) => { const h = await (await fetch(FB(m.fb), { signal: AbortSignal.timeout(30000) })).text(); fechada = paginaFechada(h); return lerFacebook(h, m.fb); };
+      abrir = async (m) => { const h = await (await fetch(FB(m.fb), { signal: AbortSignal.timeout(30000) })).text(); fechada ||= paginaFechada(h); return lerFacebook(h, m.fb); };
     }
     for (const [market, m] of Object.entries(alvos)) {
-      fechada = false;
+      fechada = jaFechados.has(market);
       const r = await abrir(m).catch(() => null);
       if (r) { seguidas = 0; lidos.push(market); for (const p of r) posts.push({ ...p, market, net, owner: net === 'ig' ? `@${m.ig}` : market }); }
-      else { vazios.push(market); if (fechada) seguidas = 0; else if (++seguidas >= 5) break; }
-      await sleep(2500);
+      else { vazios.push(market); if (!fechada) { recusas++; if (++seguidas >= 5) break; } }
+      await sleep(pausa);
     }
   } finally { await browser?.close().catch(() => {}); }
-  if (!lidos.length) throw new Error(`a janela não mostrou nenhum dos ${vazios.length} perfis pedidos`);
+  if (!lidos.length && recusas) throw Object.assign(new Error(`a janela não mostrou nenhum dos ${vazios.length} perfis pedidos`), { vazios });
   return { posts, lidos, vazios, recusou: seguidas >= 5 };
 }

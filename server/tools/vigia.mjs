@@ -256,12 +256,16 @@ export function avaliarSocial(status) {
   for (const [net, rede] of [['ig', 'Instagram'], ['fb', 'Facebook']]) {
     const s = lista(status?.servicos).filter((x) => !x.teste && x.net === net);
     if (!s.length) continue; // rede não consultada nesta rodada (nenhum perfil com post novo)
+    // a leitura grátis (janela da Meta) recusada, no todo ou em parte, é problema mesmo com a reserva viva: ela cobre poucos perfis
+    const j = s.find((x) => x.name === 'janela' && (x.erro || x.recusou));
+    if (j) out.push({ tipo: 'social', mercado: null, texto: `${rede}: a Meta recusou a leitura grátis (${j.erro ? 'nenhum perfil lido' : `${j.perfis} de ${j.pedidos} perfis lidos`}); o resto depende das reservas` });
     if (s.some((x) => x.pulado || x.posts > 0 || (CONFIAVEIS_SOCIAL.has(x.name) && !x.erro && x.posts !== undefined))) continue;
-    const motivos = s.filter((x) => x.erro).map((x) => {
+    const motivos = s.filter((x) => x.erro && x !== j).map((x) => {
       const e = String(x.erro);
       const curto = /limit exceeded|hard limit/i.test(e) ? 'limite do mês esgotado' : /credits?|402/i.test(e) ? 'sem crédito' : /andamento/i.test(e) ? 'pacote não ficou pronto a tempo' : e.slice(0, 60);
       return `${x.name}: ${curto}`;
     });
+    if (j && !s.some((x) => x !== j)) continue; // só a janela rodou: já foi dito
     out.push({ tipo: 'social', mercado: null, texto: `${rede}: nenhum serviço de coleta funcionou na última rodada (${motivos.join('; ') || 'reservas voltaram vazias'}); as ofertas dos perfis só desta rede param de entrar` });
   }
   return out;
