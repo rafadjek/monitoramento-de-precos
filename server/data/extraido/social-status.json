@@ -1,16 +1,9 @@
 {
- "em": "2026-12-12T07:46:43.579Z",
+ "em": "2026-12-12T10:47:44.860Z",
  "servicos": [
   {
    "net": "ig",
-   "name": "apify",
-   "erro": "HTTP 403 {\n  \"error\": {\n    \"type\": \"platform-feature-disabled\",\n    \"message\": \"Monthly usage hard limit exceeded\"\n  }\n}"
-  },
-  {
-   "net": "ig",
-   "name": "brightdata",
-   "posts": 62,
-   "dias": 7
+   "pulado": "menos de 4 h"
   },
   {
    "net": "fb",
@@ -20,23 +13,7 @@
   {
    "net": "fb",
    "name": "brightdata",
-   "erro": "snapshot sd_mxk4fhd18iq8oy66u ainda em andamento depois de 3 min (fica para a próxima rodada)"
-  },
-  {
-   "net": "fb",
-   "name": "scrapecreators",
-   "erro": "HTTP 402 {\"success\":false,\"message\":\"Looks like you're out of credits :( You'll need to buy more to continue using the service.\"}"
-  },
-  {
-   "net": "fb",
-   "name": "socialcrawl",
-   "posts": 0,
-   "dias": 7
-  },
-  {
-   "net": "fb",
-   "name": "crawlbase",
-   "posts": 0,
+   "posts": 32,
    "dias": 7
   },
   {
@@ -45,12 +22,6 @@
    "erro": "HTTP 402 {\"success\":false,\"error\":{\"type\":\"INSUFFICIENT_CREDITS\",\"message\":\"Your account has 0 credits remaining. This endpoint requires 1 credits (under 1p at the Growt"
   }
  ],
- "pendentes": {
-  "fb": {
-   "id": "sd_mxk4fhd18iq8oy66u",
-   "em": "2026-12-12T08:00:14.951Z"
-  }
- },
  "ultima": {
   "ig": {
    "em": "2026-12-12T07:56:31.134Z",
@@ -135,7 +106,7 @@
    ]
   },
   "fb": {
-   "em": "2026-12-12T04:50:35.192Z",
+   "em": "2026-12-12T08:00:14.951Z",
    "alvos": [
     "Nevada",
     "STUK",
@@ -256,7 +227,11 @@
     "Casa de Rações e Tabacaria Renascer",
     "MF Pet Rações",
     "L.M Rações",
-    "Pet Center Lins"
+    "Pet Center Lins",
+    "Comércio de Carnes Boi de Raça",
+    "4 Patas Casa de Ração",
+    "Adega Santa Rosa",
+    "Adega do Parque"
    ]
   }
  }
