@@ -1,0 +1,16 @@
+name: Espiar página (temporário)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          mkdir p; cd p; B=https://essenciasdocampo.com.br
+          for u in robots.txt sitemap.xml produtos; do curl -sSL -A "Mozilla/5.0 (compatible; BateOfertas)" -w "$u HTTP %{http_code} %{size_download}\n" -o "$(echo $u | tr '/' '_')" "$B/$u"; sleep 2; done
+          L=$(grep -oE 'href="/(produto|p)[^"]*/[^"]+"' produtos | head -1 | cut -d'"' -f2); echo "produto: $L"; curl -sSL -A "Mozilla/5.0 (compatible; BateOfertas)" -w "HTTP %{http_code}\n" -o item "$B$L"
+      - uses: actions/upload-artifact@v4
+        with: { name: p, path: p, retention-days: 1 }
