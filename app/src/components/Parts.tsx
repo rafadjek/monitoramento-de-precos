@@ -174,6 +174,7 @@ const LOGOS: Record<string, { src?: string; bg?: string; word?: string; wordCls?
   'Ribeirão Mundo Pet': { src: 'logos/ribeirao-mundo-pet.png', k: 1.2 },
   'Frutaria Mirante': { src: 'logos/frutaria-mirante.png', k: 1.2 },
   'DoCampo Agro e Pet': { src: 'logos/docampo-agro-e-pet.png', k: 1.2 },
+  'Estância Pet Shop': { src: 'logos/estancia-pet-shop.png', k: 1.2 },
   'Comercial Ribeirão': { src: 'logos/comercial-ribeirao.png', bg: '#1f2937', k: 1.2 },
   'Santa Adega Centro Alto': { src: 'logos/santa-adega.png', k: 1.2 },
   // 12/12/2026: lojas de bairro da varredura (foto de perfil da página; sem foto que sirva, letreiro na cor do tipo de loja)
