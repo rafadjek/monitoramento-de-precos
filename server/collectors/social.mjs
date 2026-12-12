@@ -198,6 +198,37 @@ const MARKETS = {
   'MF Pet Rações': { ig: null, fb: 'https://www.facebook.com/mfpet.racoeslins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet shop
   'L.M Rações': { ig: null, fb: 'https://www.facebook.com/deliciasderacoes/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet shop
   'Pet Center Lins': { ig: null, fb: 'https://www.facebook.com/people/Petcenterlins/61552181679554/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet shop
+  // Mauá: varredura de Instagram/Facebook de 12/12/2026 (Google Maps + busca por nome; varreduras/maua-rp/presenca-maua.jsonl)
+  'Hortifruti Em Família': { ig: 'emfamiliahortifruti', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // hortifruti
+  'Hortifruti Du\'s Meninos Mauá': { ig: 'dusmeninos_hortifruti', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // hortifruti
+  'Empório Hortifruti da Fazenda': { ig: 'emporioehortifrutidafazenda', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // hortifruti
+  'Mercado Super Loucura': { ig: 'mercadosuperloucura', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // mercado
+  'Atacadão do Ovo': { ig: 'atacado_do_ovo_distribuidora', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // atacado
+  'Drogarias Bueno Mauá': { ig: 'drogariasbueno', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // farmácia
+  'Comércio de Carnes Boi de Raça': { ig: null, fb: 'https://www.facebook.com/comerciodecarnesboideraca', daily: false, segment: 'bairro', cidades: ['Mauá'] }, // açougue
+  'Drogaria da Pátria': { ig: 'drogariadapatria', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // farmácia
+  'SR Mercado': { ig: 'srmercado.maua', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // mercado
+  'Mercado Ciane': { ig: 'mercado_ciane', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // mercado
+  'Casa do Cão & Gato': { ig: 'casadocaoegato_', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // pet shop
+  'Adega Caribe': { ig: 'aadegacaribe', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // adega
+  'Empório Pai e Filho': { ig: 'emporiopaiefilhomaua', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // empório
+  'Drogaria Pharma Ultra': { ig: 'drogariapharmaultra', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // farmácia
+  '4 Patas Casa de Ração': { ig: '4patascasa', fb: 'https://www.facebook.com/4patascasa/', daily: false, segment: 'bairro', cidades: ['Mauá'] }, // pet shop
+  'Papa Léguas Agropet': { ig: 'agropetpapaleguas', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // pet shop
+  'YamaPets': { ig: 'yamapets.oficial', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // pet shop
+  'Adega Santa Rosa': { ig: null, fb: 'https://www.facebook.com/SANTAROSAADEGA/', daily: false, segment: 'bairro', cidades: ['Mauá'] }, // adega
+  'Hello Miar Casa de Ração': { ig: 'hellomiarloja', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // pet shop
+  'Servi Farma': { ig: 'servi_farma2023', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // farmácia
+  'Empório Tony': { ig: 'emporio_tony', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // adega
+  'Peixaria Monte Sião': { ig: 'peixaria.monte.siao', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // peixaria
+  'Casa do Norte Asa Branca': { ig: 'casa.asabranca', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // empório
+  'Ponto Express': { ig: 'p.ontoexpress', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // mercado
+  'Mimo\'s Pets': { ig: 'mimos_pet____', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // pet shop
+  'Adega do Parque': { ig: 'aadegadoparque', fb: 'https://www.facebook.com/p/Adega-do-Parque-100085346660543/', daily: false, segment: 'bairro', cidades: ['Mauá'] }, // adega
+  'Top Carnes Nova Mauá': { ig: 'topcarnesmaua', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // açougue
+  'Mercado Fonte Nova': { ig: 'mercado_fontenova', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // mercado
+  'Mercado do Vale': { ig: 'mercado_dovale', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // mercado
+  'Ovos da Fazenda': { ig: 'ovosdafazenda2023', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // empório
 };
 let TARGETS = MARKETS; // perfis que o serviço pago vai consultar nesta rodada (muda depois da pré-checagem)
 const MOCK = process.env.SOCIAL_MOCK;
