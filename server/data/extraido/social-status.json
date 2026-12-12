@@ -1,5 +1,5 @@
 {
- "em": "2026-12-12T03:19:56.429Z",
+ "em": "2026-12-12T04:30:46.979Z",
  "servicos": [
   {
    "net": "ig",
@@ -9,8 +9,8 @@
   {
    "net": "ig",
    "name": "brightdata",
-   "posts": 23,
-   "dias": 2
+   "posts": 54,
+   "dias": 8
   },
   {
    "net": "fb",
@@ -20,7 +20,7 @@
   {
    "net": "fb",
    "name": "brightdata",
-   "erro": "snapshot sd_mxjutos42jijw7r94h ainda em andamento depois de 3 min (fica para a próxima rodada)"
+   "erro": "snapshot sd_mxjxnk931mky9puoty ainda em andamento depois de 3 min (fica para a próxima rodada)"
   },
   {
    "net": "fb",
@@ -31,13 +31,13 @@
    "net": "fb",
    "name": "socialcrawl",
    "posts": 0,
-   "dias": 3
+   "dias": 8
   },
   {
    "net": "fb",
    "name": "crawlbase",
    "posts": 0,
-   "dias": 3
+   "dias": 8
   },
   {
    "teste": "socialcrawl",
@@ -47,13 +47,13 @@
  ],
  "pendentes": {
   "fb": {
-   "id": "sd_mxjutos42jijw7r94h",
-   "em": "2026-12-12T03:31:19.302Z"
+   "id": "sd_mxjxnk931mky9puoty",
+   "em": "2026-12-12T04:50:35.192Z"
   }
  },
  "ultima": {
   "ig": {
-   "em": "2026-12-12T03:27:37.924Z",
+   "em": "2026-12-12T04:46:50.729Z",
    "alvos": [
     "Nevada",
     "STUK",
@@ -98,7 +98,12 @@
     "Ponto Pet Lins",
     "Armazém das Bebidas",
     "Chopp Brahma Express Lins",
-    "Líder Distribuidora"
+    "Líder Distribuidora",
+    "Sacolão do Mineiro",
+    "Sacolão Santa Luzia",
+    "Drogaria Polyana",
+    "Supermercado Bom Viver",
+    "Casa Pet Lins"
    ]
   },
   "fb": {
