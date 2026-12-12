@@ -170,6 +170,8 @@ const MARKETS = {
   'Horta Santa Terezinha': { ig: 'hortasantaterezinha.lins', fb: null, daily: false, segment: 'bairro', cidades: ['Lins'] }, // hortifruti
   'Império das Carnes': { ig: null, fb: 'https://www.facebook.com/imperiodascarnes0/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // açougue
   'Pet Folia Rações': { ig: null, fb: 'https://www.facebook.com/PetFoliaLins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet
+  'Petland Lins': { ig: 'petlandlins', fb: null, daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet
+  'Master 014 Adega': { ig: 'master014adega', fb: null, daily: false, segment: 'bairro', cidades: ['Lins'] }, // adega
   'Tutty Atacadão das Fraldas': { ig: 'tuttyatacadao', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // atacado
   'PraBar Bebidas': { ig: 'prabarbebidas', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // bebidas
   'Drogaria Grande ABC': { ig: 'drogariagrandeabc', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // farmácia
@@ -186,6 +188,7 @@ const MARKETS = {
   'Mercado GP': { ig: 'mercados_gp', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // mercado
   'Adega do Bigode Mauá': { ig: 'a_adega_do_bigode', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // adega
   'Vila Verde Produtos Naturais': { ig: 'oficialvilaverde', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // empório
+  'Pet Primavera': { ig: 'pet_primavera', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // pet
   'Xinhos Pet Store': { ig: 'xinhos.petstore', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // pet
   'Agropecuária Guiu': { ig: 'agropecuariaguiu', fb: null, daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // pet
   'Agropecuária Braqueara': { ig: 'braqueara', fb: null, daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // pet
