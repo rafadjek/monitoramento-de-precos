@@ -1,25 +1,15 @@
 {
- "verificadoEm": "2026-12-12T12:24:30.227Z",
+ "verificadoEm": "2026-12-12T13:50:23.545Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Farmácia Unimed Lins",
-   "texto": "Farmácia Unimed Lins: dados coletados há 50 h"
+   "texto": "Farmácia Unimed Lins: dados coletados há 51 h"
   },
   {
    "tipo": "coletor",
    "mercado": "Farmácia Unimed Lins",
    "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
-  },
-  {
-   "tipo": "coletor",
-   "mercado": "Pirata Adega",
-   "texto": "Pirata Adega: a coleta das farmácias falhou e a nova tentativa também"
-  },
-  {
-   "tipo": "coletor",
-   "mercado": "Nostravamos",
-   "texto": "Nostravamos: a coleta das farmácias falhou e a nova tentativa também"
   }
  ],
  "naoConferido": [],
@@ -99,14 +89,14 @@
   {
    "chave": "coletor|Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-11T11:23:52.373Z",
-   "ultimo": "2026-12-12T12:24:30.227Z",
+   "ultimo": "2026-12-12T13:50:23.545Z",
    "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-12T12:24:30.227Z",
-   "texto": "Farmácia Unimed Lins: dados coletados há 50 h"
+   "ultimo": "2026-12-12T13:50:23.545Z",
+   "texto": "Farmácia Unimed Lins: dados coletados há 51 h"
   },
   {
    "chave": "social|Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar",
@@ -2069,6 +2059,15 @@
      "outros": 3
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-12T13:46:10.341Z",
+    "n": 180,
+    "cat": {
+     "alimenticios": 177,
+     "outros": 3
+    },
+    "d50": 0
    }
   ],
   "nostravamos": [
@@ -2083,6 +2082,15 @@
    },
    {
     "em": "2026-12-12T06:10:39.372Z",
+    "n": 411,
+    "cat": {
+     "alimenticios": 409,
+     "outros": 2
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-12T13:46:33.989Z",
     "n": 411,
     "cat": {
      "alimenticios": 409,
