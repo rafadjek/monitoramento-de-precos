@@ -75,3 +75,19 @@ test('leitura dupla: preço do produto vizinho não confirma; preço extra só c
   assert.deepEqual([s.price, s.others, s.listPrice, s.condition], [4.99, [], null, null]);
   assert.deepEqual(nomes([p('Skol lata', 4.99, null, { others: [{ price: 1.99, condition: 'por' }] })], [p('Skol lata', 4.99)]), []);
 });
+
+test('leitura dupla: condição vista por uma das leituras fica; produto omitido não empresta o preço', () => {
+  const p = (name, price, size = null, x = {}) => ({ name, price, size, ...x });
+  const c = (a, b) => concordam([p('Skol lata', 1.99, null, { condition: a })], [p('Skol lata', 1.99, null, { condition: b })])[0].condition;
+  assert.equal(c('a partir de 3 un.', 'A partir de 3 unidades'), 'a partir de 3 un.');
+  assert.equal(c(null, 'a partir de 3 un'), 'a partir de 3 un');
+  assert.equal(c('kg', 'no cartão da loja'), 'no cartão da loja');
+  assert.equal(c('leve 2', 'no cartão da loja'), 'no cartão da loja');
+  assert.equal(c(null, null), null);
+  const n = (a, b) => concordam(a, b).map((r) => r.name);
+  assert.deepEqual(n([p('Linguiça Toscana Sadia', 16.9), p('Linguiça Calabresa Sadia', 16.9)], [p('Linguiça Calabresa Sadia', 16.9)]), ['Linguiça Calabresa Sadia']);
+  assert.deepEqual(n([p('Linguiça Toscana Sadia', 16.9)], [p('Linguiça Calabresa Sadia', 16.9)]), []);
+  assert.deepEqual(n([p('Losartana', 9.9, '100mg')], [p('Losartana', 9.9, '50mg')]), []);
+  assert.deepEqual(n([p('Arroz Integral', 7, '1kg')], [p('Arroz Integral 1kg', 7)]), ['Arroz Integral']);
+  assert.deepEqual(n([p('Calabresa Aurora', 21)], [p('Linguiça Calabresa', 21, null, { brand: 'Aurora' })]), ['Calabresa Aurora']);
+});

@@ -239,13 +239,27 @@ async function reconferirPosicao(page, url, referer) {
 // por R$ 6,98). Estas passam pelos dois leitores, OCR e visão, e só fica o produto em que nome, preço e tamanho concordam.
 const fotoMiuda = (enc) => enc.via === 'janela' && String(enc.offerId).startsWith('fb-');
 const palavras = (s) => [...new Set(String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().match(/[a-z]{3,}/g) ?? [])];
+const VAZIAS = new Set(['com', 'para', 'por', 'pct', 'pacote', 'unidade', 'unid', 'tipo', 'cada', 'quilo', 'embalagem']);
 const medida = (s) => {
-  const m = /(\d+(?:[.,]\d+)?)?\s*(kg|quilo|gramas?|grs?|g|ml|litros?|lts?|l)\b/i.exec(String(s ?? ''));
+  if (/^\s*(por\s+)?(o\s+)?(kg|quilo)\s*$/i.test(String(s ?? ''))) return '1000g';
+  const m = /(\d+(?:[.,]\d+)?)\s*(kg|quilo|mg|gramas?|grs?|g|ml|litros?|lts?|l)\b/i.exec(String(s ?? ''));
   if (!m) return null;
-  const n = m[1] ? Number(m[1].replace(',', '.')) : 1, u = m[2].toLowerCase();
-  return /^(kg|quilo)/.test(u) ? `${n * 1000}g` : /^g/.test(u) ? `${n}g` : u === 'ml' ? `${n}ml` : `${n * 1000}ml`;
+  const n = Number(m[1].replace(',', '.')), u = m[2].toLowerCase();
+  return /^(kg|quilo)/.test(u) ? `${n * 1000}g` : /^(mg|ml)$/.test(u) ? `${n}${u}` : /^g/.test(u) ? `${n}g` : `${n * 1000}ml`;
 };
 const medidaDe = (p) => medida(p.size) ?? medida(p.name);
+// Condição de preço já confirmado: vale a que qualquer das leituras viu ("a partir de 3 un" apagado faria a oferta parecer
+// livre). Só cai a que traz um valor em R$ que a outra leitura não viu.
+const condicaoDupla = (p, q) => {
+  const boa = (x, y) => {
+    const c = cond(x.condition), v = c?.match(/R\$\s*(\d[\d.]*,\d{2})/)?.[1];
+    if (!v) return c;
+    const n = Number(v.replace(/\./g, '').replace(',', '.'));
+    return String(y.condition ?? '').includes(v) || (y.others ?? []).some((o) => o.price === n) ? c : null;
+  };
+  const a = boa(p, q), b = boa(q, p);
+  return [a, b].find((c) => c && CARD.test(c)) ?? [a, b].find((c) => c && c !== 'preço por kg') ?? a ?? b ?? null;
+};
 const cedo = (a, b) => [a, b].filter(Boolean).sort()[0] ?? null;
 /** Produtos de a confirmados por b (função pura, testada). Primeiro casa cada produto com o de nome mais parecido na outra
  *  leitura, SEM olhar o preço; só depois exige o mesmo preço. Casar pelo preço confirmaria o preço do vizinho. Preço extra
@@ -253,9 +267,11 @@ const cedo = (a, b) => [a, b].filter(Boolean).sort()[0] ?? null;
 export function concordam(a, b) {
   const A = (a ?? []).map((p) => normalize(p)), B = (b ?? []).map((p) => normalize(p));
   const nota = (p, q) => {
-    const x = palavras(p.name), y = palavras(q.name);
+    const x = palavras(`${p.name} ${p.brand ?? ''}`), y = palavras(`${q.name} ${q.brand ?? ''}`);
     const iguais = x.filter((w) => y.includes(w)).length;
     if (iguais <= Math.min(x.length, y.length) / 2) return 0; // "Queijo Prato" e "Queijo Mussarela" não são par
+    const sobra = (u, v) => u.some((w) => !v.includes(w) && !VAZIAS.has(w));
+    if (sobra(x, y) && sobra(y, x)) return 0; // palavra diferente dos dois lados: Toscana Sadia x Calabresa Sadia
     const m = medidaDe(p), n = medidaDe(q);
     return iguais / (x.length + y.length - iguais) + (m && n ? (m === n ? 0.1 : -0.1) : 0);
   };
@@ -269,13 +285,12 @@ export function concordam(a, b) {
   for (const p of A) {
     const q = par(p, B, nota);
     if (!q || usados.has(q) || !(p.price > 0) || p.price !== q.price) continue;
-    if (par(q, A, (u, v) => nota(v, u))?.price !== p.price) continue; // o par de q tem de ser p
+    if (par(q, A, (u, v) => nota(v, u)) !== p) continue; // o par de q tem de ser p
     const m = medidaDe(p), n = medidaDe(q);
     if (m && n && m !== n) continue;
     usados.add(q);
-    const extra = (p.others ?? []).filter((o) => (q.others ?? []).some((z) => z.price === o.price));
-    const c = /\d/.test(p.condition ?? '') && String(p.condition) !== String(q.condition ?? '') ? null : p.condition ?? null;
-    out.push({ ...p, others: extra, listPrice: p.listPrice && p.listPrice === q.listPrice ? p.listPrice : null, condition: c, validUntil: cedo(p.validUntil, q.validUntil) });
+    const extra = (p.others ?? []).flatMap((o) => { const z = (q.others ?? []).find((k) => k.price === o.price); return z ? [CARD.test(z.condition ?? '') ? z : o] : []; });
+    out.push({ ...p, others: extra, listPrice: p.listPrice && p.listPrice === q.listPrice ? p.listPrice : null, condition: condicaoDupla(p, q), validUntil: cedo(p.validUntil, q.validUntil) });
   }
   return out;
 }
