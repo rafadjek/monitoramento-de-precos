@@ -2,7 +2,7 @@
 // (site, Instagram, Facebook, cardápio). Uso, dentro de server/:
 //   node recon/maps_cidade.mjs "Lins" SP <lat> <lon> <saida.jsonl> [abas=3]
 // Cada termo começa num quadro que cobre a cidade e é dividido em 4 enquanto bate no teto (~100 fichas) ou ainda traz
-// loja nova, então nada fica escondido atrás do limite do Maps. Retoma de onde parou (as buscas feitas ficam em <saida>.feitas).
+// loja nova (nos quadros pequenos, pelo menos 2), então pouco fica escondido atrás do limite do Maps. Retoma de onde parou (as buscas feitas ficam em <saida>.feitas).
 // Se o Google pedir verificação humana, para e avisa: não contornar.
 import fs from 'node:fs';
 import { chromium } from 'playwright-core';
@@ -65,14 +65,14 @@ async function main() {
   for (const f of linhas(saida)) vistos.set(f.id, f);
   const feitas = new Map(linhas(saida + '.feitas').map((x) => [x.k, x]));
   const fila = TERMOS.map((t) => [t, Number(lat0), Number(lon0), 13]);
-  const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--disable-gpu'] });
+  const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--disable-gpu', '--disable-software-rasterizer', '--disable-webgl', '--disable-webgl2', '--disable-3d-apis'] }); // sem 3D: a lista vem igual e não pesa no PC
   const ctx = await b.newContext({ locale: 'pt-BR', viewport: { width: 1200, height: 900 } });
   await ctx.route('**/*', (r) => (['image', 'media', 'font'].includes(r.request().resourceType()) ? r.abort() : r.continue()));
   let parar = false, ocupados = 0;
   const falhas = new Map();
   // divide enquanto o quadro bate no teto ou ainda traz loja nova (no zoom aberto o Maps omite loja pequena)
   const dividir = ([t, la, lo, z], total, dentro, novas) => {
-    if (!dentro || z >= ZOOM_MAX || !(z < 14 || novas || total >= TETO)) return;
+    if (!dentro || z >= ZOOM_MAX || !(z < 14 || novas > (z > 14 ? 1 : 0) || (z < 15 && total >= TETO))) return;
     const passo = (156543 * Math.cos((la * Math.PI) / 180)) / 2 ** z / 111320; // graus por pixel
     const dy = (passo * 900) / 4, dx = (passo * 1200) / 4 / Math.cos((la * Math.PI) / 180);
     for (const a of [-1, 1]) for (const c of [-1, 1]) fila.push([t, +(la + a * dy).toFixed(5), +(lo + c * dx).toFixed(5), z + 1]);

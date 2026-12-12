@@ -65,7 +65,7 @@ async function plataforma(nome, [tipo, url, existe]) {
       fs.appendFileSync(saida, JSON.stringify({ plataforma: nome, url: url(s), titulo: (h.match(/<title[^>]*>([^<]*)/) || [])[1] || '', porFone, porCidade, nome: k }) + '\n');
     }
   };
-  await Promise.all([op(), op(), op()]);
+  await Promise.all(Array.from({ length: Number(process.env.ABAS || 3) }, op)); // plataforma que recusou: ABAS=1 SO=<nome>
   console.log(`${nome}: ${achadas} páginas existentes, ${daqui} com a cidade ou o telefone, ${erros} sem resposta${seguidos >= 25 ? ' (PAROU: bloqueio)' : ''}, faltaram ${fila.length}`);
 }
-await Promise.all(Object.entries(PLATAFORMAS).map(([n, p]) => plataforma(n, p)));
+await Promise.all(Object.entries(PLATAFORMAS).filter(([n]) => !process.env.SO || process.env.SO.split(',').includes(n)).map(([n, p]) => plataforma(n, p)));

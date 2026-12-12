@@ -88,7 +88,9 @@ test('Goomer: tamanho pelo nome ou pela descrição', () => {
   assert.deepEqual(tamanho('Alho roxo ½ kilo'), { n: 500, u: 'g' });
   assert.deepEqual(tamanho('Arroz 5 kilis'), { n: 5000, u: 'g' });
   assert.deepEqual(tamanho('Chocolate 50, gramas'), { n: 50, u: 'g' });
-  assert.deepEqual(tamanho('Coca cola 2 lt'), null);
+  assert.deepEqual(tamanho('Coca cola 2 lt'), { n: 2000, u: 'ml' });
+  assert.equal(tamanho('Skol 12 lt'), null); // 12 latas
+  assert.deepEqual(tamanho('Skol 269ml 2 lt'), { n: 269, u: 'ml' });
   assert.deepEqual(tamanho('Água 1,5 litros'), { n: 1500, u: 'ml' });
   assert.equal(tamanho('Meia dúzia'), null);
 });

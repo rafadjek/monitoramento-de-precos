@@ -1,0 +1,60 @@
+// Lojas achadas na varredura de 12/12/2026 (Mauá) e as ferramentas de leitura usadas nela.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { lerMenu as menuRevoada } from './collectors/adegarevoada.mjs';
+import { lerCatalogo } from './collectors/adegaevolucao.mjs';
+import { lerPagina } from './collectors/mercadodosdoces.mjs';
+import { lerMenu as menuGoomer, tamanho } from './collectors/goomer.mjs';
+import { datas } from './recon/perfis.mjs';
+import { fichas } from './recon/maps_cidade.mjs';
+
+const QUANDO = '2026-12-12T12:00:00.000Z';
+
+test('Adega Revoada: seção escondida, promoção do dia, item desligado e porção saem', () => {
+  const rows = menuRevoada({ menu: [
+    { nome: 'Cervejas', itens: [{ id: 'a', n: 'Skol lata 350ml', p: 4.5 }, { id: 'b', n: 'Brahma 350ml', p: 5, off: true }, { id: 'c', n: 'Copão', p: 20, cop: true }] },
+    { nome: 'Promoções do dia', itens: [{ id: 'd', n: 'Skol lata 350ml', p: 3 }] },
+    { nome: 'Vodkas', hide: true, itens: [{ id: 'e', n: 'Smirnoff 998ml', p: 40 }] },
+    { nome: 'Porções', itens: [{ id: 'f', n: 'Batata frita', p: 30 }] },
+  ] }, QUANDO);
+  assert.deepEqual(rows.map((r) => [r.name, r.price, r.size]), [['Skol lata 350ml', 4.5, '350ml']]);
+  assert.equal(rows[0].market, 'Adega Revoada');
+  assert.deepEqual(menuRevoada(null, QUANDO), []);
+});
+
+test('Adega Evolução: preço vem em centavos; arquivo sem a lista dá zero itens', () => {
+  const rows = lerCatalogo('window.PRODUTOS = [\n {"id":1,"nome":"Heineken 330ml","grupo":"Cervejas","centavos":799}\n];', QUANDO);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].price, 7.99);
+  assert.deepEqual(lerCatalogo('<html>fora do ar</html>', QUANDO), []);
+});
+
+test('Mercado dos Doces: esgotado, utensílio e faixa de preço saem; promoção traz o preço cheio', () => {
+  const bdi = (v) => `<span class="woocommerce-Price-amount amount"><bdi><span class="s">R&#36;</span>${v}</bdi></span>`;
+  const item = (estado, slug, nome, preco) => `<div class="product ${estado} x"><h3 class="post-title"><a href="https://l/produto/${slug}/">${nome}</a></h3><span class="price">${preco}</span></div>`;
+  const rows = lerPagina([
+    item('instock', 'bala', 'Bala Iogurte 600g', bdi('12,90')),
+    item('outofstock', 'bombom', 'Bombom 1kg', bdi('40,00')),
+    item('instock', 'forma', 'Forma de silicone', bdi('20,00')),
+    item('instock', 'choco', 'Chocolate 1,01kg', `<del>${bdi('50,00')}</del> <ins>${bdi('39,90')}</ins>`),
+    item('instock', 'granulado', 'Granulado', `${bdi('5,00')} – ${bdi('9,00')}`),
+  ].join('\n'), 'Doces', QUANDO);
+  assert.deepEqual(rows.map((r) => [r.name, r.price, r.listPrice, r.size]), [['Bala Iogurte 600g', 12.9, null, '600g'], ['Chocolate 1,01kg', 39.9, 50, '1.01kg']]);
+});
+
+test('Maps e perfis: resposta quebrada não derruba a varredura', () => {
+  assert.deepEqual(fichas('<html>'), []);
+  assert.deepEqual(fichas(")]}'\n[]"), []);
+  assert.deepEqual(datas('Foto em 3 de dezembro de 2026. Photo on November 5, 2025'), ['2026-12-03', '2025-11-05']);
+  assert.deepEqual(datas('sem data'), []);
+});
+
+test('Goomer de adega: combo, fardo, dose e tabacaria saem; "2LT" é lido como 2 litros', () => {
+  const p = (id, group_name, name, price_tag = 10) => ({ id, group_name, name, price_tag });
+  const json = { products: [p(1, 'Refrigerantes', 'Coca-Cola 2LT'), p(2, 'Combos', 'Vodka + energético'), p(3, 'Fardos', 'Amstel 269ml', 34), p(4, 'Cervejas', 'Skol fardo', 40), p(5, 'Whisky', 'Dose Red Label')] };
+  const cfg = { market: 'Adega Teste', scope: 't', site: 'https://x/', collectedAt: QUANDO };
+  const r = menuGoomer(json, { ...cfg, adega: true });
+  assert.deepEqual(r.rows.map((x) => [x.name, x.size]), [['Coca-Cola 2LT', '2l']]);
+  assert.deepEqual(tamanho('Água 1,5 LTS'), { n: 1500, u: 'ml' });
+  assert.deepEqual(tamanho('Suco 1 litro'), { n: 1000, u: 'ml' });
+});

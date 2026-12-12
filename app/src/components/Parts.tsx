@@ -154,6 +154,12 @@ const LOGOS: Record<string, { src?: string; bg?: string; word?: string; wordCls?
   'Adega Cabeça': { src: 'logos/adega-cabeca.png', k: 1.2 },
   'Vineteria': { src: 'logos/vineteria.png', k: 1.2 },
   'Boa Vista Conveniência': { src: 'logos/boa-vista-conveniencia.png', k: 1.2 },
+  // 12/12/2026: logo do próprio site ou cardápio; Revoada e Doidera não publicam um, então letreiro
+  'Adega Evolução': { src: 'logos/adega-evolucao.png', bg: '#F4E1CF', k: 1.4 },
+  'Adega RW': { src: 'logos/adega-rw.png', k: 1.4 },
+  'Mercado dos Doces': { src: 'logos/mercado-dos-doces.png', k: 1.4 },
+  'Adega Revoada': { word: 'Revoada', bg: '#1b1b1f', wordCls: 'font-display text-lg font-extrabold italic tracking-wide text-white' },
+  'Adega Doidera': { word: 'Doidera', bg: '#4A148C', wordCls: 'font-display text-lg font-extrabold italic tracking-wide text-white' },
   // 12/12/2026: lojas de bairro da varredura (foto de perfil da página; sem foto que sirva, letreiro na cor do tipo de loja)
   'Sacolão São Jorge': { src: 'logos/sacolao-sao-jorge.png', k: 1.2 },
   'Consulado do Churrasco': { src: 'logos/consulado-do-churrasco.png', k: 1.2 },

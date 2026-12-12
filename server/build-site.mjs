@@ -17,7 +17,7 @@ const index = { generatedAt: new Date().toISOString(), markets: [], retired: [] 
 // Trava contra preço velho: mercado de catálogo (coletado do site, sem validade por oferta) cuja coleta
 // mais recente passou do limite sai da comparação, em vez de mostrar preço antigo como se fosse de hoje.
 // Encarte e Instagram já saem pela validade de cada oferta. Limite em horas; MAX_AGE_HOURS sobrescreve (teste).
-const CATALOG_MARKETS = new Set(['Atacadão', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Tony BRJ Carnes', 'Swift', 'Adega Trindade', 'Adega Dublin', 'Adega Carvalho', 'Frukasu Hortifruti', 'Adega Top Fest', 'Pirata Adega', 'Nostravamos', 'Adega Cabeça', 'Adega Jeová', 'Estância Pet Shop', 'Vineteria', 'Boa Vista Conveniência', 'Polipet', 'CLB Hortifruti', 'Kawakami', 'Amigão', 'Drogaria São Paulo Lins', 'Swift Lins', 'Drogal', 'Mix Granel', 'Armazém Santa Terezinha', 'A Queijaria Mineira', 'Jhoy Pescados', 'Nissei', 'Farmácia Unimed Lins', 'Bardega Conveniência', 'Geladão Bebidas']);
+const CATALOG_MARKETS = new Set(['Atacadão', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Tony BRJ Carnes', 'Swift', 'Adega Trindade', 'Adega Dublin', 'Adega Carvalho', 'Frukasu Hortifruti', 'Adega Top Fest', 'Pirata Adega', 'Nostravamos', 'Adega Cabeça', 'Adega Jeová', 'Estância Pet Shop', 'Vineteria', 'Boa Vista Conveniência', 'Polipet', 'CLB Hortifruti', 'Kawakami', 'Amigão', 'Drogaria São Paulo Lins', 'Swift Lins', 'Drogal', 'Mix Granel', 'Armazém Santa Terezinha', 'A Queijaria Mineira', 'Jhoy Pescados', 'Nissei', 'Farmácia Unimed Lins', 'Bardega Conveniência', 'Geladão Bebidas', 'Adega Revoada', 'Adega Evolução', 'Adega RW', 'Adega Doidera', 'Mercado dos Doces']);
 const MAX_AGE_HOURS = Number(process.env.MAX_AGE_HOURS) > 0 ? Number(process.env.MAX_AGE_HOURS) : 48;
 const brDate = (t) => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
 
@@ -105,6 +105,11 @@ const STORE_LABEL = {
   'Adega Carvalho': 'consulta de preço do site da adega (R. Ohio, 101, Mauá)', // desde 12/12/2026
   // rodada de plataformas de 12/12/2026 (cardápio ou loja virtual com preço)
   'Frukasu Hortifruti': 'cardápio de entrega do hortifruti (R. Ribeirão Preto, 154, Matriz, Mauá)',
+  'Adega Revoada': 'cardápio do site da adega (R. Victório Chiarotti, 753, Jd. Mauá, Mauá)', // desde 12/12/2026
+  'Adega Evolução': 'cardápio do site da adega (Av. Barão de Mauá, 4197, Mauá)',
+  'Adega RW': 'cardápio de entrega da adega (R. Jacarandá, 122, Jd. Ipê, Mauá)',
+  'Adega Doidera': 'loja virtual da adega (R. Pérola, 173, Jd. Estrela, Mauá)',
+  'Mercado dos Doces': 'loja virtual (Av. Barão de Mauá, 797, Vila Bocaina, Mauá)',
   'Adega Top Fest': 'cardápio de entrega da adega (R. Antônio do Carmo, 35, Jd. Columbia, Mauá)',
   'Pirata Adega': 'cardápio de entrega da adega (R. Angelim Milanez, 478, Jd. Luzitano, Mauá)',
   Nostravamos: 'cardápio de entrega da distribuidora de bebidas (Av. Pres. Castelo Branco, 645, Jd. Zaíra, Mauá)',
@@ -151,6 +156,7 @@ const CITIES = {
   'Mercado Tudo Bom': ['Mauá'], 'Max Carnes Oratório': ['Mauá'],
   'Adega Trindade': ['Mauá'], 'Adega Dublin': ['Mauá'], 'Adega Carvalho': ['Mauá'], Polipet: ['Mauá'], 'CLB Hortifruti': ['Mauá'],
   'Armazém Santa Terezinha': ['Mauá'], 'A Queijaria Mineira': ['Mauá'], 'Jhoy Pescados': ['Ribeirão Pires'],
+  'Adega Revoada': ['Mauá'], 'Adega Evolução': ['Mauá'], 'Adega RW': ['Mauá'], 'Adega Doidera': ['Mauá'], 'Mercado dos Doces': ['Mauá'],
   'Frukasu Hortifruti': ['Mauá'], 'Adega Top Fest': ['Mauá'], 'Pirata Adega': ['Mauá'], Nostravamos: ['Mauá'], 'Adega Jeová': ['Mauá'], 'Adega Cabeça': ['Ribeirão Pires'], 'Estância Pet Shop': ['Ribeirão Pires'],
   // Lins (cada cidade é independente no filtro "Cidades" do site)
   Kawakami: ['Lins'], Avenida: ['Lins'], 'Amigão': ['Lins'], 'Drogaria São Paulo Lins': ['Lins'], 'Swift Lins': ['Lins'], Drogal: ['Lins'], 'Mix Granel': ['Lins'],

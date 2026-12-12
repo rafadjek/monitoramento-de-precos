@@ -10,7 +10,7 @@ import { parsePack } from '../group.mjs';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
 export const SECAO_FORA = /tabac|cigarr|cop[aã]o|combo|caixa|narguil/i;
-export const NOME_FORA = /\bcombo|\bkit\b|cigarr|\bseda\b|ess[eê]ncia|narguil|isqueiro|piteira|tabaco|carv[aã]o de narguil|rosh|papel de enrolar/i;
+export const NOME_FORA = /\bcombo|\bkit\b|cigarr|\bma[cç]o\b|rothmans|dunhill|marlboro|lucky strike|car?lton|gudan|\bseda\b|ess[eê]ncia|narguil|isqueiro|piteira|tabaco|carv[aã]o de narguil|rosh|papel de enrolar/i;
 
 const limpa = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 const sem = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();

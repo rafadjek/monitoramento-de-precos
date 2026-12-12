@@ -16,9 +16,11 @@
 // a cada SOCIAL_MIN_HORAS (4 h); (2) só pede os posts desde a última coleta com resultado (menos 12 h de folga), não os
 // 7 dias inteiros; (3) os posts das coletas anteriores ficam no manifesto até 7 dias depois de publicados (o leitor
 // usa o cache e o site, as páginas já baixadas). Mercado novo na lista ou SOCIAL_FORCE=1: janela inteira de 7 dias.
-// Estado em social-status.json (campo "ultima"). Na nuvem a pré-checagem grátis do Instagram falha sempre (o
+// Estado em social-status.json (campo "ultima"). 12/12: cada perfil tem o seu ritmo (social-vez.mjs; estado no campo
+// "perfis"): quem teve oferta lida é consultado todo dia; quem só posta, a cada 5 dias; quem está parado, a cada 14. Na nuvem a pré-checagem grátis do Instagram falha sempre (o
 // Instagram recusa os servidores do GitHub), então é a coleta incremental que segura o gasto.
 import { dataDoCodigo } from './instagram-data.mjs';
+import { vez } from './social-vez.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,8 +37,8 @@ const SINCE = Date.now() - DAYS * 86400e3;
 const MIN_HORAS = Number(process.env.SOCIAL_MIN_HORAS || 4); // intervalo mínimo entre coletas pagas da mesma rede
 const FORCE = !!process.env.SOCIAL_FORCE;
 let JANELA = SINCE; // início da janela pedida ao serviço nesta rede (muda em collect)
-const diasJanela = () => Math.max(1, Math.ceil((Date.now() - JANELA) / 86400e3 - 0.01));
-const postsPorPerfil = () => (diasJanela() <= 2 ? 3 : 6); // serviço sem filtro de data (Bright Data): menos posts quando a janela é curta
+let VEZ = {}; // mercado -> { dias, posts } desta rede nesta rodada (social-vez.mjs)
+const postsDe = (market) => VEZ[market]?.posts ?? 6; // serviço que cobra por post (Bright Data)
 const KEYS = { apify: process.env.APIFY_TOKEN, brightdata: process.env.BRIGHTDATA_TOKEN, scrapecreators: process.env.SCRAPECREATORS_KEY, socialcrawl: process.env.SOCIALCRAWL_KEY, crawlbase: process.env.CRAWLBASE_TOKEN };
 // STUK: o próprio site diz que sai um jornal novo por dia, então vale no dia do post.
 const MARKETS = {
@@ -261,15 +263,22 @@ function findImages(obj, out = []) {
 // ---------- serviços: cada um devolve posts no formato { market, net, code, when, link, images, owner } ----------
 async function apify(net) {
   const actor = net === 'ig' ? 'apify~instagram-post-scraper' : 'apify~facebook-posts-scraper';
-  const input = net === 'ig'
-    ? { username: Object.values(TARGETS).map((m) => m.ig), resultsLimit: 6, onlyPostsNewerThan: `${diasJanela()} days` }
-    : { startUrls: Object.values(TARGETS).filter((m) => m.fb).map((m) => ({ url: m.fb })), resultsLimit: 6, onlyPostsNewerThan: `${diasJanela()} days` };
-  const r = await fetch(`https://api.apify.com/v2/acts/${actor}/run-sync-get-dataset-items?token=${KEYS.apify}&timeout=280`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input), signal: AbortSignal.timeout(320000),
-  });
-  if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).slice(0, 160)}`);
-  const items = await r.json();
-  return (Array.isArray(items) ? items : []).map((p) => {
+  // o filtro de data vale para o pedido inteiro: um pedido por tamanho de janela
+  const janelas = new Map();
+  for (const [k, m] of Object.entries(TARGETS)) { const d = VEZ[k]?.dias ?? DAYS; janelas.set(d, [...(janelas.get(d) || []), m]); }
+  const items = [];
+  for (const [dias, ms] of janelas) {
+    const input = net === 'ig'
+      ? { username: ms.map((m) => m.ig), resultsLimit: 6, onlyPostsNewerThan: `${dias} days` }
+      : { startUrls: ms.map((m) => ({ url: m.fb })), resultsLimit: 6, onlyPostsNewerThan: `${dias} days` };
+    const r = await fetch(`https://api.apify.com/v2/acts/${actor}/run-sync-get-dataset-items?token=${KEYS.apify}&timeout=280`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input), signal: AbortSignal.timeout(320000),
+    });
+    if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).slice(0, 160)}`);
+    const j = await r.json();
+    if (Array.isArray(j)) items.push(...j);
+  }
+  return items.map((p) => {
     if (net === 'ig') {
       const imgs = [...(p.childPosts || []).filter((c) => c.type !== 'Video').map((c) => c.displayUrl), ...(p.images || [])];
       if (!imgs.length && p.type !== 'Video') imgs.push(p.displayUrl);
@@ -284,9 +293,7 @@ async function apify(net) {
 async function brightdata(net) {
   // Web Scraper API: posts recentes de cada perfil ("discover by url"); se demorar, vira snapshot e é consultado depois
   const ds = net === 'ig' ? 'gd_lk5ns7kz21pck8jpis' : 'gd_lkaxegm826bjpoo9m5';
-  const urls = net === 'ig' ? Object.values(TARGETS).map((m) => `https://www.instagram.com/${m.ig}/`) : Object.values(TARGETS).filter((m) => m.fb).map((m) => m.fb);
-  const d = new Date(SINCE);
-  const start = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}-${d.getFullYear()}`;
+  const pedidos = Object.entries(TARGETS).map(([k, m]) => ({ url: net === 'ig' ? `https://www.instagram.com/${m.ig}/` : m.fb, num_of_posts: postsDe(k) }));
   const H = { Authorization: `Bearer ${KEYS.brightdata}`, 'Content-Type': 'application/json' };
   // Pacote que não ficou pronto na rodada anterior: o Bright Data termina e cobra mesmo assim, então ele é buscado
   // antes de pedir outro (12/12/2026: o Facebook, com ~50 páginas, passava dos 2,7 min de espera todo dia e nada entrava)
@@ -294,14 +301,14 @@ async function brightdata(net) {
   if (pend?.id && Date.now() - Date.parse(pend.em) < 36 * 3600e3) {
     const rp = await fetch(`https://api.brightdata.com/datasets/v3/snapshot/${pend.id}?format=json`, { headers: H, signal: AbortSignal.timeout(60000) }).catch(() => null);
     if (rp?.status === 202) { (STATUS.pendentes ??= {})[net] = pend; throw new Error(`snapshot ${pend.id} da rodada anterior ainda em andamento; sem pedir outro`); }
-    if (rp?.ok) { console.log(`  ${net}: brightdata, pacote pendente ${pend.id} (pedido em ${pend.em}) pronto`); PEDIDO_EM[net] = pend.em; return postsBright(await rp.json(), net); }
+    if (rp?.ok) { console.log(`  ${net}: brightdata, pacote pendente ${pend.id} (pedido em ${pend.em}) pronto`); PEDIDO_EM[net] = pend.em; PEDIDO_ALVOS[net] = pend.alvos; return postsBright(await rp.json(), net); }
   }
   // Instagram: descoberta por endereço do perfil, sempre assíncrona (/trigger + consulta do snapshot).
   // Facebook: o dataset de posts de página é "coleta por endereço" (/scrape). O formato de start_date não é documentado: o filtro de data fica do nosso lado.
   let r;
   if (net === 'ig') {
     r = await fetch(`https://api.brightdata.com/datasets/v3/trigger?dataset_id=${ds}&notify=false&include_errors=true&type=discover_new&discover_by=url`, {
-      method: 'POST', headers: H, body: JSON.stringify({ input: urls.map((url) => ({ url, num_of_posts: postsPorPerfil() })), limit_per_input: null }), signal: AbortSignal.timeout(60000),
+      method: 'POST', headers: H, body: JSON.stringify({ input: pedidos, limit_per_input: null }), signal: AbortSignal.timeout(60000),
     });
     if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).slice(0, 160)}`);
     const idIg = (await r.json()).snapshot_id;
@@ -309,7 +316,7 @@ async function brightdata(net) {
     r = { status: 202, json: async () => ({ snapshot_id: idIg }) };
   } else {
     r = await fetch(`https://api.brightdata.com/datasets/v3/scrape?dataset_id=${ds}&format=json&include_errors=true`, {
-      method: 'POST', headers: H, body: JSON.stringify(urls.map((url) => ({ url, num_of_posts: postsPorPerfil() }))), signal: AbortSignal.timeout(180000),
+      method: 'POST', headers: H, body: JSON.stringify(pedidos), signal: AbortSignal.timeout(180000),
     });
   }
   if (r.status === 202) {
@@ -321,7 +328,7 @@ async function brightdata(net) {
       r = await fetch(`https://api.brightdata.com/datasets/v3/snapshot/${id}?format=json`, { headers: H, signal: AbortSignal.timeout(20000) });
       if (r.status !== 202) break;
     }
-    if (r.status === 202) { (STATUS.pendentes ??= {})[net] = { id, em: new Date().toISOString() }; throw new Error(`snapshot ${id} ainda em andamento depois de ${Math.round(tentativas / 6)} min (fica para a próxima rodada)`); }
+    if (r.status === 202) { (STATUS.pendentes ??= {})[net] = { id, em: new Date().toISOString(), alvos: Object.keys(TARGETS) }; throw new Error(`snapshot ${id} ainda em andamento depois de ${Math.round(tentativas / 6)} min (fica para a próxima rodada)`); }
   }
   if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).slice(0, 160)}`);
   return postsBright(await r.json(), net);
@@ -445,9 +452,11 @@ async function precheck(handles) {
   let browser;
   try {
     const { chromium } = await import('playwright-core');
-    browser = await chromium.launch({ executablePath: CHROME, headless: true });
+    browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--disable-gpu'] });
     const ctx = await browser.newContext({ locale: 'pt-BR', viewport: { width: 1200, height: 1000 } });
+    let ruins = 0; // na nuvem o Instagram recusa todos: 4 falhas seguidas e desiste (antes eram ~12 min perdidos por rodada)
     for (const h of handles) {
+      if (ruins >= 4) { out[h] = { ok: false, motivo: 'Instagram recusou os 4 anteriores' }; continue; }
       const page = await ctx.newPage();
       try {
         await page.goto(`https://www.instagram.com/${h}/`, { waitUntil: 'domcontentloaded', timeout: 30000 });
@@ -458,6 +467,7 @@ async function precheck(handles) {
         // sem posts, ou nenhum com data legível: página bloqueada ou mudou -> não confiar
         out[h] = posts.length && dates.length ? { ok: true, posts, latest: dates[dates.length - 1] } : { ok: false, motivo: posts.length ? 'sem data no texto alternativo' : 'nenhum post visível (login/bloqueio?)' };
       } catch (e) { out[h] = { ok: false, motivo: String(e.message).slice(0, 100) }; }
+      ruins = out[h].ok ? 0 : ruins + 1;
       await page.close();
       await sleep(1500);
     }
@@ -486,36 +496,43 @@ const CONFIAVEIS = new Set(['apify', 'brightdata']);
 const STATUS_FILE = path.join(DIR, 'social-status.json');
 const ULTIMA = readJson(STATUS_FILE, {}).ultima || {}; // { ig: { em, alvos }, fb: { em, alvos } }: última coleta com post
 const ULTIMA_NOVA = {};
-const PEDIDO_EM = {};
+const PEDIDO_EM = {}, PEDIDO_ALVOS = {};
 const PENDENTES = readJson(STATUS_FILE, {}).pendentes || {}; // { ig|fb: { id, em } }: pacote do Bright Data que não ficou pronto
-// Decide se a rede é consultada agora e desde quando
-function plano(net, alvos) {
-  const u = ULTIMA[net];
-  if (FORCE || !u?.em || alvos.some((m) => !(u.alvos || []).includes(m))) return { desde: SINCE };
-  const t = Date.parse(u.em);
-  if (Date.now() - t < MIN_HORAS * 3600e3) return { pular: true, em: u.em };
-  return { desde: Math.max(SINCE, t - 12 * 3600e3) };
+// Estado de cada perfil: { 'ig|Mercado': { post, visto, oferta } }. "oferta" vem do relatório da última leitura.
+const PERFIS = readJson(STATUS_FILE, {}).perfis || {};
+{
+  const leitura = readJson(path.join(DIR, 'encartes.leitura.json'), {});
+  for (const [k, m] of Object.entries(MARKETS)) {
+    if (!(leitura.porMercado?.[k]?.gravados > 0)) continue;
+    for (const net of ['ig', 'fb']) if (m[net]) (PERFIS[`${net}|${k}`] ??= {}).oferta = leitura.finishedAt || new Date().toISOString();
+  }
 }
+const vezDe = (net, k) => (FORCE ? { dias: DAYS, posts: 6 } : vez(PERFIS[`${net}|${k}`], { sempre: MARKETS[k].segment !== 'bairro', minHoras: MIN_HORAS, maxDias: DAYS }));
 async function collect(net) {
   const rede = net === 'ig' ? 'instagram' : 'facebook';
   // todos os mercados com perfil nesta rede; os de bairro no Instagram só se a pré-checagem achou post novo
   const comPerfil = Object.entries(MARKETS).filter(([, m]) => (net === 'ig' ? m.ig : m.fb));
-  TARGETS = Object.fromEntries(comPerfil.filter(([, m]) => net !== 'ig' || m.segment !== 'bairro' || hasNew(PRE[m.ig], vistos[m.ig])));
-  if (!Object.keys(TARGETS).length) { console.log(`  ${rede}: nenhum perfil para consultar`); return []; }
-  const alvos = comPerfil.map(([k]) => k);
-  const pl = plano(net, alvos);
-  if (pl.pular) { console.log(`  ${rede}: coletado em ${pl.em}, há menos de ${MIN_HORAS} h; ficam os posts anteriores`); STATUS.servicos.push({ net, pulado: `menos de ${MIN_HORAS} h` }); TARGETS = {}; return []; }
-  JANELA = pl.desde;
-  console.log(`  ${rede}: ${Object.keys(TARGETS).length} perfis, posts desde ${new Date(JANELA).toISOString()} (${diasJanela()} dia(s))`);
-  // pacote pendente: a coleta vale desde a hora em que foi pedido, para os posts seguintes entrarem na próxima janela
-  const marcar = (n) => { if (n) ULTIMA_NOVA[net] = { em: PEDIDO_EM[net] || new Date().toISOString(), alvos }; };
+  VEZ = Object.fromEntries(comPerfil.map(([k]) => [k, vezDe(net, k)]).filter(([, v]) => v));
+  TARGETS = Object.fromEntries(comPerfil.filter(([k, m]) => VEZ[k] && (net !== 'ig' || m.segment !== 'bairro' || hasNew(PRE[m.ig], vistos[m.ig]))));
+  const alvos = Object.keys(TARGETS);
+  if (!alvos.length) { console.log(`  ${rede}: nenhum perfil na vez`); STATUS.servicos.push({ net, pulado: 'nenhum perfil na vez' }); return []; }
+  JANELA = Date.now() - Math.max(...alvos.map((k) => VEZ[k].dias)) * 86400e3;
+  console.log(`  ${rede}: ${alvos.length} de ${comPerfil.length} perfis na vez (${alvos.reduce((n, k) => n + VEZ[k].posts, 0)} posts no máximo)`);
+  // pacote pendente: a coleta vale desde a hora em que foi pedido, e só para quem foi pedido nele
+  const marcar = (n) => {
+    if (!n) return;
+    const em = PEDIDO_EM[net] || new Date().toISOString();
+    ULTIMA_NOVA[net] = { em, alvos: PEDIDO_ALVOS[net] || alvos };
+    for (const k of ULTIMA_NOVA[net].alvos) if (MARKETS[k]) (PERFIS[`${net}|${k}`] ??= {}).visto = em;
+  };
+  const anotar = (posts) => { for (const p of posts) if (p.market && p.when && !p.noDate) { const s = (PERFIS[`${net}|${p.market}`] ??= {}); if (!(s.post >= p.when)) s.post = p.when; } return posts; };
   if (MOCK) { const ps = readJson(MOCK, []).filter((p) => p.net === net && TARGETS[p.market] && recent(p.when) && Date.parse(p.when) >= JANELA).map((p) => ({ ...p, via: 'mock' })); marcar(ps.length); return ps; }
   for (const [name, fn] of SERVICES) {
     if (!KEYS[name] || SKIP.has(name)) continue;
     try {
-      const posts = (await fn(net)).filter((p) => p.market && recent(p.when));
+      const posts = anotar(await fn(net)).filter((p) => p.market && recent(p.when));
       console.log(`  ${rede}: ${name} trouxe ${posts.length} posts recentes`);
-      STATUS.servicos.push({ net, name, posts: posts.length, dias: diasJanela() });
+      STATUS.servicos.push({ net, name, posts: posts.length, perfis: alvos.length });
       marcar(posts.length);
       if (posts.length || CONFIAVEIS.has(name)) return posts.map((p) => ({ ...p, via: name }));
     } catch (e) {
@@ -536,12 +553,11 @@ const dailyUntil = (iso) => {
   return endOfDay(new Date(t + (horaBrt >= 12 ? 24 * 3600e3 : 0)).toISOString());
 };
 // Pré-checagem dos perfis de bairro (grátis). SOCIAL_SEM_PRECHECK=1 desliga (volta a chamar o serviço sempre).
-const bairroHandles = Object.values(MARKETS).filter((m) => m.segment === 'bairro' && m.ig).map((m) => m.ig);
-const igPulado = plano('ig', Object.entries(MARKETS).filter(([, m]) => m.ig).map(([k]) => k)).pular;
-if (bairroHandles.length && !process.env.SOCIAL_SEM_PRECHECK && !igPulado) {
+const bairroHandles = Object.entries(MARKETS).filter(([k, m]) => m.segment === 'bairro' && m.ig && vezDe('ig', k)).map(([, m]) => m.ig);
+if (bairroHandles.length && !process.env.SOCIAL_SEM_PRECHECK) {
   PRE = await precheck(bairroHandles);
   for (const [market, m] of Object.entries(MARKETS)) {
-    if (m.segment !== 'bairro' || !m.ig) continue;
+    if (m.segment !== 'bairro' || !m.ig || !PRE[m.ig]) continue;
     const r = PRE[m.ig];
     const novo = hasNew(r, vistos[m.ig]);
     console.log(`  pré-checagem ${m.ig}: ${r.ok ? `${r.posts.length} posts, último ${r.latest}` : `falhou (${r.motivo})`} -> ${novo ? 'consultar serviço' : 'sem post novo, não gasta crédito'}`);
@@ -623,6 +639,7 @@ for (const name of String(process.env.SOCIAL_TEST || '').split(',').map((x) => x
   catch (e) { STATUS.servicos.push({ teste: name, net: 'ig', erro: String(e.message).slice(0, 200) }); }
 }
 STATUS.ultima = { ...ULTIMA, ...ULTIMA_NOVA };
+STATUS.perfis = Object.fromEntries(Object.entries(PERFIS).filter(([k]) => MARKETS[k.slice(3)]?.[k.slice(0, 2)]));
 fs.writeFileSync(STATUS_FILE, JSON.stringify(STATUS, null, 1));
 const by = manifest.reduce((acc, x) => ((acc[x.market] = (acc[x.market] || 0) + x.images.length), acc), {});
 console.log(`social: ${manifest.length} posts com imagem`, JSON.stringify(by));

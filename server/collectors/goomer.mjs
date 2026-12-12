@@ -7,9 +7,12 @@
 // Hortifruti vendido por peso ("meio kg", "250 gr") vira preço do quilo, como nos mercados, com o pacote na condição.
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { NOME_FORA as NOME_FORA_ADEGA } from './olaclick.mjs';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
 const GRUPO_FORA = /cesta/i;
+// adega: combo, copão e fardo sem a quantidade ("AMSTEL 269ML" a R$ 34 na seção Fardos) não comparam com a lata
+const GRUPO_FORA_ADEGA = /combo|cop[aã]o|fardo|tabac|narguil|\bdose|drink|por[cç]/i;
 const NOME_FORA = /\bcesta\b|\bkit\b|\bcombo\b|agendamento/i; // "somente com AGENDAMENTO" (R$ 0,01) é aviso, não produto
 const GRUPO_PESO = /frutas?$|legumes|verduras/i; // "Suco Natural [FRUTAS]" não: o fim do nome é "]"
 
@@ -20,7 +23,9 @@ const sem = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 export function tamanho(texto) {
   const t = sem(texto);
   if (/\b(meio|1\/2|½) ?(kg|kilo|quilo)/.test(t) || /½ ?(kg|kilo)/.test(texto)) return { n: 500, u: 'g' };
-  const m = [...t.matchAll(/(\d+(?:[.,]\d+)?),? ?(kg|kilos?|kilis|quilos?|gramas|gr|g|ml|litros?|l)\b/g)].pop();
+  // "2 LT" é 2 litros, mas "Skol 269ml 12 LT" são 12 latas: LT só vale até 3 e sozinho
+  const todos = [...t.matchAll(/(\d+(?:[.,]\d+)?),? ?(kg|kilos?|kilis|quilos?|gramas|gr|g|ml|litros?|lts?|l)\b/g)];
+  const m = todos.filter((x) => !/^lts?$/.test(x[2]) || (todos.length === 1 && Number(x[1].replace(',', '.')) <= 3)).pop();
   if (!m) return null;
   const n = Number(m[1].replace(',', '.'));
   const u = m[2];
@@ -35,7 +40,7 @@ const fmtTam = ({ n, u }) => (n >= 1000 ? `${String(n / 1000).replace('.', ',')}
 const categoria = (g, nome) => (/padaria/i.test(g) ? (/(bolos?|p[aã]o|p[aã]es|bolinhos?|brioche)/i.test(nome) ? 'Mercearia > Padaria' : null) : /suco/i.test(g) ? 'Bebidas > Sucos naturais' : /sorvete/i.test(g) ? 'Congelados > Sorvetes' : g);
 
 /** Lê o JSON do cardápio e devolve as linhas no formato dos coletores (função pura, testada). */
-export function lerMenu(json, { market, scope, site, collectedAt }) {
+export function lerMenu(json, { market, scope, site, collectedAt, adega = false }) {
   if (!Array.isArray(json?.products)) return null;
   const rows = new Map();
   const fora = { grupo: 0, nome: 0, semPreco: 0 };
@@ -43,8 +48,8 @@ export function lerMenu(json, { market, scope, site, collectedAt }) {
     const grupo = limpa(p.group_name);
     const name = limpa(p.name);
     if (!name) continue;
-    if (GRUPO_FORA.test(grupo)) { fora.grupo++; continue; }
-    if (NOME_FORA.test(name)) { fora.nome++; continue; }
+    if (GRUPO_FORA.test(grupo) || (adega && GRUPO_FORA_ADEGA.test(grupo))) { fora.grupo++; continue; }
+    if (NOME_FORA.test(name) || (adega && (NOME_FORA_ADEGA.test(name) || /\bfardo|cop[aã]o|\bdose/i.test(name)))) { fora.nome++; continue; }
     // Mais de um preço: sabores ao mesmo preço contam como um; granel ("100g" / "1kg") entra pelo preço do kg.
     // Fora isso (tamanhos ou marcas com preços diferentes, ou "a partir de" sem opções) não dá para saber o que custa o quê.
     const opcoes = p.prices ?? [];
@@ -114,7 +119,7 @@ export function lerMenu(json, { market, scope, site, collectedAt }) {
 }
 
 /** Baixa o cardápio da loja e grava data/extraido/<arquivo>.json. Sai com erro (o run-all mantém o anterior) se falhar. */
-export async function coletarGoomer({ slug, market, scope, arquivo }) {
+export async function coletarGoomer({ slug, market, scope, arquivo, adega = false }) {
   const tag = arquivo;
   const site = `https://${slug}.goomer.app/`;
   // a conexão com a Goomer às vezes não abre em 10 s (visto no PC em 06/12): até 3 tentativas, com 5 e 15 s de espera
@@ -136,7 +141,7 @@ export async function coletarGoomer({ slug, market, scope, arquivo }) {
   if (!url) { console.error(`${tag}: endereço do cardápio não achado (a página mudou?); mantendo arquivo anterior`); process.exit(1); }
   const r = await pega(url, 'application/json');
   if (!r.ok) { console.error(`${tag}: cardápio HTTP ${r.status}; mantendo arquivo anterior`); process.exit(1); }
-  const lido = lerMenu(await r.json().catch(() => null), { market, scope, site, collectedAt: new Date().toISOString() });
+  const lido = lerMenu(await r.json().catch(() => null), { market, scope, site, adega, collectedAt: new Date().toISOString() });
   if (!lido) { console.error(`${tag}: cardápio fora do formato esperado; mantendo arquivo anterior`); process.exit(1); }
   if (!lido.rows.length) { console.error(`${tag}: nenhum produto; mantendo arquivo anterior`); process.exit(1); }
   const dir = fileURLToPath(new URL('../data/extraido/', import.meta.url));
