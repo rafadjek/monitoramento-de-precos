@@ -1,5 +1,5 @@
 {
- "startedAt": "2026-12-12T15:58:55.644Z",
+ "startedAt": "2026-12-12T16:12:02.616Z",
  "pages": [
   {
    "market": "Assaí",
@@ -190,7 +190,7 @@
    "offerId": "encarte-2026-12-12",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004977649.jpg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 2,
    "model": "ocr+groq:openai/gpt-oss-120b",
    "reader": "ocr+groq:openai/gpt-oss-120b"
@@ -200,7 +200,7 @@
    "offerId": "encarte-2026-12-12",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004977650.jpg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 2,
    "model": "gemini-flash-lite-latest",
    "reader": "gemini",
@@ -211,7 +211,7 @@
    "offerId": "encarte-2026-12-12",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004977651.jpg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 2,
    "model": "ocr+gemma-4-31b-it",
    "reader": "ocr+gemma-4-31b-it"
@@ -221,7 +221,7 @@
    "offerId": "encarte-2026-12-12",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004977865.jpg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 1,
    "model": "ocr+groq:openai/gpt-oss-120b",
    "reader": "ocr+groq:openai/gpt-oss-120b"
@@ -231,7 +231,7 @@
    "offerId": "encarte-2026-12-12",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004977866.jpg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 4,
    "model": "ocr+groq:openai/gpt-oss-120b",
    "reader": "ocr+groq:openai/gpt-oss-120b"
@@ -241,7 +241,7 @@
    "offerId": "encarte-2026-12-12",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004977867.jpg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 4,
    "model": "ocr+gemma-4-31b-it",
    "reader": "ocr+gemma-4-31b-it"
@@ -251,7 +251,7 @@
    "offerId": "encarte-2026-12-12",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004977868.jpg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 3,
    "model": "ocr+groq:openai/gpt-oss-120b",
    "reader": "ocr+groq:openai/gpt-oss-120b"
@@ -261,7 +261,7 @@
    "offerId": "encarte-2026-12-12",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004979329.jpg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 2,
    "model": "ocr+groq:openai/gpt-oss-120b",
    "reader": "ocr+groq:openai/gpt-oss-120b"
@@ -271,7 +271,7 @@
    "offerId": "encarte-2026-12-12",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004979385.jpg",
    "ok": true,
-   "cached": false,
+   "cached": true,
    "products": 2,
    "model": "ocr+groq:openai/gpt-oss-120b",
    "reader": "ocr+groq:openai/gpt-oss-120b"
@@ -2806,8 +2806,8 @@
    "gravados": 259
   }
  },
- "finishedAt": "2026-12-12T16:07:31.453Z",
- "newReads": 9,
+ "finishedAt": "2026-12-12T16:12:02.696Z",
+ "newReads": 0,
  "readerMode": "ocr-primeiro",
  "porLeitor": {
   "ocr": 8,
