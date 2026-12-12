@@ -17,7 +17,7 @@ const index = { generatedAt: new Date().toISOString(), markets: [], retired: [] 
 // Trava contra preço velho: mercado de catálogo (coletado do site, sem validade por oferta) cuja coleta
 // mais recente passou do limite sai da comparação, em vez de mostrar preço antigo como se fosse de hoje.
 // Encarte e Instagram já saem pela validade de cada oferta. Limite em horas; MAX_AGE_HOURS sobrescreve (teste).
-const CATALOG_MARKETS = new Set(['Atacadão', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Tony BRJ Carnes', 'Swift', 'Adega Trindade', 'Adega Dublin', 'Polipet', 'CLB Hortifruti', 'Kawakami', 'Amigão', 'Drogaria São Paulo Lins', 'Swift Lins', 'Drogal', 'Mix Granel', 'Armazém Santa Terezinha', 'A Queijaria Mineira', 'Jhoy Pescados', 'Nissei', 'Farmácia Unimed Lins', 'Bardega Conveniência', 'Geladão Bebidas']);
+const CATALOG_MARKETS = new Set(['Atacadão', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Tony BRJ Carnes', 'Swift', 'Adega Trindade', 'Adega Dublin', 'Adega Carvalho', 'Polipet', 'CLB Hortifruti', 'Kawakami', 'Amigão', 'Drogaria São Paulo Lins', 'Swift Lins', 'Drogal', 'Mix Granel', 'Armazém Santa Terezinha', 'A Queijaria Mineira', 'Jhoy Pescados', 'Nissei', 'Farmácia Unimed Lins', 'Bardega Conveniência', 'Geladão Bebidas']);
 const MAX_AGE_HOURS = Number(process.env.MAX_AGE_HOURS) > 0 ? Number(process.env.MAX_AGE_HOURS) : 48;
 const brDate = (t) => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
 
@@ -102,6 +102,7 @@ const STORE_LABEL = {
   // adegas (cardápio OlaClick) e pet shop (site da Polipet), desde 05/12/2026
   'Adega Trindade': 'cardápio online da adega (R. Evaristo Basso, 30, Jd. Itapark Velho, Mauá)',
   'Adega Dublin': 'cardápio online da adega (Av. Barão de Mauá, 2266 A, Jd. Maringá, Mauá)',
+  'Adega Carvalho': 'consulta de preço do site da adega (R. Ohio, 101, Mauá)', // desde 12/12/2026
   Polipet: 'preço do site; a loja de Mauá (Av. Barão de Mauá, 3243) pode cobrar outro',
   // hortifruti de bairro (cardápio Goomer), desde 06/12/2026
   'CLB Hortifruti': 'cardápio de entrega do hortifruti (R. Clodoaldo Portugal Caribé, 673, Vila Assis Brasil, Mauá)',
@@ -138,7 +139,7 @@ const CITIES = {
   'Família Lima': ['Mauá', 'Ribeirão Pires'], 'Mercado Capital': ['Mauá'], 'Mercadinho Parceiro': ['Mauá'],
   'Mercado Baratinho': ['Mauá'], 'Carnes Santana': ['Mauá'],
   'Mercado Tudo Bom': ['Mauá'], 'Max Carnes Oratório': ['Mauá'],
-  'Adega Trindade': ['Mauá'], 'Adega Dublin': ['Mauá'], Polipet: ['Mauá'], 'CLB Hortifruti': ['Mauá'],
+  'Adega Trindade': ['Mauá'], 'Adega Dublin': ['Mauá'], 'Adega Carvalho': ['Mauá'], Polipet: ['Mauá'], 'CLB Hortifruti': ['Mauá'],
   'Armazém Santa Terezinha': ['Mauá'], 'A Queijaria Mineira': ['Mauá'], 'Jhoy Pescados': ['Ribeirão Pires'],
   // Lins (cada cidade é independente no filtro "Cidades" do site)
   Kawakami: ['Lins'], Avenida: ['Lins'], 'Amigão': ['Lins'], 'Drogaria São Paulo Lins': ['Lins'], 'Swift Lins': ['Lins'], Drogal: ['Lins'], 'Mix Granel': ['Lins'],
@@ -146,6 +147,16 @@ const CITIES = {
   // Instagram/Facebook de Lins (social.mjs)
   'Serve Mais Lins': ['Lins'], 'Supermercado Schiavon': ['Lins'], 'Bandeirantes Supermercados': ['Lins'], 'Casa Hirata': ['Lins'], 'Yassuda Supermercados': ['Lins'], 'Epa Supermercado Lins': ['Lins'], 'Bom Preço Lins': ['Lins'], 'Mercado Soberano': ['Lins'], 'Supermercado Yasi': ['Lins'], 'Armazém Cravo e Canela': ['Lins'], 'Shopping dos Frios': ['Lins'], 'Lins Frios': ['Lins'], 'SOS da Sussu': ['Lins'], 'Mini Mercado Cardoso': ['Lins'], 'Mercearia do Marcinho': ['Lins'], 'Mercado Renascer': ['Lins'], 'Mercado 2 Irmãos': ['Lins'], 'Mercado São Benedito': ['Lins'], 'Quitanda Casa das Frutas': ['Lins'], 'Frutaria Lins': ['Lins'], 'Quitanda Nossa Senhora de Fátima': ['Lins'], 'Atos Distribuidora': ['Lins'], 'Ultra Popular Lins': ['Lins'], 'Drogaria Vida Lins': ['Lins'], 'Farmelhor Lins': ['Lins'], 'Farmácia Paulista Lins': ['Lins'], 'Drogaria São Lucas': ['Lins'], 'Drogaria Popular Lins': ['Lins'], 'Farmácia Nossa Senhora de Fátima': ['Lins'], 'Poupaqui Lins': ['Lins'], 'RM Farma Lins': ['Lins'], 'Drogaria Total Boa Vista': ['Lins'], 'VitaPharma Lins': ['Lins'], 'Carne e Cia Lins': ['Lins'], 'Diabase Casa de Carnes': ['Lins'], 'Pavoni Carnes': ['Lins'], 'Casa de Carnes Nelore': ['Lins'], 'Boi Brabo Lins': ['Lins'], 'Frangolândia Lins': ['Lins'], 'Casa de Carnes Central': ['Lins'], 'Garramax Pet Shop': ['Lins'], 'Parada Animal': ['Lins'], 'Mundo Animal Pet Store': ['Lins'], 'Animal Mix Lins': ['Lins'], 'Ponto Pet Lins': ['Lins'], 'Happy Animal': ['Lins'], 'Pet Shop Curupira': ['Lins'], 'Pet Mais Lins': ['Lins'], 'LL Rações': ['Lins'], 'SDD Rações e Pesca': ['Lins'], 'Multimarcas Rações': ['Lins'], 'Armazém das Bebidas': ['Lins'], 'Chopp Brahma Express Lins': ['Lins'], 'SOS Meia Noite': ['Lins'], 'Mega Chopp Lins': ['Lins'], 'SOS do Camargo': ['Lins'], 'Empório Bom Viver': ['Lins'], 'Disk Chopp Colina': ['Lins'], 'Líder Distribuidora': ['Lins'], 'Depósito Proibido': ['Lins'], 'RV Distribuidora': ['Lins'], 'Conveniência Levels': ['Lins'],
 };
+// Lojas de Instagram/Facebook: a cidade vem da própria lista do coletor (collectors/social.mjs, campo cidades), para
+// que loja nova não fique fora do site por faltar aqui (12/12/2026: 74 lojas entraram de uma vez). O que está
+// escrito acima continua valendo.
+{
+  const fonte = fs.readFileSync(path.join(ROOT, 'collectors/social.mjs'), 'utf8');
+  for (const m of fonte.matchAll(/^\s*'((?:[^'\\]|\\.)+)':\s*\{[^\n]*?cidades:\s*\[([^\]]*)\]/gm)) {
+    const nome = m[1].replace(/\\'/g, "'");
+    if (!CITIES[nome]) CITIES[nome] = [...m[2].matchAll(/'([^']+)'/g)].map((x) => x[1]);
+  }
+}
 // Mercados sem fonte coletável: aparecem no site só com o caminho para as ofertas.
 index.infoOnly = [{
   name: 'STUK', cities: ['Ribeirão Pires'],

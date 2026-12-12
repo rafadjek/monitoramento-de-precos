@@ -13,6 +13,7 @@ import androidx.core.app.NotificationManagerCompat;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
 import java.io.ByteArrayOutputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
@@ -59,11 +60,20 @@ public class AvisosWorker extends Worker {
             SharedPreferences.Editor ed = sp.edit();
             Set<String> vivos = new HashSet<>();
             for (int i = 0; i < avisos.length(); i++) {
+              // cada aviso conferido sozinho: um aviso com campo faltando ou um pedaço que sumiu do site não pode
+              // calar todos os outros (antes, o primeiro erro encerrava a conferência inteira; 12/12/2026)
+              try {
                 JSONObject a = avisos.getJSONObject(i);
                 String g = a.getString("g");
                 vivos.add("avisado:" + g);
                 int shard = a.getInt("shard");
-                if (!pedacos.containsKey(shard)) pedacos.put(shard, new JSONObject(baixar(base + "data/avisos/" + shard + ".json")));
+                if (!pedacos.containsKey(shard)) {
+                    try {
+                        pedacos.put(shard, new JSONObject(baixar(base + "data/avisos/" + shard + ".json")));
+                    } catch (FileNotFoundException e) {
+                        pedacos.put(shard, new JSONObject()); // pedaço não existe mais (site mudou a divisão): pula
+                    }
+                }
                 JSONArray its = pedacos.get(shard).optJSONArray(g);
                 if (its == null) continue; // produto saiu dos mercados (ou mudou de id: o site corrige ao abrir)
                 // cada item: [preco da embalagem, preco de cada unidade, mercado]; o aviso diz qual o site mostrava
@@ -90,6 +100,9 @@ public class AvisosWorker extends Worker {
                 } else {
                     ed.remove(chave); // subiu de novo: quando voltar a baixar, avisa outra vez
                 }
+              } catch (JSONException e) {
+                // aviso ou pedaço malformado: segue para o próximo
+              }
             }
             for (String k : sp.getAll().keySet()) if (k.startsWith("avisado:") && !vivos.contains(k)) ed.remove(k);
             ed.apply();
@@ -107,7 +120,9 @@ public class AvisosWorker extends Worker {
         c.setReadTimeout(30000);
         c.setRequestProperty("Cache-Control", "no-cache");
         try {
-            if (c.getResponseCode() != 200) throw new IOException("HTTP " + c.getResponseCode());
+            int st = c.getResponseCode();
+            if (st == 404) throw new FileNotFoundException(endereco);
+            if (st != 200) throw new IOException("HTTP " + st);
             try (InputStream in = c.getInputStream()) {
                 ByteArrayOutputStream out = new ByteArrayOutputStream();
                 byte[] buf = new byte[16384];
