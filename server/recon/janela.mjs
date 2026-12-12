@@ -7,7 +7,7 @@ const ig = ['supermercadostuk', 'redenevada', 'casahirata', 'mercadocapitalmaua'
 const alvos = [...ig.map((u) => ['ig', u, `https://www.instagram.com/${u}/embed/`]), ...fb.map((u) => ['fb', u, `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent('https://www.facebook.com/' + u)}&tabs=timeline&width=500&height=1500&locale=pt_BR`])];
 for (const [net, u, url] of alvos) {
   const p = await b.newPage({ viewport: { width: 560, height: 1600 }, locale: 'pt-BR' });
-  const st = {};
+  const st = {}; p.on('response', async (r) => { if (r.request().resourceType() === 'document' && r.ok()) fs.writeFileSync(`jan/${net}-${u}.html`, await r.text().catch(() => '')); });
   p.on('response', (r) => { const h = new URL(r.url()).host; (st[`${h} ${r.status()}`] ??= 0); st[`${h} ${r.status()}`]++; });
   await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 }).catch((e) => console.log('erro', e.message.slice(0, 100)));
   await p.waitForTimeout(12000);
