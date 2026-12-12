@@ -1,5 +1,5 @@
 {
- "startedAt": "2026-12-12T16:12:02.616Z",
+ "startedAt": "2026-12-12T16:32:05.088Z",
  "pages": [
   {
    "market": "Assaí",
@@ -2381,26 +2381,6 @@
    "motivoGemini": "groq:openai/gpt-oss-120b: preço de outro produto: \"Legumes\" 50 (pela posição na página, o preço dele é 180); \"Legumes\" 80 (pela posição na página, o preço dele é 180); \"Sofiateli 04 queijos com Legum\" 50 (pela posição na página, o preço dele é 80)"
   },
   {
-   "market": "Nevada",
-   "offerId": "ig-DgksAEhBAXo",
-   "url": "https://scontent-cdg4-1.cdninstagram.com/v/t39.30808-6/935065396_1612650114239272_4902805285766204502_n.jpg?stp=c0.0.1079.1326a_dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTU1MTg2NzY5NzUxMjM5Mg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5GeSJ9&_nc_ohc=QhBiIAvQe94Q7kNvwFg2HB2&_nc_oc=AdqypXWnqgqLCnVFLl6brcn_JzqHNHwB0iGAxoPgoj-C8uggcZVvdytRqkafMLTr2cs&_nc_zt=23&_nc_ht=scontent-cdg4-1.cdninstagram.com&_nc_gid=GDtKx0aW_cxr_bg1XIyWZQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXuDEwpDuLIBv5vzXEz3ys-MU_XfjKY-OJQP-xiqffk6g&oe=6B1E4AAF",
-   "ok": true,
-   "cached": true,
-   "products": 0,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
-   "market": "Nevada",
-   "offerId": "ig-DgksAEhBAXo",
-   "url": "https://scontent-cdg4-3.cdninstagram.com/v/t39.30808-6/931977693_1612650080905942_2844110386901554811_n.jpg?stp=c0.1.1078.1324a_dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTU1MTg2NzkwNzA2NjY1Ng%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA3OC5zZHIucmVndWxhcl9waG90by5DMy5GeSJ9&_nc_ohc=u0bQcd7s7uAQ7kNvwFmDqY4&_nc_oc=AdoySUGcC0776oN8v4Z8QpwDyoqSy62xdZlBRdd2wmj5ngxV7Yyr2lxzzmA_hmO2AJU&_nc_zt=23&_nc_ht=scontent-cdg4-3.cdninstagram.com&_nc_gid=GDtKx0aW_cxr_bg1XIyWZQ&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQXDDYWvU8ncnyF3sZRCHV05Xn_5HE7SL-wA2IjDBhwRXQ&oe=6B1E4443",
-   "ok": true,
-   "cached": true,
-   "products": 5,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
    "market": "Bom Preço Lins",
    "offerId": "ig-Dgm1qkKD8Tt",
    "url": "https://scontent-gru1-2.cdninstagram.com/v/t51.82787-15/946503415_18652541605065085_4279248845418569437_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NjE1NzMzNjc0NTU5MjA0NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy4hQVVDUXQ3a0hWZ0YifQ%3D%3D&_nc_ohc=j2e-tEapOWYQ7kNvwEZqDWd&_nc_oc=Adp6On-kq7MdUmcIfGC9WP58IXC4V93W-qwQZBvGAf9NEWX1cyPZXotHN21fQvy6c-s&_nc_zt=23&_nc_ht=scontent-gru1-2.cdninstagram.com&_nc_gid=CEpbTrfttMDeD48OVNBaMg&_nc_ss=70b8c&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQU57bRjPhQPely_YJZJfXOD55mvyB9oxRkbHFlylovt7w&oe=6B1E2900",
@@ -2559,6 +2539,123 @@
    "products": 10,
    "model": "ocr+gemma-4-31b-it",
    "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Atacadão Ribeirão Pires",
+   "arquivo": "atacadaorp-folheto",
+   "offerId": "1-h6uXOK8WWKi5sLLv-ypD4Cj5IxIMos4",
+   "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1-h6uXOK8WWKi5sLLv-ypD4Cj5IxIMos4",
+   "ok": true,
+   "cached": true,
+   "products": 1,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "PDF com 8 páginas (mais que 4)"
+  },
+  {
+   "market": "Atacadão Ribeirão Pires",
+   "arquivo": "atacadaorp-folheto",
+   "offerId": "1k9BTABLesiwusvbNyyBBXvXuBGuhiB1B",
+   "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1k9BTABLesiwusvbNyyBBXvXuBGuhiB1B",
+   "ok": true,
+   "cached": true,
+   "products": 111,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "PDF com 5 páginas (mais que 4)"
+  },
+  {
+   "market": "Atacadão Ribeirão Pires",
+   "arquivo": "atacadaorp-folheto",
+   "offerId": "1nErLXTcWFbwuN5JQ6i7pcZnA3YWbpTgh",
+   "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1nErLXTcWFbwuN5JQ6i7pcZnA3YWbpTgh",
+   "ok": true,
+   "cached": true,
+   "products": 16,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "The operation was aborted due to timeout"
+  },
+  {
+   "market": "Atacadão Ribeirão Pires",
+   "arquivo": "atacadaorp-folheto",
+   "offerId": "1_NplhPem5Q2lJ2CYQqF5911Pou-XbtYh",
+   "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1_NplhPem5Q2lJ2CYQqF5911Pou-XbtYh",
+   "ok": true,
+   "cached": true,
+   "products": 10,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Atacadão Ribeirão Pires",
+   "arquivo": "atacadaorp-folheto",
+   "offerId": "161jWaGZM5FDMZX436cnJxPKOVb0-rVAs",
+   "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=161jWaGZM5FDMZX436cnJxPKOVb0-rVAs",
+   "ok": true,
+   "cached": true,
+   "products": 8,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Atacadão Ribeirão Pires",
+   "arquivo": "atacadaorp-folheto",
+   "offerId": "1QewWTYnIXDbxJ7mDSXLyJDF3ev78I1lT",
+   "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1QewWTYnIXDbxJ7mDSXLyJDF3ev78I1lT",
+   "ok": true,
+   "cached": true,
+   "products": 32,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "groq:openai/gpt-oss-120b: 0 itens, mas 27 preços no OCR"
+  },
+  {
+   "market": "Atacadão Ribeirão Pires",
+   "arquivo": "atacadaorp-folheto",
+   "offerId": "1wNiNPmmrUvVbYc1XI4eJCP4i5VjTGaLg",
+   "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1wNiNPmmrUvVbYc1XI4eJCP4i5VjTGaLg",
+   "ok": true,
+   "cached": true,
+   "products": 32,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "The operation was aborted due to timeout"
+  },
+  {
+   "market": "Atacadão Ribeirão Pires",
+   "arquivo": "atacadaorp-folheto",
+   "offerId": "13g0nUWQ5wqfDSzow313CYE_8fG0yH8D4",
+   "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=13g0nUWQ5wqfDSzow313CYE_8fG0yH8D4",
+   "ok": true,
+   "cached": true,
+   "products": 30,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "The operation was aborted due to timeout"
+  },
+  {
+   "market": "Atacadão Ribeirão Pires",
+   "arquivo": "atacadaorp-folheto",
+   "offerId": "1-E_goIiI4U679LA5bd0Aw8iWagxQNIZl",
+   "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1-E_goIiI4U679LA5bd0Aw8iWagxQNIZl",
+   "ok": true,
+   "cached": true,
+   "products": 16,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "The operation was aborted due to timeout"
+  },
+  {
+   "market": "Atacadão Ribeirão Pires",
+   "arquivo": "atacadaorp-folheto",
+   "offerId": "1NE_0lSGSLb9WON6qopYnTgCWx41DC10M",
+   "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1NE_0lSGSLb9WON6qopYnTgCWx41DC10M",
+   "ok": true,
+   "cached": true,
+   "products": 10,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
   }
  ],
  "porMercado": {
@@ -2642,9 +2739,9 @@
    "bairro": true
   },
   "Nevada": {
-   "paginas": 9,
-   "lidos": 27,
-   "vencidos": 10,
+   "paginas": 7,
+   "lidos": 22,
+   "vencidos": 5,
    "gravados": 17
   },
   "Supermercado Bom Viver": {
@@ -2804,13 +2901,16 @@
    "lidos": 266,
    "vencidos": 0,
    "gravados": 259
+  },
+  "atacadaorp-folheto": {
+   "paginas": 10,
+   "lidos": 266,
+   "vencidos": 0,
+   "gravados": 259
   }
  },
- "finishedAt": "2026-12-12T16:12:02.696Z",
+ "finishedAt": "2026-12-12T16:32:05.136Z",
  "newReads": 0,
  "readerMode": "ocr-primeiro",
- "porLeitor": {
-  "ocr": 8,
-  "gemini": 1
- }
+ "porLeitor": {}
 }
