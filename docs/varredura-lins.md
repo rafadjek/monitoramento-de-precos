@@ -47,3 +47,6 @@ Varredura de presença online (3 lotes): 33 lojas do lote de mercados, 48 de far
 - OpenStreetMap não foi usado: o `overpass-api.de` baniu este IP e os espelhos estavam fora do ar.
 - Microempresas sem nome fantasia (cerca de 85 adegas e muitos mercadinhos) não têm presença online achável.
 - **Goomer (08/12):** varredura por nome (`server/recon/goomer.mjs`, 538 lojas, 1.525 endereços): só a To Go Lins (refeições prontas), fora do escopo.
+
+## 7. Rodada de plataformas (12/12/2026)
+Entraram no site: **Vineteria** (UaiRango, 18 itens), **Boa Vista Conveniência** (Instadelivery, 25; o JSON da loja traz Pix e telefone do dono, que não são guardados) e o encarte do **Bom Preço Lins** pelo QR Ofertas (~85 ofertas com validade e a loja em que valem; o Instagram continua como segunda fonte). Os perfis de Instagram/Facebook achados na varredura de redes (19 lojas) entraram direto no site em 11/12.

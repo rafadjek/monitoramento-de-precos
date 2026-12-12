@@ -41,10 +41,15 @@ python -I server/recon/cnpj_cidade.py --cidade "Cidade/UF" [--cidade "Outra/UF"]
 | Cardápio OlaClick | `collectors/olaclick.mjs` + um arquivo por loja (como `adegatrindade.mjs`) |
 | Cardápio Goomer | `collectors/goomer.mjs` + um arquivo por loja (como `clbhortifruti.mjs`) |
 | Cardápio UaiRango (`uairango.com/delivery/<cidade-uf>`, a página da cidade lista todas as lojas) | `collectors/uairango.mjs` + um arquivo por loja (como `bardega.mjs`) |
+| Cardápio MenuDino (`<loja>.menudino.com`) | `collectors/menudino.mjs` + um arquivo por loja (como `pirataadega.mjs`) |
+| Loja virtual MeuComércio/Nextar (`meucomercio.com.br/<LOJA>`) | `collectors/meucomercio.mjs` + um arquivo por loja (como `adegacabeca.mjs`) |
+| Cardápio Instadelivery (`app.instadelivery.com.br/<slug>`; o JSON traz Pix e telefone do dono: não guardar) | `collectors/instadelivery.mjs` + um arquivo por loja (como `boavista.mjs`) |
+| Encarte no QR Ofertas (`portal.qrofertas.com/<loja>`) | `collectors/qrofertas.mjs` + um arquivo por loja (como `bomprecolins.mjs`) |
+| Loja virtual Cumboo (pet; sitemap + JSON-LD) | `collectors/cumboo.mjs` + um arquivo por loja (como `estanciapet.mjs`) |
 | Jornal de rede em PDF (WordPress: `wp-json/wp/v2/media?mime_type=application/pdf`) | manifesto como `drogariatotal.mjs`; farmácia com `semRemedio` |
 | Site cuja API não aceita pedido de fora do navegador (ex.: VSM, cabeçalho `x-app`) | Chrome pelo Playwright, clicando nas páginas como visitante (`unimedlins.mjs`) |
 | Encarte em imagem/PDF | manifesto `<loja>-encartes.json` + leitor `readers/folheto.mjs` |
-| Instagram/Facebook com arte de oferta | `MARKETS` em `collectors/social.mjs`, primeiro com `teste: true`; sobe para o site quando as artes trazem preço legível |
+| Instagram/Facebook com arte de oferta | `MARKETS` em `collectors/social.mjs`, direto no site (arte sem preço simplesmente não gera oferta) |
 | Catálogo próprio (API pública) | coletor novo, no molde de `polipet.mjs` ou `tonybrj.mjs` |
 
 ## 5. No ar
