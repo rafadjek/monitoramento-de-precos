@@ -250,7 +250,7 @@ export function avaliarChaveCloudflare(res, agora) {
 // responderam sem erro (eles filtram por data: zero post é "nada novo") ou se ela foi pulada (coletada há pouco).
 // Os de reserva que voltam vazio não provam nada (o Crawlbase nem consulta o Facebook). Em 11/12/2026 o Facebook
 // ficou sem coleta (Apify no limite do mês, ScrapeCreators sem crédito, Bright Data passando do tempo) e ninguém viu.
-const CONFIAVEIS_SOCIAL = new Set(['apify', 'brightdata']);
+const CONFIAVEIS_SOCIAL = new Set(['janela', 'apify', 'brightdata']);
 export function avaliarSocial(status) {
   const out = [];
   for (const [net, rede] of [['ig', 'Instagram'], ['fb', 'Facebook']]) {
