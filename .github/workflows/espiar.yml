@@ -14,6 +14,6 @@ jobs:
       - run: npm ci --prefix server
       - working-directory: server
         env: { CHROME_PATH: /usr/bin/google-chrome, SOCIAL_OUT_DIR: jan, SOCIAL_FORCE: '1' }
-        run: mkdir -p jan && time node collectors/social.mjs
+        run: mkdir -p jan && node recon/janela.mjs
       - uses: actions/upload-artifact@v4
         with: { name: p, path: server/jan, retention-days: 1 }
