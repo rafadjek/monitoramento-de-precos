@@ -17,7 +17,7 @@ const index = { generatedAt: new Date().toISOString(), markets: [], retired: [] 
 // Trava contra preço velho: mercado de catálogo (coletado do site, sem validade por oferta) cuja coleta
 // mais recente passou do limite sai da comparação, em vez de mostrar preço antigo como se fosse de hoje.
 // Encarte e Instagram já saem pela validade de cada oferta. Limite em horas; MAX_AGE_HOURS sobrescreve (teste).
-const CATALOG_MARKETS = new Set(['Atacadão', 'Atacadão Ribeirão Pires', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Tony BRJ Carnes', 'Swift', 'Adega Trindade', 'Adega Dublin', 'Adega Carvalho', 'Frukasu Hortifruti', 'Adega Top Fest', 'Pirata Adega', 'Nostravamos', 'Adega Cabeça', 'Adega Jeová', 'Estância Pet Shop', 'Vineteria', 'Boa Vista Conveniência', 'Polipet', 'CLB Hortifruti', 'Kawakami', 'Amigão', 'Drogaria São Paulo Lins', 'Swift Lins', 'Drogal', 'Mix Granel', 'Armazém Santa Terezinha', 'A Queijaria Mineira', 'Jhoy Pescados', 'Nissei', 'Farmácia Unimed Lins', 'Bardega Conveniência', 'Geladão Bebidas', 'Adega Revoada', 'Adega Evolução', 'Adega RW', 'Adega Doidera', 'Mercado dos Doces', 'Santa Adega', 'Santa Adega Centro Alto', 'Comercial Ribeirão']);
+const CATALOG_MARKETS = new Set(['Atacadão', 'Atacadão Ribeirão Pires', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Tony BRJ Carnes', 'Swift', 'Adega Trindade', 'Adega Dublin', 'Adega Carvalho', 'Frukasu Hortifruti', 'Adega Top Fest', 'Adega Cabeça', 'Adega Jeová', 'Estância Pet Shop', 'Vineteria', 'Boa Vista Conveniência', 'Polipet', 'CLB Hortifruti', 'Kawakami', 'Amigão', 'Drogaria São Paulo Lins', 'Swift Lins', 'Drogal', 'Mix Granel', 'Armazém Santa Terezinha', 'A Queijaria Mineira', 'Jhoy Pescados', 'Nissei', 'Farmácia Unimed Lins', 'Bardega Conveniência', 'Geladão Bebidas', 'Adega Revoada', 'Adega Evolução', 'Adega RW', 'Adega Doidera', 'Mercado dos Doces', 'Santa Adega', 'Santa Adega Centro Alto', 'Comercial Ribeirão', 'Essências do Campo']);
 const MAX_AGE_HOURS = Number(process.env.MAX_AGE_HOURS) > 0 ? Number(process.env.MAX_AGE_HOURS) : 48;
 const brDate = (t) => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
 
@@ -116,11 +116,10 @@ const STORE_LABEL = {
   'Comercial Ribeirão': 'loja virtual (R. Cap. José Galo, 222, Centro, Ribeirão Pires)',
   'Mercado dos Doces': 'loja virtual (Av. Barão de Mauá, 797, Vila Bocaina, Mauá)',
   'Adega Top Fest': 'cardápio de entrega da adega (R. Antônio do Carmo, 35, Jd. Columbia, Mauá)',
-  'Pirata Adega': 'cardápio de entrega da adega (R. Angelim Milanez, 478, Jd. Luzitano, Mauá)',
-  Nostravamos: 'cardápio de entrega da distribuidora de bebidas (Av. Pres. Castelo Branco, 645, Jd. Zaíra, Mauá)',
   'Adega Jeová': 'loja virtual da adega (R. América do Sul, Pq. das Américas, Mauá)',
   'Adega Cabeça': 'loja virtual da adega (Av. dos Manacás, 8, Aliança, Ribeirão Pires)',
   'Estância Pet Shop': 'loja virtual do pet shop de Ribeirão Pires',
+  'Essências do Campo': 'loja virtual (R. Educador Clemente Evans Hubbard, 490, Jd. Americano, Lins)',
   Vineteria: 'cardápio de entrega da loja de vinhos e cervejas (R. Sete de Setembro, 320, Centro, Lins)',
   'Boa Vista Conveniência': 'cardápio de entrega da conveniência (R. Marcolino Machado, 831, Lins)',
   Polipet: 'preço do site; a loja de Mauá (Av. Barão de Mauá, 3243) pode cobrar outro',
@@ -163,10 +162,10 @@ const CITIES = {
   'Armazém Santa Terezinha': ['Mauá'], 'A Queijaria Mineira': ['Mauá'], 'Jhoy Pescados': ['Ribeirão Pires'],
   'Adega Revoada': ['Mauá'], 'Adega Evolução': ['Mauá'], 'Adega RW': ['Mauá'], 'Adega Doidera': ['Mauá'], 'Mercado dos Doces': ['Mauá'],
   'Santa Adega Centro Alto': ['Ribeirão Pires'], 'Comercial Ribeirão': ['Ribeirão Pires'], 'Bom Preço Lins': ['Lins'],
-  'Frukasu Hortifruti': ['Mauá'], 'Adega Top Fest': ['Mauá'], 'Pirata Adega': ['Mauá'], Nostravamos: ['Mauá'], 'Adega Jeová': ['Mauá'], 'Adega Cabeça': ['Ribeirão Pires'], 'Estância Pet Shop': ['Ribeirão Pires'],
+  'Frukasu Hortifruti': ['Mauá'], 'Adega Top Fest': ['Mauá'], 'Adega Jeová': ['Mauá'], 'Adega Cabeça': ['Ribeirão Pires'], 'Estância Pet Shop': ['Ribeirão Pires'],
   // Lins (cada cidade é independente no filtro "Cidades" do site)
   Kawakami: ['Lins'], Avenida: ['Lins'], 'Amigão': ['Lins'], 'Drogaria São Paulo Lins': ['Lins'], 'Swift Lins': ['Lins'], Drogal: ['Lins'], 'Mix Granel': ['Lins'],
-  Nissei: ['Lins'], 'Farmácia Unimed Lins': ['Lins'], 'Drogaria Total': ['Lins'], 'Bardega Conveniência': ['Lins'], 'Geladão Bebidas': ['Lins'], Vineteria: ['Lins'], 'Boa Vista Conveniência': ['Lins'],
+  Nissei: ['Lins'], 'Farmácia Unimed Lins': ['Lins'], 'Drogaria Total': ['Lins'], 'Bardega Conveniência': ['Lins'], 'Geladão Bebidas': ['Lins'], Vineteria: ['Lins'], 'Essências do Campo': ['Lins'], 'Boa Vista Conveniência': ['Lins'],
 };
 // Lojas de Instagram/Facebook: a cidade vem da própria lista do coletor (collectors/social.mjs, campo cidades), para
 // que loja nova não fique fora do site por faltar aqui (12/12/2026: 74 lojas entraram de uma vez). O que está

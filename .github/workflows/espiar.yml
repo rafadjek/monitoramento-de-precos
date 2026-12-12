@@ -6,11 +6,12 @@ permissions:
 jobs:
   ver:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - run: |
-          mkdir p; cd p; B=https://essenciasdocampo.com.br
-          for u in robots.txt sitemap.xml produtos; do curl -sSL -A "Mozilla/5.0 (compatible; BateOfertas)" -w "$u HTTP %{http_code} %{size_download}\n" -o "$(echo $u | tr '/' '_')" "$B/$u"; sleep 2; done
-          L=$(grep -oE 'href="/(produto|p)[^"]*/[^"]+"' produtos | head -1 | cut -d'"' -f2); echo "produto: $L"; curl -sSL -A "Mozilla/5.0 (compatible; BateOfertas)" -w "HTTP %{http_code}\n" -o item "$B$L"
+          mkdir p; cd p; A="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+          for s in queijos-da-canastra salames-e-embutidos emporio-mineiro doces-mineiros-e-geleias; do curl -sSL -A "$A" -w "$s HTTP %{http_code}\n" -o "ess-$s" "https://essenciasdocampo.com.br/c/$s"; sleep 2; done
+          for u in supermercadostuk redenevada casahirata; do curl -sSL -A "$A" -w "ig-$u HTTP %{http_code} %{size_download} %{url_effective}\n" -o "ig-$u" "https://www.instagram.com/$u/embed/"; sleep 5; done
+          for u in SuperMercadoStuk redenevada LourenciniSupermercados; do curl -sSL -A "$A" -w "fb-$u HTTP %{http_code} %{size_download} %{url_effective}\n" -o "fb-$u" "https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2F$u&tabs=timeline&width=500&height=1500&locale=pt_BR"; sleep 5; done
       - uses: actions/upload-artifact@v4
         with: { name: p, path: p, retention-days: 1 }

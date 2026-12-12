@@ -43,7 +43,7 @@ export const CATALOGOS = {
   nissei: 'Nissei', unimedlins: 'Farmácia Unimed Lins', bardega: 'Bardega Conveniência', geladao: 'Geladão Bebidas',
   adegarevoada: 'Adega Revoada', adegaevolucao: 'Adega Evolução', adegarw: 'Adega RW', adegadoidera: 'Adega Doidera', mercadodosdoces: 'Mercado dos Doces',
   santaadega: 'Santa Adega', santaadega2: 'Santa Adega Centro Alto', comercialribeirao: 'Comercial Ribeirão',
-  frukasu: 'Frukasu Hortifruti', adegatopfest: 'Adega Top Fest', vineteria: 'Vineteria', pirataadega: 'Pirata Adega', nostravamos: 'Nostravamos',
+  frukasu: 'Frukasu Hortifruti', adegatopfest: 'Adega Top Fest', vineteria: 'Vineteria', essenciasdocampo: 'Essências do Campo',
   adegacabeca: 'Adega Cabeça', adegajeova: 'Adega Jeová', boavista: 'Boa Vista Conveniência', bomprecolins: 'Bom Preço Lins', estanciapet: 'Estância Pet Shop',
 };
 const WORKFLOWS = ['atualizar.yml', 'farmacias.yml', 'fichas.yml'];

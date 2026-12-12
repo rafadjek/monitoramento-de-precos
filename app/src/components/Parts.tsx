@@ -128,8 +128,6 @@ const LOGOS: Record<string, { src?: string; bg?: string; word?: string; wordCls?
   'Adega Carvalho': { src: 'logos/adega-carvalho.png', k: 1.2 },
   'Frukasu Hortifruti': { src: 'logos/frukasu-hortifruti.png', k: 1.2 },
   'Adega Top Fest': { src: 'logos/adega-top-fest.png', k: 1.2 },
-  'Pirata Adega': { src: 'logos/pirata-adega.png', k: 1.2 },
-  'Nostravamos': { src: 'logos/nostravamos.png', k: 1.2 },
   'Adega Jeová': { src: 'logos/adega-jeova.png', k: 1.2 },
   'Adega Cabeça': { src: 'logos/adega-cabeca.png', k: 1.2 },
   'Vineteria': { src: 'logos/vineteria.png', k: 1.2 },
