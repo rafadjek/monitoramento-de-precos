@@ -1,31 +1,47 @@
 {
- "em": "2026-12-12T17:12:39.263Z",
+ "em": "2026-12-12T17:44:16.757Z",
  "servicos": [
   {
    "net": "ig",
-   "name": "apify",
-   "erro": "HTTP 403 {\n  \"error\": {\n    \"type\": \"platform-feature-disabled\",\n    \"message\": \"Monthly usage hard limit exceeded\"\n  }\n}"
+   "name": "janela",
+   "posts": 82,
+   "perfis": 99,
+   "vazios": [
+    "São Jorge Atacadista",
+    "Garramax Pet Shop",
+    "Hortifruti Du's Meninos Mauá",
+    "Hello Miar Casa de Ração"
+   ]
   },
   {
    "net": "ig",
-   "name": "brightdata",
-   "erro": "HTTP 400 Customer is not active"
+   "pulado": "nenhum perfil na vez"
   },
   {
-   "net": "ig",
-   "name": "scrapecreators",
-   "erro": "HTTP 402 {\"success\":false,\"message\":\"Looks like you're out of credits :( You'll need to buy more to continue using the service.\"}"
-  },
-  {
-   "net": "ig",
-   "name": "socialcrawl",
-   "erro": "HTTP 402 {\"success\":false,\"error\":{\"type\":\"INSUFFICIENT_CREDITS\",\"message\":\"Your account has 0 credits remaining. This endpoint requires 1 credits (under 1p at the Growt"
-  },
-  {
-   "net": "ig",
-   "name": "crawlbase",
-   "posts": 0,
-   "perfis": 37
+   "net": "fb",
+   "name": "janela",
+   "posts": 18,
+   "perfis": 34,
+   "vazios": [
+    "STUK",
+    "Mercado Capital",
+    "Max Carnes Oratório",
+    "Frutaria Lins",
+    "Casa de Carnes Nelore",
+    "Parada Animal",
+    "Pet Shop Curupira",
+    "Pet Mais Lins",
+    "Armazém das Bebidas",
+    "SOS Meia Noite",
+    "Drogaria Polyana",
+    "Hortifruti Du's Meninos",
+    "Casa Pet Lins",
+    "Peixes & Cia",
+    "Stilo Agropet",
+    "Comércio de Carnes Boi de Raça",
+    "Adega Santa Rosa",
+    "Império das Carnes"
+   ]
   },
   {
    "net": "fb",
@@ -46,395 +62,18 @@
    "net": "fb",
    "name": "socialcrawl",
    "posts": 0,
-   "perfis": 8
+   "perfis": 1
   },
   {
    "net": "fb",
    "name": "crawlbase",
    "posts": 0,
-   "perfis": 8
-  },
-  {
-   "teste": "socialcrawl",
-   "net": "ig",
-   "erro": "HTTP 402 {\"success\":false,\"error\":{\"type\":\"INSUFFICIENT_CREDITS\",\"message\":\"Your account has 0 credits remaining. This endpoint requires 1 credits (under 1p at the Growt"
+   "perfis": 1
   }
  ],
- "crawlbasePerfis": {
-  "Nevada": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "STUK": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Lourencini": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Adega Santa Rosa": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Supermercado Souza": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Hortifruti Schiavon": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Blend Beef": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Empório Margarida": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Vila Pet Lins": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "AnimaPet Lins": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Bom Preço Gourmet Lins": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Essências do Campo": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Horta Santa Terezinha": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Petland Lins": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Master 014 Adega": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Tutty Atacadão das Fraldas": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "PraBar Bebidas": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Drogaria Grande ABC": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Estação 85 BBQ": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Hortifruti Sabor da Terra": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Adega Parada Louca": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Adega J&J": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Adega Figueiredo": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "ZM Rações": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Drogaria Esperança": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Pequenos de Patas": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Mercado GP": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Adega do Bigode Mauá": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Vila Verde Produtos Naturais": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Pet Primavera": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Xinhos Pet Store": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Agropecuária Guiu": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Agropecuária Braqueara": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Romavi Nutri": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Ribeirão Mundo Pet": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "Frutaria Mirante": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  },
-  "DoCampo Agro e Pet": {
-   "net": "ig",
-   "tentativas": 1,
-   "recebidos": 0,
-   "video": 0,
-   "semCodigo": 0,
-   "semImagem": 0,
-   "aproveitados": 0,
-   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
-  }
- },
  "ultima": {
   "ig": {
-   "em": "2026-12-12T07:56:31.134Z",
+   "em": "2026-12-12T17:49:18.950Z",
    "alvos": [
     "Nevada",
     "STUK",
@@ -453,8 +92,6 @@
     "Casa do Norte Abençoado",
     "Cerealista Oliveira",
     "Empório FHG",
-    "São Jorge Atacadista",
-    "Super Texas Carnes",
     "Drogarias Campeã",
     "Serve Mais Lins",
     "Supermercado Schiavon",
@@ -465,28 +102,19 @@
     "Supermercado Yasi",
     "Armazém Cravo e Canela",
     "Shopping dos Frios",
-    "Atos Distribuidora",
-    "Ultra Popular Lins",
     "Drogaria Vida Lins",
     "Farmelhor Lins",
-    "Farmácia Paulista Lins",
     "Carne e Cia Lins",
-    "Boi Brabo Lins",
-    "Garramax Pet Shop",
     "Parada Animal",
     "Mundo Animal Pet Store",
     "Animal Mix Lins",
     "Ponto Pet Lins",
-    "Armazém das Bebidas",
-    "Chopp Brahma Express Lins",
-    "Líder Distribuidora",
     "Sacolão do Mineiro",
     "Sacolão Santa Luzia",
     "Drogaria Polyana",
     "Supermercado Bom Viver",
     "Casa Pet Lins",
     "Hortifruti Em Família",
-    "Hortifruti Du's Meninos Mauá",
     "Empório Hortifruti da Fazenda",
     "Mercado Super Loucura",
     "Atacadão do Ovo",
@@ -501,7 +129,7 @@
     "4 Patas Casa de Ração",
     "Papa Léguas Agropet",
     "YamaPets",
-    "Hello Miar Casa de Ração",
+    "Adega Santa Rosa",
     "Servi Farma",
     "Empório Tony",
     "Peixaria Monte Sião",
@@ -512,743 +140,888 @@
     "Top Carnes Nova Mauá",
     "Mercado Fonte Nova",
     "Mercado do Vale",
-    "Ovos da Fazenda"
+    "Ovos da Fazenda",
+    "Supermercado Souza",
+    "Hortifruti Schiavon",
+    "Blend Beef",
+    "Empório Margarida",
+    "Vila Pet Lins",
+    "AnimaPet Lins",
+    "Bom Preço Gourmet Lins",
+    "Essências do Campo",
+    "Horta Santa Terezinha",
+    "Petland Lins",
+    "Master 014 Adega",
+    "Tutty Atacadão das Fraldas",
+    "PraBar Bebidas",
+    "Drogaria Grande ABC",
+    "Estação 85 BBQ",
+    "Hortifruti Sabor da Terra",
+    "Adega Parada Louca",
+    "Adega J&J",
+    "Adega Figueiredo",
+    "ZM Rações",
+    "Drogaria Esperança",
+    "Pequenos de Patas",
+    "Mercado GP",
+    "Adega do Bigode Mauá",
+    "Vila Verde Produtos Naturais",
+    "Pet Primavera",
+    "Xinhos Pet Store",
+    "Agropecuária Guiu",
+    "Agropecuária Braqueara",
+    "Romavi Nutri",
+    "Ribeirão Mundo Pet",
+    "Frutaria Mirante",
+    "DoCampo Agro e Pet"
    ]
   },
   "fb": {
-   "em": "2026-12-12T08:00:14.951Z",
+   "em": "2026-12-12T17:51:46.402Z",
    "alvos": [
     "Nevada",
-    "STUK",
     "Lourencini",
-    "Família Lima",
-    "Mercado Capital",
     "Mercadinho Parceiro",
     "Mercado Tudo Bom",
-    "Max Carnes Oratório",
-    "Santa Adega",
-    "Açougues Grupo Parati",
+    "Sacolão São Jorge",
     "Bandeirantes Supermercados",
     "Casa Hirata",
-    "Yassuda Supermercados",
-    "Epa Supermercado Lins",
-    "Bom Preço Lins",
     "Shopping dos Frios",
-    "Lins Frios",
-    "SOS da Sussu",
-    "Mini Mercado Cardoso",
     "Mercearia do Marcinho",
     "Mercado Renascer",
-    "Mercado 2 Irmãos",
-    "Mercado São Benedito",
     "Quitanda Casa das Frutas",
-    "Frutaria Lins",
-    "Quitanda Nossa Senhora de Fátima",
-    "Drogaria Vida Lins",
-    "Farmelhor Lins",
-    "Drogaria São Lucas",
-    "Drogaria Popular Lins",
-    "Farmácia Nossa Senhora de Fátima",
-    "Poupaqui Lins",
-    "RM Farma Lins",
     "Drogaria Total Boa Vista",
-    "VitaPharma Lins",
     "Carne e Cia Lins",
     "Diabase Casa de Carnes",
     "Pavoni Carnes",
-    "Casa de Carnes Nelore",
     "Boi Brabo Lins",
     "Frangolândia Lins",
-    "Casa de Carnes Central",
-    "Parada Animal",
-    "Happy Animal",
-    "Pet Shop Curupira",
-    "Pet Mais Lins",
-    "LL Rações",
-    "SDD Rações e Pesca",
     "Multimarcas Rações",
-    "Armazém das Bebidas",
-    "Chopp Brahma Express Lins",
-    "SOS Meia Noite",
     "Mega Chopp Lins",
-    "SOS do Camargo",
-    "Empório Bom Viver",
     "Disk Chopp Colina",
-    "Líder Distribuidora",
-    "Depósito Proibido",
-    "RV Distribuidora",
-    "Conveniência Levels",
-    "Sacolão Santa Luzia",
-    "Drogaria Polyana",
-    "Sacolão Ouro Fino",
-    "Sacolão da Quarta",
-    "Sacolão Casas Próprias",
-    "Sacolão Rei das Frutas",
-    "Hortifruti Lima Limão",
-    "Hortifruti Du's Meninos",
-    "Hortifruti União",
-    "Senhora Cereja Hortifruti",
-    "Mercado Kazkubo",
-    "Rod's Padaria e Mercearia",
-    "Minimercado Vitória",
-    "MM Frios",
     "Quatá Alimentos",
-    "Açougue do Sassá",
-    "Casa de Carnes Machadão",
-    "Kassel Alimentos",
     "Izzo Carnes",
     "Peixaria Rejamar",
     "Adega Barreto",
-    "Adega Monteiro",
-    "Adega Mirante",
     "Adega Di Pelle",
     "Big Beer",
-    "Adega Pit Stop Ribeirão Pires",
-    "Adega do Bigode",
     "LigChopp Germânia",
-    "Estância Pet Shop",
-    "Pet Shop Três Irmãos",
-    "Casa de Ração Nova Esperança",
-    "Comércio de Rações Freitas",
-    "Agro & Pet Jardim Caçula",
-    "Rancho Royal Rações",
-    "Rações Passarinheiro",
-    "Drogaria Santiago",
-    "Drogaria Vale do Sol",
-    "Drogaria Santa Luzia",
-    "Drogaria Caçula",
-    "BioPharma",
-    "Drogaria Brasil Genéricos",
-    "Supermercado Bom Viver",
-    "Casa Pet Lins",
     "Supermercado RedePas Confiança",
-    "Supermercado Família",
     "Mercearia do Zezão",
-    "S.O.S e Conveniência Diabase",
-    "Cintra Gás, Água, Pets e Conveniência",
-    "GMC Distribuidora",
-    "Casa de Carnes Família",
-    "Peixes & Cia",
-    "Stilo Agropet",
-    "Foguinho Rações e Pet",
-    "Rações Guadalupe",
-    "Central Realeza PetShop",
-    "Reino Animal",
-    "Casa de Rações e Tabacaria Renascer",
-    "MF Pet Rações",
-    "L.M Rações",
     "Pet Center Lins",
-    "Comércio de Carnes Boi de Raça",
-    "4 Patas Casa de Ração",
-    "Adega Santa Rosa",
-    "Adega do Parque"
+    "Adega do Parque",
+    "Pet Folia Rações",
+    "Ultrafarma Zaíra",
+    "Drogaria Cortez"
    ]
   }
  },
  "perfis": {
   "ig|Nevada": {
-   "post": "2026-12-12T12:00:00.000Z",
-   "oferta": "2026-12-12T16:52:39.920Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-12-12T14:09:47.000Z",
+   "oferta": "2026-12-12T17:14:50.494Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "fb|Nevada": {
-   "post": "2026-12-12T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z",
-   "oferta": "2026-12-12T16:52:39.920Z"
+   "post": "2026-12-12T13:53:51.000Z",
+   "visto": "2026-12-12T17:51:46.402Z",
+   "oferta": "2026-12-12T17:14:50.494Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "ig|STUK": {
    "post": "2026-12-12T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "fb|STUK": {
    "post": "2026-10-29T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T08:00:14.951Z",
+   "fechado": "2026-12-12T17:51:46.402Z"
   },
   "ig|Lourencini": {
    "post": "2026-12-12T12:00:00.000Z",
-   "oferta": "2026-12-12T16:52:39.920Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "oferta": "2026-12-12T17:14:50.494Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "fb|Lourencini": {
    "post": "2026-12-12T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z",
-   "oferta": "2026-12-12T16:52:39.920Z"
+   "visto": "2026-12-12T17:51:46.402Z",
+   "oferta": "2026-12-12T17:14:50.494Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "ig|Família Lima": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-12T16:52:39.920Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-12-11T13:31:19.000Z",
+   "oferta": "2026-12-12T17:14:50.494Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Mercado Capital": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-12T16:52:39.920Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-12-11T18:53:12.000Z",
+   "oferta": "2026-12-12T17:14:50.494Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "fb|Mercado Capital": {
    "post": "2026-12-11T12:00:00.000Z",
    "visto": "2026-12-12T08:00:14.951Z",
-   "oferta": "2026-12-12T16:52:39.920Z"
+   "oferta": "2026-12-12T17:14:50.494Z",
+   "fechado": "2026-12-12T17:51:46.402Z"
   },
   "ig|Mercadinho Parceiro": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-12T16:52:39.920Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-12-11T21:26:29.000Z",
+   "oferta": "2026-12-12T17:14:50.494Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "fb|Mercadinho Parceiro": {
-   "post": "2026-12-10T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z",
-   "oferta": "2026-12-12T16:52:39.920Z"
+   "post": "2026-12-10T21:17:41.000Z",
+   "visto": "2026-12-12T17:51:46.402Z",
+   "oferta": "2026-12-12T17:14:50.494Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "ig|Mercado Baratinho": {
    "post": "2026-12-10T12:00:00.000Z",
-   "oferta": "2026-12-12T16:52:39.920Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "oferta": "2026-12-12T17:14:50.494Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Carnes Santana": {
-   "post": "2026-11-14T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-11-14T14:50:38.000Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "fb|Mercado Tudo Bom": {
    "post": "2026-12-11T12:00:00.000Z",
    "oferta": "2026-12-07T20:08:42.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "fb|Max Carnes Oratório": {
    "post": "2026-12-10T12:00:00.000Z",
-   "oferta": "2026-12-12T16:52:39.920Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "oferta": "2026-12-12T17:14:50.494Z",
+   "visto": "2026-12-12T08:00:14.951Z",
+   "fechado": "2026-12-12T17:51:46.402Z"
   },
   "ig|Sacolão São Jorge": {
-   "post": "2026-12-10T12:00:00.000Z",
+   "post": "2026-12-10T12:30:47.000Z",
    "oferta": "2026-12-10T12:30:47.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Consulado do Churrasco": {
-   "post": "2026-12-08T12:00:00.000Z",
+   "post": "2026-12-08T15:00:10.000Z",
    "oferta": "2026-12-08T15:00:10.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Hammel Distribuidora": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-12T16:52:39.920Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-12-11T18:29:57.000Z",
+   "oferta": "2026-12-12T17:14:50.494Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Santa Adega": {
    "post": "2026-12-02T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Cheirin Bão Mauá": {
    "post": "2026-12-11T12:00:00.000Z",
    "oferta": "2026-12-10T13:10:53.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Cheirin Bão Ribeirão Pires": {
    "post": "2026-12-09T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Casa do Norte Abençoado": {
    "post": "2026-12-11T12:00:00.000Z",
    "oferta": "2026-12-10T14:05:01.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Cerealista Oliveira": {
    "post": "2026-12-05T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Empório FHG": {
-   "post": "2026-12-10T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-12-11T01:50:05.000Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|São Jorge Atacadista": {
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T07:56:31.134Z",
+   "fechado": "2026-12-12T17:49:18.950Z"
   },
   "ig|Drogarias Campeã": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-12T16:52:39.920Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-12-11T15:08:15.000Z",
+   "oferta": "2026-12-12T17:14:50.494Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Serve Mais Lins": {
    "post": "2026-12-11T12:00:00.000Z",
    "oferta": "2026-12-10T18:15:30.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Supermercado Schiavon": {
    "post": "2026-12-11T12:00:00.000Z",
    "oferta": "2026-12-07T19:43:51.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Bandeirantes Supermercados": {
    "post": "2026-12-12T12:00:00.000Z",
-   "oferta": "2026-12-12T16:52:39.920Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "oferta": "2026-12-12T17:14:50.494Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "fb|Bandeirantes Supermercados": {
    "post": "2026-12-12T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z",
-   "oferta": "2026-12-12T16:52:39.920Z"
+   "visto": "2026-12-12T17:51:46.402Z",
+   "oferta": "2026-12-12T17:14:50.494Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "ig|Casa Hirata": {
    "post": "2026-12-10T12:00:00.000Z",
-   "oferta": "2026-12-12T16:52:39.920Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "oferta": "2026-12-12T17:14:50.494Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "fb|Casa Hirata": {
    "post": "2026-12-10T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z",
-   "oferta": "2026-12-12T16:52:39.920Z"
+   "visto": "2026-12-12T17:51:46.402Z",
+   "oferta": "2026-12-12T17:14:50.494Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "ig|Bom Preço Lins": {
    "post": "2026-12-12T12:00:00.000Z",
    "oferta": "2026-12-10T12:32:22.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Mercado Soberano": {
-   "post": "2026-10-10T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-10-10T16:06:37.000Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Supermercado Yasi": {
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Armazém Cravo e Canela": {
    "post": "2026-10-09T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Shopping dos Frios": {
-   "post": "2026-12-02T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-12-02T19:24:56.000Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "fb|Shopping dos Frios": {
-   "post": "2026-12-02T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "post": "2026-12-02T19:25:00.000Z",
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "fb|Mercearia do Marcinho": {
    "post": "2026-01-01T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "fb|Mercado Renascer": {
-   "post": "2026-11-18T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "post": "2026-11-18T18:05:00.000Z",
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "fb|Quitanda Casa das Frutas": {
-   "post": "2025-12-31T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "post": "2025-12-31T15:59:59.000Z",
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "fb|Frutaria Lins": {
    "post": "2026-11-18T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T08:00:14.951Z",
+   "fechado": "2026-12-12T17:51:46.402Z"
   },
   "ig|Drogaria Vida Lins": {
-   "post": "2026-01-07T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-01-08T01:10:42.000Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Farmelhor Lins": {
-   "post": "2026-12-12T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-12-12T14:39:59.000Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "fb|Drogaria Total Boa Vista": {
    "post": "2026-09-21T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "ig|Carne e Cia Lins": {
    "post": "2026-12-09T12:00:00.000Z",
    "oferta": "2026-12-05T19:53:44.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "fb|Carne e Cia Lins": {
    "post": "2026-12-09T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "fb|Diabase Casa de Carnes": {
    "post": "2026-11-12T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "fb|Pavoni Carnes": {
    "post": "2026-12-11T12:00:00.000Z",
    "oferta": "2026-12-10T12:00:30.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "fb|Casa de Carnes Nelore": {
    "post": "2026-09-05T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T08:00:14.951Z",
+   "fechado": "2026-12-12T17:51:46.402Z"
   },
   "fb|Boi Brabo Lins": {
-   "post": "2026-10-02T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "post": "2026-10-02T13:00:23.000Z",
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "fb|Frangolândia Lins": {
-   "post": "2026-11-28T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "post": "2026-11-28T21:18:02.000Z",
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "ig|Garramax Pet Shop": {
    "post": "2026-12-01T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T07:56:31.134Z",
+   "fechado": "2026-12-12T17:49:18.950Z"
   },
   "ig|Parada Animal": {
-   "post": "2026-11-27T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-11-27T16:27:38.000Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "fb|Parada Animal": {
    "post": "2026-07-08T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T08:00:14.951Z",
+   "fechado": "2026-12-12T17:51:46.402Z"
   },
   "ig|Mundo Animal Pet Store": {
    "post": "2026-05-27T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Animal Mix Lins": {
    "post": "2026-12-12T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Ponto Pet Lins": {
    "post": "2026-11-28T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "fb|Pet Shop Curupira": {
    "post": "2026-12-12T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T08:00:14.951Z",
+   "fechado": "2026-12-12T17:51:46.402Z"
   },
   "fb|Pet Mais Lins": {
    "post": "2026-11-20T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T08:00:14.951Z",
+   "fechado": "2026-12-12T17:51:46.402Z"
   },
   "fb|Multimarcas Rações": {
-   "post": "2026-09-01T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "post": "2026-09-02T00:17:11.000Z",
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "fb|Armazém das Bebidas": {
    "post": "2026-11-23T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T08:00:14.951Z",
+   "fechado": "2026-12-12T17:51:46.402Z"
   },
   "fb|SOS Meia Noite": {
    "post": "2026-07-10T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T08:00:14.951Z",
+   "fechado": "2026-12-12T17:51:46.402Z"
   },
   "fb|Mega Chopp Lins": {
-   "post": "2026-06-09T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "post": "2026-06-09T21:42:35.000Z",
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "fb|Disk Chopp Colina": {
-   "post": "2026-10-22T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "post": "2026-10-22T22:19:12.000Z",
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "ig|Sacolão do Mineiro": {
-   "post": "2026-11-13T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-11-13T15:18:28.000Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Sacolão Santa Luzia": {
-   "post": "2026-10-30T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-10-30T20:25:39.000Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Drogaria Polyana": {
    "post": "2026-12-01T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "fb|Drogaria Polyana": {
    "post": "2026-05-31T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T08:00:14.951Z",
+   "fechado": "2026-12-12T17:51:46.402Z"
   },
   "fb|Hortifruti Du's Meninos": {
    "post": "2026-11-14T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T08:00:14.951Z",
+   "fechado": "2026-12-12T17:51:46.402Z"
   },
   "fb|Quatá Alimentos": {
    "post": "2026-12-08T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "fb|Izzo Carnes": {
    "post": "2026-11-02T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "fb|Peixaria Rejamar": {
    "post": "2026-12-04T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "fb|Adega Barreto": {
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "fb|Adega Di Pelle": {
    "post": "2026-10-12T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "fb|Big Beer": {
    "post": "2026-11-02T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "fb|LigChopp Germânia": {
    "post": "2026-12-05T12:00:00.000Z",
    "oferta": "2026-12-05T23:58:42.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "ig|Supermercado Bom Viver": {
    "post": "2026-12-12T12:00:00.000Z",
    "oferta": "2026-12-11T17:51:41.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Casa Pet Lins": {
    "post": "2026-12-03T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "fb|Casa Pet Lins": {
    "post": "2026-11-27T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T08:00:14.951Z",
+   "fechado": "2026-12-12T17:51:46.402Z"
   },
   "fb|Supermercado RedePas Confiança": {
    "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-12T16:52:39.920Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "oferta": "2026-12-12T17:14:50.494Z",
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "fb|Mercearia do Zezão": {
    "post": "2026-03-24T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "fb|Peixes & Cia": {
    "post": "2026-08-21T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T08:00:14.951Z",
+   "fechado": "2026-12-12T17:51:46.402Z"
   },
   "fb|Stilo Agropet": {
    "post": "2026-08-12T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T08:00:14.951Z",
+   "fechado": "2026-12-12T17:51:46.402Z"
   },
   "fb|Pet Center Lins": {
    "post": "2026-11-13T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "ig|Hortifruti Em Família": {
    "post": "2026-10-22T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Hortifruti Du's Meninos Mauá": {
    "post": "2026-10-21T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T07:56:31.134Z",
+   "fechado": "2026-12-12T17:49:18.950Z"
   },
   "ig|Empório Hortifruti da Fazenda": {
    "post": "2026-12-11T12:00:00.000Z",
    "oferta": "2026-12-11T11:58:46.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Mercado Super Loucura": {
    "post": "2026-10-30T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Atacadão do Ovo": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-12T16:52:39.920Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-12-11T12:01:31.000Z",
+   "oferta": "2026-12-12T17:14:50.494Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Drogarias Bueno Mauá": {
-   "post": "2026-12-11T12:00:00.000Z",
+   "post": "2026-12-11T12:32:12.000Z",
    "oferta": "2026-12-11T12:32:12.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "fb|Comércio de Carnes Boi de Raça": {
    "post": "2026-12-09T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T08:00:14.951Z",
+   "fechado": "2026-12-12T17:51:46.402Z"
   },
   "ig|Drogaria da Pátria": {
    "post": "2026-12-11T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|SR Mercado": {
    "post": "2026-12-11T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Mercado Ciane": {
    "post": "2026-12-05T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Casa do Cão & Gato": {
-   "post": "2026-12-11T12:00:00.000Z",
+   "post": "2026-12-11T13:46:39.000Z",
    "oferta": "2026-12-11T13:46:39.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Adega Caribe": {
    "post": "2026-12-05T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Empório Pai e Filho": {
    "post": "2026-10-19T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Drogaria Pharma Ultra": {
-   "post": "2026-11-03T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-11-03T17:19:49.000Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|4 Patas Casa de Ração": {
    "post": "2026-12-10T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Papa Léguas Agropet": {
    "post": "2026-12-10T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|YamaPets": {
    "post": "2026-11-09T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "fb|Adega Santa Rosa": {
    "post": "2026-11-12T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "visto": "2026-12-12T08:00:14.951Z",
+   "fechado": "2026-12-12T17:51:46.402Z"
   },
   "ig|Hello Miar Casa de Ração": {
    "post": "2026-11-11T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T07:56:31.134Z",
+   "fechado": "2026-12-12T17:49:18.950Z"
   },
   "ig|Servi Farma": {
-   "post": "2026-11-13T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-11-13T18:10:04.000Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Empório Tony": {
    "post": "2026-12-05T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Peixaria Monte Sião": {
    "post": "2026-12-08T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Casa do Norte Asa Branca": {
    "post": "2026-12-10T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Ponto Express": {
-   "post": "2026-10-20T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-10-20T18:02:23.000Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Mimo's Pets": {
    "post": "2026-11-27T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Adega do Parque": {
-   "post": "2026-12-02T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-12-02T13:06:18.000Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "fb|Adega do Parque": {
-   "post": "2026-12-02T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "post": "2026-12-02T13:06:30.000Z",
+   "visto": "2026-12-12T17:51:46.402Z",
+   "janela": "2026-12-12T17:51:46.402Z"
   },
   "ig|Top Carnes Nova Mauá": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-12-11T21:39:06.000Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Mercado Fonte Nova": {
    "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-12T16:52:39.920Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "oferta": "2026-12-12T17:14:50.494Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Mercado do Vale": {
-   "post": "2026-11-12T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-11-12T13:45:28.000Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Ovos da Fazenda": {
-   "post": "2026-11-26T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "post": "2026-11-26T12:46:34.000Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "janela": "2026-12-12T17:49:18.950Z"
   },
   "ig|Supermercado Souza": {
-   "post": "2026-11-21T12:00:00.000Z"
+   "post": "2026-11-21T14:25:22.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|Hortifruti Schiavon": {
-   "post": "2026-12-09T12:00:00.000Z"
+   "post": "2026-12-09T12:00:00.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|Blend Beef": {
-   "post": "2026-12-08T12:00:00.000Z"
+   "post": "2026-12-08T12:00:00.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|Empório Margarida": {
-   "post": "2026-11-25T12:00:00.000Z"
+   "post": "2026-11-25T22:30:02.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|Vila Pet Lins": {
-   "post": "2026-11-03T12:00:00.000Z"
+   "post": "2026-11-03T21:14:24.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|AnimaPet Lins": {
-   "post": "2026-12-02T12:00:00.000Z"
+   "post": "2026-12-02T16:17:21.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|Bom Preço Gourmet Lins": {
-   "post": "2026-12-10T12:00:00.000Z"
+   "post": "2026-12-10T12:32:54.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|Essências do Campo": {
-   "post": "2026-12-12T12:00:00.000Z"
+   "post": "2026-12-12T12:00:00.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|Horta Santa Terezinha": {
-   "post": "2026-08-06T12:00:00.000Z"
+   "post": "2026-08-06T21:52:47.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "fb|Império das Carnes": {
-   "post": "2026-12-11T12:00:00.000Z"
+   "post": "2026-12-11T12:00:00.000Z",
+   "fechado": "2026-12-12T17:51:46.402Z"
   },
   "fb|Pet Folia Rações": {
-   "post": "2026-12-12T12:00:00.000Z"
+   "post": "2026-12-12T12:00:00.000Z",
+   "janela": "2026-12-12T17:51:46.402Z",
+   "visto": "2026-12-12T17:51:46.402Z"
   },
   "ig|Tutty Atacadão das Fraldas": {
-   "post": "2026-12-03T12:00:00.000Z"
+   "post": "2026-12-03T21:00:17.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|PraBar Bebidas": {
-   "post": "2026-12-07T12:00:00.000Z"
+   "post": "2026-12-07T14:16:35.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|Drogaria Grande ABC": {
-   "post": "2026-11-24T12:00:00.000Z"
+   "post": "2026-11-24T20:47:30.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "fb|Ultrafarma Zaíra": {
-   "post": "2026-12-08T12:00:00.000Z"
+   "post": "2026-12-08T13:41:25.000Z",
+   "janela": "2026-12-12T17:51:46.402Z",
+   "visto": "2026-12-12T17:51:46.402Z"
   },
   "ig|Estação 85 BBQ": {
-   "post": "2026-10-06T12:00:00.000Z"
+   "post": "2026-10-06T12:00:00.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|Hortifruti Sabor da Terra": {
-   "post": "2026-07-23T12:00:00.000Z"
+   "post": "2026-07-23T12:00:00.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|Adega Parada Louca": {
-   "post": "2026-07-01T12:00:00.000Z"
+   "post": "2026-07-01T12:00:00.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|Adega J&J": {
-   "post": "2026-08-06T12:00:00.000Z"
+   "post": "2026-08-06T12:00:00.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|Adega Figueiredo": {
-   "post": "2026-06-28T12:00:00.000Z"
+   "post": "2026-06-28T14:24:10.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|ZM Rações": {
-   "post": "2026-07-27T12:00:00.000Z"
+   "post": "2026-07-27T12:00:00.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|Drogaria Esperança": {
-   "post": "2026-08-22T12:00:00.000Z"
+   "post": "2026-08-22T16:25:42.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "fb|Drogaria Cortez": {
-   "post": "2026-09-01T12:00:00.000Z"
+   "post": "2026-09-01T12:00:00.000Z",
+   "janela": "2026-12-12T17:51:46.402Z",
+   "visto": "2026-12-12T17:51:46.402Z"
   },
   "ig|Pequenos de Patas": {
-   "post": "2026-12-02T12:00:00.000Z"
+   "post": "2026-12-02T15:16:01.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|Mercado GP": {
-   "post": "2026-06-21T12:00:00.000Z"
+   "post": "2026-06-21T13:30:49.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|Adega do Bigode Mauá": {
-   "post": "2026-10-04T12:00:00.000Z"
+   "post": "2026-10-04T19:47:16.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|Vila Verde Produtos Naturais": {
-   "post": "2026-09-30T12:00:00.000Z"
+   "post": "2026-09-30T13:48:57.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|Xinhos Pet Store": {
-   "post": "2026-12-01T12:00:00.000Z"
+   "post": "2026-12-01T12:00:00.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|Agropecuária Guiu": {
-   "post": "2026-12-11T12:00:00.000Z"
+   "post": "2026-12-11T12:00:00.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|Agropecuária Braqueara": {
-   "post": "2026-11-24T12:00:00.000Z"
+   "post": "2026-11-24T16:58:23.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|Romavi Nutri": {
-   "post": "2026-12-11T12:00:00.000Z"
+   "post": "2026-12-11T18:30:38.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|Ribeirão Mundo Pet": {
-   "post": "2026-12-05T12:00:00.000Z"
+   "post": "2026-12-05T12:00:00.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|Frutaria Mirante": {
-   "post": "2026-12-12T12:00:00.000Z"
+   "post": "2026-12-12T12:43:36.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "ig|DoCampo Agro e Pet": {
-   "post": "2026-07-31T12:00:00.000Z"
+   "post": "2026-07-31T14:10:13.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
   },
   "fb|Sacolão São Jorge": {
-   "post": "2026-12-10T12:00:00.000Z"
+   "post": "2026-12-10T12:30:47.000Z",
+   "janela": "2026-12-12T17:51:46.402Z",
+   "visto": "2026-12-12T17:51:46.402Z"
   },
   "ig|Adega Santa Rosa": {
-   "post": "2026-06-21T12:00:00.000Z"
+   "post": "2026-06-21T12:00:00.000Z",
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z"
+  },
+  "ig|Petland Lins": {
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "post": "2026-11-27T16:18:07.000Z"
+  },
+  "ig|Master 014 Adega": {
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "post": "2026-09-20T01:42:48.000Z"
+  },
+  "ig|Pet Primavera": {
+   "janela": "2026-12-12T17:49:18.950Z",
+   "visto": "2026-12-12T17:49:18.950Z",
+   "post": "2026-05-29T19:43:29.000Z"
   }
  }
 }
