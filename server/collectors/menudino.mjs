@@ -58,12 +58,15 @@ export function lerItens(itens, secao, { market, scope, site, collectedAt }) {
 }
 
 async function pegar(url) {
+  let motivo = '';
   for (let t = 0; t < 3; t++) {
-    const r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json,text/html' }, signal: AbortSignal.timeout(30000) }).catch(() => null);
+    const r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json,text/html' }, signal: AbortSignal.timeout(30000) })
+      .catch((e) => { motivo = e.cause?.code ?? e.name; return null; });
     if (r?.ok) return r;
+    if (r) motivo = `HTTP ${r.status}${r.headers.get('cf-mitigated') ? ', desafio do Cloudflare' : ''}`;
     await sleep(4000 * (t + 1));
   }
-  throw new Error(`sem resposta de ${url}`);
+  throw new Error(`sem resposta de ${url} (${motivo})`);
 }
 
 /** Baixa o cardápio e grava data/extraido/<arquivo>.json. Sai com erro (o run-all mantém o anterior) se falhar. */

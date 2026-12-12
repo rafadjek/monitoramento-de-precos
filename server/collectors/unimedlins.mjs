@@ -93,14 +93,15 @@ async function main() {
   const produtos = new Map(); // id -> { p, departamento }
   const resumo = [];
   try {
-    let deps = [];
+    let deps = [], semPagina = '';
     for (let t = 0; t < 5 && !deps.length; t++) {
-      await page.goto(`${BASE}/`, { waitUntil: 'networkidle', timeout: 90000 }).catch(() => {});
-      deps = await page.$$eval('a[href^="/products/"]', (as) => [...new Set(as.map((a) => a.getAttribute('href')))].filter((h) => /^\/products\/[^/]+$/.test(h) && !/^\/products\/(p|b|default|unavailable)$/.test(h)));
+      semPagina = '';
+      await page.goto(`${BASE}/`, { waitUntil: 'networkidle', timeout: 90000 }).catch((e) => { semPagina = e.message.split('\n')[0]; });
+      deps = await page.$$eval('a[href^="/products/"]', (as) => [...new Set(as.map((a) => a.getAttribute('href')))].filter((h) => /^\/products\/[^/]+$/.test(h) && !/^\/products\/(p|b|default|unavailable)$/.test(h))).catch(() => []);
       if (!deps.length) await sleep(5000 * (t + 1));
     }
     deps = deps.filter((h) => !FORA.test(decodeURIComponent(h)) && (!process.env.UNIMED_DEP || decodeURIComponent(h).includes(process.env.UNIMED_DEP)));
-    if (!deps.length) throw new Error('nenhum departamento no menu (o site mudou ou está fora do ar)');
+    if (!deps.length) throw new Error(`nenhum departamento no menu (${semPagina || 'o site mudou?'})`);
     for (const href of deps) {
       const departamento = decodeURIComponent(href.split('/').pop()).replace(/_/g, ' ');
       let total = null, paginas = 0, lidos = 0;
