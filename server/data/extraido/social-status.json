@@ -1,5 +1,5 @@
 {
- "em": "2026-12-12T04:30:46.979Z",
+ "em": "2026-12-12T05:28:29.174Z",
  "servicos": [
   {
    "net": "ig",
@@ -20,23 +20,7 @@
   {
    "net": "fb",
    "name": "brightdata",
-   "erro": "snapshot sd_mxjxnk931mky9puoty ainda em andamento depois de 3 min (fica para a próxima rodada)"
-  },
-  {
-   "net": "fb",
-   "name": "scrapecreators",
-   "erro": "HTTP 402 {\"success\":false,\"message\":\"Looks like you're out of credits :( You'll need to buy more to continue using the service.\"}"
-  },
-  {
-   "net": "fb",
-   "name": "socialcrawl",
-   "posts": 0,
-   "dias": 8
-  },
-  {
-   "net": "fb",
-   "name": "crawlbase",
-   "posts": 0,
+   "posts": 29,
    "dias": 8
   },
   {
@@ -45,15 +29,9 @@
    "erro": "HTTP 402 {\"success\":false,\"error\":{\"type\":\"INSUFFICIENT_CREDITS\",\"message\":\"Your account has 0 credits remaining. This endpoint requires 1 credits (under 1p at the Growt"
   }
  ],
- "pendentes": {
-  "fb": {
-   "id": "sd_mxjxnk931mky9puoty",
-   "em": "2026-12-12T04:50:35.192Z"
-  }
- },
  "ultima": {
   "ig": {
-   "em": "2026-12-12T04:46:50.729Z",
+   "em": "2026-12-12T05:50:35.601Z",
    "alvos": [
     "Nevada",
     "STUK",
@@ -107,7 +85,7 @@
    ]
   },
   "fb": {
-   "em": "2026-12-10T14:50:05.469Z",
+   "em": "2026-12-12T03:31:19.302Z",
    "alvos": [
     "Nevada",
     "STUK",
@@ -118,6 +96,8 @@
     "Mercado Tudo Bom",
     "Max Carnes Oratório",
     "Santa Adega",
+    "Açougues Grupo Parati",
+    "Bandeirantes Supermercados",
     "Casa Hirata",
     "Yassuda Supermercados",
     "Epa Supermercado Lins",
@@ -166,7 +146,67 @@
     "Líder Distribuidora",
     "Depósito Proibido",
     "RV Distribuidora",
-    "Conveniência Levels"
+    "Conveniência Levels",
+    "Sacolão Santa Luzia",
+    "Drogaria Polyana",
+    "Sacolão Ouro Fino",
+    "Sacolão da Quarta",
+    "Sacolão Casas Próprias",
+    "Sacolão Rei das Frutas",
+    "Hortifruti Lima Limão",
+    "Hortifruti Du's Meninos",
+    "Hortifruti União",
+    "Senhora Cereja Hortifruti",
+    "Mercado Kazkubo",
+    "Rod's Padaria e Mercearia",
+    "Minimercado Vitória",
+    "MM Frios",
+    "Quatá Alimentos",
+    "Açougue do Sassá",
+    "Casa de Carnes Machadão",
+    "Kassel Alimentos",
+    "Izzo Carnes",
+    "Peixaria Rejamar",
+    "Adega Barreto",
+    "Adega Monteiro",
+    "Adega Mirante",
+    "Adega Di Pelle",
+    "Big Beer",
+    "Adega Pit Stop Ribeirão Pires",
+    "Adega do Bigode",
+    "LigChopp Germânia",
+    "Estância Pet Shop",
+    "Pet Shop Três Irmãos",
+    "Casa de Ração Nova Esperança",
+    "Comércio de Rações Freitas",
+    "Agro & Pet Jardim Caçula",
+    "Rancho Royal Rações",
+    "Rações Passarinheiro",
+    "Drogaria Santiago",
+    "Drogaria Vale do Sol",
+    "Drogaria Santa Luzia",
+    "Drogaria Caçula",
+    "BioPharma",
+    "Drogaria Brasil Genéricos",
+    "Supermercado Bom Viver",
+    "Casa Pet Lins",
+    "Supermercado RedePas Confiança",
+    "Supermercado Família",
+    "Mercearia do Zezão",
+    "S.O.S e Conveniência Diabase",
+    "Cintra Gás, Água, Pets e Conveniência",
+    "GMC Distribuidora",
+    "Casa de Carnes Família",
+    "Peixes & Cia",
+    "Stilo Agropet",
+    "Foguinho Rações e Pet",
+    "Rações Guadalupe",
+    "Central Realeza PetShop",
+    "Reino Animal",
+    "Casa de Rações e Tabacaria Renascer",
+    "MF Pet Rações",
+    "L.M Rações",
+    "Pet Center Lins"
    ]
   }
  }
