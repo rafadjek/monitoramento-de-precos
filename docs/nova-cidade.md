@@ -60,7 +60,7 @@ Regras que saíram dessa rodada:
 | Cardápio Goomer | `collectors/goomer.mjs` + um arquivo por loja (como `clbhortifruti.mjs`) |
 | Cardápio UaiRango (`uairango.com/delivery/<cidade-uf>`, a página da cidade lista todas as lojas) | `collectors/uairango.mjs` + um arquivo por loja (como `bardega.mjs`) |
 | Cardápio Web (`app.cardapioweb.com/<loja>`) | `collectors/cardapioweb.mjs` + um arquivo por loja (como `santaadega.mjs`) |
-| Cardápio MenuDino (`<loja>.menudino.com`) | `collectors/menudino.mjs` + um arquivo por loja (como `pirataadega.mjs`) |
+| Cardápio MenuDino (`<loja>.menudino.com`) | não entra: responde 403 aos servidores do GitHub (12/12/2026) |
 | Loja virtual MeuComércio/Nextar (`meucomercio.com.br/<LOJA>`) | `collectors/meucomercio.mjs` + um arquivo por loja (como `adegacabeca.mjs`) |
 | Cardápio Instadelivery (`app.instadelivery.com.br/<slug>`; o JSON traz Pix e telefone do dono: não guardar) | `collectors/instadelivery.mjs` + um arquivo por loja (como `boavista.mjs`) |
 | Encarte no QR Ofertas (`portal.qrofertas.com/<loja>`) | `collectors/qrofertas.mjs` + um arquivo por loja (como `bomprecolins.mjs`) |

@@ -8,8 +8,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const SITE = 'https://essenciasdocampo.com.br';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
 const SECOES = { 'queijos-da-canastra': 'Frios e laticínios', 'salames-e-embutidos': 'Frios e laticínios', 'emporio-mineiro': 'Mercearia', 'doces-mineiros-e-geleias': 'Doces' };
-// a loja põe utensílio e enfeite no empório
-const FORA = /(?<![a-zà-ú])(t[aá]bua|caneca|x[ií]cara|garrafa t[eé]rmica|porta|cesta|quadro|vaso|bule|panela|colher|faca|copo|ta[cç]a|prato|jarra|moedor|filtro|coador|avental|pano|vela|sabonete|kit|essência|aromatizador|incenso)/i;
+// a loja põe utensílio e enfeite no empório; "Queijo Prato" é comida
+const FORA = /(?<![a-zà-ú])(t[aá]bua|caneca|x[ií]cara|garrafa t[eé]rmica|porta|cesta|quadro|vaso|bule|panela|colher|faca|copo|ta[cç]a|(?<!queijo )prato|jarra|moedor|filtro|coador|avental|pano|vela|sabonete|kit|essência|aromatizador|incenso)/i;
 const txt = (s) => s.replace(/<[^>]+>/g, '').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)).replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 const reais = (s) => { const m = s.match(/R\$\s*([\d.]+,\d{2})/); return m ? Number(m[1].replace(/\./g, '').replace(',', '.')) : 0; };
 

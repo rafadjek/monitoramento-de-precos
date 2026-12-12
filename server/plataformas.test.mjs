@@ -6,6 +6,7 @@ import { linha } from './collectors/meucomercio.mjs';
 import { lerGrupo } from './collectors/instadelivery.mjs';
 import { lerArtes, lerOfertas } from './collectors/qrofertas.mjs';
 import { lerProduto } from './collectors/cumboo.mjs';
+import { lerPagina } from './collectors/essenciasdocampo.mjs';
 
 const cfg = { market: 'Loja Teste', scope: 'teste', site: 'https://loja.teste/', collectedAt: '2026-12-12T12:00:00.000Z' };
 
@@ -108,4 +109,13 @@ test('Cumboo: JSON-LD do produto com GTIN; esgotado e preço zero saem', () => {
   assert.equal(lerProduto(ld({ ...p, offers: { ...p.offers, availability: 'https://schema.org/OutOfStock' } }), cfg).length, 0);
   assert.equal(lerProduto(ld({ ...p, offers: { ...p.offers, price: '0' } }), cfg).length, 0);
   assert.equal(lerProduto('<script type="application/ld+json">{quebrado</script>', cfg).length, 0);
+});
+
+test('Essências do Campo: comida com preço e foto; utensílio, kit e esgotado saem; Queijo Prato fica', () => {
+  const card = (slug, nome, preco, extra = '') => `<article class="card"><img src="/f/${slug}.jpg"><a class="card-nome" href="/p/${slug}">${nome}</a><div class="preco">${preco}</div>${extra}</article>`;
+  const html = card('q', 'Queijo Prato Coboco', '<s>R$ 60,00</s> <b>R$ 49,90</b>') + card('d', 'Doce Leite diet 280 gr', '<b>R$ 1.030,00</b>')
+    + card('p', 'Prato Fundo Colonial', '<b>R$ 35,00</b>') + card('k', 'Kit 4 Queijos', '<b>R$ 99,00</b>') + card('e', 'Mel 280 grs', '<b>R$ 30,00</b>', 'Esgotado') + card('s', 'Geleia 270g', 'Consulte');
+  const r = lerPagina(html, 'Doces', '2026-12-12T12:00:00.000Z');
+  assert.deepEqual(r.map((p) => [p.name, p.price, p.listPrice, p.size]), [['Queijo Prato Coboco', 49.9, 60, null], ['Doce Leite diet 280 gr', 1030, null, '280g']]);
+  assert.equal(r[0].imageUrl, 'https://essenciasdocampo.com.br/f/q.jpg');
 });
