@@ -155,3 +155,14 @@ test('Goomer: resposta fora do formato devolve null', () => {
   assert.equal(lerMenu({ erro: 1 }, gcfg), null);
   assert.equal(lerMenu(null, gcfg), null);
 });
+
+test('OlaClick com fardo: quantidade escrita do jeito do comparador; fardo sem quantidade sai (Adega Top Fest, 12/12/2026)', async () => {
+  const { nomeDeFardo } = await import('./collectors/olaclick.mjs');
+  assert.equal(nomeDeFardo('Original c 8uni 269 ml'), 'Original 269 ml com 8 uni');
+  assert.equal(nomeDeFardo('Budweiser 269 ml c 8 uni'), 'Budweiser 269 ml com 8 uni');
+  assert.equal(nomeDeFardo('Skol 269 ml'), null);
+  assert.equal(nomeDeFardo('Original 269 c 15'), null);
+  const html = ld([{ name: 'Cervejas', hasMenuItem: [item('Skol 269 ml', 40), item('Spaten 269 ml c 8 uni', 30)] }, { name: 'Vinhos', hasMenuItem: [item('Vinho Frade', 20)] }]);
+  const r = lerCardapio(html, { ...cfg, fardo: true });
+  assert.deepEqual(r.rows.map((x) => x.name), ['Spaten 269 ml com 8 uni', 'Vinho Frade']);
+});

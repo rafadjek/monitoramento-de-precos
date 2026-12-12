@@ -6,6 +6,7 @@
 // (o cardápio não diz quantas latas vêm, então não dá para comparar com a lata). Item esgotado também sai.
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { parsePack } from '../group.mjs';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
 export const SECAO_FORA = /tabac|cigarr|cop[aã]o|combo|caixa|narguil/i;
@@ -33,7 +34,8 @@ const SECAO_FARDO = /cerveja|long ?neck|\bices?\b|ice[´']?s/i;
 export function nomeDeFardo(name) {
   const m = name.match(/\bc(?:om)?[\s/.]*(\d{1,2})\s*(?:un(?:i|id|idades)?)?\b/i);
   if (!m || !(Number(m[1]) >= 2)) return null;
-  return `${name.replace(m[0], ' ').replace(/\s+/g, ' ').trim()} com ${m[1]} uni`;
+  const n = `${name.replace(m[0], ' ').replace(/\s+/g, ' ').trim()} com ${m[1]} uni`;
+  return parsePack(n) >= 2 ? n : null; // o comparador precisa enxergar o fardo ("Original 269 c 15", sem ml, sai)
 }
 
 export function lerCardapio(html, { market, scope, collectedAt, adega = true, fardo = false }) {
