@@ -1,16 +1,9 @@
 {
- "em": "2026-12-12T05:28:29.174Z",
+ "em": "2026-12-12T06:01:47.859Z",
  "servicos": [
   {
    "net": "ig",
-   "name": "apify",
-   "erro": "HTTP 403 {\n  \"error\": {\n    \"type\": \"platform-feature-disabled\",\n    \"message\": \"Monthly usage hard limit exceeded\"\n  }\n}"
-  },
-  {
-   "net": "ig",
-   "name": "brightdata",
-   "posts": 54,
-   "dias": 8
+   "pulado": "menos de 4 h"
   },
   {
    "net": "fb",
@@ -20,8 +13,8 @@
   {
    "net": "fb",
    "name": "brightdata",
-   "posts": 29,
-   "dias": 8
+   "posts": 33,
+   "dias": 7
   },
   {
    "teste": "socialcrawl",
@@ -85,7 +78,7 @@
    ]
   },
   "fb": {
-   "em": "2026-12-12T03:31:19.302Z",
+   "em": "2026-12-12T04:50:35.192Z",
    "alvos": [
     "Nevada",
     "STUK",
