@@ -53,31 +53,29 @@ const MARKETS = {
   'Mercado Tudo Bom': { ig: null, fb: 'https://www.facebook.com/MERCADOTUDOBOM/', daily: false, segment: 'bairro', cidades: ['Mauá'] },
   'Max Carnes Oratório': { ig: null, fb: 'https://www.facebook.com/p/Max-Carnes-Oratorio-100063569021119/', daily: false, segment: 'bairro', cidades: ['Mauá'] },
   // Em teste (saem à parte, não vão para o site):
-  'Sacolão São Jorge': { ig: 'sacolaosaojorge', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true }, // Guapituba
-  'Consulado do Churrasco': { ig: 'consuladodochurrascopremium', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true },
+  'Sacolão São Jorge': { ig: 'sacolaosaojorge', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // Guapituba
+  'Consulado do Churrasco': { ig: 'consuladodochurrascopremium', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] },
   // 02/12: empórios, adegas e casas do norte com post no Instagram nos últimos 30 dias (pré-checagem do kit). Em teste até
   // conferir se as artes trazem preço legível.
-  'Hammel Distribuidora': { ig: 'hammel.distribuidora', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true }, // bebidas, Av. Ayrton Senna da Silva, 541
-  'Santa Adega': { ig: 'santa.adegaa', fb: 'https://www.facebook.com/santaadega.rp/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'], teste: true },
-  'Cheirin Bão Mauá': { ig: 'cheirinbaomaua', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true }, // empório mineiro
-  'Cheirin Bão Ribeirão Pires': { ig: 'cheirinbaoribeiraopires', fb: null, daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'], teste: true },
-  'Casa do Norte Abençoado': { ig: 'casadonorteabencoado', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true }, // R. Havana, 14
-  'Cerealista Oliveira': { ig: 'oliveiracerealista', fb: null, daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'], teste: true }, // Av. Francisco Monteiro, 145
-  'Empório FHG': { ig: 'emporio_fhg', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true }, // empório de carnes
+  'Hammel Distribuidora': { ig: 'hammel.distribuidora', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // bebidas, Av. Ayrton Senna da Silva, 541
+  'Santa Adega': { ig: 'santa.adegaa', fb: 'https://www.facebook.com/santaadega.rp/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] },
+  'Cheirin Bão Mauá': { ig: 'cheirinbaomaua', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // empório mineiro
+  'Cheirin Bão Ribeirão Pires': { ig: 'cheirinbaoribeiraopires', fb: null, daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] },
+  'Casa do Norte Abençoado': { ig: 'casadonorteabencoado', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // R. Havana, 14
+  'Cerealista Oliveira': { ig: 'oliveiracerealista', fb: null, daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // Av. Francisco Monteiro, 145
+  'Empório FHG': { ig: 'emporio_fhg', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] }, // empório de carnes
   // 05/12 (varredura pela base de CNPJ, docs/varredura-maua-rp.md): atacadista com 2 lojas e casa de carnes com 3, ambos em Mauá
-  'São Jorge Atacadista': { ig: 'saojorgeatacadista', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true },
-  'Super Texas Carnes': { ig: 'supertexascarnes', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true },
+  'São Jorge Atacadista': { ig: 'saojorgeatacadista', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] },
+  'Super Texas Carnes': { ig: 'supertexascarnes', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] },
   // Farmácia: o robots.txt da Campeã (plataforma Convertiez) proíbe agentes de IA e /api/; fica só o Instagram (loja Av. Barão de Mauá, 244)
   // segment 'bairro' só para passar pela pré-checagem grátis (sem post novo, não gasta crédito); ao aprovar, tratar como farmácia
-  'Drogarias Campeã': { ig: 'drogariascampea', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'], teste: true },
-  // Açougues Grupo Parati (Ribeirão Pires, só Facebook): a URL da página não consta na pesquisa em D:\Temp\pesquisa-14.
-  // Preencher fb com a URL confirmada e descomentar.
-  // 'Açougues Grupo Parati': { ig: null, fb: 'https://www.facebook.com/<página>/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'], teste: true },
+  'Drogarias Campeã': { ig: 'drogariascampea', fb: null, daily: false, segment: 'bairro', cidades: ['Mauá'] },
+  'Açougues Grupo Parati': { ig: null, fb: 'https://www.facebook.com/p/A%C3%A7ougues-Grupo-Parati-100078437349006/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] },
   // Lins (varredura de 08/12/2026, docs/varredura-lins.md): comércio local com Instagram/Facebook. Direto no site, sem
   // fase de teste (pedido do Rafael): perfil cujas artes não trazem preço simplesmente não gera oferta.
   'Serve Mais Lins': { ig: 'servemais_lins', fb: null, daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
   'Supermercado Schiavon': { ig: 'schiavonsupermercado', fb: null, daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
-  'Bandeirantes Supermercados': { ig: 'bandeirantessupermercadoslins', fb: null, daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
+  'Bandeirantes Supermercados': { ig: 'bandeirantessupermercadoslins', fb: 'https://www.facebook.com/BandeirantesSupermercadosLins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
   'Casa Hirata': { ig: 'casahirata', fb: 'https://www.facebook.com/casahirata/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
   'Yassuda Supermercados': { ig: null, fb: 'https://www.facebook.com/yassudasupermercadoslins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
   'Epa Supermercado Lins': { ig: null, fb: 'https://www.facebook.com/Epasupermercado/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
@@ -137,6 +135,69 @@ const MARKETS = {
   'Depósito Proibido': { ig: null, fb: 'https://www.facebook.com/people/Dep%C3%B3sito-de-Bebidas-Pr%C3%98ibid%C3%98/100054227601009/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // bebidas
   'RV Distribuidora': { ig: null, fb: 'https://www.facebook.com/people/RV-Distribuidora-de-bebidas/100067237354358/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // bebidas
   'Conveniência Levels': { ig: null, fb: 'https://www.facebook.com/levelslins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // bebidas
+  // Varredura de 12/12/2026 (varreduras/maua-rp/presenca-rp.jsonl): Ribeirão Pires
+  'Sacolão do Mineiro': { ig: 'sacolaomineiro', fb: null, daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // hortifruti
+  'Sacolão Santa Luzia': { ig: 'sacolaosantaluziaoficial', fb: 'https://www.facebook.com/sacolao.santa.luzia/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // hortifruti
+  'Drogaria Polyana': { ig: 'drogaria_polyana', fb: 'https://www.facebook.com/DROGARIAPOLYANARP/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // farmácia
+  'Sacolão Ouro Fino': { ig: null, fb: 'https://www.facebook.com/people/Sacol%C3%A3o-OURO-FINO-de-Ribeir%C3%A3o-Pires/100063594219631/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // hortifruti
+  'Sacolão da Quarta': { ig: null, fb: 'https://www.facebook.com/people/Sacol%C3%A3o-da-Quarta/100081493052660/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // hortifruti
+  'Sacolão Casas Próprias': { ig: null, fb: 'https://www.facebook.com/people/Sacol%C3%A3o-CASAS-Pr%C3%B3prias/100057635161833/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // hortifruti
+  'Sacolão Rei das Frutas': { ig: null, fb: 'https://www.facebook.com/100087332285074', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // hortifruti
+  'Hortifruti Lima Limão': { ig: null, fb: 'https://www.facebook.com/people/Hortifruti-Lima-Lim%C3%A3o/100082762576069/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // hortifruti
+  'Hortifruti Du\'s Meninos': { ig: null, fb: 'https://www.facebook.com/HortifrutiDusmeninos/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // hortifruti
+  'Hortifruti União': { ig: null, fb: 'https://www.facebook.com/uniaohortifrutioficial/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // hortifruti
+  'Senhora Cereja Hortifruti': { ig: null, fb: 'https://www.facebook.com/profile.php?id=100069026382639', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // hortifruti
+  'Mercado Kazkubo': { ig: null, fb: 'https://www.facebook.com/mercadokazkubo/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // mercado
+  'Rod\'s Padaria e Mercearia': { ig: null, fb: 'https://www.facebook.com/rodssupermercado/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // mercado
+  'Minimercado Vitória': { ig: null, fb: 'https://www.facebook.com/minimercadoepadariavitoria/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // mercado
+  'MM Frios': { ig: null, fb: 'https://www.facebook.com/mmatacadista/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // empório
+  'Quatá Alimentos': { ig: null, fb: 'https://www.facebook.com/people/Quat%C3%A1-Alimentos/100090275342524/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // mercado
+  'Açougue do Sassá': { ig: null, fb: 'https://www.facebook.com/acouguedosassa/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // açougue
+  'Casa de Carnes Machadão': { ig: null, fb: 'https://www.facebook.com/casadecarnesmachadao/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // açougue
+  'Kassel Alimentos': { ig: null, fb: 'https://www.facebook.com/kasselalimentos/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // açougue
+  'Izzo Carnes': { ig: null, fb: 'https://www.facebook.com/IzzoCarnesRP/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // açougue
+  'Peixaria Rejamar': { ig: null, fb: 'https://www.facebook.com/peixariarejamar/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // peixaria
+  'Adega Barreto': { ig: null, fb: 'https://www.facebook.com/adegabarretoo/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // adega
+  'Adega Monteiro': { ig: null, fb: 'https://www.facebook.com/adegamonteiro.rib/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // adega
+  'Adega Mirante': { ig: null, fb: 'https://www.facebook.com/adegamirante20/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // adega
+  'Adega Di Pelle': { ig: null, fb: 'https://www.facebook.com/adegadipelle/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // adega
+  'Big Beer': { ig: null, fb: 'https://www.facebook.com/bigbeer.adega/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // adega
+  'Adega Pit Stop Ribeirão Pires': { ig: null, fb: 'https://www.facebook.com/adegapitstoprp/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // adega
+  'Adega do Bigode': { ig: null, fb: 'https://www.facebook.com/santosgoisadega/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // adega
+  'LigChopp Germânia': { ig: null, fb: 'https://www.facebook.com/people/LigChopp-Germ%C3%A2nia-Ribeir%C3%A3o-Pires-SP/61553470223831/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // adega
+  'Estância Pet Shop': { ig: null, fb: 'https://www.facebook.com/estancia.petshop/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // pet shop
+  'Pet Shop Três Irmãos': { ig: null, fb: 'https://www.facebook.com/pet.tres.irmaos/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // pet shop
+  'Casa de Ração Nova Esperança': { ig: null, fb: 'https://www.facebook.com/p/Casa-de-Ra%C3%A7%C3%A3o-Nova-Esperan%C3%A7a-100063522742662/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // pet shop
+  'Comércio de Rações Freitas': { ig: null, fb: 'https://www.facebook.com/p/Com%C3%A9rcio-de-Ra%C3%A7%C3%B5es-Freitas-100063717992917/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // pet shop
+  'Agro & Pet Jardim Caçula': { ig: null, fb: 'https://www.facebook.com/people/Agro-Pet-Jardim-Ca%C3%A7ula/100064208611667/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // pet shop
+  'Rancho Royal Rações': { ig: null, fb: 'https://www.facebook.com/royalracoesribeiraopires/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // pet shop
+  'Rações Passarinheiro': { ig: null, fb: 'https://www.facebook.com/racoespassarinheiro/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // pet shop
+  'Drogaria Santiago': { ig: null, fb: 'https://www.facebook.com/drogariasantiagoribeirao/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // farmácia
+  'Drogaria Vale do Sol': { ig: null, fb: 'https://www.facebook.com/Drogariavaledosol/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // farmácia
+  'Drogaria Santa Luzia': { ig: null, fb: 'https://www.facebook.com/drogasantaluzia1/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // farmácia
+  'Drogaria Caçula': { ig: null, fb: 'https://www.facebook.com/farmaciacacula/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // farmácia
+  'BioPharma': { ig: null, fb: 'https://www.facebook.com/biopharmarp/', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // farmácia
+  'Drogaria Brasil Genéricos': { ig: null, fb: 'https://www.facebook.com/drogariabrasilgenericos', daily: false, segment: 'bairro', cidades: ['Ribeirão Pires'] }, // farmácia
+  // Varredura de 12/12/2026 (varreduras/lins/presenca-D.jsonl): Lins, o que faltava
+  'Supermercado Bom Viver': { ig: 'super_mercadobomviver', fb: 'https://www.facebook.com/supermercado.bomviver/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
+  'Casa Pet Lins': { ig: 'casa.petlins', fb: 'https://www.facebook.com/people/Casa-Pet/100054455141024/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet shop
+  'Supermercado RedePas Confiança': { ig: null, fb: 'https://www.facebook.com/redepas.confianca/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
+  'Supermercado Família': { ig: null, fb: 'https://www.facebook.com/supermercadofamilialins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
+  'Mercearia do Zezão': { ig: null, fb: 'https://www.facebook.com/merceariadozezao/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
+  'S.O.S e Conveniência Diabase': { ig: null, fb: 'https://www.facebook.com/convenienciadiabase/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // mercado
+  'Cintra Gás, Água, Pets e Conveniência': { ig: null, fb: 'https://www.facebook.com/people/Cintra-G%C3%A1s-%C3%81gua-Pets-e-Conveni%C3%AAncia/61553588279373/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // adega
+  'GMC Distribuidora': { ig: null, fb: 'https://www.facebook.com/GMCVEREJO/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // adega
+  'Casa de Carnes Família': { ig: null, fb: 'https://www.facebook.com/people/Casa-De-Carnes-Fam%C3%ADlia/100069371143915/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // açougue
+  'Peixes & Cia': { ig: null, fb: 'https://www.facebook.com/peixes.cia10/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // peixaria
+  'Stilo Agropet': { ig: null, fb: 'https://www.facebook.com/stiloagropet/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet shop
+  'Foguinho Rações e Pet': { ig: null, fb: 'https://www.facebook.com/foguinho.racoes/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet shop
+  'Rações Guadalupe': { ig: null, fb: 'https://www.facebook.com/racoesguadalupe/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet shop
+  'Central Realeza PetShop': { ig: null, fb: 'https://www.facebook.com/centralrealezapet/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet shop
+  'Reino Animal': { ig: null, fb: 'https://www.facebook.com/people/Reino-Animal/100064829300668/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet shop
+  'Casa de Rações e Tabacaria Renascer': { ig: null, fb: 'https://www.facebook.com/people/Casa-de-Ra%C3%A7%C3%B5es-e-Tabacaria-Renascer/100067048512704/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet shop
+  'MF Pet Rações': { ig: null, fb: 'https://www.facebook.com/mfpet.racoeslins/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet shop
+  'L.M Rações': { ig: null, fb: 'https://www.facebook.com/deliciasderacoes/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet shop
+  'Pet Center Lins': { ig: null, fb: 'https://www.facebook.com/people/Petcenterlins/61552181679554/', daily: false, segment: 'bairro', cidades: ['Lins'] }, // pet shop
 };
 let TARGETS = MARKETS; // perfis que o serviço pago vai consultar nesta rodada (muda depois da pré-checagem)
 const MOCK = process.env.SOCIAL_MOCK;
