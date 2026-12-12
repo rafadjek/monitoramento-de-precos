@@ -477,13 +477,13 @@ const PERFIS = readJson(STATUS_FILE, {}).perfis || {};
 const vezDe = (net, k) => (FORCE ? { dias: DAYS, posts: 6 } : vez(PERFIS[`${net}|${k}`], { sempre: MARKETS[k].segment !== 'bairro', minHoras: MIN_HORAS, maxDias: DAYS }));
 // Janela de incorporação: grátis, então todo perfil é lido uma vez por dia (redes de mercado, a cada MIN_HORAS).
 // Devolve { posts, faltam }: faltam = quem ficou sem leitura porque a Meta recusou (aí vale a cadeia de reserva, no
-// ritmo que cabe na cota dela). Começa por quem está há mais tempo sem tentativa, para a recusa não cair sempre nos mesmos.
+// ritmo que cabe na cota dela). Começa pelas redes (o jornal do STUK vale um dia) e segue por quem está há mais tempo sem tentativa, para a recusa não cair sempre nos mesmos.
 const USA_JANELA = !MOCK && !SKIP.has('janela');
 async function pelaJanela(net, comPerfil) {
   const rede = net === 'ig' ? 'instagram' : 'facebook';
   const passou = (k) => { const s = PERFIS[`${net}|${k}`]; return (Date.now() - (Date.parse(s?.fechado ?? s?.janela) || 0)) / 3600e3; };
   const tentado = (k) => Date.parse(PERFIS[`${net}|${k}`]?.tentado) || 0;
-  const naVez = Object.fromEntries(comPerfil.filter(([k, m]) => FORCE || passou(k) >= (m.segment === 'bairro' ? 16 : MIN_HORAS)).sort(([a], [b]) => tentado(a) - tentado(b)));
+  const naVez = Object.fromEntries(comPerfil.filter(([k, m]) => FORCE || passou(k) >= (m.segment === 'bairro' ? 16 : MIN_HORAS)).sort(([a, x], [b, y]) => (x.segment === 'bairro') - (y.segment === 'bairro') || tentado(a) - tentado(b)));
   const pedidos = Object.keys(naVez);
   const tentou = (ks, em) => { for (const k of ks) (PERFIS[`${net}|${k}`] ??= {}).tentado = em; };
   if (!pedidos.length) { console.log(`  ${rede}: todos os perfis lidos há pouco`); STATUS.servicos.push({ net, pulado: 'nenhum perfil na vez' }); return { posts: [], faltam: [] }; }
