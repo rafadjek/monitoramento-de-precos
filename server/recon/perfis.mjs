@@ -48,7 +48,7 @@ if (process.argv[1]?.endsWith('perfis.mjs')) {
   const [lista, saida] = process.argv.slice(2);
   const feitos = new Set(fs.existsSync(saida) ? fs.readFileSync(saida, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((x) => !x.falha).map((x) => x.url) : []);
   const urls = [...new Set(fs.readFileSync(lista, 'utf8').split(/\r?\n/).map((s) => s.trim()).filter(Boolean))].filter((u) => !feitos.has(u));
-  const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+  const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--disable-gpu'] });
   const rede = async (ig) => {
     const ctx = await b.newContext({ locale: 'pt-BR', viewport: { width: 1200, height: 1400 } });
     let ruins = 0, ok = 0;

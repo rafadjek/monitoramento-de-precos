@@ -65,7 +65,7 @@ async function main() {
   for (const f of linhas(saida)) vistos.set(f.id, f);
   const feitas = new Map(linhas(saida + '.feitas').map((x) => [x.k, x]));
   const fila = TERMOS.map((t) => [t, Number(lat0), Number(lon0), 13]);
-  const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+  const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--disable-gpu'] });
   const ctx = await b.newContext({ locale: 'pt-BR', viewport: { width: 1200, height: 900 } });
   await ctx.route('**/*', (r) => (['image', 'media', 'font'].includes(r.request().resourceType()) ? r.abort() : r.continue()));
   let parar = false, ocupados = 0;

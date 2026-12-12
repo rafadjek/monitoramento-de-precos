@@ -7,7 +7,7 @@ const [lista, saida] = process.argv.slice(2);
 const feitos = new Set(fs.existsSync(saida) ? fs.readFileSync(saida, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l).url) : []);
 const fila = fs.readFileSync(lista, 'utf8').split(/\r?\n/).filter(Boolean).map((l) => l.split('\t')).filter(([u]) => !feitos.has(u));
 const PLAT = { vtex: /vtex(assets|img|commercestable)/i, nuvemshop: /nuvemshop|tiendanube|lojavirtualnuvem/i, woocommerce: /woocommerce/i, shopify: /cdn\.shopify/i, lojaintegrada: /lojaintegrada/i, tray: /traycdn|tray\.com/i, wbuy: /wbuy/i, vipcommerce: /vipcommerce/i, magento: /mage\/|Magento/i, yampi: /yampi/i, goomer: /goomer/i, olaclick: /ola\.click/i, anotaai: /anota\.ai/i, cardapioweb: /cardapioweb/i, saipos: /saipos/i, instabuy: /instabuy/i, mercadapp: /mercadapp/i, sitemercado: /sitemercado/i, cloudflare: /Just a moment|cf-challenge/i, next: /__NEXT_DATA__/, wix: /wixstatic/i };
-const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--disable-gpu'] });
 const ctx = await b.newContext({ locale: 'pt-BR', viewport: { width: 1300, height: 1200 }, ignoreHTTPSErrors: false });
 async function ver(url) {
   const p = await ctx.newPage();

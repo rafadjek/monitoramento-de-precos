@@ -12,7 +12,7 @@ import { parsePack } from '../group.mjs';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const SECAO_FORA_MD = /caipirinha|\bdose|drink|lanche|por[cç][aã]o|chocolate/i;
+const SECAO_FORA_MD = /caipirinha|\bdose|drink|lanche|por[cç](?:[aã]o|[oõ]es)|chocolate/i;
 
 /** Itens de uma categoria no formato dos coletores (função pura, testada). */
 export function lerItens(itens, secao, { market, scope, site, collectedAt }) {
