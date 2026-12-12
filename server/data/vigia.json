@@ -1,10 +1,15 @@
 {
- "verificadoEm": "2026-12-12T16:46:03.881Z",
+ "verificadoEm": "2026-12-12T16:51:27.442Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Farmácia Unimed Lins",
    "texto": "Farmácia Unimed Lins: dados coletados há 54 h"
+  },
+  {
+   "tipo": "quantidade",
+   "mercado": "Adega Revoada",
+   "texto": "Adega Revoada: 59 produtos, o normal é 107"
   },
   {
    "tipo": "social",
@@ -99,13 +104,13 @@
   {
    "chave": "coletor|Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-11T11:23:52.373Z",
-   "ultimo": "2026-12-12T16:46:03.881Z",
+   "ultimo": "2026-12-12T16:51:27.442Z",
    "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-12T16:46:03.881Z",
+   "ultimo": "2026-12-12T16:51:27.442Z",
    "texto": "Farmácia Unimed Lins: dados coletados há 54 h"
   },
   {
@@ -147,14 +152,20 @@
   {
    "chave": "social|Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: HTTP # Customer is not active; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar",
    "primeiro": "2026-12-12T16:09:12.441Z",
-   "ultimo": "2026-12-12T16:46:03.881Z",
+   "ultimo": "2026-12-12T16:51:27.442Z",
    "texto": "Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: HTTP 400 Customer is not active; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar"
   },
   {
    "chave": "social|Instagram: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: HTTP # Customer is not active; scrapecreators: sem crédito; socialcrawl: sem crédito); as ofertas dos perfis só desta rede param de entrar",
    "primeiro": "2026-12-12T16:14:09.474Z",
-   "ultimo": "2026-12-12T16:46:03.881Z",
+   "ultimo": "2026-12-12T16:51:27.442Z",
    "texto": "Instagram: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: HTTP 400 Customer is not active; scrapecreators: sem crédito; socialcrawl: sem crédito); as ofertas dos perfis só desta rede param de entrar"
+  },
+  {
+   "chave": "quantidade|Adega Revoada: # produtos, o normal é #",
+   "primeiro": "2026-12-12T16:51:27.442Z",
+   "ultimo": "2026-12-12T16:51:27.442Z",
+   "texto": "Adega Revoada: 59 produtos, o normal é 107"
   }
  ],
  "coletas": {
@@ -2096,6 +2107,15 @@
      "outros": 3
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-12T16:44:59.110Z",
+    "n": 179,
+    "cat": {
+     "alimenticios": 176,
+     "outros": 3
+    },
+    "d50": 0
    }
   ],
   "nostravamos": [
@@ -2122,6 +2142,15 @@
     "n": 411,
     "cat": {
      "alimenticios": 409,
+     "outros": 2
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-12T16:45:22.197Z",
+    "n": 410,
+    "cat": {
+     "alimenticios": 408,
      "outros": 2
     },
     "d50": 0
@@ -2260,6 +2289,14 @@
      "alimenticios": 107
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-12T16:50:24.377Z",
+    "n": 59,
+    "cat": {
+     "alimenticios": 59
+    },
+    "d50": 0
    }
   ],
   "adegaevolucao": [
@@ -2278,6 +2315,14 @@
      "alimenticios": 278
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-12T16:50:24.146Z",
+    "n": 273,
+    "cat": {
+     "alimenticios": 273
+    },
+    "d50": 0
    }
   ],
   "adegarw": [
@@ -2291,6 +2336,14 @@
    },
    {
     "em": "2026-12-12T15:58:45.885Z",
+    "n": 60,
+    "cat": {
+     "alimenticios": 60
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-12T16:44:56.364Z",
     "n": 60,
     "cat": {
      "alimenticios": 60
@@ -2314,6 +2367,14 @@
      "alimenticios": 16
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-12T16:44:57.835Z",
+    "n": 16,
+    "cat": {
+     "alimenticios": 16
+    },
+    "d50": 0
    }
   ],
   "mercadodosdoces": [
@@ -2332,6 +2393,14 @@
      "alimenticios": 18
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-12T16:50:24.434Z",
+    "n": 17,
+    "cat": {
+     "alimenticios": 17
+    },
+    "d50": 0
    }
   ],
   "santaadega": [
@@ -2346,6 +2415,15 @@
    },
    {
     "em": "2026-12-12T15:58:46.490Z",
+    "n": 366,
+    "cat": {
+     "alimenticios": 364,
+     "outros": 2
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-12T16:50:24.137Z",
     "n": 366,
     "cat": {
      "alimenticios": 364,
@@ -2372,6 +2450,15 @@
      "outros": 2
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-12T16:50:24.471Z",
+    "n": 347,
+    "cat": {
+     "alimenticios": 345,
+     "outros": 2
+    },
+    "d50": 0
    }
   ],
   "comercialribeirao": [
@@ -2388,6 +2475,14 @@
     "n": 374,
     "cat": {
      "alimenticios": 374
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-12T16:50:24.259Z",
+    "n": 373,
+    "cat": {
+     "alimenticios": 373
     },
     "d50": 0
    }
