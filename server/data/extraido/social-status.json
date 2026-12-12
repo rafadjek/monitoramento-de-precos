@@ -1,5 +1,5 @@
 {
- "em": "2026-12-11T10:42:09.506Z",
+ "em": "2026-12-12T03:19:56.429Z",
  "servicos": [
   {
    "net": "ig",
@@ -9,8 +9,8 @@
   {
    "net": "ig",
    "name": "brightdata",
-   "posts": 26,
-   "dias": 1
+   "posts": 23,
+   "dias": 2
   },
   {
    "net": "fb",
@@ -20,7 +20,7 @@
   {
    "net": "fb",
    "name": "brightdata",
-   "erro": "snapshot sd_mxivh5j02eepcd40oo ainda em andamento depois de 3 min"
+   "erro": "snapshot sd_mxjutos42jijw7r94h ainda em andamento depois de 3 min (fica para a próxima rodada)"
   },
   {
    "net": "fb",
@@ -31,13 +31,13 @@
    "net": "fb",
    "name": "socialcrawl",
    "posts": 0,
-   "dias": 2
+   "dias": 3
   },
   {
    "net": "fb",
    "name": "crawlbase",
    "posts": 0,
-   "dias": 2
+   "dias": 3
   },
   {
    "teste": "socialcrawl",
@@ -45,9 +45,15 @@
    "erro": "HTTP 402 {\"success\":false,\"error\":{\"type\":\"INSUFFICIENT_CREDITS\",\"message\":\"Your account has 0 credits remaining. This endpoint requires 1 credits (under 1p at the Growt"
   }
  ],
+ "pendentes": {
+  "fb": {
+   "id": "sd_mxjutos42jijw7r94h",
+   "em": "2026-12-12T03:31:19.302Z"
+  }
+ },
  "ultima": {
   "ig": {
-   "em": "2026-12-11T10:58:06.344Z",
+   "em": "2026-12-12T03:27:37.924Z",
    "alvos": [
     "Nevada",
     "STUK",
