@@ -459,7 +459,8 @@ export function provedoresTexto(env = process.env) {
 }
 
 // ---------- 8. Leitura de uma página (ou PDF curto) pelo caminho OCR ----------
-export class OcrFalhou extends Error {} // motivo vira "motivoGemini"
+export class OcrFalhou extends Error {} // motivo vira "motivoGemini"; .conteudo = a imagem é que não deu leitura segura, não o serviço
+const semLeitura = (m) => Object.assign(new OcrFalhou(m), { conteudo: true });
 
 // Devolve { validFrom, validUntil, products (com imageBox), model: 'ocr+<modelo>', reader }.
 // deps (para teste): ocr(buf) -> páginas; provedores -> lista; sleepFn.
@@ -483,7 +484,7 @@ export async function lerPorOcr(buf, promptBase, { blockRule = '', ocr = ocrPagi
   let validFrom = null, validUntil = null, usado = null;
   for (const [i, pag] of pags.entries()) {
     const ls = normalizarLinhas(pag);
-    if (ls.length < 3) { if (pags.length > 1) continue; throw new OcrFalhou('OCR sem texto na página'); }
+    if (ls.length < 3) { if (pags.length > 1) continue; throw semLeitura('OCR sem texto na página'); }
     const prompt = `${base}\n${FORMATO}\n\nOCR da página${pags.length > 1 ? ` ${i + 1}/${pags.length}` : ''}:\n${textoLinhas(ls)}\n\nResponda só com o JSON.`;
     const tokens = estimarTokens(prompt);
     const motivos = [];
@@ -508,7 +509,7 @@ export async function lerPorOcr(buf, promptBase, { blockRule = '', ocr = ocrPagi
         res = { j, nome: prov.nome };
       }
       if (res) break;
-      if (!indisponivel) throw new OcrFalhou(`${prov.nome}: ${falhou}`); // resposta ruim duas vezes: a página vai para o Gemini
+      if (!indisponivel) throw semLeitura(`${prov.nome}: ${falhou}`); // resposta ruim duas vezes: a página vai para o Gemini
     }
     if (!res) throw new OcrFalhou(`nenhum modelo de texto respondeu (${motivos.join(' | ')})`);
     usado = res.nome;

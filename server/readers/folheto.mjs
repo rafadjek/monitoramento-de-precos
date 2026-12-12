@@ -239,26 +239,49 @@ async function reconferirPosicao(page, url, referer) {
 // por R$ 6,98). Estas passam pelos dois leitores, OCR e visão, e só fica o produto em que nome, preço e tamanho concordam.
 const fotoMiuda = (enc) => enc.via === 'janela' && String(enc.offerId).startsWith('fb-');
 const palavras = (s) => [...new Set(String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().match(/[a-z]{3,}/g) ?? [])];
-const medida = (s) => String(s ?? '').toLowerCase().replace(/\s/g, '').replace(',', '.').replace(/(lt|l)$/, 'l').replace(/grs?$/, 'g');
-/** Produtos de a confirmados por b (função pura, testada). Cada produto de b confirma um só. */
+const medida = (s) => {
+  const m = /(\d+(?:[.,]\d+)?)?\s*(kg|quilo|gramas?|grs?|g|ml|litros?|lts?|l)\b/i.exec(String(s ?? ''));
+  if (!m) return null;
+  const n = m[1] ? Number(m[1].replace(',', '.')) : 1, u = m[2].toLowerCase();
+  return /^(kg|quilo)/.test(u) ? `${n * 1000}g` : /^g/.test(u) ? `${n}g` : u === 'ml' ? `${n}ml` : `${n * 1000}ml`;
+};
+const medidaDe = (p) => medida(p.size) ?? medida(p.name);
+const cedo = (a, b) => [a, b].filter(Boolean).sort()[0] ?? null;
+/** Produtos de a confirmados por b (função pura, testada). Primeiro casa cada produto com o de nome mais parecido na outra
+ *  leitura, SEM olhar o preço; só depois exige o mesmo preço. Casar pelo preço confirmaria o preço do vizinho. Preço extra
+ *  (de/por, "leve 3", cartão) só fica se as duas leituras trouxerem. */
 export function concordam(a, b) {
-  const livres = [...(b ?? [])];
-  return (a ?? []).filter((p) => {
-    const i = livres.findIndex((q) => {
-      if (!(p.price > 0) || Number(p.price) !== Number(q.price)) return false;
-      if (p.size && q.size && medida(p.size) !== medida(q.size)) return false;
-      const x = palavras(p.name), y = palavras(q.name);
-      const iguais = x.filter((w) => y.includes(w)).length;
-      return iguais > 0 && iguais >= Math.min(x.length, y.length) / 2;
-    });
-    if (i < 0) return false;
-    livres.splice(i, 1);
-    return true;
-  });
+  const A = (a ?? []).map((p) => normalize(p)), B = (b ?? []).map((p) => normalize(p));
+  const nota = (p, q) => {
+    const x = palavras(p.name), y = palavras(q.name);
+    const iguais = x.filter((w) => y.includes(w)).length;
+    if (iguais <= Math.min(x.length, y.length) / 2) return 0; // "Queijo Prato" e "Queijo Mussarela" não são par
+    const m = medidaDe(p), n = medidaDe(q);
+    return iguais / (x.length + y.length - iguais) + (m && n ? (m === n ? 0.1 : -0.1) : 0);
+  };
+  // par do produto na outra lista; empate entre preços diferentes = dúvida, fica sem par
+  const par = (p, lista, f) => {
+    const n = lista.map((q) => f(p, q)), max = Math.max(0, ...n);
+    const top = lista.filter((_, i) => max > 0 && n[i] === max);
+    return top.length && top.every((q) => q.price === top[0].price) ? top[0] : null;
+  };
+  const usados = new Set(), out = [];
+  for (const p of A) {
+    const q = par(p, B, nota);
+    if (!q || usados.has(q) || !(p.price > 0) || p.price !== q.price) continue;
+    if (par(q, A, (u, v) => nota(v, u))?.price !== p.price) continue; // o par de q tem de ser p
+    const m = medidaDe(p), n = medidaDe(q);
+    if (m && n && m !== n) continue;
+    usados.add(q);
+    const extra = (p.others ?? []).filter((o) => (q.others ?? []).some((z) => z.price === o.price));
+    const c = /\d/.test(p.condition ?? '') && String(p.condition) !== String(q.condition ?? '') ? null : p.condition ?? null;
+    out.push({ ...p, others: extra, listPrice: p.listPrice && p.listPrice === q.listPrice ? p.listPrice : null, condition: c, validUntil: cedo(p.validUntil, q.validUntil) });
+  }
+  return out;
 }
 async function readPage(url, referer, key = url, blockValidity = false, miuda = false) {
   const prompt = blockValidity ? PROMPT.replace('Responda só com o objeto JSON.', BLOCK_RULE.trim() + ' Responda só com o objeto JSON.') : PROMPT;
-  const f = path.join(CACHE_READ, sha1(key + '|' + READ_VERSION + (blockValidity ? '|blocos' : '') + (miuda ? '|dupla' : '')) + '.json');
+  const f = path.join(CACHE_READ, sha1(key + '|' + READ_VERSION + (blockValidity ? '|blocos' : '') + (miuda ? '|dupla2' : '')) + '.json');
   if (fs.existsSync(f)) {
     const page = JSON.parse(fs.readFileSync(f, 'utf8'));
     if (!String(page.reader ?? '').startsWith('ocr+') || page.posicao === POSICAO_V) return { ...page, cached: true };
@@ -288,11 +311,14 @@ async function readPage(url, referer, key = url, blockValidity = false, miuda = 
   });
   let res, motivoGemini = null;
   if (miuda) { // sem um dos dois leitores, a página fica para a próxima rodada
-    const um = await porOcr(), dois = await porGemini();
-    const products = concordam(um.products, dois.products);
-    console.log(`  foto pequena: ${products.length} de ${um.products?.length ?? 0} produtos confirmados nas duas leituras`);
-    const fim = [um.validUntil, dois.validUntil].filter(Boolean).sort()[0] ?? null;
-    res = { ...um, products, validUntil: fim };
+    const um = await porOcr().catch((e) => { if (e.conteudo) return { products: [], model: 'ocr', reader: 'ocr+sem-texto', motivo: e.message }; throw e; });
+    if (um.motivo) { console.log(`  foto pequena sem leitura segura: ${um.motivo.slice(0, 120)}`); res = um; } // fica em cache com zero: não relê toda rodada
+    else {
+      const dois = await porGemini();
+      const products = concordam(um.products, dois.products);
+      console.log(`  foto pequena: ${products.length} de ${um.products?.length ?? 0} produtos confirmados nas duas leituras`);
+      res = { ...um, products, validUntil: cedo(um.validUntil, dois.validUntil) };
+    }
   } else if (READER_MODE === 'so-gemini') { res = await porGemini(); motivoGemini = 'READER_MODE=so-gemini'; }
   else if (READER_MODE === 'gemini-primeiro') {
     try { res = await porGemini(); }

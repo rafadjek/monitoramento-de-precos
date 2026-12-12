@@ -60,3 +60,18 @@ test('foto pequena do Facebook: só fica o produto em que as duas leituras conco
   assert.deepEqual(concordam(ocr, []), []); assert.deepEqual(concordam(null, visao), []);
   assert.equal(concordam([ocr[2], ocr[2]], visao).length, 1);
 });
+
+test('leitura dupla: preço do produto vizinho não confirma; preço extra só com as duas leituras', () => {
+  const p = (name, price, size = null, x = {}) => ({ name, price, size, ...x });
+  const nomes = (a, b) => concordam(a, b).map((r) => r.name);
+  assert.deepEqual(nomes([p('Queijo Prato', 39.9), p('Queijo Mussarela', 39.9)], [p('Queijo Prato', 29.9), p('Queijo Mussarela', 39.9)]), ['Queijo Mussarela']);
+  assert.deepEqual(nomes([p('Linguiça Calabresa', 16.9)], [p('Linguiça Toscana', 16.9), p('Linguiça Calabresa', 24.9)]), []);
+  assert.deepEqual(nomes([p('Contra Filé', 59.9), p('Filé Mignon', 49.9)], [p('Contra Filé', 49.9), p('Filé Mignon', 59.9)]), []);
+  assert.deepEqual(nomes([p('Creatina Nutren', 6.98, '300g')], [p('Barra Nutren', 6.98), p('Creatina Nutren', 43.5, '300g')]), []);
+  assert.deepEqual(nomes([p('Skol', 3.99, '269ml'), p('Skol', 4.99, '350ml')], [p('Skol', 4.99, '350 ml'), p('Skol', 3.99, '269ml')]), ['Skol', 'Skol']);
+  assert.deepEqual(nomes([p('Suco Uva', 8, '1 litro'), p('Acém', 30, 'kg')], [p('Suco de Uva', 8, '1L'), p('Acem', 30, '1kg')]), ['Suco Uva', 'Acém']);
+  assert.deepEqual(nomes([p('Queijo Prato', 39.9)], [p('Queijo Mussarela', 39.9)]), [], 'uma leitura pulou o produto');
+  const [s] = concordam([p('Skol lata', 4.99, null, { others: [{ price: 1.99, condition: 'a partir de 3 un' }], listPrice: 9, condition: 'R$ 1,99 no app' })], [p('Skol lata', 4.99)]);
+  assert.deepEqual([s.price, s.others, s.listPrice, s.condition], [4.99, [], null, null]);
+  assert.deepEqual(nomes([p('Skol lata', 4.99, null, { others: [{ price: 1.99, condition: 'por' }] })], [p('Skol lata', 4.99)]), []);
+});
