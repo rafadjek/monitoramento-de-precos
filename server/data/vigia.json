@@ -1,10 +1,15 @@
 {
- "verificadoEm": "2026-12-12T07:28:22.161Z",
+ "verificadoEm": "2026-12-12T08:08:47.465Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Farmácia Unimed Lins",
-   "texto": "Farmácia Unimed Lins: dados coletados há 45 h"
+   "texto": "Farmácia Unimed Lins: dados coletados há 46 h"
+  },
+  {
+   "tipo": "social",
+   "mercado": null,
+   "texto": "Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar"
   },
   {
    "tipo": "conferencia",
@@ -96,19 +101,19 @@
   {
    "chave": "coletor|Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-11T11:23:52.373Z",
-   "ultimo": "2026-12-12T07:28:22.161Z",
+   "ultimo": "2026-12-12T08:08:47.465Z",
    "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-12T07:28:22.161Z",
-   "texto": "Farmácia Unimed Lins: dados coletados há 45 h"
+   "ultimo": "2026-12-12T08:08:47.465Z",
+   "texto": "Farmácia Unimed Lins: dados coletados há 46 h"
   },
   {
    "chave": "social|Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-12T05:27:51.329Z",
+   "ultimo": "2026-12-12T08:08:47.465Z",
    "texto": "Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar"
   },
   {
@@ -120,7 +125,7 @@
   {
    "chave": "conferencia|Kawakami: # da amostra não bate com a loja",
    "primeiro": "2026-12-12T07:13:58.133Z",
-   "ultimo": "2026-12-12T07:28:22.161Z",
+   "ultimo": "2026-12-12T08:08:47.465Z",
    "texto": "Kawakami: 33% da amostra não bate com a loja"
   }
  ],
