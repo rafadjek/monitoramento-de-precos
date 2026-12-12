@@ -1,7 +1,7 @@
 // node --test src/alerts.test.ts
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bateu, lerValor, mais, menorPreco, menos, migrarAvisos, novo, passo, sugestao, type Aviso } from './alerts.ts';
+import { bateu, limparAvisos, lerValor, mais, menorPreco, menos, migrarAvisos, novo, passo, sugestao, type Aviso } from './alerts.ts';
 import type { Group, Indexed } from './lib.ts';
 
 const it = (id: string, market: string, price: number, _u?: number) => ({ id, market, price, _u, name: id, _n: id } as unknown as Indexed);
@@ -52,4 +52,10 @@ test('lê o valor digitado de vários jeitos', () => {
 test('migração troca o id antigo e junta avisos repetidos', () => {
   const r = migrarAvisos([{ g: 'a', nome: 'A', alvo: 3 }, { g: 'b', nome: 'B', alvo: 3.5 }, { g: 'z', nome: 'Z', alvo: 1 }], { a: 'b' });
   assert.deepEqual(r, [{ g: 'b', nome: 'A', alvo: 3.5 }, { g: 'z', nome: 'Z', alvo: 1 }]);
+});
+
+test('avisos guardados fora do formato não quebram: só ficam os válidos (tela branca, 12/12/2026)', () => {
+  for (const x of [null, 5, 'texto', {}, true]) assert.deepEqual(limparAvisos(x), []);
+  assert.deepEqual(limparAvisos([null, { g: 'a' }, { g: 'b', alvo: -1 }, { g: 'c', alvo: 'x' }, { g: 'd', alvo: 9.9, nome: 3, unidade: 'sim', visto: 'x' }, { g: 'e', alvo: 5, nome: 'Arroz', unidade: true, visto: 4.5 }]),
+    [{ g: 'd', nome: '', alvo: 9.9 }, { g: 'e', nome: 'Arroz', alvo: 5, unidade: true, visto: 4.5 }]);
 });

@@ -1,7 +1,7 @@
 // Teste da conta do Carrinho Inteligente: node --test src/cart.test.ts (Node 22.18+ lê TypeScript direto)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bestPair, decodeCart, encodeCart, pickItem, rankMarkets, semFixos, umPorProduto } from './cart.ts';
+import { bestPair, decodeCart, encodeCart, limparLista, pickItem, rankMarkets, semFixos, umPorProduto } from './cart.ts';
 
 const it = (market: string, price: number, extra: object = {}) => ({ id: market + price, market, price, _n: '', name: '', brand: null, size: null, listPrice: null, category: 'mercearia', imageUrl: null, productUrl: null, validUntil: null, ...extra });
 const grp = (id: string, items: any[], extra: object = {}) => [id, { id, name: id, size: null, image: null, category: 'mercearia', items, saving: 0, savingPct: 0, perUnit: false, odd: [], suspect: false, shown: items[0].price, _n: '', ...extra }] as const;
@@ -105,4 +105,16 @@ test('WhatsApp segue a aba: 1 mercado e 2 mercados', async () => {
   const t = shareText(dois, (g) => g);
   assert.match(t, /\*A\*[\s\S]*\*B\*/);
   assert.match(t, /Total: R\$ 92,00/);
+});
+
+test('lista guardada fora do formato não quebra: só ficam itens válidos (tela branca, 12/12/2026)', () => {
+  for (const x of [null, 5, 'texto', {}, true, { a: 1 }]) assert.deepEqual(limparLista(x), []);
+  assert.deepEqual(limparLista([null, 1, { g: null }, { g: '' }, { g: 'a', qty: -3 }, { g: 'b', qty: 'muito', m: 5 }, { g: 'c', qty: 500, m: 'Spani' }]),
+    [{ g: 'a', qty: 1 }, { g: 'b', qty: 1 }, { g: 'c', qty: 99, m: 'Spani' }]);
+});
+
+test('link de lista com "%" solto ou enorme não quebra', () => {
+  assert.deepEqual(decodeCart('%E0%A4%A*2'), [{ g: '%E0%A4%A', qty: 2 }]);
+  assert.equal(decodeCart(Array.from({ length: 900 }, (_, i) => `g${i}*1`).join('~')).length, 300);
+  assert.deepEqual(decodeCart('*~**~'), []);
 });

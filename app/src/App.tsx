@@ -49,6 +49,27 @@ const SORTS = [
   { id: 'nome', label: 'Nome' },
 ];
 
+// Caixa de busca com estado próprio: cada letra aparece na hora e a lista só é refeita quando a pessoa para de digitar.
+// Antes cada tecla redesenhava a tela inteira e buscava em ~57 mil produtos: num celular médio, 0,5 a 0,9 s por letra
+// (teste de stress de 12/12/2026). Limpar, "ver produto" e "limpar filtros" mudam a busca por fora e o campo acompanha.
+function CampoBusca({ q, onQ }: { q: string; onQ: (s: string) => void }) {
+  const [texto, setTexto] = useState(q);
+  const enviado = useRef(q);
+  useEffect(() => { if (q !== enviado.current) { enviado.current = q; setTexto(q); } }, [q]);
+  useEffect(() => {
+    if (texto === enviado.current) return;
+    const t = setTimeout(() => { enviado.current = texto; startTransition(() => onQ(texto)); }, 220);
+    return () => clearTimeout(t);
+  }, [texto, onQ]);
+  const limpar = () => { enviado.current = ''; setTexto(''); onQ(''); };
+  return (
+    <>
+      <input type="search" enterKeyHint="search" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Busque arroz, café, sabão em pó…" className="h-full w-0 min-w-0 flex-1 bg-transparent text-lg font-bold text-ink outline-none placeholder:font-normal placeholder:text-ink/55 [&::-webkit-search-cancel-button]:hidden" />
+      {texto && <button type="button" onClick={limpar} aria-label="Limpar busca" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-muted hover:bg-edge hover:text-ink"><Icon name="x" className="h-5 w-5" /></button>}
+    </>
+  );
+}
+
 // guardado no navegador de quem usa (sem login)
 const load = <T,>(k: string, d: T): T => { try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : d; } catch { return d; } };
 const save = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* modo privado */ } };
@@ -334,7 +355,7 @@ function Comparador() {
   return (
     <div className="min-h-screen bg-night">
       <header ref={hdr} className="sticky top-0 z-30 border-b border-edge bg-panel shadow-[0_2px_10px_rgba(21,32,51,.07)]">
-        <div className="mx-auto flex max-w-[1920px] items-center gap-2 px-4 py-2 sm:gap-3">
+        <div className="mx-auto flex max-w-[1920px] items-center gap-1 px-3 py-2 min-[360px]:gap-2 min-[360px]:px-4 sm:gap-3">
           <div className="shrink-0"><Logo compact /></div>
           {/* celular: anúncio ao lado do nome (no computador o anúncio fica no cartão da coluna) */}
           {!app && <CityAdChip className="sm:hidden" />}
@@ -345,7 +366,7 @@ function Comparador() {
             </h1>
             <p className="mt-1 hidden truncate text-xs font-bold uppercase tracking-wide text-ink/75 xl:block">Todos supermercados num duelo pelo menor preço: e quem ganha é você!</p>
           </div>
-          <nav className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
+          <nav className="ml-auto flex shrink-0 items-center gap-0.5 min-[360px]:gap-1 sm:gap-3">
             <a href="#ofertas" onClick={verOfertas} className={`${app ? 'flex' : 'hidden sm:flex'} flex-col items-center px-2 text-xs text-muted hover:text-ink`}><Icon name="flame" className="h-6 w-6 text-fire" fill />Ofertas</a>
             <button type="button" onClick={() => setPainelAvisos(true)} aria-label={`Meus avisos de preço${avisos.length ? `: ${avisos.length}` : ''}`} className="relative flex flex-col items-center px-1 text-xs text-muted hover:text-ink sm:px-2">
               <Icon name="bell" className="h-6 w-6" /><span className={app ? '' : 'hidden sm:inline'}>Avisos</span>
@@ -354,7 +375,7 @@ function Comparador() {
             <button onClick={() => setOnlyFavs(!onlyFavs)} aria-pressed={onlyFavs} aria-label="Favoritos" className={`flex flex-col items-center px-1 text-xs sm:px-2 ${onlyFavs ? 'text-signal' : 'text-muted hover:text-ink'}`}>
               <Icon name="heart" className="h-6 w-6" fill={onlyFavs} /><span className={app ? '' : 'hidden sm:inline'}>Favoritos</span>
             </button>
-            <a href="#carrinho" onClick={() => setCartOpen(true)} className="relative flex items-center gap-1.5 rounded-xl border border-gold/70 px-2.5 py-2 font-bold hover:bg-gold/10 sm:gap-2 sm:px-3">
+            <a href="#carrinho" onClick={() => setCartOpen(true)} className="relative flex items-center gap-1.5 rounded-xl border border-gold/70 px-2 py-2 font-bold hover:bg-gold/10 min-[360px]:px-2.5 sm:gap-2 sm:px-3">
               <Icon name="cart" className="h-5 w-5 text-gold-ink" /><span className="hidden sm:inline">Minha lista</span>
               {cart.length > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[0.7rem] font-bold text-ink">{cart.length}</span>}
             </a>
@@ -387,8 +408,7 @@ function Comparador() {
             <label className="search-box flex h-14 min-w-0 flex-1 items-center gap-3 rounded-xl pl-4 pr-1.5">
               <Icon name="search" className="h-6 w-6 shrink-0 text-gold-ink" />
               <span className="sr-only">Buscar produto</span>
-              <input type="search" enterKeyHint="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Busque arroz, café, sabão em pó…" className="h-full w-0 min-w-0 flex-1 bg-transparent text-lg font-bold text-ink outline-none placeholder:font-normal placeholder:text-ink/55 [&::-webkit-search-cancel-button]:hidden" />
-              {q && <button type="button" onClick={() => setQ('')} aria-label="Limpar busca" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-muted hover:bg-edge hover:text-ink"><Icon name="x" className="h-5 w-5" /></button>}
+              <CampoBusca q={q} onQ={setQ} />
               <button type="submit" className="hidden h-11 shrink-0 items-center rounded-lg bg-gold px-4 font-display text-lg font-bold uppercase tracking-wide text-ink hover:brightness-110 active:scale-[.98] sm:flex">Bater preço</button>
             </label>
           </form>
@@ -417,7 +437,7 @@ function Comparador() {
               {/* título com a contagem embaixo (no celular, ao lado), para os filtros caberem na mesma linha */}
               <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 lado:block">
                 <h2 className="min-w-0 font-display text-2xl font-bold leading-none">
-                  {dq ? <>Resultados para <span className="text-gold-ink">“{dq}”</span></> : onlyFavs ? 'Seus favoritos' : category ? CATEGORIES.find((c) => c.id === category)?.label : 'Todos os produtos'}
+                  {dq ? <>Resultados para <span className="text-gold-ink [overflow-wrap:anywhere]">“{dq}”</span></> : onlyFavs ? 'Seus favoritos' : category ? CATEGORIES.find((c) => c.id === category)?.label : 'Todos os produtos'}
                 </h2>
                 {pronto && <span className="num text-sm text-muted lado:mt-1 lado:block">{list.length.toLocaleString('pt-BR')} {list.length === 1 ? 'produto' : 'produtos'}</span>}
               </div>
