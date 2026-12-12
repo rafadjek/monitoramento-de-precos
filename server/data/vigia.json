@@ -1,15 +1,15 @@
 {
- "verificadoEm": "2026-12-12T05:27:51.329Z",
+ "verificadoEm": "2026-12-12T06:01:11.035Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Farmácia Unimed Lins",
-   "texto": "Farmácia Unimed Lins: dados coletados há 43 h"
+   "texto": "Farmácia Unimed Lins: dados coletados há 44 h"
   },
   {
-   "tipo": "social",
-   "mercado": null,
-   "texto": "Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar"
+   "tipo": "sem-dados",
+   "mercado": "Estância Pet Shop",
+   "texto": "Estância Pet Shop: arquivo de dados vazio ou ilegível"
   },
   {
    "tipo": "coletor",
@@ -96,20 +96,26 @@
   {
    "chave": "coletor|Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-11T11:23:52.373Z",
-   "ultimo": "2026-12-12T05:27:51.329Z",
+   "ultimo": "2026-12-12T06:01:11.035Z",
    "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-12T05:27:51.329Z",
-   "texto": "Farmácia Unimed Lins: dados coletados há 43 h"
+   "ultimo": "2026-12-12T06:01:11.035Z",
+   "texto": "Farmácia Unimed Lins: dados coletados há 44 h"
   },
   {
    "chave": "social|Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar",
    "primeiro": "2026-12-12T03:45:50.892Z",
    "ultimo": "2026-12-12T05:27:51.329Z",
    "texto": "Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar"
+  },
+  {
+   "chave": "sem-dados|Estância Pet Shop: arquivo de dados vazio ou ilegível",
+   "primeiro": "2026-12-12T06:01:11.035Z",
+   "ultimo": "2026-12-12T06:01:11.035Z",
+   "texto": "Estância Pet Shop: arquivo de dados vazio ou ilegível"
   }
  ],
  "coletas": {
@@ -1870,6 +1876,100 @@
     },
     "d50": 0
    }
+  ],
+  "frukasu": [
+   {
+    "em": "2026-12-12T05:29:40.386Z",
+    "n": 172,
+    "cat": {
+     "alimenticios": 172
+    },
+    "d50": 0
+   }
+  ],
+  "adegatopfest": [
+   {
+    "em": "2026-12-12T05:30:25.198Z",
+    "n": 55,
+    "cat": {
+     "alimenticios": 53,
+     "outros": 2
+    },
+    "d50": 0
+   }
+  ],
+  "vineteria": [
+   {
+    "em": "2026-12-12T05:29:41.950Z",
+    "n": 18,
+    "cat": {
+     "alimenticios": 18
+    },
+    "d50": 0
+   }
+  ],
+  "pirataadega": [
+   {
+    "em": "2026-12-12T05:31:10.698Z",
+    "n": 180,
+    "cat": {
+     "alimenticios": 177,
+     "outros": 3
+    },
+    "d50": 0
+   }
+  ],
+  "nostravamos": [
+   {
+    "em": "2026-12-12T05:31:29.330Z",
+    "n": 411,
+    "cat": {
+     "alimenticios": 409,
+     "outros": 2
+    },
+    "d50": 0
+   }
+  ],
+  "adegacabeca": [
+   {
+    "em": "2026-12-12T05:34:01.764Z",
+    "n": 121,
+    "cat": {
+     "alimenticios": 119,
+     "outros": 2
+    },
+    "d50": 0
+   }
+  ],
+  "adegajeova": [
+   {
+    "em": "2026-12-12T05:34:15.641Z",
+    "n": 81,
+    "cat": {
+     "alimenticios": 81
+    },
+    "d50": 0
+   }
+  ],
+  "boavista": [
+   {
+    "em": "2026-12-12T05:36:10.478Z",
+    "n": 25,
+    "cat": {
+     "alimenticios": 25
+    },
+    "d50": 0
+   }
+  ],
+  "bomprecolins": [
+   {
+    "em": "2026-12-12T05:41:51.005Z",
+    "n": 85,
+    "cat": {
+     "alimenticios": 85
+    },
+    "d50": 0
+   }
   ]
  },
  "conferencias": [
@@ -2013,6 +2113,7 @@
   }
  ],
  "redisparos": {
-  "farmacias:unimedlins": "2026-12-11T10:22:36.400Z"
+  "farmacias:unimedlins": "2026-12-11T10:22:36.400Z",
+  "farmacias:estanciapet": "2026-12-12T06:01:11.035Z"
  }
 }
