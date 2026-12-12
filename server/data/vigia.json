@@ -1,5 +1,5 @@
 {
- "verificadoEm": "2026-12-12T07:20:18.419Z",
+ "verificadoEm": "2026-12-12T07:28:22.161Z",
  "problemas": [
   {
    "tipo": "idade",
@@ -10,6 +10,11 @@
    "tipo": "conferencia",
    "mercado": "Kawakami",
    "texto": "Kawakami: 33% da amostra não bate com a loja"
+  },
+  {
+   "tipo": "coletor",
+   "mercado": "Farmácia Unimed Lins",
+   "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   }
  ],
  "naoConferido": [
@@ -91,13 +96,13 @@
   {
    "chave": "coletor|Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-11T11:23:52.373Z",
-   "ultimo": "2026-12-12T06:01:11.035Z",
+   "ultimo": "2026-12-12T07:28:22.161Z",
    "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-12T07:20:18.419Z",
+   "ultimo": "2026-12-12T07:28:22.161Z",
    "texto": "Farmácia Unimed Lins: dados coletados há 45 h"
   },
   {
@@ -115,7 +120,7 @@
   {
    "chave": "conferencia|Kawakami: # da amostra não bate com a loja",
    "primeiro": "2026-12-12T07:13:58.133Z",
-   "ultimo": "2026-12-12T07:20:18.419Z",
+   "ultimo": "2026-12-12T07:28:22.161Z",
    "texto": "Kawakami: 33% da amostra não bate com a loja"
   }
  ],
@@ -2010,6 +2015,14 @@
   "estanciapet": [
    {
     "em": "2026-12-12T05:40:27.779Z",
+    "n": 1399,
+    "cat": {
+     "pet": 1399
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-12T07:01:36.025Z",
     "n": 1399,
     "cat": {
      "pet": 1399
