@@ -196,6 +196,14 @@ async function brightdata(net) {
   const d = new Date(SINCE);
   const start = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}-${d.getFullYear()}`;
   const H = { Authorization: `Bearer ${KEYS.brightdata}`, 'Content-Type': 'application/json' };
+  // Pacote que não ficou pronto na rodada anterior: o Bright Data termina e cobra mesmo assim, então ele é buscado
+  // antes de pedir outro (12/12/2026: o Facebook, com ~50 páginas, passava dos 2,7 min de espera todo dia e nada entrava)
+  const pend = PENDENTES[net];
+  if (pend?.id && Date.now() - Date.parse(pend.em) < 36 * 3600e3) {
+    const rp = await fetch(`https://api.brightdata.com/datasets/v3/snapshot/${pend.id}?format=json`, { headers: H, signal: AbortSignal.timeout(60000) }).catch(() => null);
+    if (rp?.status === 202) { (STATUS.pendentes ??= {})[net] = pend; throw new Error(`snapshot ${pend.id} da rodada anterior ainda em andamento; sem pedir outro`); }
+    if (rp?.ok) { console.log(`  ${net}: brightdata, pacote pendente ${pend.id} (pedido em ${pend.em}) pronto`); PEDIDO_EM[net] = pend.em; return postsBright(await rp.json(), net); }
+  }
   // Instagram: descoberta por endereço do perfil, sempre assíncrona (/trigger + consulta do snapshot).
   // Facebook: o dataset de posts de página é "coleta por endereço" (/scrape). O formato de start_date não é documentado: o filtro de data fica do nosso lado.
   let r;
@@ -221,10 +229,13 @@ async function brightdata(net) {
       r = await fetch(`https://api.brightdata.com/datasets/v3/snapshot/${id}?format=json`, { headers: H, signal: AbortSignal.timeout(20000) });
       if (r.status !== 202) break;
     }
-    if (r.status === 202) throw new Error(`snapshot ${id} ainda em andamento depois de ${Math.round(tentativas / 6)} min`);
+    if (r.status === 202) { (STATUS.pendentes ??= {})[net] = { id, em: new Date().toISOString() }; throw new Error(`snapshot ${id} ainda em andamento depois de ${Math.round(tentativas / 6)} min (fica para a próxima rodada)`); }
   }
   if (!r.ok) throw new Error(`HTTP ${r.status} ${(await r.text()).slice(0, 160)}`);
-  const items = await r.json();
+  return postsBright(await r.json(), net);
+}
+/** Posts do formato do Bright Data (Instagram ou Facebook) no formato do coletor. */
+function postsBright(items, net) {
   return (Array.isArray(items) ? items : []).filter((p) => !p.error && !/reel|video|clips/i.test(String(p.content_type || p.product_type || p.post_type || ''))).map((p) => {
     const owner = p.user_posted || p.page_name || p.profile_name || '';
     const market = net === 'ig' ? marketOfIg(owner) || marketOfIg(String(p.input?.url || '').split('/')[3]) : marketOfFb(p.page_url || p.input?.url || p.url);
@@ -383,6 +394,8 @@ const CONFIAVEIS = new Set(['apify', 'brightdata']);
 const STATUS_FILE = path.join(DIR, 'social-status.json');
 const ULTIMA = readJson(STATUS_FILE, {}).ultima || {}; // { ig: { em, alvos }, fb: { em, alvos } }: última coleta com post
 const ULTIMA_NOVA = {};
+const PEDIDO_EM = {};
+const PENDENTES = readJson(STATUS_FILE, {}).pendentes || {}; // { ig|fb: { id, em } }: pacote do Bright Data que não ficou pronto
 // Decide se a rede é consultada agora e desde quando
 function plano(net, alvos) {
   const u = ULTIMA[net];
@@ -402,7 +415,8 @@ async function collect(net) {
   if (pl.pular) { console.log(`  ${rede}: coletado em ${pl.em}, há menos de ${MIN_HORAS} h; ficam os posts anteriores`); STATUS.servicos.push({ net, pulado: `menos de ${MIN_HORAS} h` }); TARGETS = {}; return []; }
   JANELA = pl.desde;
   console.log(`  ${rede}: ${Object.keys(TARGETS).length} perfis, posts desde ${new Date(JANELA).toISOString()} (${diasJanela()} dia(s))`);
-  const marcar = (n) => { if (n) ULTIMA_NOVA[net] = { em: new Date().toISOString(), alvos }; };
+  // pacote pendente: a coleta vale desde a hora em que foi pedido, para os posts seguintes entrarem na próxima janela
+  const marcar = (n) => { if (n) ULTIMA_NOVA[net] = { em: PEDIDO_EM[net] || new Date().toISOString(), alvos }; };
   if (MOCK) { const ps = readJson(MOCK, []).filter((p) => p.net === net && TARGETS[p.market] && recent(p.when) && Date.parse(p.when) >= JANELA).map((p) => ({ ...p, via: 'mock' })); marcar(ps.length); return ps; }
   for (const [name, fn] of SERVICES) {
     if (!KEYS[name] || SKIP.has(name)) continue;
