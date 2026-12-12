@@ -37,7 +37,7 @@ const SITE = 'https://bate-ofertas.pages.dev/data/index.json';
 export const CATALOGOS = {
   atacadao: 'Atacadão', spani: 'Spani', coop: 'Coop', nagumo: 'Nagumo', semar: 'Semar', extra: 'Extra',
   drogariasaopaulo: 'Drogaria São Paulo', farmaconde: 'Farma Conde', coopdrogaria: 'Coop Drogaria', tonybrj: 'Tony BRJ Carnes', swift: 'Swift',
-  adegatrindade: 'Adega Trindade', adegadublin: 'Adega Dublin', polipet: 'Polipet', clbhortifruti: 'CLB Hortifruti',
+  adegatrindade: 'Adega Trindade', adegadublin: 'Adega Dublin', adegacarvalho: 'Adega Carvalho', polipet: 'Polipet', clbhortifruti: 'CLB Hortifruti',
   armazemsantaterezinha: 'Armazém Santa Terezinha', queijariamineira: 'A Queijaria Mineira', jhoypescados: 'Jhoy Pescados',
   kawakami: 'Kawakami', amigao: 'Amigão', drogariasaopaulolins: 'Drogaria São Paulo Lins', swiftlins: 'Swift Lins', drogal: 'Drogal', mixgranel: 'Mix Granel',
   nissei: 'Nissei', unimedlins: 'Farmácia Unimed Lins', bardega: 'Bardega Conveniência', geladao: 'Geladão Bebidas',
