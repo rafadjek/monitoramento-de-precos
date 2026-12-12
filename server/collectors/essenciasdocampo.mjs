@@ -24,8 +24,8 @@ export function lerPagina(html, secao, collectedAt) {
     const price = reais(preco.match(/<b>[\s\S]*?<\/b>/)?.[0] ?? '');
     if (!name || !(price > 0) || FORA.test(name)) continue;
     const antes = reais(preco.match(/<(?:s|del)\b[\s\S]*?<\/(?:s|del)>/)?.[0] ?? '');
-    const t = [...name.matchAll(/(\d+(?:[.,]\d+)?)\s?(ml|l|lt|kg|g|gr)\b/gi)].pop();
-    const u = t && ({ lt: 'l', gr: 'g' }[t[2].toLowerCase()] ?? t[2].toLowerCase());
+    const t = [...name.matchAll(/(\d+(?:[.,]\d+)?)\s?(ml|l|lt|kg|g|grs?)\b/gi)].pop();
+    const u = t && ({ lt: 'l', gr: 'g', grs: 'g' }[t[2].toLowerCase()] ?? t[2].toLowerCase());
     const foto = c.match(/<img src="([^"]+)"/)?.[1];
     out.push({ market: 'Essências do Campo', segment: 'bairro', externalId: `essenciasdocampo:${m[1]}`, name, brand: null, ean: null,
       size: t ? `${t[1].replace(',', '.')}${u}` : null, price, listPrice: antes > price ? antes : null, unitPrice: null, category: 'alimenticios', categoryRaw: secao,
