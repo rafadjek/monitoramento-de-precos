@@ -7,8 +7,13 @@ const HERE = fileURLToPath(new URL('./', import.meta.url));
 const OUT_DIR = fileURLToPath(new URL('../data/extraido/', import.meta.url));
 const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const BASE = 'https://www.atacadao.com.br';
-const CEP = process.env.ATACADAO_CEP || '09310-000';
-const MARKET = 'Atacadão';
+// ATACADAO_LOJA=rp: loja de Ribeirão Pires (atacadaorp.mjs), mercado à parte porque o preço é da loja (12/12/2026: em carnes,
+// frios e hortifruti até 15% dos itens tinham preço diferente entre Mauá Itapark e Ribeirão Pires).
+const RP = process.env.ATACADAO_LOJA === 'rp';
+const CEP = process.env.ATACADAO_CEP || (RP ? '09402-000' : '09310-000');
+const MARKET = RP ? 'Atacadão Ribeirão Pires' : 'Atacadão';
+const ARQUIVO = RP ? 'atacadaorp' : 'atacadao';
+const VENDEDOR = RP ? 'atacadaobr678' : null; // loja errada = não grava
 const MAX_REQUESTS = 600;
 const PAUSE_MS = 1100;
 const RETRIES = Number(process.env.ATACADAO_RETRIES) || 3;
@@ -27,7 +32,7 @@ let requests = 0;
 let blocked = null;
 
 export async function openSession() {
-  const browser = await chromium.launch({ executablePath: CHROME, headless: true });
+  const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--disable-gpu'] });
   const ctx = await browser.newContext({ locale: 'pt-BR', viewport: { width: 1366, height: 900 } });
   const page = await ctx.newPage();
   await page.goto(BASE + '/', { waitUntil: 'domcontentloaded', timeout: 45000 });
@@ -213,12 +218,13 @@ async function collectComRepeticao(page, path, scope, collectedAt, store, fromPa
   return r;
 }
 
-async function main() {
+export async function main() {
   const t0 = Date.now();
   const collectedAt = new Date().toISOString();
   const s = await openSession();
   const scope = `Atacadão ${s.storeName || s.seller} (vendedor ${s.seller}), entrega no CEP ${s.postalCode}, definido pela seleção de endereço do site (CEP ${CEP}, número 1)`;
   console.log('Sessão:', scope);
+  if (VENDEDOR && s.seller !== VENDEDOR) { await s.browser.close(); console.error(`${ARQUIVO}: o site escolheu a loja ${s.seller}, não a ${VENDEDOR}; mantendo arquivo anterior`); process.exit(1); }
   const store = new Map();
   const log = [];
   // Super Ofertas primeiro (marca os itens), depois os departamentos
@@ -241,16 +247,16 @@ async function main() {
   const rows = [...store.values()];
   if (blocked || incompletos.length) {
     fs.mkdirSync(OUT_DIR, { recursive: true });
-    fs.writeFileSync(OUT_DIR + 'atacadao.meta.json', JSON.stringify({ scope, log, requests, blocked, incompletos, seconds: Math.round((Date.now() - t0) / 1000) }, null, 1));
+    fs.writeFileSync(`${OUT_DIR}${ARQUIVO}.meta.json`, JSON.stringify({ scope, log, requests, blocked, incompletos, seconds: Math.round((Date.now() - t0) / 1000) }, null, 1));
     console.error(`coleta incompleta (${blocked ? 'BLOQUEADO: ' + blocked : incompletos.join(', ')}); ${rows.length} produtos lidos não serão publicados, mantendo o arquivo anterior`);
     process.exit(1);
   }
   const ean = blocked ? null : await fillEans(rows).catch((e) => ({ stop: e.message }));
   log.push({ path: 'ean', ...ean });
   fs.mkdirSync(OUT_DIR, { recursive: true });
-  fs.writeFileSync(OUT_DIR + 'atacadao.json', JSON.stringify(rows, null, 1));
-  fs.writeFileSync(OUT_DIR + 'atacadao.meta.json', JSON.stringify({ scope, log, requests, blocked, seconds: Math.round((Date.now() - t0) / 1000) }, null, 1));
+  fs.writeFileSync(`${OUT_DIR}${ARQUIVO}.json`, JSON.stringify(rows, null, 1));
+  fs.writeFileSync(`${OUT_DIR}${ARQUIVO}.meta.json`, JSON.stringify({ scope, log, requests, blocked, seconds: Math.round((Date.now() - t0) / 1000) }, null, 1));
   console.log('TOTAL', rows.length, 'requisições', requests, blocked ? 'BLOQUEADO: ' + blocked : '');
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) await main();
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) await main();

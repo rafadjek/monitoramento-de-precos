@@ -17,7 +17,7 @@ const index = { generatedAt: new Date().toISOString(), markets: [], retired: [] 
 // Trava contra preço velho: mercado de catálogo (coletado do site, sem validade por oferta) cuja coleta
 // mais recente passou do limite sai da comparação, em vez de mostrar preço antigo como se fosse de hoje.
 // Encarte e Instagram já saem pela validade de cada oferta. Limite em horas; MAX_AGE_HOURS sobrescreve (teste).
-const CATALOG_MARKETS = new Set(['Atacadão', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Tony BRJ Carnes', 'Swift', 'Adega Trindade', 'Adega Dublin', 'Adega Carvalho', 'Frukasu Hortifruti', 'Adega Top Fest', 'Pirata Adega', 'Nostravamos', 'Adega Cabeça', 'Adega Jeová', 'Estância Pet Shop', 'Vineteria', 'Boa Vista Conveniência', 'Polipet', 'CLB Hortifruti', 'Kawakami', 'Amigão', 'Drogaria São Paulo Lins', 'Swift Lins', 'Drogal', 'Mix Granel', 'Armazém Santa Terezinha', 'A Queijaria Mineira', 'Jhoy Pescados', 'Nissei', 'Farmácia Unimed Lins', 'Bardega Conveniência', 'Geladão Bebidas', 'Adega Revoada', 'Adega Evolução', 'Adega RW', 'Adega Doidera', 'Mercado dos Doces', 'Santa Adega', 'Santa Adega Centro Alto', 'Comercial Ribeirão']);
+const CATALOG_MARKETS = new Set(['Atacadão', 'Atacadão Ribeirão Pires', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Tony BRJ Carnes', 'Swift', 'Adega Trindade', 'Adega Dublin', 'Adega Carvalho', 'Frukasu Hortifruti', 'Adega Top Fest', 'Pirata Adega', 'Nostravamos', 'Adega Cabeça', 'Adega Jeová', 'Estância Pet Shop', 'Vineteria', 'Boa Vista Conveniência', 'Polipet', 'CLB Hortifruti', 'Kawakami', 'Amigão', 'Drogaria São Paulo Lins', 'Swift Lins', 'Drogal', 'Mix Granel', 'Armazém Santa Terezinha', 'A Queijaria Mineira', 'Jhoy Pescados', 'Nissei', 'Farmácia Unimed Lins', 'Bardega Conveniência', 'Geladão Bebidas', 'Adega Revoada', 'Adega Evolução', 'Adega RW', 'Adega Doidera', 'Mercado dos Doces', 'Santa Adega', 'Santa Adega Centro Alto', 'Comercial Ribeirão']);
 const MAX_AGE_HOURS = Number(process.env.MAX_AGE_HOURS) > 0 ? Number(process.env.MAX_AGE_HOURS) : 48;
 const brDate = (t) => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
 
@@ -76,8 +76,10 @@ function pagina(url) {
 
 const STORE_LABEL = {
   'Atacadão': 'preços da loja de Mauá (CEP 09310-000)',
+  'Atacadão Ribeirão Pires': 'preços da loja de Ribeirão Pires (Av. Francisco Monteiro, 1701)', // não são os de Mauá: carnes, frios e hortifruti variam
   Spani: 'preços da loja Mauá 1 (Av. Barão de Mauá, 2005)',
-  Coop: 'preços da loja Barão de Mauá (retirada, CEP 09310-000)',
+  // Mauá x Ribeirão Pires em 12/12/2026: 695 de 695 preços iguais, por isso uma coleta serve às duas
+  Coop: 'preços da loja Barão de Mauá (retirada, CEP 09310-000); os das lojas de Ribeirão Pires eram iguais na conferência de 12/12/2026',
   Baronesa: 'encarte da loja de Mauá (R. Fernão Dias, 5)',
   'Assaí': 'encarte das lojas de Ribeirão Pires e Mauá',
   Nagumo: 'preços da loja de Mauá (Av. Barão de Mauá, 3232)',
@@ -95,7 +97,7 @@ const STORE_LABEL = {
   'Farma Conde': 'preço do site com retirada nas lojas de Mauá (Av. Barão de Mauá, 732 e Av. Castelo Branco, 2365)',
   'Coop Drogaria': 'preço do site com retirada nas lojas de Mauá (Av. Barão de Mauá, 1473, Mauá Plaza Shopping e Itapark) e Ribeirão Pires (R. Humberto de Campos, 3499 e Av. Santo André, 735)',
   'Tony BRJ Carnes': 'catálogo online do açougue da Vila Assis, Mauá',
-  Swift: 'loja online da Swift, entrega em Mauá (CEP 09361-040); carnes e alimentos, preço do kg nas peças de peso variável',
+  Swift: 'loja online da Swift, entrega em Mauá e Ribeirão Pires (mesmo preço); carnes e alimentos, preço do kg nas peças de peso variável',
   'Swift Lins': 'loja da Swift em Lins (vendedor local no site da marca); carnes e alimentos, preço do kg nas peças de peso variável',
   'Mix Granel': 'cardápio online da loja de granel (R. General Osório, 404, Lins); preço por 100 g nos itens a granel',
   Drogal: 'preço do site com entrega em Lins (frete grátis); o site não tem retirada nas 4 lojas de Lins', // ~14,5 mil itens, ~34 min
@@ -148,11 +150,11 @@ const STORE_LABEL = {
 };
 // Cidades das lojas usadas por mercado (filtro do site).
 const CITIES = {
-  'Atacadão': ['Mauá'], Spani: ['Mauá'], Coop: ['Mauá'], Baronesa: ['Mauá'], 'Assaí': ['Mauá', 'Ribeirão Pires'],
+  'Atacadão': ['Mauá'], 'Atacadão Ribeirão Pires': ['Ribeirão Pires'], Spani: ['Mauá'], Coop: ['Mauá', 'Ribeirão Pires'], Baronesa: ['Mauá'], 'Assaí': ['Mauá', 'Ribeirão Pires'],
   Nagumo: ['Mauá'], Semar: ['Mauá'], Joanin: ['Mauá', 'Ribeirão Pires'], 'Roldão': ['Mauá'], Dia: ['Mauá'], STUK: ['Ribeirão Pires'], Nevada: ['Mauá'], Lourencini: ['Mauá'],
   // loja online de Ribeirão Pires (desde 19/11; antes era a de São Bernardo); só entrega
   Extra: ['Ribeirão Pires'],
-  'Drogaria São Paulo': ['Mauá', 'Ribeirão Pires'], 'Farma Conde': ['Mauá'], 'Coop Drogaria': ['Mauá', 'Ribeirão Pires'], 'Tony BRJ Carnes': ['Mauá'], Swift: ['Mauá'],
+  'Drogaria São Paulo': ['Mauá', 'Ribeirão Pires'], 'Farma Conde': ['Mauá'], 'Coop Drogaria': ['Mauá', 'Ribeirão Pires'], 'Tony BRJ Carnes': ['Mauá'], Swift: ['Mauá', 'Ribeirão Pires'],
   // comércio de bairro do Instagram (social.mjs)
   'Família Lima': ['Mauá', 'Ribeirão Pires'], 'Mercado Capital': ['Mauá'], 'Mercadinho Parceiro': ['Mauá'],
   'Mercado Baratinho': ['Mauá'], 'Carnes Santana': ['Mauá'],

@@ -16,7 +16,7 @@ const PARALLEL = Math.max(1, Number(process.env.PARALLEL) || 3);
 // Farmácias (workflow farmacias.yml): DSP leva ~19 min (01/12/2026) e se limita a 55; Conde ~27 min.
 const LIMIT_MIN = { semar: 90, drogariasaopaulo: 60, drogariasaopaulolins: 40, drogal: 50, farmaconde: 50, coopdrogaria: 60, nissei: 60, unimedlins: 110, estanciapet: 50 };
 // Duração típica (min), só para começar pelos mais longos e terminar mais cedo (medido em 19/11/2026).
-const TYPICAL_MIN = { kawakami: 6, amigao: 25, polipet: 2, semar: 45, drogariasaopaulo: 19, drogariasaopaulolins: 10, drogal: 34, farmaconde: 27, coopdrogaria: 45, extra: 25, nagumo: 9, nissei: 29, unimedlins: 56, estanciapet: 28 };
+const TYPICAL_MIN = { kawakami: 6, amigao: 25, polipet: 2, semar: 45, drogariasaopaulo: 19, drogariasaopaulolins: 10, drogal: 34, farmaconde: 27, coopdrogaria: 45, extra: 25, nagumo: 9, nissei: 29, unimedlins: 56, estanciapet: 28, atacadaorp: 13 };
 const count = (f) => { try { const j = JSON.parse(fs.readFileSync(f, 'utf8')); return Array.isArray(j) ? j.length : 0; } catch { return 0; } };
 
 function run(name) {

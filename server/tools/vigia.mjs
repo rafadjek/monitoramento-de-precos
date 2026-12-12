@@ -35,7 +35,7 @@ const REPO = 'rafadjek/monitoramento-de-precos';
 const SITE = 'https://bate-ofertas.pages.dev/data/index.json';
 // arquivo -> mercado (só catálogos: encarte e Instagram variam muito de um dia para o outro)
 export const CATALOGOS = {
-  atacadao: 'Atacadão', spani: 'Spani', coop: 'Coop', nagumo: 'Nagumo', semar: 'Semar', extra: 'Extra',
+  atacadao: 'Atacadão', atacadaorp: 'Atacadão Ribeirão Pires', spani: 'Spani', coop: 'Coop', nagumo: 'Nagumo', semar: 'Semar', extra: 'Extra',
   drogariasaopaulo: 'Drogaria São Paulo', farmaconde: 'Farma Conde', coopdrogaria: 'Coop Drogaria', tonybrj: 'Tony BRJ Carnes', swift: 'Swift',
   adegatrindade: 'Adega Trindade', adegadublin: 'Adega Dublin', adegacarvalho: 'Adega Carvalho', polipet: 'Polipet', clbhortifruti: 'CLB Hortifruti',
   armazemsantaterezinha: 'Armazém Santa Terezinha', queijariamineira: 'A Queijaria Mineira', jhoypescados: 'Jhoy Pescados',

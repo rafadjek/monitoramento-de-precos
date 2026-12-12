@@ -45,7 +45,10 @@ mud = json.load(open('varreduras/perfis/mudanca.json', encoding='utf8')) if os.p
 MANUAL = json.load(open('server/recon/motivos.json', encoding='utf8')) if os.path.exists('server/recon/motivos.json') else {}
 ATIVO = (date.today() - timedelta(days=183)).isoformat()
 
-NOMES = {**SOCNOME, **{m['name']: m['cities'] for m in IDX}}
+# cidades escritas no build-site.mjs: rede cadastrada que hoje está sem oferta vigente (Joanin, por exemplo) continua contando
+bs = open('server/build-site.mjs', encoding='utf8').read(); bs = bs[bs.index('const CITIES'):]; bs = bs[:bs.index('\n};')]
+CIDS = {(a or b): re.findall(r"'([^']+)'", c) for a, b, c in re.findall(r"(?:'([^']+)'|(\w+)): \[([^\]]*)\]", bs)}
+NOMES = {**CIDS, **SOCNOME, **{m['name']: m['cities'] for m in IDX}}
 GENERICO = set('supermercado supermercados mercado drogaria farmacia loja lojas atacado atacadista hipermercado hiper rede casa auto servico a o s'.split())
 
 def lojas(cidade):

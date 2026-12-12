@@ -23,4 +23,9 @@ test('folhetos iguais em várias lojas viram um só, com as lojas; vencido não 
   assert.equal(m[0].arquivo, 'atacadao-folheto'); // não pode sobrescrever o catálogo atacadao.json
   assert.equal(m[0].market, 'Atacadão');
   assert.deepEqual(m[0].imageKeys, ['atacadao:a']);
+  // Ribeirão Pires: outro mercado e outro arquivo, mesma chave de leitura (não lê o folheto duas vezes)
+  const rp = montarManifesto(f, agora, { cidade: 'Ribeirão Pires', market: 'Atacadão Ribeirão Pires', arquivo: 'atacadaorp-folheto' });
+  assert.equal(rp[0].market, 'Atacadão Ribeirão Pires');
+  assert.equal(rp[0].arquivo, 'atacadaorp-folheto');
+  assert.deepEqual(rp[0].imageKeys, m[0].imageKeys);
 });

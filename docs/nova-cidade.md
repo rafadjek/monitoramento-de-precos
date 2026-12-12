@@ -31,6 +31,24 @@ python -I server/recon/cnpj_cidade.py --cidade "Cidade/UF" [--cidade "Outra/UF"]
 - Dá para dividir em 3 ajudantes em paralelo (mercados/atacados/hortifruti/empórios; açougues/pet/farmácias; adegas), cada um com o seu CSV, gravando `presenca-X.jsonl`.
 - Fontes **bloqueadas** (registrar, não contornar): iFood (desafio da Cloudflare), Drogasil/Raia/Onofre/Panvel/Araujo (Akamai), Petz (403 fora do navegador; ver a varredura). 99Food responde 429 com pouco uso.
 
+## 3a. Ferramentas da varredura completa (desde 12/12/2026)
+
+Rodar todas, nesta ordem; a última é que diz se terminou. Tudo grava em `varreduras/` (fora do Git).
+
+| Passo | Ferramenta | O que faz |
+|---|---|---|
+| Google Maps | `server/recon/maps_cidade.mjs` | pesquisa cada tipo de loja por bairro e guarda nome, endereço, telefone e site (Mauá 1.494 fichas, RP 418, Lins 341). Roda sem 3D, senão desenha por software e esquenta a máquina |
+| Solutudo | `server/recon/solutudo.mjs` | guia comercial com telefone e redes sociais das lojas pequenas |
+| Plataformas de cardápio | `server/recon/plataformas.mjs` | testa o nome de cada loja nas plataformas conhecidas (Goomer, OlaClick, Cardápio Web, MenuDino etc.) e confere a cidade na página |
+| Perfis | `server/recon/perfis.mjs` | abre cada Instagram/Facebook achado: existe? quando foi o último post? |
+| Sites | `server/recon/sites.mjs` | abre o site e as páginas internas e conta os preços |
+| **Conferência** | `python -X utf8 server/recon/razao.py` (na raiz, depois do `build-site`) | junta tudo e dá um destino a cada loja; só acabou quando não sobra nenhum `VERIFICAR`. Decisão tomada à mão vai em `server/recon/motivos.json` |
+
+Regras que saíram dessa rodada:
+- **Perfil entra** com post nos últimos 6 meses e **sai** depois de 12 meses parado ou quando a página não existe mais. Cadastro não é preço: informar os dois números separados.
+- **Rede com loja em duas cidades:** comparar o preço das duas lojas com amostra de **todos os departamentos** antes de usar uma coleta só. Coop: 695 de 695 iguais, uma coleta serve às duas. Atacadão: igual na amostra pequena, até 15% de diferença em carnes, frios e hortifruti na maior, então cada loja tem a sua coleta.
+- **Site que abre "bloqueado" pode ser a rede do PC, não a loja** (certificado da Fortinet no lugar do certificado do site). Anotar e ver de outra rede; não contornar.
+
 ## 4. Reconhecimento de cada fonte
 
 `node server/recon/kit.mjs tudo <url>` (APIs, VTEX, sitemap, encartes, Instagram). Vários de uma vez: `node server/recon/varrer.mjs <alvos.json>`.
@@ -41,6 +59,7 @@ python -I server/recon/cnpj_cidade.py --cidade "Cidade/UF" [--cidade "Outra/UF"]
 | Cardápio OlaClick | `collectors/olaclick.mjs` + um arquivo por loja (como `adegatrindade.mjs`) |
 | Cardápio Goomer | `collectors/goomer.mjs` + um arquivo por loja (como `clbhortifruti.mjs`) |
 | Cardápio UaiRango (`uairango.com/delivery/<cidade-uf>`, a página da cidade lista todas as lojas) | `collectors/uairango.mjs` + um arquivo por loja (como `bardega.mjs`) |
+| Cardápio Web (`app.cardapioweb.com/<loja>`) | `collectors/cardapioweb.mjs` + um arquivo por loja (como `santaadega.mjs`) |
 | Cardápio MenuDino (`<loja>.menudino.com`) | `collectors/menudino.mjs` + um arquivo por loja (como `pirataadega.mjs`) |
 | Loja virtual MeuComércio/Nextar (`meucomercio.com.br/<LOJA>`) | `collectors/meucomercio.mjs` + um arquivo por loja (como `adegacabeca.mjs`) |
 | Cardápio Instadelivery (`app.instadelivery.com.br/<slug>`; o JSON traz Pix e telefone do dono: não guardar) | `collectors/instadelivery.mjs` + um arquivo por loja (como `boavista.mjs`) |

@@ -3,6 +3,8 @@
 // Os folhetos trazem 3 preços por produto: varejo/atacado, "oferta ativada no APP" (só pede CPF no app) e "no APP
 // pagando com cartão Atacadão/Carrefour/Sam's". O leitor (readers/folheto.mjs) já separa: o do app vira o preço
 // principal e o de cartão fica só como observação (price.mjs).
+// Vale para as duas cidades com loja (Mauá e Ribeirão Pires): o mesmo folheto entra nos dois mercados, com uma leitura só
+// (imageKeys iguais = mesma leitura em cache).
 // Sem login, uma consulta de lojas e uma página por folheto, com pausa. Grava data/extraido/atacadao-encartes.json.
 // A leitura sai em atacadao-folheto.json (campo "arquivo"), para não apagar o catálogo atacadao.json;
 // o build-site junta os dois no mesmo mercado "Atacadão".
@@ -14,7 +16,10 @@ const OUT = fileURLToPath(new URL('../data/extraido/atacadao-encartes.json', imp
 const API = 'https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2';
 const SITE = 'https://www.atacadao.com.br/institucional/nossas-lojas';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
-const CIDADE = process.env.ATACADAO_FOLHETO_CIDADE || 'Mauá'; // o catálogo usa a loja de Mauá (CEP 09310-000)
+const LOJAS = [ // cidade -> mercado do site e arquivo da leitura (o catálogo de cada um é o da loja da cidade)
+  { cidade: 'Mauá', market: 'Atacadão', arquivo: 'atacadao-folheto' },
+  { cidade: 'Ribeirão Pires', market: 'Atacadão Ribeirão Pires', arquivo: 'atacadaorp-folheto' },
+];
 
 // "2026-11-22T00:00:00Z" -> fim desse dia em Brasília (23:59:59 BRT = 02:59:59Z do dia seguinte)
 export const fimDoDia = (iso) => {
@@ -42,16 +47,16 @@ export function juntarFolhetos(lojas, agora = new Date()) {
   return [...porId.values()];
 }
 
-export function montarManifesto(folhetos, agora = new Date()) {
+export function montarManifesto(folhetos, agora = new Date(), { cidade, market, arquivo } = LOJAS[0]) {
   return folhetos.map((f) => ({
-    market: 'Atacadão',
-    arquivo: 'atacadao-folheto',
+    market,
+    arquivo,
     offerId: f.id,
     validFrom: f.from,
     validUntil: f.until,
     validityNote: 'folheto do Atacadão',
     stores: f.lojas,
-    storeScope: `Folheto das lojas de ${CIDADE}: ${f.lojas.join(', ')}`,
+    storeScope: `Folheto das lojas de ${cidade}: ${f.lojas.join(', ')}`,
     referer: SITE,
     images: [f.url],
     imageKeys: [`atacadao:${f.id}`], // o endereço pode mudar; o id do folheto é a chave do cache de leitura
@@ -59,23 +64,35 @@ export function montarManifesto(folhetos, agora = new Date()) {
   }));
 }
 
-async function main() {
+async function folhetosDaCidade(cidade) {
   const lojas = [];
   for (let page = 1; page <= 5; page++) {
-    const r = await fetch(`${API}/Store/city?uf=SP&city=${encodeURIComponent(CIDADE)}&PageSize=24&pageNumber=${page}&api-version=2`, {
+    const r = await fetch(`${API}/Store/city?uf=SP&city=${encodeURIComponent(cidade)}&PageSize=24&pageNumber=${page}&api-version=2`, {
       headers: { 'User-Agent': UA, Referer: SITE }, signal: AbortSignal.timeout(45000),
     });
     if (!r.ok) throw new Error(`atacadao-folheto: HTTP ${r.status}`);
     const j = await r.json();
-    lojas.push(...(j.stores ?? []).filter((s) => s.cidade === CIDADE));
+    lojas.push(...(j.stores ?? []).filter((s) => s.cidade === cidade));
     if (page >= (j.totalPages ?? 1)) break;
     await new Promise((res) => setTimeout(res, 1200));
   }
   const folhetos = juntarFolhetos(lojas);
-  if (!folhetos.length) { console.error(`atacadao-folheto: nenhum folheto vigente em ${CIDADE} (${lojas.length} lojas)`); process.exit(1); }
+  if (!folhetos.length) console.warn(`::warning::Atacadão: nenhum folheto vigente em ${cidade} (${lojas.length} lojas)`);
   for (const f of folhetos) console.log(`folheto ${f.id.slice(0, 8)}… até ${f.until.slice(0, 10)} (${f.lojas.join(', ')})`);
-  fs.writeFileSync(OUT, JSON.stringify(montarManifesto(folhetos), null, 2));
-  console.log(`atacadao-folheto: ${folhetos.length} folhetos`);
+  return folhetos;
+}
+
+async function main() {
+  const manifesto = [];
+  for (const l of LOJAS) {
+    // uma cidade que falha não tira o folheto da outra
+    const folhetos = await folhetosDaCidade(l.cidade).catch((e) => { console.warn(`::warning::Atacadão ${l.cidade}: ${e.message}`); return []; });
+    manifesto.push(...montarManifesto(folhetos, new Date(), l));
+    await new Promise((res) => setTimeout(res, 1200));
+  }
+  if (!manifesto.length) { console.error('atacadao-folheto: nenhum folheto vigente'); process.exit(1); }
+  fs.writeFileSync(OUT, JSON.stringify(manifesto, null, 2));
+  console.log(`atacadao-folheto: ${manifesto.length} folhetos`);
 }
 // só roda quando chamado direto (o teste importa as funções acima)
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch((e) => { console.error(e.message); process.exit(1); });

@@ -81,8 +81,9 @@ Se um coletor falhar ou voltar muito menos produtos que na semana anterior, o `r
 | Mercado | Fonte | Situação |
 |---|---|---|
 | Atacadão | API do site (loja de Mauá, CEP 09310-000) + folhetos em PDF das lojas de Mauá (`collectors/atacadao-folheto.mjs`, API pública `api-middleware-flyer-services`, a mesma da página "Nossas lojas"): preço de app e "a partir de 2 caixas" | funcionando (folheto: ~190 itens na 1ª coleta, 22/11) |
+| Atacadão Ribeirão Pires | O mesmo coletor com a loja da cidade (`collectors/atacadaorp.mjs`, vendedor `atacadaobr678`, CEP 09402-000; se o site escolher outra loja, não grava) + os folhetos da loja. Separado do de Mauá porque carnes, frios e hortifruti mudam de preço. Roda no `farmacias.yml` | novo (12/12) |
 | Spani | API do site (loja Mauá 1) + jornal de ofertas em PDF da loja de Mauá, lido pelo texto do PDF (`spani-jornal.mjs`, sem IA) | funcionando |
-| Coop | API VTEX do site, loja Barão de Mauá fixa pelo `regionId` (base64 de `SW#coopspbm`; Ribeirão Pires = `coopsprp`) | funcionando |
+| Coop | API VTEX do site, loja Barão de Mauá fixa pelo `regionId` (base64 de `SW#coopspbm`; Ribeirão Pires = `coopsprp`). Vale para as duas cidades: 695 de 695 preços iguais entre Barão de Mauá e Ribeirão Pires em 12/12 | funcionando |
 | Baronesa (Mauá) | Encarte em imagem (`/classes/encarte.php`), lido por IA | funcionando |
 | Assaí | Encarte em imagem das lojas Ribeirão Pires e Mauá, lido por IA | funcionando (imagens pelo Worker, ver abaixo) |
 | STUK (Ribeirão Pires) | Jornal de ofertas do dia no Instagram, lido por IA (`social.mjs`); o jornal é postado na véspera, então post a partir das 12h vale para o dia seguinte | funcionando |
@@ -101,6 +102,7 @@ Se um coletor falhar ou voltar muito menos produtos que na semana anterior, o `r
 | **Comércio de bairro (Fase 14)** | | |
 | Swift (loja online) | VTEX Intelligent Search `swift.com.br`, 1 pedido/s, ~36 pedidos; CEP de Mauá (09361-040) não tem vendedor local, então vale o preço padrão do site; peça de peso variável = preço do kg. Roda no passo "Coletar Swift" do `atualizar.yml` | funcionando (~950) |
 | Tony BRJ Carnes (Vila Assis) | Catálogo OnBeef, API pública `api.onbeefapp.com.br`, sem IA | funcionando (~180) |
+| Adegas e lojas achadas na varredura de 12/12: Adega Revoada, Adega Evolução, Adega RW, Adega Doidera, Mercado dos Doces (Mauá); Santa Adega, Santa Adega Centro Alto, Comercial Ribeirão (Ribeirão Pires) | Cardápio ou loja virtual de cada uma, um coletor por loja (`collectors/<loja>.mjs`; as duas Santa Adega por `cardapioweb.mjs`) | novo (12/12, 1.568 itens somados) |
 | CLB Hortifruti (Vila Assis Brasil) | Cardápio de entrega da Goomer (`collectors/goomer.mjs` + `clbhortifruti.mjs`): JSON público em `www.goomer.app/webmenu/<loja>/menu/<n>`, sem IA. Hortifruti em pacote de peso vira preço do kg; cestas prontas fora. Roda no `farmacias.yml` | novo (06/12, ~250) |
 | Armazém Santa Terezinha (Mauá), A Queijaria Mineira (Mauá), Jhoy Pescados (RP) | Cardápio de entrega da Goomer, mesmo leitor (`armazemsantaterezinha.mjs`, `queijariamineira.mjs`, `jhoypescados.mjs`). Granel com opções "100g / 1kg" entra pelo preço do kg; sabores ao mesmo preço contam como um. Achados pela varredura da Goomer (`server/recon/goomer.mjs`). Roda no `farmacias.yml` | novo (08/12, 882 + 244 + 14) |
 | **Lins:** Kawakami | Catálogo VipCommerce (`collectors/kawakami.mjs`, mesma API do Spani), loja de retirada de Lins | novo (08/12, ~8.500) |

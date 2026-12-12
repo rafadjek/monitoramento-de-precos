@@ -39,6 +39,7 @@ export function Validity({ o }: { o: Pick<Indexed, 'validUntil'> }) {
 // k = ampliação do chip em relação à altura pedida (logo quadrado ou com letra miúda precisa de mais altura para ler).
 const LOGOS: Record<string, { src?: string; bg?: string; word?: string; wordCls?: string; chipCls?: string; k?: number }> = {
   'Atacadão': { src: 'logos/atacadao.svg' },
+  'Atacadão Ribeirão Pires': { src: 'logos/atacadao.svg' },
   // Lins (desde 08/12/2026)
   Kawakami: { src: 'logos/kawakami.png', bg: '#005e1b', k: 1.2 },
   'Amigão': { src: 'logos/amigao.png' },

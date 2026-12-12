@@ -451,7 +451,7 @@ if (state.ativo && !process.argv.includes('--so-prova') && aprovadoProv(provedor
   }
   // primeiro os pares em que um lado não tem EAN (Nagumo, Semar, encartes), depois menos palavras diferentes
   // ordem: encartes primeiro (poucos e valiosos); depois a 1ª tentativa de cada oferta antes da 2ª; depois menos palavras diferentes
-  const CATALOGOS = new Set(['Atacadão', 'Coop', 'Extra', 'Spani', 'Nagumo', 'Semar']);
+  const CATALOGOS = new Set(['Atacadão', 'Atacadão Ribeirão Pires', 'Coop', 'Extra', 'Spani', 'Nagumo', 'Semar']);
   // item de jornal/encarte dentro de um mercado de catálogo (jornal do Spani) também conta como encarte
   const deEncarte = (o) => o.source === 'encarte' || !CATALOGOS.has(o.market);
   const encarte = (c) => deEncarte(offers[c.ia]) || deEncarte(offers[c.ib]);
