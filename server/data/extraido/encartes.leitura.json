@@ -1,5 +1,5 @@
 {
- "startedAt": "2026-12-12T10:47:51.551Z",
+ "startedAt": "2026-12-12T15:58:55.644Z",
  "pages": [
   {
    "market": "Assaí",
@@ -77,7 +77,7 @@
   },
   {
    "market": "Baronesa",
-   "offerId": "encarte-2026-12-11",
+   "offerId": "encarte-2026-12-12",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004959109.jpg",
    "ok": true,
    "cached": true,
@@ -87,7 +87,7 @@
   },
   {
    "market": "Baronesa",
-   "offerId": "encarte-2026-12-11",
+   "offerId": "encarte-2026-12-12",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004959110.jpg",
    "ok": true,
    "cached": true,
@@ -97,7 +97,7 @@
   },
   {
    "market": "Baronesa",
-   "offerId": "encarte-2026-12-11",
+   "offerId": "encarte-2026-12-12",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004959114.jpg",
    "ok": true,
    "cached": true,
@@ -107,7 +107,7 @@
   },
   {
    "market": "Baronesa",
-   "offerId": "encarte-2026-12-11",
+   "offerId": "encarte-2026-12-12",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004959115.jpg",
    "ok": true,
    "cached": true,
@@ -117,7 +117,7 @@
   },
   {
    "market": "Baronesa",
-   "offerId": "encarte-2026-12-11",
+   "offerId": "encarte-2026-12-12",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004959116.jpg",
    "ok": true,
    "cached": true,
@@ -127,7 +127,7 @@
   },
   {
    "market": "Baronesa",
-   "offerId": "encarte-2026-12-11",
+   "offerId": "encarte-2026-12-12",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004970258.jpg",
    "ok": true,
    "cached": true,
@@ -137,7 +137,7 @@
   },
   {
    "market": "Baronesa",
-   "offerId": "encarte-2026-12-11",
+   "offerId": "encarte-2026-12-12",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004970288.jpg",
    "ok": true,
    "cached": true,
@@ -147,7 +147,7 @@
   },
   {
    "market": "Baronesa",
-   "offerId": "encarte-2026-12-11",
+   "offerId": "encarte-2026-12-12",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004970289.jpg",
    "ok": true,
    "cached": true,
@@ -157,7 +157,7 @@
   },
   {
    "market": "Baronesa",
-   "offerId": "encarte-2026-12-11",
+   "offerId": "encarte-2026-12-12",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004971330.jpg",
    "ok": true,
    "cached": true,
@@ -167,18 +167,7 @@
   },
   {
    "market": "Baronesa",
-   "offerId": "encarte-2026-12-11",
-   "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004971331.jpg",
-   "ok": true,
-   "cached": true,
-   "products": 3,
-   "model": "gemini-flash-lite-latest",
-   "reader": "gemini",
-   "motivoGemini": "gemma-4-31b-it: preço fora do OCR: 16.99 (Desodorante Aero Rexona 150ml)"
-  },
-  {
-   "market": "Baronesa",
-   "offerId": "encarte-2026-12-11",
+   "offerId": "encarte-2026-12-12",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004974407.jpg",
    "ok": true,
    "cached": true,
@@ -188,13 +177,104 @@
   },
   {
    "market": "Baronesa",
-   "offerId": "encarte-2026-12-11",
+   "offerId": "encarte-2026-12-12",
    "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004974408.jpg",
    "ok": true,
    "cached": true,
    "products": 4,
    "model": "ocr+gemma-4-31b-it",
    "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Baronesa",
+   "offerId": "encarte-2026-12-12",
+   "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004977649.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 2,
+   "model": "ocr+groq:openai/gpt-oss-120b",
+   "reader": "ocr+groq:openai/gpt-oss-120b"
+  },
+  {
+   "market": "Baronesa",
+   "offerId": "encarte-2026-12-12",
+   "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004977650.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 2,
+   "model": "gemini-flash-lite-latest",
+   "reader": "gemini",
+   "motivoGemini": "gemma-4-31b-it: preço fora do OCR: 17.99 (Vinho Goes)"
+  },
+  {
+   "market": "Baronesa",
+   "offerId": "encarte-2026-12-12",
+   "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004977651.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 2,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Baronesa",
+   "offerId": "encarte-2026-12-12",
+   "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004977865.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 1,
+   "model": "ocr+groq:openai/gpt-oss-120b",
+   "reader": "ocr+groq:openai/gpt-oss-120b"
+  },
+  {
+   "market": "Baronesa",
+   "offerId": "encarte-2026-12-12",
+   "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004977866.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 4,
+   "model": "ocr+groq:openai/gpt-oss-120b",
+   "reader": "ocr+groq:openai/gpt-oss-120b"
+  },
+  {
+   "market": "Baronesa",
+   "offerId": "encarte-2026-12-12",
+   "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004977867.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 4,
+   "model": "ocr+gemma-4-31b-it",
+   "reader": "ocr+gemma-4-31b-it"
+  },
+  {
+   "market": "Baronesa",
+   "offerId": "encarte-2026-12-12",
+   "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004977868.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 3,
+   "model": "ocr+groq:openai/gpt-oss-120b",
+   "reader": "ocr+groq:openai/gpt-oss-120b"
+  },
+  {
+   "market": "Baronesa",
+   "offerId": "encarte-2026-12-12",
+   "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004979329.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 2,
+   "model": "ocr+groq:openai/gpt-oss-120b",
+   "reader": "ocr+groq:openai/gpt-oss-120b"
+  },
+  {
+   "market": "Baronesa",
+   "offerId": "encarte-2026-12-12",
+   "url": "https://baronesasupermercados.com.br/classes/encarte.php?img=1004979385.jpg",
+   "ok": true,
+   "cached": false,
+   "products": 2,
+   "model": "ocr+groq:openai/gpt-oss-120b",
+   "reader": "ocr+groq:openai/gpt-oss-120b"
   },
   {
    "market": "Avenida",
@@ -1379,16 +1459,6 @@
    "motivoGemini": "OCR sem texto na página"
   },
   {
-   "market": "Sacolão São Jorge",
-   "offerId": "ig-DgkM8wmHCc4",
-   "url": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/944350472_18205185883375835_849750019407140725_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTQxNTMxNzE5MTI3MjI0OA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=cFzmW0iFI08Q7kNvwEpNeXu&_nc_oc=AdoaEUbnfuGR3sEH2k_lE5lHbTQVmmSYV-16szF78na2cnHTy271kgDoOWPWNr-ZalM&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&_nc_gid=110eP2AH-n9cHP7RnroTtg&_nc_ss=7a789&_nc_ct=FQQlAhUKLDwVCBUCJQQAAAA&oh=00_AQUsMNWgZ--8kSZhm0EbQBKmc8lRZcNa3Gyx-ypOK54oEA&oe=6B22C105",
-   "ok": true,
-   "cached": true,
-   "products": 0,
-   "model": "ocr+gemma-4-31b-it",
-   "reader": "ocr+gemma-4-31b-it"
-  },
-  {
    "market": "Mercado Capital",
    "offerId": "ig-DgzwPpVlmNu",
    "url": "https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/949924805_18120231086599763_7153712995670925353_n.webp?_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0OTc4OTI1NjEwOTk5NTkwNA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BSCJ9&_nc_ohc=9pNAz7d7Gi4Q7kNvwEhOYZK&_nc_oc=AdotcRAos5zjUOyxwZv9CRuLEeLKJNvlqrnla6pduq51GWd8kMcdozDqboL5tyBIFTQ&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=6qXjr7ZnRmhnM-vSs_DPyw&_nc_ss=7a789&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQWb8LGOFGnVL5E52lkXlyLOF3qlbDZ1R7X3zpacVF3kwg&oe=6B22B76F",
@@ -1827,17 +1897,6 @@
    "model": "gemini-flash-lite-latest",
    "reader": "gemini",
    "motivoGemini": "groq:openai/gpt-oss-120b: 0 itens, mas 20 preços no OCR"
-  },
-  {
-   "market": "Hammel Distribuidora",
-   "offerId": "ig-DgkfQlWIqcP",
-   "url": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/941184473_18026353226937268_1915913961656788337_n.jpg?stp=dst-jpegr_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NTQ5NTg0NDMzODgzNzI2Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMzA3Mi5oZHIucmVndWxhcl9waG90by5DMy5EbyJ9&_nc_ohc=e48w9iEOpR0Q7kNvwEUbrZE&_nc_oc=AdoWVXByMZu4d4UaTvjlQJSS8zc-_6VNuU0CWO_MBIjiJtCQthMuu9deOUGc4g1fOds&_nc_zt=23&se=-1&_nc_ht=scontent-sea5-1.cdninstagram.com&_nc_gid=Ovc5Gf5_TTUGqsP_MwJKEA&_nc_ss=7a789&_nc_ct=FQQlAhUKLDwVCBUCJQIAAAA&oh=00_AQWiY2gDLiKjx0KltRRy7xSJ0IcVFUbcAkMpCIKUm4FSqw&oe=6B22DA8F",
-   "ok": true,
-   "cached": true,
-   "products": 0,
-   "model": "gemini-flash-latest",
-   "reader": "gemini",
-   "motivoGemini": "OCR sem texto na página"
   },
   {
    "market": "Hammel Distribuidora",
@@ -2510,10 +2569,10 @@
    "gravados": 123
   },
   "Baronesa": {
-   "paginas": 12,
-   "lidos": 25,
+   "paginas": 20,
+   "lidos": 44,
    "vencidos": 0,
-   "gravados": 25
+   "gravados": 44
   },
   "Avenida": {
    "paginas": 25,
@@ -2652,7 +2711,7 @@
    "bairro": true
   },
   "Sacolão São Jorge": {
-   "paginas": 2,
+   "paginas": 1,
    "lidos": 0,
    "vencidos": 0,
    "gravados": 0,
@@ -2707,7 +2766,7 @@
    "bairro": true
   },
   "Hammel Distribuidora": {
-   "paginas": 3,
+   "paginas": 2,
    "lidos": 1,
    "vencidos": 0,
    "gravados": 1,
@@ -2747,8 +2806,11 @@
    "gravados": 259
   }
  },
- "finishedAt": "2026-12-12T10:47:51.599Z",
- "newReads": 0,
+ "finishedAt": "2026-12-12T16:07:31.453Z",
+ "newReads": 9,
  "readerMode": "ocr-primeiro",
- "porLeitor": {}
+ "porLeitor": {
+  "ocr": 8,
+  "gemini": 1
+ }
 }

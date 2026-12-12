@@ -1,9 +1,31 @@
 {
- "em": "2026-12-12T10:47:44.860Z",
+ "em": "2026-12-12T15:31:13.848Z",
  "servicos": [
   {
    "net": "ig",
-   "pulado": "menos de 4 h"
+   "name": "apify",
+   "erro": "HTTP 403 {\n  \"error\": {\n    \"type\": \"platform-feature-disabled\",\n    \"message\": \"Monthly usage hard limit exceeded\"\n  }\n}"
+  },
+  {
+   "net": "ig",
+   "name": "brightdata",
+   "erro": "snapshot sd_mxkkomjc2l9ph4daws ainda em andamento depois de 25 min (fica para a próxima rodada)"
+  },
+  {
+   "net": "ig",
+   "name": "scrapecreators",
+   "erro": "HTTP 402 {\"success\":false,\"message\":\"Looks like you're out of credits :( You'll need to buy more to continue using the service.\"}"
+  },
+  {
+   "net": "ig",
+   "name": "socialcrawl",
+   "erro": "HTTP 402 {\"success\":false,\"error\":{\"type\":\"INSUFFICIENT_CREDITS\",\"message\":\"Your account has 0 credits remaining. This endpoint requires 1 credits (under 1p at the Growt"
+  },
+  {
+   "net": "ig",
+   "name": "crawlbase",
+   "posts": 0,
+   "perfis": 77
   },
   {
    "net": "fb",
@@ -13,8 +35,24 @@
   {
    "net": "fb",
    "name": "brightdata",
-   "posts": 32,
-   "dias": 7
+   "erro": "HTTP 400 Customer is not active"
+  },
+  {
+   "net": "fb",
+   "name": "scrapecreators",
+   "erro": "HTTP 402 {\"success\":false,\"message\":\"Looks like you're out of credits :( You'll need to buy more to continue using the service.\"}"
+  },
+  {
+   "net": "fb",
+   "name": "socialcrawl",
+   "posts": 0,
+   "perfis": 124
+  },
+  {
+   "net": "fb",
+   "name": "crawlbase",
+   "posts": 0,
+   "perfis": 124
   },
   {
    "teste": "socialcrawl",
@@ -22,6 +60,863 @@
    "erro": "HTTP 402 {\"success\":false,\"error\":{\"type\":\"INSUFFICIENT_CREDITS\",\"message\":\"Your account has 0 credits remaining. This endpoint requires 1 credits (under 1p at the Growt"
   }
  ],
+ "pendentes": {
+  "ig": {
+   "id": "sd_mxkkomjc2l9ph4daws",
+   "em": "2026-12-12T15:56:37.112Z",
+   "alvos": [
+    "Nevada",
+    "STUK",
+    "Lourencini",
+    "Família Lima",
+    "Mercado Capital",
+    "Mercadinho Parceiro",
+    "Mercado Baratinho",
+    "Carnes Santana",
+    "Sacolão São Jorge",
+    "Consulado do Churrasco",
+    "Hammel Distribuidora",
+    "Santa Adega",
+    "Cheirin Bão Mauá",
+    "Cheirin Bão Ribeirão Pires",
+    "Casa do Norte Abençoado",
+    "Cerealista Oliveira",
+    "Empório FHG",
+    "São Jorge Atacadista",
+    "Super Texas Carnes",
+    "Drogarias Campeã",
+    "Serve Mais Lins",
+    "Supermercado Schiavon",
+    "Bandeirantes Supermercados",
+    "Casa Hirata",
+    "Bom Preço Lins",
+    "Mercado Soberano",
+    "Supermercado Yasi",
+    "Armazém Cravo e Canela",
+    "Shopping dos Frios",
+    "Atos Distribuidora",
+    "Ultra Popular Lins",
+    "Drogaria Vida Lins",
+    "Farmelhor Lins",
+    "Farmácia Paulista Lins",
+    "Carne e Cia Lins",
+    "Boi Brabo Lins",
+    "Garramax Pet Shop",
+    "Parada Animal",
+    "Mundo Animal Pet Store",
+    "Animal Mix Lins",
+    "Ponto Pet Lins",
+    "Armazém das Bebidas",
+    "Chopp Brahma Express Lins",
+    "Líder Distribuidora",
+    "Sacolão do Mineiro",
+    "Sacolão Santa Luzia",
+    "Drogaria Polyana",
+    "Supermercado Bom Viver",
+    "Casa Pet Lins",
+    "Hortifruti Em Família",
+    "Hortifruti Du's Meninos Mauá",
+    "Empório Hortifruti da Fazenda",
+    "Mercado Super Loucura",
+    "Atacadão do Ovo",
+    "Drogarias Bueno Mauá",
+    "Drogaria da Pátria",
+    "SR Mercado",
+    "Mercado Ciane",
+    "Casa do Cão & Gato",
+    "Adega Caribe",
+    "Empório Pai e Filho",
+    "Drogaria Pharma Ultra",
+    "4 Patas Casa de Ração",
+    "Papa Léguas Agropet",
+    "YamaPets",
+    "Hello Miar Casa de Ração",
+    "Servi Farma",
+    "Empório Tony",
+    "Peixaria Monte Sião",
+    "Casa do Norte Asa Branca",
+    "Ponto Express",
+    "Mimo's Pets",
+    "Adega do Parque",
+    "Top Carnes Nova Mauá",
+    "Mercado Fonte Nova",
+    "Mercado do Vale",
+    "Ovos da Fazenda"
+   ]
+  }
+ },
+ "crawlbasePerfis": {
+  "Nevada": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "STUK": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Lourencini": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Família Lima": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Mercado Capital": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Mercadinho Parceiro": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Mercado Baratinho": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Carnes Santana": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Sacolão São Jorge": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Consulado do Churrasco": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Hammel Distribuidora": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Santa Adega": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Cheirin Bão Mauá": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Cheirin Bão Ribeirão Pires": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Casa do Norte Abençoado": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Cerealista Oliveira": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Empório FHG": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "São Jorge Atacadista": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Super Texas Carnes": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Drogarias Campeã": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Serve Mais Lins": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Supermercado Schiavon": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Bandeirantes Supermercados": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Casa Hirata": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Bom Preço Lins": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Mercado Soberano": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Supermercado Yasi": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Armazém Cravo e Canela": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Shopping dos Frios": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Atos Distribuidora": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Ultra Popular Lins": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Drogaria Vida Lins": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Farmelhor Lins": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Farmácia Paulista Lins": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Carne e Cia Lins": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Boi Brabo Lins": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Garramax Pet Shop": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Parada Animal": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Mundo Animal Pet Store": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Animal Mix Lins": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Ponto Pet Lins": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Armazém das Bebidas": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Chopp Brahma Express Lins": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Líder Distribuidora": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Sacolão do Mineiro": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Sacolão Santa Luzia": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Drogaria Polyana": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Supermercado Bom Viver": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Casa Pet Lins": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Hortifruti Em Família": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Hortifruti Du's Meninos Mauá": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Empório Hortifruti da Fazenda": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Mercado Super Loucura": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Atacadão do Ovo": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Drogarias Bueno Mauá": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Drogaria da Pátria": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "SR Mercado": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Mercado Ciane": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Casa do Cão & Gato": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Adega Caribe": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Empório Pai e Filho": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Drogaria Pharma Ultra": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "4 Patas Casa de Ração": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Papa Léguas Agropet": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "YamaPets": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Hello Miar Casa de Ração": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Servi Farma": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Empório Tony": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Peixaria Monte Sião": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Casa do Norte Asa Branca": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Ponto Express": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Mimo's Pets": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Adega do Parque": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Top Carnes Nova Mauá": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Mercado Fonte Nova": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Mercado do Vale": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  },
+  "Ovos da Fazenda": {
+   "net": "ig",
+   "tentativas": 1,
+   "recebidos": 0,
+   "video": 0,
+   "semCodigo": 0,
+   "semImagem": 0,
+   "aproveitados": 0,
+   "erro": "HTTP 403 You consumed your 500 free requests. Please subscribe to a plan to continue using the service. Pay as you go is not available on this account, so addin"
+  }
+ },
  "ultima": {
   "ig": {
    "em": "2026-12-12T07:56:31.134Z",
@@ -237,602 +1132,67 @@
  },
  "perfis": {
   "ig|Nevada": {
-   "post": "2026-12-12T12:00:00.000Z",
-   "oferta": "2026-12-11T10:19:27.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "oferta": "2026-12-12T10:47:51.599Z"
   },
   "fb|Nevada": {
-   "post": "2026-12-12T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "ig|STUK": {
-   "post": "2026-12-12T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "fb|STUK": {
-   "post": "2026-10-29T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "oferta": "2026-12-12T10:47:51.599Z"
   },
   "ig|Lourencini": {
-   "post": "2026-12-12T12:00:00.000Z",
-   "oferta": "2026-12-11T17:46:44.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "oferta": "2026-12-12T10:47:51.599Z"
   },
   "fb|Lourencini": {
-   "post": "2026-12-12T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "oferta": "2026-12-12T10:47:51.599Z"
   },
   "ig|Família Lima": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-11T13:31:19.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "oferta": "2026-12-12T10:47:51.599Z"
+  },
+  "fb|Família Lima": {
+   "oferta": "2026-12-12T10:47:51.599Z"
   },
   "ig|Mercado Capital": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-11T18:53:12.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "oferta": "2026-12-12T10:47:51.599Z"
   },
   "fb|Mercado Capital": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "oferta": "2026-12-12T10:47:51.599Z"
   },
   "ig|Mercadinho Parceiro": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-11T21:26:29.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "oferta": "2026-12-12T10:47:51.599Z"
   },
   "fb|Mercadinho Parceiro": {
-   "post": "2026-12-10T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "oferta": "2026-12-12T10:47:51.599Z"
   },
   "ig|Mercado Baratinho": {
-   "post": "2026-12-10T12:00:00.000Z",
-   "oferta": "2026-12-10T10:31:15.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Carnes Santana": {
-   "post": "2026-11-14T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "fb|Mercado Tudo Bom": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-07T20:08:42.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "oferta": "2026-12-12T10:47:51.599Z"
   },
   "fb|Max Carnes Oratório": {
-   "post": "2026-12-10T12:00:00.000Z",
-   "oferta": "2026-12-10T16:53:45.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "ig|Sacolão São Jorge": {
-   "post": "2026-12-10T12:00:00.000Z",
-   "oferta": "2026-12-10T12:30:47.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Consulado do Churrasco": {
-   "post": "2026-12-08T12:00:00.000Z",
-   "oferta": "2026-12-08T15:00:10.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "oferta": "2026-12-12T10:47:51.599Z"
   },
   "ig|Hammel Distribuidora": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-11T18:29:57.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Santa Adega": {
-   "post": "2026-12-02T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Cheirin Bão Mauá": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-10T13:10:53.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Cheirin Bão Ribeirão Pires": {
-   "post": "2026-12-09T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Casa do Norte Abençoado": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-10T14:05:01.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Cerealista Oliveira": {
-   "post": "2026-12-05T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Empório FHG": {
-   "post": "2026-12-10T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|São Jorge Atacadista": {
-   "visto": "2026-12-12T07:56:31.134Z"
+   "oferta": "2026-12-12T10:47:51.599Z"
   },
   "ig|Drogarias Campeã": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-11T15:08:15.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Serve Mais Lins": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-10T18:15:30.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Supermercado Schiavon": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-07T19:43:51.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "oferta": "2026-12-12T10:47:51.599Z"
   },
   "ig|Bandeirantes Supermercados": {
-   "post": "2026-12-12T12:00:00.000Z",
-   "oferta": "2026-12-11T09:00:13.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "oferta": "2026-12-12T10:47:51.599Z"
   },
   "fb|Bandeirantes Supermercados": {
-   "post": "2026-12-12T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "oferta": "2026-12-12T10:47:51.599Z"
   },
   "ig|Casa Hirata": {
-   "post": "2026-12-10T12:00:00.000Z",
-   "oferta": "2026-12-10T10:10:37.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "oferta": "2026-12-12T10:47:51.599Z"
   },
   "fb|Casa Hirata": {
-   "post": "2026-12-10T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "ig|Bom Preço Lins": {
-   "post": "2026-12-12T12:00:00.000Z",
-   "oferta": "2026-12-10T12:32:22.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Mercado Soberano": {
-   "post": "2026-10-10T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Supermercado Yasi": {
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Armazém Cravo e Canela": {
-   "post": "2026-10-09T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Shopping dos Frios": {
-   "post": "2026-12-02T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "fb|Shopping dos Frios": {
-   "post": "2026-12-02T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Mercearia do Marcinho": {
-   "post": "2026-01-01T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Mercado Renascer": {
-   "post": "2026-11-18T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Quitanda Casa das Frutas": {
-   "post": "2025-12-31T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Frutaria Lins": {
-   "post": "2026-11-18T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "ig|Drogaria Vida Lins": {
-   "post": "2026-01-07T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Farmelhor Lins": {
-   "post": "2026-12-12T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "fb|Drogaria Total Boa Vista": {
-   "post": "2026-09-21T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "ig|Carne e Cia Lins": {
-   "post": "2026-12-09T12:00:00.000Z",
-   "oferta": "2026-12-05T19:53:44.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "fb|Carne e Cia Lins": {
-   "post": "2026-12-09T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Diabase Casa de Carnes": {
-   "post": "2026-11-12T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Pavoni Carnes": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-10T12:00:30.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Casa de Carnes Nelore": {
-   "post": "2026-09-05T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Boi Brabo Lins": {
-   "post": "2026-10-02T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Frangolândia Lins": {
-   "post": "2026-11-28T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "ig|Garramax Pet Shop": {
-   "post": "2026-12-01T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Parada Animal": {
-   "post": "2026-11-27T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "fb|Parada Animal": {
-   "post": "2026-07-08T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "ig|Mundo Animal Pet Store": {
-   "post": "2026-05-27T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Animal Mix Lins": {
-   "post": "2026-12-12T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Ponto Pet Lins": {
-   "post": "2026-11-28T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "fb|Pet Shop Curupira": {
-   "post": "2026-12-12T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Pet Mais Lins": {
-   "post": "2026-11-20T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Multimarcas Rações": {
-   "post": "2026-09-01T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Armazém das Bebidas": {
-   "post": "2026-11-23T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|SOS Meia Noite": {
-   "post": "2026-07-10T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Mega Chopp Lins": {
-   "post": "2026-06-09T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Disk Chopp Colina": {
-   "post": "2026-10-22T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "ig|Sacolão do Mineiro": {
-   "post": "2026-11-13T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Sacolão Santa Luzia": {
-   "post": "2026-10-30T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Drogaria Polyana": {
-   "post": "2026-12-01T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "fb|Drogaria Polyana": {
-   "post": "2026-05-31T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Hortifruti Du's Meninos": {
-   "post": "2026-11-14T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Quatá Alimentos": {
-   "post": "2026-12-08T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Izzo Carnes": {
-   "post": "2026-11-02T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Peixaria Rejamar": {
-   "post": "2026-12-04T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Adega Barreto": {
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Adega Di Pelle": {
-   "post": "2026-10-12T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Big Beer": {
-   "post": "2026-11-02T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|LigChopp Germânia": {
-   "post": "2026-12-05T12:00:00.000Z",
-   "oferta": "2026-12-05T23:58:42.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "ig|Supermercado Bom Viver": {
-   "post": "2026-12-12T12:00:00.000Z",
-   "oferta": "2026-12-11T17:51:41.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Casa Pet Lins": {
-   "post": "2026-12-03T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "fb|Casa Pet Lins": {
-   "post": "2026-11-27T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
+   "oferta": "2026-12-12T10:47:51.599Z"
   },
   "fb|Supermercado RedePas Confiança": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-11T14:22:55.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Mercearia do Zezão": {
-   "post": "2026-03-24T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Peixes & Cia": {
-   "post": "2026-08-21T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Stilo Agropet": {
-   "post": "2026-08-12T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "fb|Pet Center Lins": {
-   "post": "2026-11-13T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "ig|Hortifruti Em Família": {
-   "post": "2026-10-22T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Hortifruti Du's Meninos Mauá": {
-   "post": "2026-10-21T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Empório Hortifruti da Fazenda": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-11T11:58:46.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Mercado Super Loucura": {
-   "post": "2026-10-30T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "oferta": "2026-12-12T10:47:51.599Z"
   },
   "ig|Atacadão do Ovo": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-11T12:01:31.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Drogarias Bueno Mauá": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-11T12:32:12.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "fb|Comércio de Carnes Boi de Raça": {
-   "post": "2026-12-09T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "ig|Drogaria da Pátria": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|SR Mercado": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Mercado Ciane": {
-   "post": "2026-12-05T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Casa do Cão & Gato": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-11T13:46:39.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Adega Caribe": {
-   "post": "2026-12-05T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Empório Pai e Filho": {
-   "post": "2026-10-19T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Drogaria Pharma Ultra": {
-   "post": "2026-11-03T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|4 Patas Casa de Ração": {
-   "post": "2026-12-10T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Papa Léguas Agropet": {
-   "post": "2026-12-10T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|YamaPets": {
-   "post": "2026-11-09T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "fb|Adega Santa Rosa": {
-   "post": "2026-11-12T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "ig|Hello Miar Casa de Ração": {
-   "post": "2026-11-11T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Servi Farma": {
-   "post": "2026-11-13T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Empório Tony": {
-   "post": "2026-12-05T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Peixaria Monte Sião": {
-   "post": "2026-12-08T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Casa do Norte Asa Branca": {
-   "post": "2026-12-10T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Ponto Express": {
-   "post": "2026-10-20T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Mimo's Pets": {
-   "post": "2026-11-27T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Adega do Parque": {
-   "post": "2026-12-02T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "fb|Adega do Parque": {
-   "post": "2026-12-02T12:00:00.000Z",
-   "visto": "2026-12-12T08:00:14.951Z"
-  },
-  "ig|Top Carnes Nova Mauá": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
+   "oferta": "2026-12-12T10:47:51.599Z"
   },
   "ig|Mercado Fonte Nova": {
-   "post": "2026-12-11T12:00:00.000Z",
-   "oferta": "2026-12-09T00:05:59.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Mercado do Vale": {
-   "post": "2026-11-12T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Ovos da Fazenda": {
-   "post": "2026-11-26T12:00:00.000Z",
-   "visto": "2026-12-12T07:56:31.134Z"
-  },
-  "ig|Supermercado Souza": {
-   "post": "2026-11-21T12:00:00.000Z"
-  },
-  "ig|Hortifruti Schiavon": {
-   "post": "2026-12-09T12:00:00.000Z"
-  },
-  "ig|Blend Beef": {
-   "post": "2026-12-08T12:00:00.000Z"
-  },
-  "ig|Empório Margarida": {
-   "post": "2026-11-25T12:00:00.000Z"
-  },
-  "ig|Vila Pet Lins": {
-   "post": "2026-11-03T12:00:00.000Z"
-  },
-  "ig|AnimaPet Lins": {
-   "post": "2026-12-02T12:00:00.000Z"
-  },
-  "ig|Bom Preço Gourmet Lins": {
-   "post": "2026-12-10T12:00:00.000Z"
-  },
-  "ig|Essências do Campo": {
-   "post": "2026-12-12T12:00:00.000Z"
-  },
-  "ig|Horta Santa Terezinha": {
-   "post": "2026-08-06T12:00:00.000Z"
-  },
-  "fb|Império das Carnes": {
-   "post": "2026-12-11T12:00:00.000Z"
-  },
-  "fb|Pet Folia Rações": {
-   "post": "2026-12-12T12:00:00.000Z"
-  },
-  "ig|Tutty Atacadão das Fraldas": {
-   "post": "2026-12-03T12:00:00.000Z"
-  },
-  "ig|PraBar Bebidas": {
-   "post": "2026-12-07T12:00:00.000Z"
-  },
-  "ig|Drogaria Grande ABC": {
-   "post": "2026-11-24T12:00:00.000Z"
-  },
-  "fb|Ultrafarma Zaíra": {
-   "post": "2026-12-08T12:00:00.000Z"
-  },
-  "ig|Estação 85 BBQ": {
-   "post": "2026-10-06T12:00:00.000Z"
-  },
-  "ig|Hortifruti Sabor da Terra": {
-   "post": "2026-07-23T12:00:00.000Z"
-  },
-  "ig|Adega Parada Louca": {
-   "post": "2026-07-01T12:00:00.000Z"
-  },
-  "ig|Adega J&J": {
-   "post": "2026-08-06T12:00:00.000Z"
-  },
-  "ig|Adega Figueiredo": {
-   "post": "2026-06-28T12:00:00.000Z"
-  },
-  "ig|ZM Rações": {
-   "post": "2026-07-27T12:00:00.000Z"
-  },
-  "ig|Drogaria Esperança": {
-   "post": "2026-08-22T12:00:00.000Z"
-  },
-  "fb|Drogaria Cortez": {
-   "post": "2026-09-01T12:00:00.000Z"
-  },
-  "ig|Pequenos de Patas": {
-   "post": "2026-12-02T12:00:00.000Z"
-  },
-  "ig|Mercado GP": {
-   "post": "2026-06-21T12:00:00.000Z"
-  },
-  "ig|Adega do Bigode Mauá": {
-   "post": "2026-10-04T12:00:00.000Z"
-  },
-  "ig|Vila Verde Produtos Naturais": {
-   "post": "2026-09-30T12:00:00.000Z"
-  },
-  "ig|Xinhos Pet Store": {
-   "post": "2026-12-01T12:00:00.000Z"
-  },
-  "ig|Agropecuária Guiu": {
-   "post": "2026-12-11T12:00:00.000Z"
-  },
-  "ig|Agropecuária Braqueara": {
-   "post": "2026-11-24T12:00:00.000Z"
-  },
-  "ig|Romavi Nutri": {
-   "post": "2026-12-11T12:00:00.000Z"
-  },
-  "ig|Ribeirão Mundo Pet": {
-   "post": "2026-12-05T12:00:00.000Z"
-  },
-  "ig|Frutaria Mirante": {
-   "post": "2026-12-12T12:00:00.000Z"
-  },
-  "ig|DoCampo Agro e Pet": {
-   "post": "2026-07-31T12:00:00.000Z"
-  },
-  "fb|Sacolão São Jorge": {
-   "post": "2026-12-10T12:00:00.000Z"
-  },
-  "ig|Adega Santa Rosa": {
-   "post": "2026-06-21T12:00:00.000Z"
+   "oferta": "2026-12-12T10:47:51.599Z"
   }
  }
 }
