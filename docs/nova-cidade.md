@@ -68,7 +68,7 @@ Regras que saíram dessa rodada:
 | Jornal de rede em PDF (WordPress: `wp-json/wp/v2/media?mime_type=application/pdf`) | manifesto como `drogariatotal.mjs`; farmácia com `semRemedio` |
 | Site cuja API não aceita pedido de fora do navegador (ex.: VSM, cabeçalho `x-app`) | Chrome pelo Playwright, clicando nas páginas como visitante (`unimedlins.mjs`) |
 | Encarte em imagem/PDF | manifesto `<loja>-encartes.json` + leitor `readers/folheto.mjs` |
-| Instagram/Facebook com arte de oferta | `MARKETS` em `collectors/social.mjs`, direto no site (arte sem preço simplesmente não gera oferta) |
+| Instagram/Facebook com arte de oferta | `MARKETS` em `collectors/social.mjs`, direto no site (arte sem preço simplesmente não gera oferta). Lido de graça pelas janelas da Meta (`social-janela.mjs`); Facebook que aparece sem publicações para visitante depende da reserva com cota: preferir o Instagram da loja |
 | Catálogo próprio (API pública) | coletor novo, no molde de `polipet.mjs` ou `tonybrj.mjs` |
 
 ## 5. No ar

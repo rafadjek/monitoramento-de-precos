@@ -55,6 +55,6 @@ Entraram no site: **Vineteria** (UaiRango, 18 itens), **Boa Vista Conveniência*
 
 Destino de cada cadastro em `varreduras/razao-lins.csv` (no PC, fora do Git). Total 984: 41 com preço no site; 64 cadastradas sem preço agora; 762 sem página na internet; 68 fora do ramo; 43 com página parada, sem preço ou bloqueada; 4 com preço que não serve; 2 a fazer (os dois são a Essências do Campo).
 
-- **A fazer:** Essências do Campo, site com 397 preços, barrado pelo filtro da rede deste PC. Só o Instagram está cadastrado.
+- **Essências do Campo:** entrou em 12/12 pela nuvem (a rede do PC barra o site): só comida, sem decoração, quadro e utensílio.
 - **Perfis:** entraram Petland Lins e Master 014 Adega, entre outros; saíram as páginas que não existem mais ou estão paradas há mais de 12 meses.
 - **Fora com motivo:** Dia (o site da rede não lista a loja de Lins e não publica ofertas desde 10/11), Droga Raia (bloqueia robô), Fábrica 1 Chopp (loja virtual da cervejaria, não da distribuidora).
