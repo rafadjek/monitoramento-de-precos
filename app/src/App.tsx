@@ -357,7 +357,7 @@ function Comparador() {
   return (
     <div className="min-h-screen bg-night">
       <header ref={hdr} className="sticky top-0 z-30 border-b border-edge bg-panel shadow-[0_2px_10px_rgba(21,32,51,.07)]">
-        <div className="mx-auto flex max-w-[1920px] items-center gap-1 px-3 py-2 min-[360px]:gap-2 min-[360px]:px-4 sm:gap-3">
+        <div className="mx-auto flex max-w-[1920px] items-center gap-1 px-3 py-2 min-[380px]:gap-2 min-[380px]:px-4 sm:gap-3">
           <div className="shrink-0"><Logo compact /></div>
           {/* celular: anúncio ao lado do nome (no computador o anúncio fica no cartão da coluna) */}
           {!app && <CityAdChip className="sm:hidden" />}
@@ -368,7 +368,7 @@ function Comparador() {
             </h1>
             <p className="mt-1 hidden truncate text-xs font-bold uppercase tracking-wide text-ink/75 xl:block">Todos supermercados num duelo pelo menor preço: e quem ganha é você!</p>
           </div>
-          <nav className="ml-auto flex shrink-0 items-center gap-0.5 min-[360px]:gap-1 sm:gap-3">
+          <nav className="ml-auto flex shrink-0 items-center gap-0.5 min-[380px]:gap-1 sm:gap-3">
             <a href="#ofertas" onClick={verOfertas} className={`${app ? 'flex' : 'hidden sm:flex'} flex-col items-center px-2 text-xs text-muted hover:text-ink`}><Icon name="flame" className="h-6 w-6 text-fire" fill />Ofertas</a>
             <button type="button" onClick={() => setPainelAvisos(true)} aria-label={`Meus avisos de preço${avisos.length ? `: ${avisos.length}` : ''}`} className="relative flex flex-col items-center px-1 text-xs text-muted hover:text-ink sm:px-2">
               <Icon name="bell" className="h-6 w-6" /><span className={app ? '' : 'hidden sm:inline'}>Avisos</span>
@@ -377,7 +377,7 @@ function Comparador() {
             <button onClick={() => setOnlyFavs(!onlyFavs)} aria-pressed={onlyFavs} aria-label="Favoritos" className={`flex flex-col items-center px-1 text-xs sm:px-2 ${onlyFavs ? 'text-signal' : 'text-muted hover:text-ink'}`}>
               <Icon name="heart" className="h-6 w-6" fill={onlyFavs} /><span className={app ? '' : 'hidden sm:inline'}>Favoritos</span>
             </button>
-            <a href="#carrinho" onClick={() => setCartOpen(true)} className="relative flex items-center gap-1.5 rounded-xl border border-gold/70 px-2 py-2 font-bold hover:bg-gold/10 min-[360px]:px-2.5 sm:gap-2 sm:px-3">
+            <a href="#carrinho" onClick={() => setCartOpen(true)} className="relative flex items-center gap-1.5 rounded-xl border border-gold/70 px-2 py-2 font-bold hover:bg-gold/10 min-[380px]:px-2.5 sm:gap-2 sm:px-3">
               <Icon name="cart" className="h-5 w-5 text-gold-ink" /><span className="hidden sm:inline">Minha lista</span>
               {cart.length > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[0.7rem] font-bold text-ink">{cart.length}</span>}
             </a>
