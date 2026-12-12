@@ -1,20 +1,10 @@
 {
- "verificadoEm": "2026-12-12T06:01:11.035Z",
+ "verificadoEm": "2026-12-12T06:11:53.865Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Farmácia Unimed Lins",
    "texto": "Farmácia Unimed Lins: dados coletados há 44 h"
-  },
-  {
-   "tipo": "sem-dados",
-   "mercado": "Estância Pet Shop",
-   "texto": "Estância Pet Shop: arquivo de dados vazio ou ilegível"
-  },
-  {
-   "tipo": "coletor",
-   "mercado": "Farmácia Unimed Lins",
-   "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   }
  ],
  "naoConferido": [
@@ -102,7 +92,7 @@
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-12T06:01:11.035Z",
+   "ultimo": "2026-12-12T06:11:53.865Z",
    "texto": "Farmácia Unimed Lins: dados coletados há 44 h"
   },
   {
@@ -1917,11 +1907,29 @@
      "outros": 3
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-12T06:11:03.967Z",
+    "n": 180,
+    "cat": {
+     "alimenticios": 177,
+     "outros": 3
+    },
+    "d50": 0
    }
   ],
   "nostravamos": [
    {
     "em": "2026-12-12T05:31:29.330Z",
+    "n": 411,
+    "cat": {
+     "alimenticios": 409,
+     "outros": 2
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-12T06:10:39.372Z",
     "n": 411,
     "cat": {
      "alimenticios": 409,
@@ -1939,6 +1947,15 @@
      "outros": 2
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-12T06:10:36.082Z",
+    "n": 121,
+    "cat": {
+     "alimenticios": 119,
+     "outros": 2
+    },
+    "d50": 0
    }
   ],
   "adegajeova": [
@@ -1947,6 +1964,14 @@
     "n": 81,
     "cat": {
      "alimenticios": 81
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-12T06:10:37.508Z",
+    "n": 84,
+    "cat": {
+     "alimenticios": 84
     },
     "d50": 0
    }
@@ -1967,6 +1992,16 @@
     "n": 85,
     "cat": {
      "alimenticios": 85
+    },
+    "d50": 0
+   }
+  ],
+  "estanciapet": [
+   {
+    "em": "2026-12-12T05:40:27.779Z",
+    "n": 1399,
+    "cat": {
+     "pet": 1399
     },
     "d50": 0
    }
