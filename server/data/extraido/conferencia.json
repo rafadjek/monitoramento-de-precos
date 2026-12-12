@@ -1,30 +1,95 @@
 {
- "geradoEm": "2026-12-12T06:52:53.303Z",
- "semente": 1762044410,
+ "geradoEm": "2026-12-12T12:04:23.398Z",
+ "semente": 1780734505,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3315,
-   "coletadoEm": "2026-12-11T10:57:45.486Z",
-   "loja": null,
-   "conferidos": 0,
-   "batem": 0,
+   "produtosNoSite": 3334,
+   "coletadoEm": "2026-12-12T11:04:30.454Z",
+   "loja": "Av. Barão de Mauá, 2005",
+   "conferidos": 15,
+   "batem": 15,
    "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
-   "erro": "loja errada na página do Spani (lida: nenhuma); página: \"Ir para o conteúdo principal | Ir para a navegação | Supermercados Online – Loja Virtual | Pular para conteúdo | Produtos | Contato | Atualizações do sistema | Área de injeção de componentes dinâmicos. | © 2025 Supermercados Online. Todos os direitos reservados.\"",
+   "erro": null,
    "divergencias": [],
    "inconclusivosLista": []
   },
   "Atacadão": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 6951,
-   "coletadoEm": "2026-12-12T06:13:00.916Z",
+   "produtosNoSite": 6999,
+   "coletadoEm": "2026-12-12T11:04:33.577Z",
    "loja": "Mauá Itapark",
+   "conferidos": 14,
+   "batem": 13,
+   "divergentes": 1,
+   "inconclusivos": 1,
+   "bloqueado": false,
+   "erro": null,
+   "divergencias": [
+    {
+     "id": "atacadao:1512",
+     "nome": "Macarrão com Ovos Todeschini Pena 500g",
+     "url": "https://www.atacadao.com.br/macarrao-com-ovos-todeschini-pena-37489-1512/p",
+     "nossoPreco": 2.49,
+     "listPrice": 2.59,
+     "condicao": "a partir de 4 un",
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 2.59,
+       "rotulo": "1 unidade · R$ 2,59"
+      }
+     ],
+     "menorNaLoja": 2.59,
+     "diferencaPct": -3.9,
+     "motivo": "a loja não mostra R$ 2,49; o menor que ela mostra é R$ 2,59"
+    }
+   ],
+   "inconclusivosLista": [
+    {
+     "id": "atacadao:16044e5e6281",
+     "nome": "Cerveja Itaipava",
+     "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1k9BTABLesiwusvbNyyBBXvXuBGuhiB1B",
+     "nossoPreco": 3.5,
+     "motivo": "erro na leitura: page.goto: Download is starting"
+    }
+   ]
+  },
+  "Coop": {
+   "metodo": "página do produto",
+   "noSite": true,
+   "produtosNoSite": 4559,
+   "coletadoEm": "2026-12-12T11:14:40.416Z",
+   "loja": "Barão de Mauá",
+   "conferidos": 14,
+   "batem": 14,
+   "divergentes": 0,
+   "inconclusivos": 1,
+   "bloqueado": false,
+   "erro": null,
+   "divergencias": [],
+   "inconclusivosLista": [
+    {
+     "id": "coop:40902462",
+     "nome": "Purificador de ar spray odorizante freshmatic lavanda refil Air Wick",
+     "url": "https://www.coopsupermercado.com.br/purificador-de-ar-spray-odorizante-freshmatic-lavanda-refil-air-wick-s/p",
+     "nossoPreco": 37.99,
+     "motivo": "bloco do produto não encontrado na página"
+    }
+   ]
+  },
+  "Nagumo": {
+   "metodo": "página do produto",
+   "noSite": true,
+   "produtosNoSite": 8499,
+   "coletadoEm": "2026-12-12T10:50:41.217Z",
+   "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 14,
    "divergentes": 1,
@@ -33,61 +98,44 @@
    "erro": null,
    "divergencias": [
     {
-     "id": "atacadao:1047",
-     "nome": "Achocolatado em Cápsulas 3 Corações Chocolatto 10x11g",
-     "url": "https://www.atacadao.com.br/achocolatado-em-capsulas-3-coracoes-chocolatto-54147-1047/p",
-     "nossoPreco": 22.9,
-     "listPrice": 23.9,
-     "condicao": "a partir de 8 un",
-     "tipo": "preco-diferente",
+     "id": "nagumo:963",
+     "nome": "Presunto Sem Capa Seara",
+     "url": "https://www.nagumo.com.br/categoria/departamentos/frios-e-laticinios/refrigerados/embutidos-e-defumados/presunto-sem-capa-seara-963.html",
+     "nossoPreco": 28.9,
+     "listPrice": 44.9,
+     "condicao": "preço por kg",
+     "tipo": "menor-preco-nao-usado",
      "precosNaLoja": [
       {
-       "valor": 23.9,
-       "rotulo": "1 unidade · R$ 23,90"
+       "valor": 44.9,
+       "rotulo": "Preço baixou! De R$ 44,90"
+      },
+      {
+       "valor": 28.9,
+       "rotulo": "Por: R$ 28,90"
+      },
+      {
+       "valor": 5.78,
+       "rotulo": "Peso médio por unidade 200g R$ 5,78"
+      },
+      {
+       "valor": 28.9,
+       "rotulo": "R$ 5,78 R$ 28,90/kg",
+       "porPeso": true
       }
      ],
-     "menorNaLoja": 23.9,
-     "diferencaPct": -4.2,
-     "motivo": "a loja não mostra R$ 22,90; o menor que ela mostra é R$ 23,90"
+     "menorNaLoja": 5.78,
+     "diferencaPct": 400,
+     "motivo": "a loja mostra R$ 5,78 (Peso médio por unidade 200g R$ 5,78) e o site publica R$ 28,90"
     }
    ],
-   "inconclusivosLista": []
-  },
-  "Coop": {
-   "metodo": "página do produto",
-   "noSite": true,
-   "produtosNoSite": 4483,
-   "coletadoEm": "2026-12-12T06:29:55.097Z",
-   "loja": "Barão de Mauá",
-   "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
-   "inconclusivos": 0,
-   "bloqueado": false,
-   "erro": null,
-   "divergencias": [],
-   "inconclusivosLista": []
-  },
-  "Nagumo": {
-   "metodo": "página do produto",
-   "noSite": true,
-   "produtosNoSite": 8500,
-   "coletadoEm": "2026-12-12T06:04:56.954Z",
-   "loja": "038-MAUA",
-   "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
-   "inconclusivos": 0,
-   "bloqueado": false,
-   "erro": null,
-   "divergencias": [],
    "inconclusivosLista": []
   },
   "Semar": {
    "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
    "noSite": true,
-   "produtosNoSite": 9728,
-   "coletadoEm": "2026-12-12T06:01:41.646Z",
+   "produtosNoSite": 9727,
+   "coletadoEm": "2026-12-12T10:47:30.735Z",
    "loja": "loja 1705 (06 Mauá)",
    "conferidos": 15,
    "batem": 15,
@@ -101,125 +149,9 @@
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6516,
-   "coletadoEm": "2026-12-12T06:01:28.356Z",
+   "produtosNoSite": 6515,
+   "coletadoEm": "2026-12-12T10:47:25.244Z",
    "loja": "loja 1643",
-   "conferidos": 15,
-   "batem": 12,
-   "divergentes": 3,
-   "inconclusivos": 0,
-   "bloqueado": false,
-   "erro": null,
-   "divergencias": [
-    {
-     "id": "extra:1495491",
-     "nome": "Amendoim Japonês Salgado Dori Pacote 150g",
-     "url": "https://www.extramercado.com.br/produto/1495491/amendoim-japones-salgado-dori-pacote-150g",
-     "nossoPreco": 4.86,
-     "listPrice": 7.29,
-     "condicao": "cada levando 3 (leve 3 pague 2)",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 7.29,
-       "rotulo": "preço da loja"
-      },
-      {
-       "valor": 7.29,
-       "rotulo": "preço de venda"
-      }
-     ],
-     "menorNaLoja": 7.29,
-     "diferencaPct": -33.3,
-     "motivo": "a loja não mostra R$ 4,86; o menor que ela mostra é R$ 7,29"
-    },
-    {
-     "id": "extra:338847",
-     "nome": "Salgadinho de Milho Sabor Lua Assado Queijo YOKITOS Pacote 45g",
-     "url": "https://www.extramercado.com.br/produto/338847/salgadinho-de-milho-sabor-lua-assado-queijo-yokitos-pacote-45g",
-     "nossoPreco": 2.59,
-     "listPrice": 3.89,
-     "condicao": "cada levando 3 (leve 3 pague 2)",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 3.89,
-       "rotulo": "preço da loja"
-      },
-      {
-       "valor": 3.89,
-       "rotulo": "preço de venda"
-      }
-     ],
-     "menorNaLoja": 3.89,
-     "diferencaPct": -33.4,
-     "motivo": "a loja não mostra R$ 2,59; o menor que ela mostra é R$ 3,89"
-    },
-    {
-     "id": "extra:1670354",
-     "nome": "Salgadinho de Trigo Bacon Elma Chips Baconzitos Clássicos Pacote 36g",
-     "url": "https://www.extramercado.com.br/produto/1670354/salgadinho-de-trigo-bacon-elma-chips-baconzitos-classicos-pacote-36g",
-     "nossoPreco": 3.86,
-     "listPrice": 5.79,
-     "condicao": "cada levando 3 (leve 3 pague 2)",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 5.79,
-       "rotulo": "preço da loja"
-      },
-      {
-       "valor": 5.79,
-       "rotulo": "preço de venda"
-      }
-     ],
-     "menorNaLoja": 5.79,
-     "diferencaPct": -33.3,
-     "motivo": "a loja não mostra R$ 3,86; o menor que ela mostra é R$ 5,79"
-    }
-   ],
-   "inconclusivosLista": []
-  },
-  "Drogaria São Paulo": {
-   "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
-   "noSite": true,
-   "produtosNoSite": 5721,
-   "coletadoEm": "2026-12-11T10:22:05.083Z",
-   "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
-   "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
-   "inconclusivos": 0,
-   "bloqueado": false,
-   "erro": null,
-   "divergencias": [
-    {
-     "id": "drogaria-sao-paulo:48658",
-     "nome": "Glifage Cloridrato De Metformina 500mg 30 Comprimidos",
-     "url": "https://www.drogariasaopaulo.com.br/glifage-500mg-merck-sharp-30-comprimidos/p",
-     "nossoPreco": 27.99,
-     "listPrice": 30.96,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 29.69,
-       "rotulo": "preço (Drogaria São Paulo)"
-      }
-     ],
-     "menorNaLoja": 29.69,
-     "diferencaPct": -5.7,
-     "motivo": "a loja não mostra R$ 27,99; o menor que ela mostra é R$ 29,69"
-    }
-   ],
-   "inconclusivosLista": []
-  },
-  "Farma Conde": {
-   "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
-   "noSite": true,
-   "produtosNoSite": 6133,
-   "coletadoEm": "2026-12-11T10:20:48.128Z",
-   "loja": "site (retirada nas lojas de Mauá)",
    "conferidos": 15,
    "batem": 15,
    "divergentes": 0,
@@ -229,11 +161,78 @@
    "divergencias": [],
    "inconclusivosLista": []
   },
+  "Drogaria São Paulo": {
+   "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
+   "noSite": true,
+   "produtosNoSite": 5742,
+   "coletadoEm": "2026-12-12T10:24:02.307Z",
+   "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
+   "conferidos": 15,
+   "batem": 15,
+   "divergentes": 0,
+   "inconclusivos": 0,
+   "bloqueado": false,
+   "erro": null,
+   "divergencias": [],
+   "inconclusivosLista": []
+  },
+  "Farma Conde": {
+   "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
+   "noSite": true,
+   "produtosNoSite": 6218,
+   "coletadoEm": "2026-12-12T10:24:23.877Z",
+   "loja": "site (retirada nas lojas de Mauá)",
+   "conferidos": 15,
+   "batem": 13,
+   "divergentes": 2,
+   "inconclusivos": 0,
+   "bloqueado": false,
+   "erro": null,
+   "divergencias": [
+    {
+     "id": "farma-conde:285130",
+     "nome": "Neolefrin Noite Caixa 20 Comprimidos",
+     "url": "https://www.farmaconde.com.br/neolefrin-noite-caixa-20-comprimidos/p",
+     "nossoPreco": 10.69,
+     "listPrice": 20.77,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 12.89,
+       "rotulo": "preço (Farma Conde)"
+      }
+     ],
+     "menorNaLoja": 12.89,
+     "diferencaPct": -17.1,
+     "motivo": "a loja não mostra R$ 10,69; o menor que ela mostra é R$ 12,89"
+    },
+    {
+     "id": "farma-conde:299814",
+     "nome": "Vitamina B12 Bionatus 30 Comprimidos",
+     "url": "https://www.farmaconde.com.br/vitamina-b12-bionatus-30-comprimidos/p",
+     "nossoPreco": 27.39,
+     "listPrice": 32.79,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 32.79,
+       "rotulo": "preço (Farma Conde)"
+      }
+     ],
+     "menorNaLoja": 32.79,
+     "diferencaPct": -16.5,
+     "motivo": "a loja não mostra R$ 27,39; o menor que ela mostra é R$ 32,79"
+    }
+   ],
+   "inconclusivosLista": []
+  },
   "Coop Drogaria": {
    "metodo": "simulação de retirada em cada loja (preço que o site mostra ao escolher a loja)",
    "noSite": true,
-   "produtosNoSite": 8933,
-   "coletadoEm": "2026-12-11T10:09:42.724Z",
+   "produtosNoSite": 8894,
+   "coletadoEm": "2026-12-12T10:05:47.225Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
    "batem": 15,
@@ -248,123 +247,8 @@
    "metodo": "página do produto",
    "noSite": true,
    "produtosNoSite": 8558,
-   "coletadoEm": "2026-12-11T10:52:09.844Z",
+   "coletadoEm": "2026-12-12T10:58:30.711Z",
    "loja": "Rua João Moreira da Silva, 377",
-   "conferidos": 12,
-   "batem": 8,
-   "divergentes": 4,
-   "inconclusivos": 3,
-   "bloqueado": false,
-   "erro": null,
-   "divergencias": [
-    {
-     "id": "kawakami:12013",
-     "nome": "Refr. Fanta Uva 2lt",
-     "url": "https://www.kawakami.com.br/produto/12013/refr-fanta-uva-2lt",
-     "nossoPreco": 7.99,
-     "listPrice": 8.98,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 8.98,
-       "rotulo": "Adicionar a lista R$ 8,98"
-      }
-     ],
-     "menorNaLoja": 8.98,
-     "diferencaPct": -11,
-     "motivo": "a loja não mostra R$ 7,99; o menor que ela mostra é R$ 8,98"
-    },
-    {
-     "id": "kawakami:11095",
-     "nome": "Condicionador Elseve Hidra Hialurônico 400ml",
-     "url": "https://www.kawakami.com.br/produto/11095/condicionador-elseve-hidra-hialuronico-400ml",
-     "nossoPreco": 29.8,
-     "listPrice": 54.59,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 54.59,
-       "rotulo": "Adicionar a lista R$ 54,59"
-      }
-     ],
-     "menorNaLoja": 54.59,
-     "diferencaPct": -45.4,
-     "motivo": "a loja não mostra R$ 29,80; o menor que ela mostra é R$ 54,59"
-    },
-    {
-     "id": "kawakami:2392",
-     "nome": "Pera Danju (aprox. 1kg)",
-     "url": "https://www.kawakami.com.br/produto/2392/pera-danju-aprox-1kg",
-     "nossoPreco": 12.65,
-     "listPrice": null,
-     "condicao": "preço por kg; porção de aprox. 1 kg por R$ 12,65",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 13.38,
-       "rotulo": "Adicionar a lista R$ 13,38"
-      },
-      {
-       "valor": 13.38,
-       "rotulo": "/kg R$ 13,38/kg",
-       "porPeso": true
-      }
-     ],
-     "menorNaLoja": 13.38,
-     "diferencaPct": -5.5,
-     "motivo": "a loja não mostra R$ 12,65; o menor que ela mostra é R$ 13,38"
-    },
-    {
-     "id": "kawakami:17917",
-     "nome": "Racao Buzz Dog 1kg Carne",
-     "url": "https://www.kawakami.com.br/produto/17917/racao-buzz-dog-1kg-carne",
-     "nossoPreco": 9.98,
-     "listPrice": 13.25,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 13.25,
-       "rotulo": "Adicionar a lista R$ 13,25"
-      }
-     ],
-     "menorNaLoja": 13.25,
-     "diferencaPct": -24.7,
-     "motivo": "a loja não mostra R$ 9,98; o menor que ela mostra é R$ 13,25"
-    }
-   ],
-   "inconclusivosLista": [
-    {
-     "id": "kawakami:14173",
-     "nome": "Maionese Vigor 500g Pote",
-     "url": "https://www.kawakami.com.br/produto/14173/maionese-vigor-500g-pote",
-     "nossoPreco": 5.97,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:17708",
-     "nome": "Bombom Amor Carioca 200g Duo",
-     "url": "https://www.kawakami.com.br/produto/17708/bombom-amor-carioca-200g-duo",
-     "nossoPreco": 9.98,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:7863",
-     "nome": "Fralda Little Baby Nemo Mega M C/44",
-     "url": "https://www.kawakami.com.br/produto/7863/fralda-little-baby-nemo-mega-m-c44",
-     "nossoPreco": 27.9,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    }
-   ]
-  },
-  "Drogaria São Paulo Lins": {
-   "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
-   "noSite": true,
-   "produtosNoSite": 4424,
-   "coletadoEm": "2026-12-11T10:18:02.200Z",
-   "loja": "site (retirada na loja de Lins)",
    "conferidos": 15,
    "batem": 15,
    "divergentes": 0,
@@ -372,6 +256,40 @@
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
+   "inconclusivosLista": []
+  },
+  "Drogaria São Paulo Lins": {
+   "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
+   "noSite": true,
+   "produtosNoSite": 4432,
+   "coletadoEm": "2026-12-12T10:29:11.871Z",
+   "loja": "site (retirada na loja de Lins)",
+   "conferidos": 15,
+   "batem": 14,
+   "divergentes": 1,
+   "inconclusivos": 0,
+   "bloqueado": false,
+   "erro": null,
+   "divergencias": [
+    {
+     "id": "drogaria-sao-paulo-lins:888770",
+     "nome": "Esmalte Risqué Metálico Prata na Lata 8ml",
+     "url": "https://www.drogariasaopaulo.com.br/esmalte-risque-metalico-prata-na-lata-8ml/p",
+     "nossoPreco": 6.59,
+     "listPrice": 7.59,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 6.55,
+       "rotulo": "preço (Drogaria São Paulo)"
+      }
+     ],
+     "menorNaLoja": 6.55,
+     "diferencaPct": 0.6,
+     "motivo": "a loja não mostra R$ 6,59; o menor que ela mostra é R$ 6,55"
+    }
+   ],
    "inconclusivosLista": []
   }
  }
