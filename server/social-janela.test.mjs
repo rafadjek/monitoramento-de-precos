@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { concordam } from './readers/folheto.mjs';
 import { coletarJanela, enderecoFb, lerFacebook, lerInstagram, paginaFechada } from './collectors/social-janela.mjs';
 
 const T = 1797076722; // 12/12/2026 11h58 UTC
@@ -50,4 +51,12 @@ test('coletarJanela: recusa depois de 5 vazios seguidos; perfil já sabido fecha
   await assert.rejects(coletarJanela('ig', alvos, null, { abrirTeste: abre(), pausa: 0 }), (e) => e.vazios.length === 5);
   const f = await coletarJanela('ig', { a: { ig: 'a' } }, null, { abrirTeste: abre(), pausa: 0, jaFechados: new Set(['a']) });
   assert.deepEqual([f.lidos, f.vazios, f.recusou], [[], ['a'], false]);
+});
+
+test('foto pequena do Facebook: só fica o produto em que as duas leituras concordam (Casa Hirata, 12/12/2026)', () => {
+  const ocr = [{ name: 'CREATINA NUTREN 100% MONOHIDRATADA', size: '300G', price: 6.98 }, { name: 'FARELO AVEIA VITALIN', size: '1,005KG', price: 11.98 }, { name: 'TAPIOCA DA TERRINHA', size: '500 g', price: 5.28 }, { name: 'Pão Francês', price: 9.9 }];
+  const visao = [{ name: 'Tapioca da Terrinha', size: '500G', price: 5.28 }, { name: 'Barra Prot Integral', size: '45G', price: 6.98 }, { name: 'Creatina Nutren', size: '300G', price: 43.5 }, { name: 'Farelo Aveia Vitalin', size: '160G', price: 11.98 }, { name: 'Pao frances kg', size: '1kg', price: 9.9 }];
+  assert.deepEqual(concordam(ocr, visao).map((p) => p.name), ['TAPIOCA DA TERRINHA', 'Pão Francês']);
+  assert.deepEqual(concordam(ocr, []), []); assert.deepEqual(concordam(null, visao), []);
+  assert.equal(concordam([ocr[2], ocr[2]], visao).length, 1);
 });

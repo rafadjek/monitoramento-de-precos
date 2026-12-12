@@ -235,9 +235,30 @@ async function reconferirPosicao(page, url, referer) {
 // key: identificador estável da imagem (o endereço do Instagram muda a cada consulta; a chave é o post)
 // blockValidity: tabloide com faixas de validade por bloco (Joanin). Muda o prompt e a chave do cache só desses encartes,
 // então as leituras em cache dos outros mercados não são refeitas.
-async function readPage(url, referer, key = url, blockValidity = false) {
+// Foto pequena (janela do Facebook, ~512x640): em 12/12/2026 uma leitura só trocou preços de lugar (creatina de R$ 43,50
+// por R$ 6,98). Estas passam pelos dois leitores, OCR e visão, e só fica o produto em que nome, preço e tamanho concordam.
+const fotoMiuda = (enc) => enc.via === 'janela' && String(enc.offerId).startsWith('fb-');
+const palavras = (s) => [...new Set(String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().match(/[a-z]{3,}/g) ?? [])];
+const medida = (s) => String(s ?? '').toLowerCase().replace(/\s/g, '').replace(',', '.').replace(/(lt|l)$/, 'l').replace(/grs?$/, 'g');
+/** Produtos de a confirmados por b (função pura, testada). Cada produto de b confirma um só. */
+export function concordam(a, b) {
+  const livres = [...(b ?? [])];
+  return (a ?? []).filter((p) => {
+    const i = livres.findIndex((q) => {
+      if (!(p.price > 0) || Number(p.price) !== Number(q.price)) return false;
+      if (p.size && q.size && medida(p.size) !== medida(q.size)) return false;
+      const x = palavras(p.name), y = palavras(q.name);
+      const iguais = x.filter((w) => y.includes(w)).length;
+      return iguais > 0 && iguais >= Math.min(x.length, y.length) / 2;
+    });
+    if (i < 0) return false;
+    livres.splice(i, 1);
+    return true;
+  });
+}
+async function readPage(url, referer, key = url, blockValidity = false, miuda = false) {
   const prompt = blockValidity ? PROMPT.replace('Responda só com o objeto JSON.', BLOCK_RULE.trim() + ' Responda só com o objeto JSON.') : PROMPT;
-  const f = path.join(CACHE_READ, sha1(key + '|' + READ_VERSION + (blockValidity ? '|blocos' : '')) + '.json');
+  const f = path.join(CACHE_READ, sha1(key + '|' + READ_VERSION + (blockValidity ? '|blocos' : '') + (miuda ? '|dupla' : '')) + '.json');
   if (fs.existsSync(f)) {
     const page = JSON.parse(fs.readFileSync(f, 'utf8'));
     if (!String(page.reader ?? '').startsWith('ocr+') || page.posicao === POSICAO_V) return { ...page, cached: true };
@@ -266,7 +287,13 @@ async function readPage(url, referer, key = url, blockValidity = false) {
     }
   });
   let res, motivoGemini = null;
-  if (READER_MODE === 'so-gemini') { res = await porGemini(); motivoGemini = 'READER_MODE=so-gemini'; }
+  if (miuda) { // sem um dos dois leitores, a página fica para a próxima rodada
+    const um = await porOcr(), dois = await porGemini();
+    const products = concordam(um.products, dois.products);
+    console.log(`  foto pequena: ${products.length} de ${um.products?.length ?? 0} produtos confirmados nas duas leituras`);
+    const fim = [um.validUntil, dois.validUntil].filter(Boolean).sort()[0] ?? null;
+    res = { ...um, products, validUntil: fim };
+  } else if (READER_MODE === 'so-gemini') { res = await porGemini(); motivoGemini = 'READER_MODE=so-gemini'; }
   else if (READER_MODE === 'gemini-primeiro') {
     try { res = await porGemini(); }
     catch (e) {
@@ -378,9 +405,9 @@ const ok = (it) => it && typeof it.name === 'string' && it.name.trim().length > 
 
 // Uma leitura por página (a mesma promessa serve a leitura antecipada e o laço principal)
 const LIDAS = new Map();
-function lerPagina(url, referer, key, blockValidity) {
+function lerPagina(url, referer, key, blockValidity, miuda) {
   const k = `${key}|${blockValidity}`;
-  if (!LIDAS.has(k)) LIDAS.set(k, readPage(url, referer, key, blockValidity));
+  if (!LIDAS.has(k)) LIDAS.set(k, readPage(url, referer, key, blockValidity, miuda));
   return LIDAS.get(k);
 }
 // Lê antes, CONCORRENCIA páginas por vez, na ordem dos manifestos (o folheto do Atacadão continua por último)
@@ -391,7 +418,7 @@ async function lerAntes(now) {
     for (const enc of JSON.parse(fs.readFileSync(mf, 'utf8'))) {
       if (enc.validUntil && new Date(enc.validUntil) < now) continue;
       if (enc.validFrom && new Date(enc.validFrom) > now) continue;
-      enc.images.forEach((url, i) => tarefas.push(() => lerPagina(url, enc.referer, enc.imageKeys?.[i] ?? url, !!enc.blockValidity).catch(() => {})));
+      enc.images.forEach((url, i) => tarefas.push(() => lerPagina(url, enc.referer, enc.imageKeys?.[i] ?? url, !!enc.blockValidity, fotoMiuda(enc)).catch(() => {})));
     }
   }
   console.log(`leitura: ${tarefas.length} páginas, ${CONCORRENCIA} por vez`);
@@ -428,7 +455,7 @@ async function main() {
         console.log(`${enc.market} ${enc.offerId} página ${i + 1}/${enc.images.length}`);
         if (DRY) continue;
         try {
-          const p = await lerPagina(url, enc.referer, enc.imageKeys?.[i] ?? url, !!enc.blockValidity);
+          const p = await lerPagina(url, enc.referer, enc.imageKeys?.[i] ?? url, !!enc.blockValidity, fotoMiuda(enc));
           pages.push({ url, idx: i, ...p });
           // leitura antiga (sem "reader"): foi o Gemini, ou o OpenRouter se o modelo começa assim
           const reader = p.reader ?? (String(p.model).startsWith('openrouter') ? 'openrouter:' + p.model : 'gemini');
