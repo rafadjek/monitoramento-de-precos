@@ -1,0 +1,76 @@
+{
+ "scope": "Atacadão Ribeirão Pires (vendedor atacadaobr678), entrega no CEP 09402-000, definido pela seleção de endereço do site (CEP 09402-000, número 1)",
+ "log": [
+  {
+   "path": "catalogo",
+   "total": 1263,
+   "got": 1263,
+   "note": "",
+   "label": "Super Ofertas"
+  },
+  {
+   "path": "mercearia",
+   "total": 2205,
+   "got": 2360,
+   "note": "lista acima de 2000: final lido em ordem inversa (205 itens esperados fora da 1ª leitura)"
+  },
+  {
+   "path": "padaria-e-matinais",
+   "total": 350,
+   "got": 350,
+   "note": ""
+  },
+  {
+   "path": "bebidas",
+   "total": 1118,
+   "got": 1118,
+   "note": ""
+  },
+  {
+   "path": "frios-e-congelados",
+   "total": 1028,
+   "got": 1028,
+   "note": ""
+  },
+  {
+   "path": "carnes-aves-e-peixes",
+   "total": 249,
+   "got": 249,
+   "note": ""
+  },
+  {
+   "path": "hortifruti",
+   "total": 143,
+   "got": 143,
+   "note": ""
+  },
+  {
+   "path": "cafeteria",
+   "total": 0,
+   "got": 0,
+   "note": ""
+  },
+  {
+   "path": "higiene-e-perfumaria",
+   "total": 1288,
+   "got": 1288,
+   "note": ""
+  },
+  {
+   "path": "limpeza",
+   "total": 633,
+   "got": 633,
+   "note": ""
+  },
+  {
+   "path": "ean",
+   "found": 6979,
+   "missing": 7079,
+   "requests": 142,
+   "stop": null
+  }
+ ],
+ "requests": 226,
+ "blocked": null,
+ "seconds": 972
+}

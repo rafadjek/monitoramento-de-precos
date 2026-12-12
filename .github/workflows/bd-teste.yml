@@ -20,6 +20,9 @@ jobs:
           BRIGHTDATA_TOKEN: ${{ secrets.BRIGHTDATA_TOKEN }}
           SNAP: ${{ inputs.snapshot }}
         run: |
+          echo "== situação da conta (só os campos sem identificação)"
+          curl -s -H "Authorization: Bearer $BRIGHTDATA_TOKEN" https://api.brightdata.com/status | node -e 'let s="";process.stdin.on("data",(d)=>s+=d).on("end",()=>{try{const j=JSON.parse(s);console.log(JSON.stringify({status:j.status,can_make_requests:j.can_make_requests,auth_fail_reason:j.auth_fail_reason}))}catch{console.log(s.slice(0,160))}})'
+          curl -s -H "Authorization: Bearer $BRIGHTDATA_TOKEN" https://api.brightdata.com/customer/balance | head -c 300; echo
           echo "== progresso"
           curl -s -H "Authorization: Bearer $BRIGHTDATA_TOKEN" "https://api.brightdata.com/datasets/v3/progress/$SNAP"
           echo
