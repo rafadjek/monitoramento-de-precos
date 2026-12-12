@@ -10,7 +10,9 @@
 //   6. conferência com a loja: 30% ou mais divergem, ou mais de 10% em duas conferências seguidas;
 //   7. idade: catálogo coletado há mais de 30 h;
 //   8. encartes: ofertas lidas que não venceram e não foram gravadas, ou 4 ou mais imagens sem nenhuma oferta;
-//   9. leitura: 5 ou mais páginas de encarte ficaram sem leitura na última rodada (prazo esgotado, cota, download).
+//   9. leitura: 5 ou mais páginas de encarte ficaram sem leitura na última rodada (prazo esgotado, cota, download);
+//  10. redes sociais: Instagram ou Facebook em que todos os serviços de coleta falharam na última rodada.
+// Um item que quebra (arquivo em formato inesperado) vira "não conferido" e não derruba os outros.
 // Conserta sozinho o item 1 (pede uma nova execução, no máximo uma a cada 20 h por workflow, para poupar as cotas
 // grátis) e a farmácia que falhou dentro de uma execução "verde" (refaz só ela, ver coletoresParaRefazer).
 // Também avisa antes de quebrar: token do Worker de disparo perto de vencer (ou Worker parado), chave do Cloudflare
@@ -48,11 +50,14 @@ const ROBO = 'github-actions[bot]';
 const GUARDAR = 8; // coletas lembradas por mercado
 const HORA = 3600e3;
 
+const lista = (x) => (Array.isArray(x) ? x.filter((y) => y && typeof y === 'object') : []);
+const objeto = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
 const mediana = (l) => { const s = [...l].sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : 0; };
-const ultima = (rows) => rows.reduce((m, r) => (r.collectedAt > m ? r.collectedAt : m), '');
+const ultima = (rows) => rows.reduce((m, r) => (String(r.collectedAt ?? '') > m ? String(r.collectedAt) : m), '');
 
 // resumo de uma coleta: total, itens por categoria e itens com 50% ou mais de desconto
 export function resumir(rows) {
+  rows = lista(rows);
   const cat = {};
   let d50 = 0;
   for (const r of rows) {
@@ -65,6 +70,8 @@ export function resumir(rows) {
 // compara a coleta de agora com as anteriores (pelo menos 2, para não acusar mercado novo)
 export function avaliarColeta(mercado, antes, agora) {
   const out = [];
+  antes = lista(antes).map((a) => ({ ...a, cat: objeto(a.cat) }));
+  agora = { n: 0, d50: 0, ...objeto(agora), cat: objeto(agora?.cat) };
   if (antes.length < 2) return out;
   const base = mediana(antes.map((a) => a.n));
   if (base >= 50 && agora.n < base * 0.8) out.push({ tipo: 'quantidade', mercado, texto: `${mercado}: ${agora.n} produtos, o normal é ${base}` });
@@ -86,7 +93,8 @@ export function avaliarColeta(mercado, antes, agora) {
 // muitos itens do mesmo mercado com queda de 40% ou mais no último dia do histórico
 export function quedasEmBloco(h) {
   const por = {};
-  for (const [id, s] of Object.entries(h.ids || {})) {
+  for (const [id, s] of Object.entries(objeto(h?.ids))) {
+    if (!Array.isArray(s)) continue;
     const m = id.slice(0, id.indexOf(':'));
     const x = (por[m] ??= { n: 0, quedas: 0 });
     x.n++;
@@ -100,6 +108,7 @@ export function quedasEmBloco(h) {
 // conf = [{ em, pct: { mercado: 0..100 } }], da mais antiga para a mais nova
 // Vale a última conferência que funcionou em cada mercado: uma que falhou não apaga o problema nem quebra a sequência.
 export function avaliarConferencia(conf) {
+  conf = lista(conf).map((c) => ({ ...c, pct: objeto(c.pct) }));
   const mercados = new Set(conf.flatMap((c) => Object.keys(c.pct)));
   return [...mercados].flatMap((m) => {
     const [p, antes = 0] = conf.map((c) => c.pct[m]).filter((x) => x !== undefined).reverse();
@@ -112,17 +121,18 @@ export function avaliarConferencia(conf) {
 // conferencia.json -> { em, pct, falhas }: mercado bloqueado, com erro ou com menos de 10 conferidos vai para falhas
 export function resumirConferencia(c) {
   const pct = {}, falhas = {};
-  for (const [m, x] of Object.entries(c.mercados || {})) {
+  for (const [m, x] of Object.entries(objeto(c?.mercados))) {
+    if (!x || typeof x !== 'object') { falhas[m] = 'relatório ilegível'; continue; }
     if (x.bloqueado || x.erro || !(x.conferidos >= 10)) falhas[m] = `${x.conferidos || 0} conferidos${x.bloqueado ? ', loja bloqueou' : ''}${x.erro ? `, ${String(x.erro).slice(0, 80)}` : ''}`;
     // interrompida no meio, mas com 10 ou mais conferidos: a falha aparece e as divergências achadas também contam
     if (x.conferidos >= 10) pct[m] = Math.round((x.divergentes / x.conferidos) * 100);
   }
-  return { em: c.geradoEm, pct, falhas };
+  return { em: c?.geradoEm, pct, falhas };
 }
 
 // Falha isolada (site lento, bloqueio passageiro) fica como "não conferido"; duas seguidas no mesmo mercado viram problema.
 export function conferenciasQueFalharam(conf) {
-  const [ult, penult] = [...conf].reverse();
+  const [ult, penult] = [...lista(conf)].reverse();
   const out = { problemas: [], naoConferido: [] };
   for (const [m, motivo] of Object.entries(ult?.falhas || {})) {
     if (penult?.falhas?.[m]) out.problemas.push({ tipo: 'sem-conferencia', mercado: m, texto: `${m}: conferência com a loja falhou duas vezes seguidas (${motivo})` });
@@ -134,8 +144,8 @@ export function conferenciasQueFalharam(conf) {
 // porMercado vem de encartes.leitura.json: { mercado: { paginas, lidos, vencidos, gravados } }. Mercado sem nenhuma oferta
 // no site é normal quando tudo venceu (5 mercados em 01/12/2026); o que não pode é oferta sumir sem esse motivo.
 export function avaliarEncartes(porMercado) {
-  return Object.entries(porMercado || {}).flatMap(([m, x]) => {
-    if (x.gravados) return [];
+  return Object.entries(objeto(porMercado)).flatMap(([m, x]) => {
+    if (!x || typeof x !== 'object' || x.gravados) return [];
     const semMotivo = x.lidos - x.vencidos;
     if (semMotivo >= 5) return [{ tipo: 'encarte', mercado: m, texto: `${m}: ${semMotivo} ofertas lidas no encarte não venceram e nenhuma foi gravada` }];
     // comércio de bairro posta dica, receita e foto sem preço (Pavoni e Carne e Cia Lins, 09/12/2026: 15 imagens, nenhuma com preço)
@@ -165,7 +175,7 @@ const SEM_AVISO_DE_TEMPO = ['fichas.yml'];
 const minutos = (r) => (Date.parse(r.updated_at) - Date.parse(r.run_started_at || r.created_at)) / 60e3;
 export function avaliarExecucoes(wf, runs, redisparoEm, agora, timeoutMin = 0) {
   const estourou = (r) => timeoutMin > 0 && r.conclusion === 'cancelled' && minutos(r) >= timeoutMin - 1;
-  runs = runs.map((r) => (estourou(r) ? { ...r, conclusion: 'timed_out' } : r));
+  runs = lista(runs).map((r) => (estourou(r) ? { ...r, conclusion: 'timed_out' } : r));
   const prontas = runs.filter((r) => r.event !== 'push' && r.status === 'completed' && !['cancelled', 'skipped'].includes(r.conclusion));
   const rodando = runs.some((r) => r.status !== 'completed');
   const boa = prontas.find((r) => r.conclusion === 'success');
@@ -189,11 +199,14 @@ export function avaliarExecucoes(wf, runs, redisparoEm, agora, timeoutMin = 0) {
 export const REFAZER = 'Refazer coleta:';
 export function coletoresParaRefazer(nomes, emPorColetor, runs, redisparos = {}) {
   const nada = { refazer: [], problemas: [] };
+  runs = lista(runs);
+  emPorColetor = objeto(emPorColetor);
+  redisparos = objeto(redisparos);
   if (runs.some((r) => r.status !== 'completed')) return nada;
   const completa = runs.find((r) => r.event !== 'push' && r.conclusion === 'success' && !String(r.display_title || '').startsWith(REFAZER));
   const inicio = Date.parse(completa?.run_started_at || completa?.created_at);
   if (!(inicio > 0)) return nada;
-  for (const nome of nomes) {
+  for (const nome of Array.isArray(nomes) ? nomes : []) {
     if (Date.parse(emPorColetor[nome]) >= inicio) continue;
     const mercado = CATALOGOS[nome] || nome;
     if (Date.parse(redisparos[`farmacias:${nome}`]) > inicio) {
@@ -208,7 +221,8 @@ export function coletoresParaRefazer(nomes, emPorColetor, runs, redisparos = {})
 // o vigia segue redisparando uma vez por dia, mas o horário certo se perde. Também avisa 30 dias antes do vencimento.
 export function avaliarWorker(runsPorWf, agora, vence = TOKEN_WORKER_VENCE) {
   const out = [];
-  const pessoa = Object.values(runsPorWf).flat().filter((r) => r.event === 'workflow_dispatch' && (r.triggering_actor?.login || r.actor?.login) !== ROBO);
+  runsPorWf = objeto(runsPorWf);
+  const pessoa = Object.values(runsPorWf).flat().filter((r) => r && r.event === 'workflow_dispatch' && (r.triggering_actor?.login || r.actor?.login) !== ROBO);
   const ultima = Math.max(...pessoa.map((r) => Date.parse(r.created_at)).filter((t) => t > 0), 0);
   if (Object.keys(runsPorWf).length && !(agora - ultima <= 30 * HORA)) {
     out.push({ tipo: 'worker', mercado: null, texto: `Worker bate-ofertas-disparo não disparou nada há mais de 30 h; renovar o token do GitHub dele (README, "Coleta diária parada")` });
@@ -228,6 +242,27 @@ export function avaliarChaveCloudflare(res, agora) {
   return dias <= 30 ? [{ tipo: 'chave', mercado: null, texto: `chave do Cloudflare (CLOUDFLARE_API_TOKEN) vence em ${dias} dias (${r.expires_on.slice(0, 10)}); criar outra e trocar o segredo do repositório` }] : [];
 }
 
+// social-status.json (collectors/social.mjs). Uma rede vai bem se algum serviço trouxe post, se Apify ou Bright Data
+// responderam sem erro (eles filtram por data: zero post é "nada novo") ou se ela foi pulada (coletada há pouco).
+// Os de reserva que voltam vazio não provam nada (o Crawlbase nem consulta o Facebook). Em 11/12/2026 o Facebook
+// ficou sem coleta (Apify no limite do mês, ScrapeCreators sem crédito, Bright Data passando do tempo) e ninguém viu.
+const CONFIAVEIS_SOCIAL = new Set(['apify', 'brightdata']);
+export function avaliarSocial(status) {
+  const out = [];
+  for (const [net, rede] of [['ig', 'Instagram'], ['fb', 'Facebook']]) {
+    const s = lista(status?.servicos).filter((x) => !x.teste && x.net === net);
+    if (!s.length) continue; // rede não consultada nesta rodada (nenhum perfil com post novo)
+    if (s.some((x) => x.pulado || x.posts > 0 || (CONFIAVEIS_SOCIAL.has(x.name) && !x.erro && x.posts !== undefined))) continue;
+    const motivos = s.filter((x) => x.erro).map((x) => {
+      const e = String(x.erro);
+      const curto = /limit exceeded|hard limit/i.test(e) ? 'limite do mês esgotado' : /credits?|402/i.test(e) ? 'sem crédito' : /andamento/i.test(e) ? 'pacote não ficou pronto a tempo' : e.slice(0, 60);
+      return `${x.name}: ${curto}`;
+    });
+    out.push({ tipo: 'social', mercado: null, texto: `${rede}: nenhum serviço de coleta funcionou na última rodada (${motivos.join('; ') || 'reservas voltaram vazias'}); as ofertas dos perfis só desta rede param de entrar` });
+  }
+  return out;
+}
+
 const timeoutDoYml = (yml) => Number(/^ {4}timeout-minutes: *(\d+)/m.exec(yml)?.[1] || 0);
 
 // lista de coletores do farmacias.yml (linha COLLECTORS), para não repetir a lista aqui
@@ -238,10 +273,10 @@ export function coletoresDasFarmacias(yml) {
 
 // Alertas dos últimos 14 dias. Um erro que continua vira o "normal" depois de algumas coletas e para de ser apontado;
 // aqui ele segue visível até alguém investigar.
-export function lembrarAlertas(lista, problemas, agoraIso) {
-  const out = lista.filter((a) => Date.parse(agoraIso) - Date.parse(a.ultimo) < 14 * 24 * HORA).map((a) => ({ ...a }));
-  for (const p of problemas) {
-    const chave = `${p.tipo}|${p.texto.replace(/\d[\d.%]*/g, '#').replace(/\(http[^)]*\)/, '')}`;
+export function lembrarAlertas(alertas, problemas, agoraIso) {
+  const out = lista(alertas).filter((a) => Date.parse(agoraIso) - Date.parse(a.ultimo) < 14 * 24 * HORA).map((a) => ({ ...a }));
+  for (const p of lista(problemas)) {
+    const chave = `${p.tipo}|${String(p.texto ?? "").replace(/\d[\d.%]*/g, '#').replace(/\(http[^)]*\)/, '')}`;
     const ja = out.find((a) => a.chave === chave);
     if (ja) { ja.ultimo = agoraIso; ja.texto = p.texto; } else out.push({ chave, primeiro: agoraIso, ultimo: agoraIso, texto: p.texto });
   }
@@ -275,7 +310,9 @@ function memoriaDoGit(n) {
 async function main() {
   const gravar = process.argv.includes('--gravar');
   const agora = Date.now();
-  const estado = { coletas: {}, conferencias: [], redisparos: {}, alertas: [], ...lerJson(ESTADO, {}) };
+  // vigia.json corrompido ou editado à mão não pode derrubar o vigia: campo com formato errado começa vazio
+  const bruto = objeto(lerJson(ESTADO, {}));
+  const estado = { coletas: objeto(bruto.coletas), conferencias: lista(bruto.conferencias), redisparos: objeto(bruto.redisparos), alertas: lista(bruto.alertas) };
   const iGit = process.argv.indexOf('--desde-git');
   if (iGit > 0) {
     estado.coletas = memoriaDoGit(Number(process.argv[iGit + 1]) || GUARDAR);
@@ -288,35 +325,44 @@ async function main() {
   const redisparar = [];
   const emPorColetor = {};
   let refazer = [];
+  // cada conferência isolada: a que quebrar vira "não conferido" e as outras seguem
+  const etapa = async (nome, fn) => { try { await fn(); } catch (e) { naoConferido.push(`vigia: erro interno ao conferir ${nome} (${String(e?.message ?? e).slice(0, 120)})`); } };
 
   for (const [arq, mercado] of Object.entries(CATALOGOS)) {
-    const rows = lerJson(path.join(IN, `${arq}.json`), null);
-    if (!Array.isArray(rows) || !rows.length) { problemas.push({ tipo: 'sem-dados', mercado, texto: `${mercado}: arquivo de dados vazio ou ilegível` }); continue; }
-    const r = resumir(rows);
-    emPorColetor[arq] = r.em;
-    const lista = (estado.coletas[arq] ??= []);
-    // a própria coleta de agora não entra na conta do "normal"
-    problemas.push(...avaliarColeta(mercado, lista.filter((x) => x.em < r.em), r));
-    const horas = Math.round((agora - Date.parse(r.em)) / HORA);
-    if (!(horas <= 30)) problemas.push({ tipo: 'idade', mercado, texto: `${mercado}: dados coletados há ${horas} h` });
-    if (lista.at(-1)?.em !== r.em) lista.push(r);
-    estado.coletas[arq] = lista.slice(-GUARDAR);
+    await etapa(`os dados de ${mercado}`, () => {
+      const rows = lerJson(path.join(IN, `${arq}.json`), null);
+      if (!Array.isArray(rows) || !rows.length) { problemas.push({ tipo: 'sem-dados', mercado, texto: `${mercado}: arquivo de dados vazio ou ilegível` }); return; }
+      const r = resumir(rows);
+      emPorColetor[arq] = r.em;
+      const anteriores = lista(estado.coletas[arq]);
+      // a própria coleta de agora não entra na conta do "normal"
+      problemas.push(...avaliarColeta(mercado, anteriores.filter((x) => x.em < r.em), r));
+      const horas = Math.round((agora - Date.parse(r.em)) / HORA);
+      if (!(horas <= 30)) problemas.push({ tipo: 'idade', mercado, texto: `${mercado}: dados coletados há ${Number.isFinite(horas) ? `${horas} h` : '? h (sem data de coleta)'}` });
+      if (anteriores.at(-1)?.em !== r.em) anteriores.push(r);
+      estado.coletas[arq] = anteriores.slice(-GUARDAR);
+    });
   }
 
-  problemas.push(...quedasEmBloco(lerJson(HISTORICO, {})));
-  const leitura = lerJson(path.join(IN, 'encartes.leitura.json'), {});
-  problemas.push(...avaliarEncartes(leitura.porMercado), ...avaliarLeitura(leitura.pages));
+  await etapa('as quedas de preço', () => problemas.push(...quedasEmBloco(lerJson(HISTORICO, {}))));
+  await etapa('os encartes', () => {
+    const leitura = objeto(lerJson(path.join(IN, 'encartes.leitura.json'), {}));
+    problemas.push(...avaliarEncartes(leitura.porMercado), ...avaliarLeitura(leitura.pages));
+  });
+  await etapa('as redes sociais', () => problemas.push(...avaliarSocial(lerJson(path.join(IN, 'social-status.json'), {}))));
 
-  const c = lerJson(path.join(IN, 'conferencia.json'), null);
-  if (c?.geradoEm && estado.conferencias.at(-1)?.em !== c.geradoEm) {
-    estado.conferencias = [...estado.conferencias, resumirConferencia(c)].slice(-GUARDAR);
-  }
-  problemas.push(...avaliarConferencia(estado.conferencias));
-  const falhas = conferenciasQueFalharam(estado.conferencias);
-  problemas.push(...falhas.problemas);
-  naoConferido.push(...falhas.naoConferido);
-  const horasConf = Math.round((agora - Date.parse(c?.geradoEm)) / HORA);
-  if (!(horasConf <= 30)) problemas.push({ tipo: 'sem-conferencia', mercado: null, texto: `conferência com as lojas sem resultado novo há ${horasConf} h` });
+  await etapa('a conferência com as lojas', () => {
+    const c = lerJson(path.join(IN, 'conferencia.json'), null);
+    if (c?.geradoEm && estado.conferencias.at(-1)?.em !== c.geradoEm) {
+      estado.conferencias = [...estado.conferencias, resumirConferencia(c)].slice(-GUARDAR);
+    }
+    problemas.push(...avaliarConferencia(estado.conferencias));
+    const falhas = conferenciasQueFalharam(estado.conferencias);
+    problemas.push(...falhas.problemas);
+    naoConferido.push(...falhas.naoConferido);
+    const horasConf = Math.round((agora - Date.parse(c?.geradoEm)) / HORA);
+    if (!(horasConf <= 30)) problemas.push({ tipo: 'sem-conferencia', mercado: null, texto: `conferência com as lojas sem resultado novo há ${Number.isFinite(horasConf) ? `${horasConf} h` : 'muito tempo (relatório ausente ou ilegível)'}` });
+  });
 
   try {
     const idx = await buscar(`${SITE}?t=${agora}`);
@@ -329,6 +375,7 @@ async function main() {
   for (const wf of WORKFLOWS) {
     try {
       const j = await buscar(`https://api.github.com/repos/${REPO}/actions/workflows/${wf}/runs?branch=main&per_page=50`, auth);
+      if (!Array.isArray(j?.workflow_runs)) throw new Error('resposta sem a lista de execuções');
       runsPorWf[wf] = j.workflow_runs;
       const timeout = timeoutDoYml(lerJson.texto(path.join(ROOT, `../.github/workflows/${wf}`)));
       const r = avaliarExecucoes(wf, j.workflow_runs, estado.redisparos[wf], agora, timeout);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { avaliarChaveCloudflare, avaliarColeta, avaliarConferencia, avaliarEncartes, avaliarExecucoes, avaliarLeitura, avaliarWorker, coletoresDasFarmacias, coletoresParaRefazer, conferenciasQueFalharam, lembrarAlertas, quedasEmBloco, resumir, resumirConferencia } from './tools/vigia.mjs';
+import { avaliarChaveCloudflare, avaliarSocial, avaliarColeta, avaliarConferencia, avaliarEncartes, avaliarExecucoes, avaliarLeitura, avaliarWorker, coletoresDasFarmacias, coletoresParaRefazer, conferenciasQueFalharam, lembrarAlertas, quedasEmBloco, resumir, resumirConferencia } from './tools/vigia.mjs';
 
 const col = (over = {}) => ({ em: '2026-11-29', n: 6794, cat: { alimenticios: 5000, limpeza: 624 }, d50: 0, ...over });
 const tipos = (l) => l.map((p) => p.tipo);
@@ -183,4 +183,42 @@ test('leitura: 5 ou mais páginas de encarte sem leitura é problema; falha solt
   const [p] = avaliarLeitura([...prazo, pg(false, 'STUK', 'fetch failed'), pg(true)]);
   assert.match(p.texto, /54 páginas ficaram sem leitura \(53 prazo da rodada esgotado; fica para a próxima; 1 fetch failed\)/);
   assert.match(p.texto, /Roldão, Assaí, STUK/);
+});
+
+test('redes sociais: todos os serviços falharam vira problema; Bright Data sem erro, post recebido ou rede pulada não (11/12/2026)', () => {
+  const fb = (servicos) => avaliarSocial({ servicos });
+  assert.deepEqual(tipos(fb([
+    { net: 'fb', name: 'apify', erro: 'HTTP 403 Monthly usage hard limit exceeded' },
+    { net: 'fb', name: 'brightdata', erro: 'snapshot x ainda em andamento depois de 3 min' },
+    { net: 'fb', name: 'scrapecreators', erro: 'HTTP 402 out of credits' },
+    { net: 'fb', name: 'crawlbase', posts: 0, dias: 2 },
+  ])), ['social']);
+  assert.match(fb([{ net: 'fb', name: 'apify', erro: 'Monthly usage hard limit exceeded' }])[0].texto, /Facebook.*limite do mês esgotado/);
+  assert.deepEqual(fb([{ net: 'ig', name: 'apify', erro: 'x' }, { net: 'ig', name: 'brightdata', posts: 0, dias: 1 }]), []);
+  assert.deepEqual(fb([{ net: 'ig', name: 'apify', erro: 'x' }, { net: 'ig', name: 'socialcrawl', posts: 4, dias: 1 }]), []);
+  assert.deepEqual(fb([{ net: 'fb', pulado: 'menos de 4 h' }]), []);
+  assert.deepEqual(fb([{ teste: 'socialcrawl', net: 'ig', erro: 'HTTP 402' }]), [], 'diagnóstico à parte não conta');
+  assert.deepEqual(avaliarSocial(null), []);
+});
+
+test('dado fora do formato não derruba nenhuma conferência do vigia', () => {
+  const lixo = [undefined, null, 0, '', 'x', {}, [], [null], [{}], { a: null }];
+  for (const l of lixo) {
+    assert.doesNotThrow(() => resumir(l));
+    assert.doesNotThrow(() => avaliarColeta('A', l, l));
+    assert.doesNotThrow(() => quedasEmBloco(l));
+    assert.doesNotThrow(() => avaliarConferencia(l));
+    assert.doesNotThrow(() => resumirConferencia(l));
+    assert.doesNotThrow(() => resumirConferencia({ mercados: { X: l } }));
+    assert.doesNotThrow(() => conferenciasQueFalharam(l));
+    assert.doesNotThrow(() => avaliarEncartes(l));
+    assert.doesNotThrow(() => avaliarLeitura(l));
+    assert.doesNotThrow(() => avaliarExecucoes('a.yml', l, null, AGORA));
+    assert.doesNotThrow(() => coletoresParaRefazer(l, l, l, l));
+    assert.doesNotThrow(() => avaliarWorker(l, AGORA));
+    assert.doesNotThrow(() => avaliarChaveCloudflare(l, AGORA));
+    assert.doesNotThrow(() => lembrarAlertas(l, l, '2026-11-30T12:00:00Z'));
+    assert.doesNotThrow(() => avaliarSocial(l));
+  }
+  assert.deepEqual(resumirConferencia({ mercados: { X: null } }).falhas, { X: 'relatório ilegível' });
 });
