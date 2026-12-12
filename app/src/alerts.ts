@@ -14,6 +14,20 @@ export type Aviso = {
 
 export type Achado = { preco: number; mercado: string };
 
+/** Avisos guardados no aparelho, do jeito que vierem: só ficam os válidos (valor estranho deixava o site em branco). */
+export function limparAvisos(x: unknown): Aviso[] {
+  if (!Array.isArray(x)) return [];
+  return x.flatMap((a) => {
+    if (!a || typeof a !== 'object') return [];
+    const { g, nome, alvo, unidade, visto } = a as Aviso;
+    if (typeof g !== 'string' || !g || !(Number(alvo) > 0) || !Number.isFinite(Number(alvo))) return [];
+    const ok: Aviso = { g, nome: typeof nome === 'string' ? nome : '', alvo: Number(alvo) };
+    if (unidade === true) ok.unidade = true;
+    if (Number(visto) > 0 && Number.isFinite(Number(visto))) ok.visto = Number(visto);
+    return [ok];
+  });
+}
+
 /** menor preço do produto como aparece no site (por unidade quando as embalagens diferem), sem preço fora do padrão */
 export function menorPreco(g: Group): Achado | null {
   let best: Achado | null = null;

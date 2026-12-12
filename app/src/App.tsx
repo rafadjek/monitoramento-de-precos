@@ -1,7 +1,7 @@
 import { lazy, startTransition, Suspense, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { buildGroups, each, norm, type Group, type Indexed, type Offer } from './lib';
 import { migrateCart, migrateFavs, precisaMigrar, type Aliases } from './aliases';
-import { decodeCart, pickItem, umPorProduto, type CartItem } from './cart';
+import { decodeCart, limparLista, pickItem, umPorProduto, type CartItem } from './cart';
 import { ProductList } from './components/ProductList';
 import { CartPanel } from './components/CartPanel';
 import { Offers, OffersColumn, pickOffers } from './components/Offers';
@@ -13,7 +13,7 @@ import { FilterBar } from './components/Filters';
 import { Logo } from './components/Logo';
 import { SortMenu } from './components/SortMenu';
 import { DATA_BASE, isApp, licencaAvisos, pedirLicencaAvisos, sincronizarAvisos, useFromCache } from './native';
-import { bateu, migrarAvisos, novo, type Aviso } from './alerts';
+import { bateu, limparAvisos, migrarAvisos, novo, type Aviso } from './alerts';
 import { AvisoDialog, AvisosFaixa, AvisosPainel } from './components/Avisos';
 import { shardOf } from './history';
 import { groupBySegment, splitLoad, type Segment } from './pharma';
@@ -91,10 +91,10 @@ function Comparador() {
   const [picked, setPicked] = useState<Record<string, string>>({});
   const [sort, setSort] = useState('auto');
   const [shown, setShown] = useState(PAGE);
-  const [favs, setFavs] = useState<Set<string>>(() => new Set(load<string[]>('bate-favoritos', [])));
+  const [favs, setFavs] = useState<Set<string>>(() => { const f = load<unknown>('bate-favoritos', []); return new Set(Array.isArray(f) ? f.filter((x): x is string => typeof x === 'string') : []); });
   const [onlyFavs, setOnlyFavs] = useState(false);
   // avisos de preço (alerts.ts): guardados no aparelho; no app, uma cópia vai para o lado nativo
-  const [avisos, setAvisosState] = useState<Aviso[]>(() => load<Aviso[]>('bate-avisos', []));
+  const [avisos, setAvisosState] = useState<Aviso[]>(() => limparAvisos(load<unknown>('bate-avisos', [])));
   const setAvisos = (a: Aviso[]) => { setAvisosState(a); save('bate-avisos', a); };
   const [avisoDe, setAvisoDe] = useState<Group | null>(null); // janela de criar/mudar aviso
   const [painelAvisos, setPainelAvisos] = useState(false);
@@ -105,7 +105,7 @@ function Comparador() {
   const ligarNotificacoes = () => { void pedirLicencaAvisos().then(setPodeNotificar); };
   const [cart, setCartState] = useState<CartItem[]>(() => {
     // lista recebida por link (?lista=...) se junta à que já está no navegador
-    const mine = load<CartItem[]>('bate-lista', []);
+    const mine = limparLista(load<unknown>('bate-lista', []));
     for (const c of decodeCart(params.get('lista'))) if (!mine.some((m) => m.g === c.g)) mine.push(c);
     return umPorProduto(mine); // listas antigas podiam ter o mesmo produto em 2 mercados
 
@@ -113,7 +113,7 @@ function Comparador() {
   const setCart = (c: CartItem[]) => { setCartState(c); save('bate-lista', c); };
   // no celular o carrinho abre por toque (no computador fica sempre aberto); lista recebida por link já chega aberta
   // no app o carrinho já chega aberto quando a lista tem itens
-  const [cartOpen, setCartOpen] = useState(() => !!params.get('lista') || (isApp() && load<CartItem[]>('bate-lista', []).length > 0));
+  const [cartOpen, setCartOpen] = useState(() => !!params.get('lista') || (isApp() && limparLista(load<unknown>('bate-lista', [])).length > 0));
   useEffect(() => {
     if (params.get('lista')) { save('bate-lista', cart); history.replaceState(null, '', location.pathname + location.hash); }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps

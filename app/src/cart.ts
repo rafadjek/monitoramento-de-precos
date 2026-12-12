@@ -104,14 +104,29 @@ export function bestPair(groups: Map<string, Group>, cart: CartItem[], markets: 
 
 // Link da lista: ?lista=<id>*<qtd>[*<mercado>]~...
 export const encodeCart = (cart: CartItem[]) => cart.map((c) => `${encodeURIComponent(c.g)}*${c.qty}${c.m ? '*' + encodeURIComponent(c.m) : ''}`).join('~');
+// "%" solto no link (cortado ao colar) não pode derrubar a tela: fica o texto como veio
+const decodificar = (s: string) => { try { return decodeURIComponent(s); } catch { return s; } };
 export function decodeCart(s: string | null): CartItem[] {
   if (!s) return [];
-  return s.split('~').map((p) => {
-    const [g, q, m] = p.split('*');
-    const item: CartItem = { g: decodeURIComponent(g), qty: Math.max(1, Math.min(99, parseInt(q) || 1)) };
-    if (m) item.m = decodeURIComponent(m);
+  return s.split('~').slice(0, 300).map((p) => {
+    const [g = '', q, m] = p.split('*');
+    const item: CartItem = { g: decodificar(g), qty: Math.max(1, Math.min(99, parseInt(q) || 1)) };
+    if (m) item.m = decodificar(m);
     return item;
   }).filter((c) => c.g);
+}
+
+/** Lista guardada no navegador, do jeito que vier (versão antiga, gravação cortada): só ficam itens válidos.
+ *  Sem isso um valor estranho em 'bate-lista' deixava o site em branco para sempre naquele aparelho (12/12/2026). */
+export function limparLista(x: unknown): CartItem[] {
+  if (!Array.isArray(x)) return [];
+  return x.flatMap((c) => {
+    if (!c || typeof c !== 'object' || typeof (c as CartItem).g !== 'string' || !(c as CartItem).g) return [];
+    const { g, qty, m } = c as CartItem;
+    const item: CartItem = { g, qty: Math.max(1, Math.min(99, Math.round(Number(qty)) || 1)) };
+    if (typeof m === 'string' && m) item.m = m;
+    return [item];
+  });
 }
 
 // Plano de compra: onde comprar cada item. Usa a divisão em 2 mercados se ela sair mais barata
