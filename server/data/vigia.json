@@ -1,5 +1,5 @@
 {
- "verificadoEm": "2026-12-12T16:33:56.520Z",
+ "verificadoEm": "2026-12-12T16:46:03.881Z",
  "problemas": [
   {
    "tipo": "idade",
@@ -15,6 +15,11 @@
    "tipo": "social",
    "mercado": null,
    "texto": "Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: HTTP 400 Customer is not active; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar"
+  },
+  {
+   "tipo": "coletor",
+   "mercado": "Farmácia Unimed Lins",
+   "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   }
  ],
  "naoConferido": [],
@@ -94,13 +99,13 @@
   {
    "chave": "coletor|Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-11T11:23:52.373Z",
-   "ultimo": "2026-12-12T16:14:09.474Z",
+   "ultimo": "2026-12-12T16:46:03.881Z",
    "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-12T16:33:56.520Z",
+   "ultimo": "2026-12-12T16:46:03.881Z",
    "texto": "Farmácia Unimed Lins: dados coletados há 54 h"
   },
   {
@@ -142,13 +147,13 @@
   {
    "chave": "social|Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: HTTP # Customer is not active; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar",
    "primeiro": "2026-12-12T16:09:12.441Z",
-   "ultimo": "2026-12-12T16:33:56.520Z",
+   "ultimo": "2026-12-12T16:46:03.881Z",
    "texto": "Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: HTTP 400 Customer is not active; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar"
   },
   {
    "chave": "social|Instagram: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: HTTP # Customer is not active; scrapecreators: sem crédito; socialcrawl: sem crédito); as ofertas dos perfis só desta rede param de entrar",
    "primeiro": "2026-12-12T16:14:09.474Z",
-   "ultimo": "2026-12-12T16:33:56.520Z",
+   "ultimo": "2026-12-12T16:46:03.881Z",
    "texto": "Instagram: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: HTTP 400 Customer is not active; scrapecreators: sem crédito; socialcrawl: sem crédito); as ofertas dos perfis só desta rede param de entrar"
   }
  ],
@@ -2390,6 +2395,17 @@
   "atacadaorp": [
    {
     "em": "2026-12-12T16:09:49.768Z",
+    "n": 7079,
+    "cat": {
+     "higiene": 1288,
+     "alimenticios": 5093,
+     "limpeza": 633,
+     "outros": 65
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-12T16:31:39.428Z",
     "n": 7079,
     "cat": {
      "higiene": 1288,
