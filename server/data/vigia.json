@@ -1,10 +1,15 @@
 {
- "verificadoEm": "2026-12-12T15:58:49.542Z",
+ "verificadoEm": "2026-12-12T15:59:54.806Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Farmácia Unimed Lins",
    "texto": "Farmácia Unimed Lins: dados coletados há 54 h"
+  },
+  {
+   "tipo": "coletor",
+   "mercado": "Farmácia Unimed Lins",
+   "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   }
  ],
  "naoConferido": [],
@@ -84,13 +89,13 @@
   {
    "chave": "coletor|Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-11T11:23:52.373Z",
-   "ultimo": "2026-12-12T13:50:23.545Z",
+   "ultimo": "2026-12-12T15:59:54.806Z",
    "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-12T15:58:49.542Z",
+   "ultimo": "2026-12-12T15:59:54.806Z",
    "texto": "Farmácia Unimed Lins: dados coletados há 54 h"
   },
   {
@@ -2219,11 +2224,27 @@
      "alimenticios": 107
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-12T15:58:45.841Z",
+    "n": 107,
+    "cat": {
+     "alimenticios": 107
+    },
+    "d50": 0
    }
   ],
   "adegaevolucao": [
    {
     "em": "2026-12-12T14:56:53.275Z",
+    "n": 278,
+    "cat": {
+     "alimenticios": 278
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-12T15:58:45.182Z",
     "n": 278,
     "cat": {
      "alimenticios": 278
@@ -2239,11 +2260,27 @@
      "alimenticios": 60
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-12T15:58:45.885Z",
+    "n": 60,
+    "cat": {
+     "alimenticios": 60
+    },
+    "d50": 0
    }
   ],
   "adegadoidera": [
    {
     "em": "2026-12-12T15:21:57.354Z",
+    "n": 16,
+    "cat": {
+     "alimenticios": 16
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-12T15:58:45.927Z",
     "n": 16,
     "cat": {
      "alimenticios": 16
@@ -2259,11 +2296,28 @@
      "alimenticios": 18
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-12T15:58:45.868Z",
+    "n": 18,
+    "cat": {
+     "alimenticios": 18
+    },
+    "d50": 0
    }
   ],
   "santaadega": [
    {
     "em": "2026-12-12T15:51:12.660Z",
+    "n": 366,
+    "cat": {
+     "alimenticios": 364,
+     "outros": 2
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-12T15:58:46.490Z",
     "n": 366,
     "cat": {
      "alimenticios": 364,
@@ -2281,11 +2335,28 @@
      "outros": 2
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-12T15:58:46.595Z",
+    "n": 349,
+    "cat": {
+     "alimenticios": 347,
+     "outros": 2
+    },
+    "d50": 0
    }
   ],
   "comercialribeirao": [
    {
     "em": "2026-12-12T15:49:58.456Z",
+    "n": 374,
+    "cat": {
+     "alimenticios": 374
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-12T15:58:46.527Z",
     "n": 374,
     "cat": {
      "alimenticios": 374
