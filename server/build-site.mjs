@@ -151,7 +151,7 @@ const CITIES = {
   'Mercado Tudo Bom': ['Mauá'], 'Max Carnes Oratório': ['Mauá'],
   'Adega Trindade': ['Mauá'], 'Adega Dublin': ['Mauá'], 'Adega Carvalho': ['Mauá'], Polipet: ['Mauá'], 'CLB Hortifruti': ['Mauá'],
   'Armazém Santa Terezinha': ['Mauá'], 'A Queijaria Mineira': ['Mauá'], 'Jhoy Pescados': ['Ribeirão Pires'],
-  'Frukasu Hortifruti': ['Mauá'], 'Adega Top Fest': ['Mauá'], 'Pirata Adega': ['Mauá'], Nostravamos: ['Mauá'], 'Adega Jeová': ['Mauá'], 'Adega Cabeça': ['Ribeirão Pires'],
+  'Frukasu Hortifruti': ['Mauá'], 'Adega Top Fest': ['Mauá'], 'Pirata Adega': ['Mauá'], Nostravamos: ['Mauá'], 'Adega Jeová': ['Mauá'], 'Adega Cabeça': ['Ribeirão Pires'], 'Estância Pet Shop': ['Ribeirão Pires'],
   // Lins (cada cidade é independente no filtro "Cidades" do site)
   Kawakami: ['Lins'], Avenida: ['Lins'], 'Amigão': ['Lins'], 'Drogaria São Paulo Lins': ['Lins'], 'Swift Lins': ['Lins'], Drogal: ['Lins'], 'Mix Granel': ['Lins'],
   Nissei: ['Lins'], 'Farmácia Unimed Lins': ['Lins'], 'Drogaria Total': ['Lins'], 'Bardega Conveniência': ['Lins'], 'Geladão Bebidas': ['Lins'], Vineteria: ['Lins'], 'Boa Vista Conveniência': ['Lins'],

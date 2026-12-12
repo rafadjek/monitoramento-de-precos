@@ -19,7 +19,7 @@ export function lerArtes(html) {
 }
 
 /** Produtos das artes vigentes no formato dos coletores (função pura, testada). */
-export function lerOfertas(artes, { market, scope, site, collectedAt, hoje = collectedAt.slice(0, 10) }) {
+export function lerOfertas(artes, { market, scope, site, collectedAt, hoje = new Date(collectedAt).toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }) }) {
   const vistos = new Map();
   for (const a of Array.isArray(artes) ? artes : []) {
     const ini = a?.regras?.art_data_ini, fim = a?.regras?.art_data_fim;

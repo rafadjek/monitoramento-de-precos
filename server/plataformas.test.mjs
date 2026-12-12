@@ -9,19 +9,19 @@ import { lerProduto } from './collectors/cumboo.mjs';
 
 const cfg = { market: 'Loja Teste', scope: 'teste', site: 'https://loja.teste/', collectedAt: '2026-12-12T12:00:00.000Z' };
 
-test('MenuDino: preço e tamanho; tira copão, dose, drink, pausado, sem preço, caixa sem quantidade e seção de lanche', () => {
+test('MenuDino: preço e tamanho; tira copão, dose, pausado, sem preço, caixa sem quantidade e seção de lanche', () => {
   const itens = [
     { id: 1, name: 'Heineken 350ml', salePrice: 6.5, largeImageUrl: 'files.menudino.com/x.jpg' },
     { id: 2, name: 'Copão de gin', salePrice: 20 },
-    { id: 3, name: 'Drink de vodka', salePrice: 18 },
     { id: 4, name: 'Skol 269ml', salePrice: 3, isPaused: true },
     { id: 5, name: 'Brahma 350ml', salePrice: 0 },
     { id: 6, name: 'Caixa Skol', salePrice: 40 },
     { id: 7, name: 'Fardo Skol 269ml com 15 uni', salePrice: 45 },
     { id: 8, name: 'Brahma 1L retornável', salePrice: 9 },
+    { id: 9, name: 'Gelo para drink 5kg', salePrice: 12 },
   ];
   const { rows, fora } = lerItens(itens, 'Cervejas', cfg);
-  assert.deepEqual(rows.map((r) => r.name), ['Heineken 350ml', 'Fardo Skol 269ml com 15 uni', 'Brahma 1L retornável']);
+  assert.deepEqual(rows.map((r) => r.name), ['Heineken 350ml', 'Fardo Skol 269ml com 15 uni', 'Brahma 1L retornável', 'Gelo para drink 5kg']);
   assert.equal(rows[0].size, '350ml');
   assert.equal(rows[0].categoryRaw, 'Bebidas > Cervejas');
   assert.equal(rows[0].imageUrl, 'https://files.menudino.com/x.jpg');
@@ -44,6 +44,11 @@ test('MeuComércio: promoção ativa com preço cheio; esgotado, dose e categori
   assert.equal(linha({ ...base, Category: 'Tabacaria' }, cfg), null);
   assert.equal(linha({ ...base, SalePrice: 0, PromoActive: false }, cfg), null);
   assert.equal(linha(null, cfg), null);
+  // promoção esquecida ligada pela loja, com fim no passado: vale o preço normal (Adega Cabeça, 12/12/2026)
+  const velha = linha({ ...base, PromoEndAt: '2026-07-26T23:59:00.000Z' }, cfg);
+  assert.equal(velha.price, 135);
+  assert.equal(velha.listPrice, null);
+  assert.equal(linha({ ...base, PromoEndAt: '2026-12-20T23:59:00.000Z' }, cfg).price, 76.5);
 });
 
 test('Instadelivery: só nome, preço, foto e seção (nada do dono); lanche, cigarro, copão e escondido saem', () => {

@@ -23,7 +23,7 @@ export function lerItens(itens, secao, { market, scope, site, collectedAt }) {
     if (!bruto) continue;
     if (SECAO_FORA.test(secao) || SECAO_FORA_MD.test(secao)) { fora.secao++; continue; }
     const name = nomeComTipo(bruto, secao);
-    if (NOME_FORA.test(name) || /\b(c[oó]p[aã]o|dose|drink)\b/i.test(name)) { fora.nome++; continue; }
+    if (NOME_FORA.test(name) || /\b(c[oó]p[aã]o|dose)\b/i.test(name)) { fora.nome++; continue; }
     // caixa, fardo ou pack só quando o comparador enxerga quantas unidades vêm
     if (/\b(caixa|fardo|pack|cx)\b/i.test(name) && parsePack(name) < 2) { fora.secao++; continue; }
     if (it.isPaused) { fora.pausado++; continue; }
@@ -73,12 +73,13 @@ export async function coletarMenuDino({ loja, market, scope, arquivo }) {
     const html = await (await pegar(site)).text();
     const id = html.match(/merchants\/([0-9a-f-]{36})\//)?.[1];
     if (!id) throw new Error('id da loja não encontrado na página (a página mudou?)');
+    await sleep(1000);
     const cats = (await (await pegar(`${site}api/bff/catalog/categories/${id}?OnlyActive=true`)).json()).items ?? [];
     const collectedAt = new Date().toISOString();
     const rows = new Map();
     const fora = { secao: 0, nome: 0, pausado: 0, semPreco: 0 };
     for (const c of cats) {
-      await sleep(800);
+      await sleep(1000);
       const j = await (await pegar(`${site}api/bff/catalog/items/${id}/${c.id}/summary?SellOnline=true&SellLocal=false`)).json();
       const lido = lerItens(j.items, String(c.name ?? '').trim(), { market, scope, site, collectedAt });
       for (const r of lido.rows) if (!rows.has(r.externalId)) rows.set(r.externalId, r);

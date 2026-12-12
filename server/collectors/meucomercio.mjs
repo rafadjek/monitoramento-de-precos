@@ -17,11 +17,14 @@ const CAT_FORA = /adiciona|caipirinha|combo|drink|lanche|por[cç]|tabac|cigarr|n
 export function linha(p, { market, scope, site, collectedAt }) {
   const name = String(p?.ProductName ?? '').replace(/\s+/g, ' ').trim();
   const cat = String(p?.Category ?? p?.CategorySlug ?? '');
-  if (!name || CAT_FORA.test(cat) || NOME_FORA.test(name) || /\b(c[oó]p[aã]o|dose|drink)\b/i.test(name)) return null;
+  if (!name || CAT_FORA.test(cat) || NOME_FORA.test(name) || /\b(c[oó]p[aã]o|dose)\b/i.test(name)) return null;
   if ((/^cx|caixa|fardo|pack/i.test(cat) || /\b(cx|caixa|fardo|pack)\b/i.test(name)) && parsePack(name) < 2) return null;
   if (p.productStockControl && !(Number(p.CurrentStock) > 0)) return null; // esgotado (só quando a loja controla estoque)
   const normal = Number(p.SalePrice);
-  const promo = p.PromoActive && Number(p.PromoSalePrice) > 0 && Number(p.PromoSalePrice) < normal ? Number(p.PromoSalePrice) : null;
+  // promoção marcada como ativa mas com data de fim no passado (a loja esquece ligada): vale o preço normal
+  const fimPromo = p.PromoEndAt ? new Date(p.PromoEndAt) : null;
+  const vencida = fimPromo && !Number.isNaN(+fimPromo) && fimPromo < new Date(collectedAt);
+  const promo = p.PromoActive && !vencida && Number(p.PromoSalePrice) > 0 && Number(p.PromoSalePrice) < normal ? Number(p.PromoSalePrice) : null;
   const price = promo ?? normal;
   if (!(price > 0)) return null;
   const fim = promo && p.PromoEndAt ? new Date(p.PromoEndAt) : null;

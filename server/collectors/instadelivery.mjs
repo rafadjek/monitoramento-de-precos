@@ -17,7 +17,7 @@ export function lerGrupo(g, { market, scope, site, collectedAt }) {
   const out = [];
   for (const i of g.itens) {
     const name = String(i?.name ?? '').replace(/\s+/g, ' ').trim();
-    if (!name || Number(i.is_invisible) || i.deleted_at || NOME_FORA.test(name) || /\b(c[oó]p[aã]o|dose|drink)\b/i.test(name)) continue;
+    if (!name || Number(i.is_invisible) || i.deleted_at || NOME_FORA.test(name) || /\b(c[oó]p[aã]o|dose)\b/i.test(name)) continue;
     if (/\b(cx|caixa|fardo|pack)\b/i.test(name) && parsePack(name) < 2) continue;
     if (i.stock_control && !(Number(i.stock) > 0)) continue;
     const normal = Number(i.price1);
