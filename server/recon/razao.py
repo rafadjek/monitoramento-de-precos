@@ -109,6 +109,9 @@ def destino(g, cidade):
         if len(a) == 1 and any(next((w for w in x if w not in GENERICO), '') == a[0] for x in toks): merc.add(n)
     com = [n for n in merc if n in PRECO]
     if com: return 'com preço no site', com[0]
+    for n in nomes: # pendência anotada à mão aparece mesmo se o Instagram da loja estiver cadastrado
+        for k, v in MANUAL.items():
+            if v[0] == 'falta fazer' and set(pal(k)) <= set(pal(n)): return v[0], v[1]
     if merc: return 'cadastrada, sem preço agora', sorted(merc)[0]
     for n in nomes:
         for k, v in MANUAL.items():

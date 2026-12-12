@@ -62,3 +62,25 @@ Em teste pelo Instagram: Sacolão São Jorge, Consulado do Churrasco, Hammel, Sa
 ## 6. Rodada de plataformas (12/12/2026)
 
 Busca por loja nas plataformas de cardápio e loja virtual (OlaClick, Goomer, UaiRango, MenuDino, MeuComércio, Instadelivery, QR Ofertas, Cumboo, eDelivery). Entraram no site: **Frukasu Hortifruti** (Mauá, OlaClick, 172 itens), **Adega Top Fest** (Mauá, OlaClick com fardos, 55), **Pirata Adega** (Mauá, MenuDino, 180), **Nostravamos** (Mauá, MenuDino, 411), **Adega Jeová** (Mauá, MeuComércio, ~80; último cadastro em 09/2025), **Adega Cabeça** (RP, MeuComércio, 121), **Estância Pet Shop** (RP, Cumboo, ~1.400; também segue pelo Facebook). **Adega Carvalho & Co** (Mauá) entrou no dia 11 pelo site próprio (184). Fora: Mercado da Carne Loja 4 (eDelivery só abre no navegador e, com a loja fechada, mostra só bebidas), Delvan Shop (só online, sem loja física na cidade). iFood, 99Food e Drogasil/Raia seguem bloqueados para robô.
+
+## 7. Fechamento da varredura (12/12/2026)
+
+Vale no lugar das listas de candidatos das seções 3 e 4. Cada cadastro tem destino, loja a loja, em `varreduras/razao-maua.csv` e `varreduras/razao-ribeirao-pires.csv` (no PC, fora do Git). São cadastros, não lojas únicas: filial e CNPJ antigo contam mais de uma vez.
+
+| Destino | Mauá | Ribeirão Pires |
+|---|---:|---:|
+| Com preço no site | 102 | 29 |
+| Cadastrada (rede social ou encarte), sem preço agora | 85 | 28 |
+| Fora: nenhuma página na internet | 3.077 | 895 |
+| Fora: página parada, sem preço ou bloqueada | 243 | 79 |
+| Fora: não é do ramo (padaria, manipulação, banho e tosa...) | 211 | 96 |
+| Fora: preço que não serve / página de outra loja | 9 | 1 |
+| **Total** | **3.727** | **1.128** |
+
+**Entraram:** Adega Revoada (107 itens), Adega Evolução (278), Adega RW (60), Adega Doidera (16), Mercado dos Doces (18) em Mauá; Santa Adega (366), Santa Adega Centro Alto (349), Comercial Ribeirão (374) e Atacadão Ribeirão Pires (7.079) em Ribeirão Pires. Coop e Swift passaram a valer também para Ribeirão Pires.
+
+**Redes com loja nas duas cidades:** Coop, 695 de 695 preços iguais. Swift, mesma região de preço no site. Atacadão, 293 de 4.851 itens em comum com preço diferente, coleta separada. Dia: o site da rede só lista a loja de Mauá.
+
+**Fora com motivo:** Drogaleste (a loja de Mauá não participa da venda pelo site), Drogasil/Raia, Petz, Campeã e Mini Lou (bloqueiam robô), e as que só vendem por iFood, 99Food, Anota AI (Bercio, Adega Primos, Adega Tavares, Adega do Bigode) ou Kyte. As decisões manuais estão em `server/recon/motivos.json`.
+
+**Não vistos por causa da rede deste PC (filtro Fortinet; não contornar):** essenciasdocampo.com.br (Lins, 397 preços), market.vupt.ai (catálogo da Cerealista Oliveira), petiscoracoes.com.br, drogariafarmacelo.com.br, casaderacaomariano.com, movi-saude.com, frukasu.com (a loja já está no site pelo cardápio), supermercadobomgosto.com.br, choppbendita.com.br, bomsabor.com.br, europetdistribuidora e petshopanchieta.com.br. Alguns são de Lins.

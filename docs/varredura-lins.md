@@ -50,3 +50,11 @@ Varredura de presença online (3 lotes): 33 lojas do lote de mercados, 48 de far
 
 ## 7. Rodada de plataformas (12/12/2026)
 Entraram no site: **Vineteria** (UaiRango, 18 itens), **Boa Vista Conveniência** (Instadelivery, 25; o JSON da loja traz Pix e telefone do dono, que não são guardados) e o encarte do **Bom Preço Lins** pelo QR Ofertas (~85 ofertas com validade e a loja em que valem; o Instagram continua como segunda fonte). Os perfis de Instagram/Facebook achados na varredura de redes (19 lojas) entraram direto no site em 11/12.
+
+## 8. Fechamento da varredura (12/12/2026)
+
+Destino de cada cadastro em `varreduras/razao-lins.csv` (no PC, fora do Git). Total 984: 43 com preço no site; 65 cadastradas sem preço agora; 759 sem página na internet; 68 fora do ramo; 43 com página parada, sem preço ou bloqueada; 4 com preço que não serve; 2 a fazer (os dois são a Essências do Campo).
+
+- **A fazer:** Essências do Campo, site com 397 preços, barrado pelo filtro da rede deste PC. Só o Instagram está cadastrado.
+- **Perfis:** entraram Petland Lins e Master 014 Adega, entre outros; saíram as páginas que não existem mais ou estão paradas há mais de 12 meses.
+- **Fora com motivo:** Dia (o site da rede não lista a loja de Lins e não publica ofertas desde 10/11), Droga Raia (bloqueia robô), Fábrica 1 Chopp (loja virtual da cervejaria, não da distribuidora).
