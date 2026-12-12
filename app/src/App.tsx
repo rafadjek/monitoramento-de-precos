@@ -478,7 +478,7 @@ function Comparador() {
             )}
             {pronto && list.length === 0 && (
               <div className="mx-3 mb-3 rounded-xl border border-edge p-6 text-center sm:mx-4">
-                <p className="font-bold">{dq ? `Não achei "${dq}".` : onlyFavs ? 'Você ainda não favoritou nenhum produto.' : 'Nada por aqui com esses filtros.'}</p>
+                <p className="font-bold [overflow-wrap:anywhere]">{dq ? `Não achei "${dq}".` : onlyFavs ? 'Você ainda não favoritou nenhum produto.' : 'Nada por aqui com esses filtros.'}</p>
                 <button onClick={clear} className="mt-3 rounded-xl border border-sky/70 px-4 py-2 font-bold text-sky">Limpar busca e filtros</button>
               </div>
             )}
