@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { lerFacebook, lerInstagram } from './collectors/social-janela.mjs';
+import { enderecoFb, lerFacebook, lerInstagram, paginaFechada } from './collectors/social-janela.mjs';
 
 const T = 1797076722; // 12/12/2026 11h58 UTC
 const pagina = (midias) => `<script>x({"isProfileEmbed":true,"contextJSON":${JSON.stringify(JSON.stringify({ context: { username: 'loja', graphql_media: midias.map((m) => ({ shortcode_media: m })) } }))}})</script>`;
@@ -30,4 +30,12 @@ test('recusa, login ou página mudada: null (a reserva assume), nunca erro', () 
   for (const h of [null, '', '<html>Entrar no Facebook</html>', '"contextJSON":"{quebrado"', '"contextJSON":"{}"', '"timelinePosts":[{"a":', '"timelinePosts":null']) {
     assert.equal(lerInstagram(h), null); assert.equal(lerFacebook(h, 'x'), null);
   }
+});
+
+test('Facebook: endereço /people/ vira profile.php; página sem publicações é "fechada", tela em branco é recusa', () => {
+  assert.equal(enderecoFb('https://www.facebook.com/people/Shopping-dos-Frios/100063765781189/'), 'https://www.facebook.com/profile.php?id=100063765781189');
+  assert.equal(enderecoFb('https://www.facebook.com/p/Adega-do-Parque-100085346660543/'), 'https://www.facebook.com/p/Adega-do-Parque-100085346660543/');
+  assert.equal(paginaFechada('<b>Supermercado Stuk</b><div>10.561 seguidores</div>'), true);
+  assert.equal(paginaFechada('<b>Nevada</b><div>1.200 seguidores</div>"timelinePosts":[]'), false);
+  for (const h of [null, '', '<title>Facebook</title>', 'Entrar no Facebook']) assert.equal(paginaFechada(h), false);
 });

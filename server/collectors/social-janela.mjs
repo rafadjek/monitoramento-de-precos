@@ -5,8 +5,11 @@
 //   Facebook: plugins/page.php (Page Plugin) -> os 5 últimos posts, com data, legenda e foto (~640 px). Álbum vem em
 //     miniatura ilegível (315 px) e fica fora: preço lido errado é pior que post a menos.
 // Sem disfarce: nada de conta, proxy ou identificação falsa. Pediu login ou veio vazia 5 vezes seguidas = recusou, para.
+// Página do Facebook que aparece sem as publicações (a loja ou a Meta fechou para visitante: 17 de 52 em 12/12/2026) não é recusa.
 const IG = (u) => `https://www.instagram.com/${u}/embed/`;
-const FB = (u) => `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(u)}&tabs=timeline&width=500&height=1500&locale=pt_BR`;
+/** Endereço que o Page Plugin aceita: facebook.com/people/<nome>/<id> volta em branco, profile.php?id=<id> abre. */
+export const enderecoFb = (u) => u.replace(/\/people\/[^/]+\/(\d+)\/?$/, '/profile.php?id=$1');
+const FB = (u) => `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(enderecoFb(u))}&tabs=timeline&width=500&height=1500&locale=pt_BR`;
 const MIN_LADO = 480; // menor lado da foto do Facebook
 const iso = (s) => new Date(s * 1000).toISOString();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -42,10 +45,13 @@ export function lerFacebook(html, pagina) {
   });
 }
 
-/** Lê os perfis um a um. alvos = { mercado: { ig, fb } }. Devolve { posts, lidos, vazios }; lança erro se a Meta recusou todos. */
+/** Page Plugin que mostra a loja (nome e seguidores) sem as publicações. Pura, testada. */
+export const paginaFechada = (html) => { const s = String(html ?? ''); return !s.includes('"timelinePosts":') && /\d\s+(seguidor|curtida|pessoa)/i.test(s.replace(/<[^>]+>/g, ' ')); };
+
+/** Lê os perfis um a um. alvos = { mercado: { ig, fb } }. Devolve { posts, lidos, vazios, recusou }; lança erro se a Meta recusou todos. */
 export async function coletarJanela(net, alvos, chrome) {
   const posts = [], lidos = [], vazios = [];
-  let browser, seguidas = 0;
+  let browser, seguidas = 0, fechada = false;
   try {
     let abrir;
     if (net === 'ig') {
@@ -55,15 +61,16 @@ export async function coletarJanela(net, alvos, chrome) {
       await page.route('**/*', (r) => (r.request().resourceType() === 'document' ? r.continue() : r.abort()));
       abrir = async (m) => lerInstagram(await (await page.goto(IG(m.ig), { waitUntil: 'commit', timeout: 30000 })).text());
     } else {
-      abrir = async (m) => lerFacebook(await (await fetch(FB(m.fb), { signal: AbortSignal.timeout(30000) })).text(), m.fb);
+      abrir = async (m) => { const h = await (await fetch(FB(m.fb), { signal: AbortSignal.timeout(30000) })).text(); fechada = paginaFechada(h); return lerFacebook(h, m.fb); };
     }
     for (const [market, m] of Object.entries(alvos)) {
+      fechada = false;
       const r = await abrir(m).catch(() => null);
       if (r) { seguidas = 0; lidos.push(market); for (const p of r) posts.push({ ...p, market, net, owner: net === 'ig' ? `@${m.ig}` : market }); }
-      else { vazios.push(market); if (++seguidas >= 5) break; }
+      else { vazios.push(market); if (fechada) seguidas = 0; else if (++seguidas >= 5) break; }
       await sleep(2500);
     }
   } finally { await browser?.close().catch(() => {}); }
   if (!lidos.length) throw new Error(`a janela não mostrou nenhum dos ${vazios.length} perfis pedidos`);
-  return { posts, lidos, vazios };
+  return { posts, lidos, vazios, recusou: seguidas >= 5 };
 }

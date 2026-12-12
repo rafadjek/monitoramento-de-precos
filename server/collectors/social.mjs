@@ -480,18 +480,18 @@ const vezDe = (net, k) => (FORCE ? { dias: DAYS, posts: 6 } : vez(PERFIS[`${net}
 const USA_JANELA = !MOCK && !SKIP.has('janela');
 async function pelaJanela(net, comPerfil) {
   const rede = net === 'ig' ? 'instagram' : 'facebook';
-  const passou = (k) => (Date.now() - (Date.parse(PERFIS[`${net}|${k}`]?.janela) || 0)) / 3600e3;
+  const passou = (k) => { const s = PERFIS[`${net}|${k}`]; return (Date.now() - (Date.parse(s?.fechado ?? s?.janela) || 0)) / 3600e3; };
   const naVez = Object.fromEntries(comPerfil.filter(([k, m]) => FORCE || passou(k) >= (m.segment === 'bairro' ? 16 : MIN_HORAS)));
   if (!Object.keys(naVez).length) { console.log(`  ${rede}: todos os perfis lidos há pouco`); STATUS.servicos.push({ net, pulado: 'nenhum perfil na vez' }); return []; }
   try {
-    const { posts, lidos, vazios } = await coletarJanela(net, naVez, CHROME);
+    const { posts, lidos, vazios, recusou } = await coletarJanela(net, naVez, CHROME);
     const em = new Date().toISOString();
     for (const k of lidos) { const s = (PERFIS[`${net}|${k}`] ??= {}); s.janela = em; s.visto = em; delete s.fechado; }
-    for (const k of vazios) (PERFIS[`${net}|${k}`] ??= {}).fechado = em; // não mostrado a visitante
+    if (!recusou) for (const k of vazios) (PERFIS[`${net}|${k}`] ??= {}).fechado = em; // não mostrado a visitante: vai para a reserva
     for (const p of posts) { const s = PERFIS[`${net}|${p.market}`]; if (!(s.post >= p.when)) s.post = p.when; }
     const novos = posts.filter((p) => recent(p.when));
     ULTIMA_NOVA[net] = { em, alvos: lidos };
-    console.log(`  ${rede}: janela leu ${lidos.length} de ${Object.keys(naVez).length} perfis, ${novos.length} posts recentes${vazios.length ? `; sem conteúdo: ${vazios.join(', ')}` : ''}`);
+    console.log(`  ${rede}: janela leu ${lidos.length} de ${Object.keys(naVez).length} perfis, ${novos.length} posts recentes${vazios.length ? `; sem conteúdo: ${vazios.join(', ')}` : ''}${recusou ? '; parou por recusa, o resto fica para a próxima' : ''}`);
     STATUS.servicos.push({ net, name: 'janela', posts: novos.length, perfis: lidos.length, vazios });
     return novos.map((p) => ({ ...p, via: 'janela' }));
   } catch (e) {
@@ -501,10 +501,20 @@ async function pelaJanela(net, comPerfil) {
   }
 }
 async function collect(net) {
-  const rede = net === 'ig' ? 'instagram' : 'facebook';
   // todos os mercados com perfil nesta rede; os de bairro no Instagram só se a pré-checagem achou post novo
   const comPerfil = Object.entries(MARKETS).filter(([, m]) => (net === 'ig' ? m.ig : m.fb));
-  if (USA_JANELA) { const p = await pelaJanela(net, comPerfil); if (p) { TARGETS = Object.fromEntries(comPerfil); return p; } }
+  if (!USA_JANELA) return reserva(net, comPerfil);
+  const p = await pelaJanela(net, comPerfil);
+  if (!p) return reserva(net, comPerfil);
+  // perfil fechado a visitante, e sem a outra rede aberta: só esses gastam a cota dos serviços
+  const outra = net === 'ig' ? 'fb' : 'ig';
+  const fechados = comPerfil.filter(([k, m]) => PERFIS[`${net}|${k}`]?.fechado && !(m[outra] && !PERFIS[`${outra}|${k}`]?.fechado));
+  const r = fechados.length ? await reserva(net, fechados) : [];
+  TARGETS = Object.fromEntries(comPerfil);
+  return [...p, ...r];
+}
+async function reserva(net, comPerfil) {
+  const rede = net === 'ig' ? 'instagram' : 'facebook';
   VEZ = Object.fromEntries(comPerfil.map(([k]) => [k, vezDe(net, k)]).filter(([, v]) => v));
   TARGETS = Object.fromEntries(comPerfil.filter(([k, m]) => VEZ[k] && (net !== 'ig' || m.segment !== 'bairro' || hasNew(PRE[m.ig], vistos[m.ig]))));
   const alvos = Object.keys(TARGETS);
