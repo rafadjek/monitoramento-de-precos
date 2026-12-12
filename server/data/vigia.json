@@ -1,6 +1,16 @@
 {
- "verificadoEm": "2026-12-11T11:53:47.325Z",
+ "verificadoEm": "2026-12-12T03:45:50.892Z",
  "problemas": [
+  {
+   "tipo": "idade",
+   "mercado": "Farmácia Unimed Lins",
+   "texto": "Farmácia Unimed Lins: dados coletados há 41 h"
+  },
+  {
+   "tipo": "social",
+   "mercado": null,
+   "texto": "Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar"
+  },
   {
    "tipo": "coletor",
    "mercado": "Farmácia Unimed Lins",
@@ -86,8 +96,20 @@
   {
    "chave": "coletor|Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-11T11:23:52.373Z",
-   "ultimo": "2026-12-11T11:53:47.325Z",
+   "ultimo": "2026-12-12T03:45:50.892Z",
    "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
+  },
+  {
+   "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
+   "primeiro": "2026-12-12T03:45:50.892Z",
+   "ultimo": "2026-12-12T03:45:50.892Z",
+   "texto": "Farmácia Unimed Lins: dados coletados há 41 h"
+  },
+  {
+   "chave": "social|Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar",
+   "primeiro": "2026-12-12T03:45:50.892Z",
+   "ultimo": "2026-12-12T03:45:50.892Z",
+   "texto": "Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar"
   }
  ],
  "coletas": {
