@@ -17,7 +17,7 @@ const index = { generatedAt: new Date().toISOString(), markets: [], retired: [] 
 // Trava contra preço velho: mercado de catálogo (coletado do site, sem validade por oferta) cuja coleta
 // mais recente passou do limite sai da comparação, em vez de mostrar preço antigo como se fosse de hoje.
 // Encarte e Instagram já saem pela validade de cada oferta. Limite em horas; MAX_AGE_HOURS sobrescreve (teste).
-const CATALOG_MARKETS = new Set(['Atacadão', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Tony BRJ Carnes', 'Swift', 'Adega Trindade', 'Adega Dublin', 'Adega Carvalho', 'Frukasu Hortifruti', 'Adega Top Fest', 'Pirata Adega', 'Nostravamos', 'Adega Cabeça', 'Adega Jeová', 'Estância Pet Shop', 'Vineteria', 'Boa Vista Conveniência', 'Polipet', 'CLB Hortifruti', 'Kawakami', 'Amigão', 'Drogaria São Paulo Lins', 'Swift Lins', 'Drogal', 'Mix Granel', 'Armazém Santa Terezinha', 'A Queijaria Mineira', 'Jhoy Pescados', 'Nissei', 'Farmácia Unimed Lins', 'Bardega Conveniência', 'Geladão Bebidas', 'Adega Revoada', 'Adega Evolução', 'Adega RW', 'Adega Doidera', 'Mercado dos Doces']);
+const CATALOG_MARKETS = new Set(['Atacadão', 'Spani', 'Coop', 'Nagumo', 'Semar', 'Extra', 'Drogaria São Paulo', 'Farma Conde', 'Coop Drogaria', 'Tony BRJ Carnes', 'Swift', 'Adega Trindade', 'Adega Dublin', 'Adega Carvalho', 'Frukasu Hortifruti', 'Adega Top Fest', 'Pirata Adega', 'Nostravamos', 'Adega Cabeça', 'Adega Jeová', 'Estância Pet Shop', 'Vineteria', 'Boa Vista Conveniência', 'Polipet', 'CLB Hortifruti', 'Kawakami', 'Amigão', 'Drogaria São Paulo Lins', 'Swift Lins', 'Drogal', 'Mix Granel', 'Armazém Santa Terezinha', 'A Queijaria Mineira', 'Jhoy Pescados', 'Nissei', 'Farmácia Unimed Lins', 'Bardega Conveniência', 'Geladão Bebidas', 'Adega Revoada', 'Adega Evolução', 'Adega RW', 'Adega Doidera', 'Mercado dos Doces', 'Santa Adega', 'Santa Adega Centro Alto', 'Comercial Ribeirão']);
 const MAX_AGE_HOURS = Number(process.env.MAX_AGE_HOURS) > 0 ? Number(process.env.MAX_AGE_HOURS) : 48;
 const brDate = (t) => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
 
@@ -109,6 +109,9 @@ const STORE_LABEL = {
   'Adega Evolução': 'cardápio do site da adega (Av. Barão de Mauá, 4197, Mauá)',
   'Adega RW': 'cardápio de entrega da adega (R. Jacarandá, 122, Jd. Ipê, Mauá)',
   'Adega Doidera': 'loja virtual da adega (R. Pérola, 173, Jd. Estrela, Mauá)',
+  'Santa Adega': 'cardápio de entrega da adega (R. Prof. Antônio Nunes, 20A, Santa Luzia, Ribeirão Pires)',
+  'Santa Adega Centro Alto': 'cardápio de entrega da adega (Av. Ernesto Menato, Centro Alto, Ribeirão Pires)',
+  'Comercial Ribeirão': 'loja virtual (R. Cap. José Galo, 222, Centro, Ribeirão Pires)',
   'Mercado dos Doces': 'loja virtual (Av. Barão de Mauá, 797, Vila Bocaina, Mauá)',
   'Adega Top Fest': 'cardápio de entrega da adega (R. Antônio do Carmo, 35, Jd. Columbia, Mauá)',
   'Pirata Adega': 'cardápio de entrega da adega (R. Angelim Milanez, 478, Jd. Luzitano, Mauá)',
@@ -157,12 +160,11 @@ const CITIES = {
   'Adega Trindade': ['Mauá'], 'Adega Dublin': ['Mauá'], 'Adega Carvalho': ['Mauá'], Polipet: ['Mauá'], 'CLB Hortifruti': ['Mauá'],
   'Armazém Santa Terezinha': ['Mauá'], 'A Queijaria Mineira': ['Mauá'], 'Jhoy Pescados': ['Ribeirão Pires'],
   'Adega Revoada': ['Mauá'], 'Adega Evolução': ['Mauá'], 'Adega RW': ['Mauá'], 'Adega Doidera': ['Mauá'], 'Mercado dos Doces': ['Mauá'],
+  'Santa Adega Centro Alto': ['Ribeirão Pires'], 'Comercial Ribeirão': ['Ribeirão Pires'], 'Bom Preço Lins': ['Lins'],
   'Frukasu Hortifruti': ['Mauá'], 'Adega Top Fest': ['Mauá'], 'Pirata Adega': ['Mauá'], Nostravamos: ['Mauá'], 'Adega Jeová': ['Mauá'], 'Adega Cabeça': ['Ribeirão Pires'], 'Estância Pet Shop': ['Ribeirão Pires'],
   // Lins (cada cidade é independente no filtro "Cidades" do site)
   Kawakami: ['Lins'], Avenida: ['Lins'], 'Amigão': ['Lins'], 'Drogaria São Paulo Lins': ['Lins'], 'Swift Lins': ['Lins'], Drogal: ['Lins'], 'Mix Granel': ['Lins'],
   Nissei: ['Lins'], 'Farmácia Unimed Lins': ['Lins'], 'Drogaria Total': ['Lins'], 'Bardega Conveniência': ['Lins'], 'Geladão Bebidas': ['Lins'], Vineteria: ['Lins'], 'Boa Vista Conveniência': ['Lins'],
-  // Instagram/Facebook de Lins (social.mjs)
-  'Serve Mais Lins': ['Lins'], 'Supermercado Schiavon': ['Lins'], 'Bandeirantes Supermercados': ['Lins'], 'Casa Hirata': ['Lins'], 'Yassuda Supermercados': ['Lins'], 'Epa Supermercado Lins': ['Lins'], 'Bom Preço Lins': ['Lins'], 'Mercado Soberano': ['Lins'], 'Supermercado Yasi': ['Lins'], 'Armazém Cravo e Canela': ['Lins'], 'Shopping dos Frios': ['Lins'], 'Lins Frios': ['Lins'], 'SOS da Sussu': ['Lins'], 'Mini Mercado Cardoso': ['Lins'], 'Mercearia do Marcinho': ['Lins'], 'Mercado Renascer': ['Lins'], 'Mercado 2 Irmãos': ['Lins'], 'Mercado São Benedito': ['Lins'], 'Quitanda Casa das Frutas': ['Lins'], 'Frutaria Lins': ['Lins'], 'Quitanda Nossa Senhora de Fátima': ['Lins'], 'Atos Distribuidora': ['Lins'], 'Ultra Popular Lins': ['Lins'], 'Drogaria Vida Lins': ['Lins'], 'Farmelhor Lins': ['Lins'], 'Farmácia Paulista Lins': ['Lins'], 'Drogaria São Lucas': ['Lins'], 'Drogaria Popular Lins': ['Lins'], 'Farmácia Nossa Senhora de Fátima': ['Lins'], 'Poupaqui Lins': ['Lins'], 'RM Farma Lins': ['Lins'], 'Drogaria Total Boa Vista': ['Lins'], 'VitaPharma Lins': ['Lins'], 'Carne e Cia Lins': ['Lins'], 'Diabase Casa de Carnes': ['Lins'], 'Pavoni Carnes': ['Lins'], 'Casa de Carnes Nelore': ['Lins'], 'Boi Brabo Lins': ['Lins'], 'Frangolândia Lins': ['Lins'], 'Casa de Carnes Central': ['Lins'], 'Garramax Pet Shop': ['Lins'], 'Parada Animal': ['Lins'], 'Mundo Animal Pet Store': ['Lins'], 'Animal Mix Lins': ['Lins'], 'Ponto Pet Lins': ['Lins'], 'Happy Animal': ['Lins'], 'Pet Shop Curupira': ['Lins'], 'Pet Mais Lins': ['Lins'], 'LL Rações': ['Lins'], 'SDD Rações e Pesca': ['Lins'], 'Multimarcas Rações': ['Lins'], 'Armazém das Bebidas': ['Lins'], 'Chopp Brahma Express Lins': ['Lins'], 'SOS Meia Noite': ['Lins'], 'Mega Chopp Lins': ['Lins'], 'SOS do Camargo': ['Lins'], 'Empório Bom Viver': ['Lins'], 'Disk Chopp Colina': ['Lins'], 'Líder Distribuidora': ['Lins'], 'Depósito Proibido': ['Lins'], 'RV Distribuidora': ['Lins'], 'Conveniência Levels': ['Lins'],
 };
 // Lojas de Instagram/Facebook: a cidade vem da própria lista do coletor (collectors/social.mjs, campo cidades), para
 // que loja nova não fique fora do site por faltar aqui (12/12/2026: 74 lojas entraram de uma vez). O que está

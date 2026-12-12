@@ -42,6 +42,7 @@ export const CATALOGOS = {
   kawakami: 'Kawakami', amigao: 'Amigão', drogariasaopaulolins: 'Drogaria São Paulo Lins', swiftlins: 'Swift Lins', drogal: 'Drogal', mixgranel: 'Mix Granel',
   nissei: 'Nissei', unimedlins: 'Farmácia Unimed Lins', bardega: 'Bardega Conveniência', geladao: 'Geladão Bebidas',
   adegarevoada: 'Adega Revoada', adegaevolucao: 'Adega Evolução', adegarw: 'Adega RW', adegadoidera: 'Adega Doidera', mercadodosdoces: 'Mercado dos Doces',
+  santaadega: 'Santa Adega', santaadega2: 'Santa Adega Centro Alto', comercialribeirao: 'Comercial Ribeirão',
   frukasu: 'Frukasu Hortifruti', adegatopfest: 'Adega Top Fest', vineteria: 'Vineteria', pirataadega: 'Pirata Adega', nostravamos: 'Nostravamos',
   adegacabeca: 'Adega Cabeça', adegajeova: 'Adega Jeová', boavista: 'Boa Vista Conveniência', bomprecolins: 'Bom Preço Lins', estanciapet: 'Estância Pet Shop',
 };

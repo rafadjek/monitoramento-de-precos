@@ -23,5 +23,5 @@ export function vez(s, { sempre = false, minHoras = 4, maxDias = 7, agora = Date
   if (passou < (sempre ? minHoras / 24 : RITMO[r]) * DIA) return null;
   if (!sempre && r === 'parado') return { dias: RITMO.parado + 1, posts: 2 };
   const dias = Math.min(maxDias, Math.max(1, Math.ceil(passou / DIA + 0.5))); // meio dia de folga
-  return { dias, posts: dias <= 2 ? 3 : 5 };
+  return { dias, posts: dias <= 2 ? 3 : r === 'posta' ? 4 : 5 }; // ~150 perfis cabem nos 5.000 posts grátis do mês
 }

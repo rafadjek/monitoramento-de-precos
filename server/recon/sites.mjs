@@ -25,7 +25,7 @@ const op = async () => {
     const r = await ver(url);
     const filhos = [];
     if (r.links) {
-      const bons = [...new Map(r.links.filter(([h, t]) => /^https?:/.test(h) && !/instagram|facebook|whats|wa\.me|youtube|google|apple\.com/i.test(h) && h.split('#')[0] !== r.final.split('#')[0] && /ofert|encarte|jornal|folheto|tabloide|card[aá]pio|loja|produto|comprar|delivery|cat[aá]logo|shop|pre[cç]o|pedido/i.test(h + ' ' + t))).values()].slice(0, 4);
+      const bons = [...new Map(r.links.filter(([h, t]) => /^https?:/.test(h) && !/instagram|facebook|whats|wa\.me|youtube|google|apple\.com/i.test(h) && h.split('#')[0] !== r.final.split('#')[0] && /ofert|encarte|jornal|folheto|tabloide|card[aá]pio|loja|produto|comprar|delivery|cat[aá]logo|shop|pre[cç]o|pedido/i.test(h + ' ' + t))).entries()].slice(0, 4);
       for (const [h, t] of bons) { const f = await ver(h); filhos.push({ url: h, t, precos: f.precos ?? null, titulo: f.titulo, erro: f.erro, plat: f.plat }); }
       r.sociais = [...new Set(r.links.map(([h]) => h).filter((h) => /instagram\.com\/|facebook\.com\/|goomer|ola\.click|menudino|anota\.ai|cardapio|kyte|ifood|wa\.me\/c\//i.test(h)))].slice(0, 12);
       delete r.links;

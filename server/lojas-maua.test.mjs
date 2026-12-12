@@ -5,6 +5,8 @@ import { lerMenu as menuRevoada } from './collectors/adegarevoada.mjs';
 import { lerCatalogo } from './collectors/adegaevolucao.mjs';
 import { lerPagina } from './collectors/mercadodosdoces.mjs';
 import { lerMenu as menuGoomer, tamanho } from './collectors/goomer.mjs';
+import { lerSecoes } from './collectors/cardapioweb.mjs';
+import { lerProdutos } from './collectors/comercialribeirao.mjs';
 import { datas } from './recon/perfis.mjs';
 import { fichas } from './recon/maps_cidade.mjs';
 
@@ -57,4 +59,28 @@ test('Goomer de adega: combo, fardo, dose e tabacaria saem; "2LT" é lido como 2
   assert.deepEqual(r.rows.map((x) => [x.name, x.size]), [['Coca-Cola 2LT', '2l']]);
   assert.deepEqual(tamanho('Água 1,5 LTS'), { n: 1500, u: 'ml' });
   assert.deepEqual(tamanho('Suco 1 litro'), { n: 1000, u: 'ml' });
+});
+
+test('Cardápio Web: tamanho e quantidade vêm da descrição; fardo e cerveja cara sem quantidade saem', () => {
+  const i = (id, name, description, price, extra = {}) => ({ id, name, description, price, status: 'ACTIVE', available_for: ['delivery'], ...extra });
+  const semana = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+  const rows = lerSecoes([
+    { name: 'Cervejas (Fardo Gelado)', status: 'ACTIVE', items: [i(1, 'STELLA 269ML', '8 UNIDADES', 41.9), i(2, 'Skol 350ml', '', 45)] },
+    { name: 'Cerveja Long Neck', status: 'ACTIVE', items: [i(3, 'Heineken 330ml', 'Fardo com 6 unidades de 330ml', 47.9), i(4, 'Corona Zero 330ml', 'fardo com 6', 52.9), i(5, 'Heineken 330ml sem glúten', '', 47.9)] },
+    { name: 'Cerveja Unidade', status: 'ACTIVE', items: [i(6, 'Brahma 269ml', 'Fardo com 15 latas', 5)] },
+    { name: 'Refrigerantes', status: 'ACTIVE', items: [i(7, 'Coca-Cola', '2 litros', 14.9, { promotional_price_active: true, promotional_price: 12.9, promotional_price_availability: semana }),
+      i(8, 'Sprite 2L', '', 12.9, { promotional_price_active: true, promotional_price: 9, promotional_price_availability: ['monday'] }), i(9, 'Fanta 2L', '', 9, { status: 'MISSING' })] },
+    { name: 'Vinhos', status: 'INACTIVE', items: [i(10, 'Vinho 750ml', '', 20)] },
+  ], { market: 'Adega', scope: 's', site: 'https://x', arquivo: 'teste', collectedAt: QUANDO });
+  assert.deepEqual(rows.map((r) => [r.name, r.price, r.listPrice]), [
+    ['STELLA 269ML com 8 unidades', 41.9, null], ['Heineken 330ml com 6 unidades', 47.9, null], ['Corona Zero 330ml com 6 unidades', 52.9, null],
+    ['Brahma 269ml', 5, null], ['Coca-Cola 2 l', 12.9, 14.9], ['Sprite 2L', 12.9, null]]);
+  assert.deepEqual(lerSecoes(null, {}), []);
+});
+
+test('Comercial Ribeirão: sem estoque, corante e artigo de festa saem', () => {
+  const p = (idProduct, name, price, extra = {}) => ({ idProduct, name, price, stock: 5, flagExhausted: false, urlFriendly: '/x/p', mainCategoryName: 'Empório', mainCategoryUrlFriendly: 'emporio/c', ...extra });
+  const rows = lerProdutos({ products: [p(1, 'Leite Ninho Lata 380g', 23.99), p(2, 'Nescau 350g', 10, { stock: 0 }), p(3, 'Corante em Pó 3g', 4), p(4, 'Balão Liso', 9, { mainCategoryUrlFriendly: 'festa/baloes/c' }), p(5, 'Cobertura 1,01Kg', 20)] }, 'Mercearia', QUANDO);
+  assert.deepEqual(rows.map((r) => [r.name, r.size]), [['Leite Ninho Lata 380g', '380g'], ['Cobertura 1,01Kg', '1.01kg']]);
+  assert.deepEqual(lerProdutos(null, 'x', QUANDO), []);
 });
