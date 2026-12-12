@@ -1,14 +1,19 @@
 {
- "verificadoEm": "2026-12-12T06:18:36.935Z",
+ "verificadoEm": "2026-12-12T07:13:58.133Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Farmácia Unimed Lins",
-   "texto": "Farmácia Unimed Lins: dados coletados há 44 h"
+   "texto": "Farmácia Unimed Lins: dados coletados há 45 h"
+  },
+  {
+   "tipo": "conferencia",
+   "mercado": "Kawakami",
+   "texto": "Kawakami: 33% da amostra não bate com a loja"
   }
  ],
  "naoConferido": [
-  "Kawakami: conferência com a loja falhou (13 conferidos, loja errada na página do Kawakami (lida: nenhuma))"
+  "Spani: conferência com a loja falhou (0 conferidos, loja errada na página do Spani (lida: nenhuma); página: \"Ir para o conteúdo prin)"
  ],
  "alertas": [
   {
@@ -92,8 +97,8 @@
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-12T06:18:36.935Z",
-   "texto": "Farmácia Unimed Lins: dados coletados há 44 h"
+   "ultimo": "2026-12-12T07:13:58.133Z",
+   "texto": "Farmácia Unimed Lins: dados coletados há 45 h"
   },
   {
    "chave": "social|Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar",
@@ -106,21 +111,16 @@
    "primeiro": "2026-12-12T06:01:11.035Z",
    "ultimo": "2026-12-12T06:01:11.035Z",
    "texto": "Estância Pet Shop: arquivo de dados vazio ou ilegível"
+  },
+  {
+   "chave": "conferencia|Kawakami: # da amostra não bate com a loja",
+   "primeiro": "2026-12-12T07:13:58.133Z",
+   "ultimo": "2026-12-12T07:13:58.133Z",
+   "texto": "Kawakami: 33% da amostra não bate com a loja"
   }
  ],
  "coletas": {
   "atacadao": [
-   {
-    "em": "2026-12-08T05:36:07.461Z",
-    "n": 6677,
-    "cat": {
-     "higiene": 1111,
-     "alimenticios": 4909,
-     "limpeza": 607,
-     "outros": 50
-    },
-    "d50": 0
-   },
    {
     "em": "2026-12-08T10:46:21.657Z",
     "n": 6650,
@@ -193,6 +193,17 @@
     "cat": {
      "higiene": 1155,
      "alimenticios": 4889,
+     "limpeza": 597,
+     "outros": 48
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-12T06:13:00.916Z",
+    "n": 6692,
+    "cat": {
+     "higiene": 1155,
+     "alimenticios": 4892,
      "limpeza": 597,
      "outros": 48
     },
@@ -283,16 +294,6 @@
   ],
   "coop": [
    {
-    "em": "2026-12-08T10:59:44.233Z",
-    "n": 4355,
-    "cat": {
-     "alimenticios": 3385,
-     "higiene": 495,
-     "limpeza": 475
-    },
-    "d50": 2
-   },
-   {
     "em": "2026-12-09T05:58:53.913Z",
     "n": 4333,
     "cat": {
@@ -361,20 +362,19 @@
      "limpeza": 491
     },
     "d50": 1
+   },
+   {
+    "em": "2026-12-12T06:29:55.097Z",
+    "n": 4483,
+    "cat": {
+     "alimenticios": 3487,
+     "higiene": 505,
+     "limpeza": 491
+    },
+    "d50": 1
    }
   ],
   "nagumo": [
-   {
-    "em": "2026-12-08T10:42:35.107Z",
-    "n": 8515,
-    "cat": {
-     "alimenticios": 6040,
-     "outros": 145,
-     "higiene": 1479,
-     "limpeza": 851
-    },
-    "d50": 5
-   },
    {
     "em": "2026-12-09T05:34:36.341Z",
     "n": 8475,
@@ -451,20 +451,20 @@
      "outros": 171
     },
     "d50": 8
+   },
+   {
+    "em": "2026-12-12T06:04:56.954Z",
+    "n": 8500,
+    "cat": {
+     "alimenticios": 5995,
+     "higiene": 1467,
+     "limpeza": 868,
+     "outros": 170
+    },
+    "d50": 9
    }
   ],
   "semar": [
-   {
-    "em": "2026-12-06T12:30:10.793Z",
-    "n": 9774,
-    "cat": {
-     "alimenticios": 6234,
-     "outros": 1347,
-     "higiene": 1248,
-     "limpeza": 945
-    },
-    "d50": 4
-   },
    {
     "em": "2026-12-07T05:31:54.741Z",
     "n": 9712,
@@ -541,19 +541,20 @@
      "limpeza": 932
     },
     "d50": 3
+   },
+   {
+    "em": "2026-12-12T06:01:41.646Z",
+    "n": 9728,
+    "cat": {
+     "alimenticios": 6207,
+     "outros": 1350,
+     "higiene": 1224,
+     "limpeza": 947
+    },
+    "d50": 2
    }
   ],
   "extra": [
-   {
-    "em": "2026-12-08T10:41:48.912Z",
-    "n": 6251,
-    "cat": {
-     "alimenticios": 4611,
-     "limpeza": 925,
-     "higiene": 715
-    },
-    "d50": 20
-   },
    {
     "em": "2026-12-09T05:31:30.810Z",
     "n": 5785,
@@ -623,6 +624,16 @@
      "higiene": 713
     },
     "d50": 38
+   },
+   {
+    "em": "2026-12-12T06:01:28.356Z",
+    "n": 6516,
+    "cat": {
+     "alimenticios": 4870,
+     "limpeza": 922,
+     "higiene": 724
+    },
+    "d50": 41
    }
   ],
   "drogariasaopaulo": [
@@ -849,14 +860,6 @@
   ],
   "swift": [
    {
-    "em": "2026-12-08T11:25:14.799Z",
-    "n": 948,
-    "cat": {
-     "alimenticios": 948
-    },
-    "d50": 0
-   },
-   {
     "em": "2026-12-09T06:33:49.672Z",
     "n": 953,
     "cat": {
@@ -909,6 +912,14 @@
     "n": 951,
     "cat": {
      "alimenticios": 951
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-12T06:45:08.892Z",
+    "n": 948,
+    "cat": {
+     "alimenticios": 948
     },
     "d50": 0
    }
@@ -1331,17 +1342,6 @@
   ],
   "amigao": [
    {
-    "em": "2026-12-08T17:52:32.253Z",
-    "n": 6498,
-    "cat": {
-     "alimenticios": 4503,
-     "higiene": 953,
-     "pet": 527,
-     "limpeza": 515
-    },
-    "d50": 0
-   },
-   {
     "em": "2026-12-09T05:50:38.399Z",
     "n": 6459,
     "cat": {
@@ -1417,6 +1417,17 @@
      "limpeza": 521
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-12T06:21:07.124Z",
+    "n": 6603,
+    "cat": {
+     "alimenticios": 4562,
+     "higiene": 989,
+     "pet": 522,
+     "limpeza": 530
+    },
+    "d50": 0
    }
   ],
   "drogariasaopaulolins": [
@@ -1462,14 +1473,6 @@
    }
   ],
   "swiftlins": [
-   {
-    "em": "2026-12-08T18:26:48.840Z",
-    "n": 798,
-    "cat": {
-     "alimenticios": 798
-    },
-    "d50": 0
-   },
    {
     "em": "2026-12-09T06:34:55.253Z",
     "n": 798,
@@ -1523,6 +1526,14 @@
     "n": 799,
     "cat": {
      "alimenticios": 799
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-12T06:46:09.435Z",
+    "n": 794,
+    "cat": {
+     "alimenticios": 794
     },
     "d50": 0
    }
@@ -2009,22 +2020,6 @@
  },
  "conferencias": [
   {
-   "em": "2026-12-08T06:18:53.352Z",
-   "pct": {
-    "Atacadão": 0,
-    "Coop": 0,
-    "Nagumo": 0,
-    "Semar": 0,
-    "Extra": 0,
-    "Drogaria São Paulo": 7,
-    "Farma Conde": 0,
-    "Coop Drogaria": 7
-   },
-   "falhas": {
-    "Spani": "0 conferidos, loja errada na página do Spani (lida: nenhuma); página: \"Ir para o conteúdo prin"
-   }
-  },
-  {
    "em": "2026-12-08T11:46:30.822Z",
    "pct": {
     "Spani": 0,
@@ -2144,6 +2139,24 @@
    },
    "falhas": {
     "Kawakami": "13 conferidos, loja errada na página do Kawakami (lida: nenhuma)"
+   }
+  },
+  {
+   "em": "2026-12-12T06:52:53.303Z",
+   "pct": {
+    "Atacadão": 7,
+    "Coop": 0,
+    "Nagumo": 0,
+    "Semar": 0,
+    "Extra": 20,
+    "Drogaria São Paulo": 7,
+    "Farma Conde": 0,
+    "Coop Drogaria": 0,
+    "Kawakami": 33,
+    "Drogaria São Paulo Lins": 0
+   },
+   "falhas": {
+    "Spani": "0 conferidos, loja errada na página do Spani (lida: nenhuma); página: \"Ir para o conteúdo prin"
    }
   }
  ],
