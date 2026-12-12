@@ -9,7 +9,7 @@ const BASE = 'https://mercadodosdocesefestas.com.br/';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
 const CATEGORIAS = { 'alimentos-e-bebidas': 'Doces', confeitaria: 'Confeitaria' };
 // utensílio e decoração que a loja põe em Confeitaria
-const FORA = /\b(forma|forminha|bico|espatula|esp[aá]tula|saco|manga de confeitar|cortador|molde|vela|topo|prato|caixa para|embalag|papel|palito|fita|tapete|batedor|term[oô]metro|pincel|boleira|suporte|cart[eê]la|transfer|carimbo|ejetor|rolo|regador|base de sustenta[cç][aã]o|antimofo|glitter|toalha|copo|ta[cç]a|colher|garfo)/i;
+const FORA = /\b(forma|forminha|bico|espatula|esp[aá]tula|saco|manga de confeitar|cortador|molde|vela|topo|prato|caixa para|embalag|papel|palito|fita|tapete|batedor|term[oô]metro|pincel|boleira|suporte|cart[eê]la|transfer|carimbo|ejetor|rolo|regador|base de sustenta[cç][aã]o|antimofo|glitter|toalha|borri|copo|ta[cç]a|colher|garfo)/i;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const txt = (s) => s.replace(/<[^>]+>/g, '').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)).replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
 

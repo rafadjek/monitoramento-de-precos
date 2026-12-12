@@ -48,6 +48,8 @@ ATIVO = (date.today() - timedelta(days=183)).isoformat()
 # cidades escritas no build-site.mjs: rede cadastrada que hoje está sem oferta vigente (Joanin, por exemplo) continua contando
 bs = open('server/build-site.mjs', encoding='utf8').read(); bs = bs[bs.index('const CITIES'):]; bs = bs[:bs.index('\n};')]
 CIDS = {(a or b): re.findall(r"'([^']+)'", c) for a, b, c in re.findall(r"(?:'([^']+)'|(\w+)): \[([^\]]*)\]", bs)}
+SOCNOME = {n: CIDS.get(n, c) for n, c in SOCNOME.items()} # a cidade escrita no build-site vale mais (Nevada e Lourencini são só de Mauá)
+OUTRA = MANUAL.pop('_outra_loja', {}) # nome parecido, loja diferente: mercado -> trechos do nome ou do endereço
 NOMES = {**CIDS, **SOCNOME, **{m['name']: m['cities'] for m in IDX}}
 GENERICO = set('supermercado supermercados mercado drogaria farmacia loja lojas atacado atacadista hipermercado hiper rede casa auto servico a o s'.split())
 
@@ -107,7 +109,9 @@ def destino(g, cidade):
         if cidade not in cs or not a: continue
         if len(a) > 1 and any(set(a) <= set(x) for x in toks): merc.add(n)
         if len(a) == 1 and any(next((w for w in x if w not in GENERICO), '') == a[0] for x in toks): merc.add(n)
-    com = [n for n in merc if n in PRECO]
+    onde = [sem(x['nome'] + ' ' + x['end']) for x in g if x['f'] not in ('site', 'cadastro')]
+    merc = {n for n in merc if not any(sem(p) in o for p in OUTRA.get(n, []) for o in onde)}
+    com = sorted(n for n in merc if n in PRECO and cidade in NOMES.get(n, []))
     if com: return 'com preço no site', com[0]
     for n in nomes: # pendência anotada à mão aparece mesmo se o Instagram da loja estiver cadastrado
         for k, v in MANUAL.items():

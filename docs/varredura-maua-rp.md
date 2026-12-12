@@ -69,15 +69,15 @@ Vale no lugar das listas de candidatos das seções 3 e 4. Cada cadastro tem des
 
 | Destino | Mauá | Ribeirão Pires |
 |---|---:|---:|
-| Com preço no site | 102 | 29 |
-| Cadastrada (rede social ou encarte), sem preço agora | 85 | 28 |
-| Fora: nenhuma página na internet | 3.077 | 895 |
-| Fora: página parada, sem preço ou bloqueada | 243 | 79 |
-| Fora: não é do ramo (padaria, manipulação, banho e tosa...) | 211 | 96 |
+| Com preço no site | 98 | 26 |
+| Cadastrada (rede social ou encarte), sem preço agora | 81 | 28 |
+| Fora: nenhuma página na internet | 3.080 | 896 |
+| Fora: página parada, sem preço ou bloqueada | 245 | 79 |
+| Fora: não é do ramo (padaria, manipulação, banho e tosa...) | 213 | 96 |
 | Fora: preço que não serve / página de outra loja | 9 | 1 |
-| **Total** | **3.727** | **1.128** |
+| **Total** | **3.726** | **1.126** |
 
-**Entraram:** Adega Revoada (107 itens), Adega Evolução (278), Adega RW (60), Adega Doidera (16), Mercado dos Doces (18) em Mauá; Santa Adega (366), Santa Adega Centro Alto (349), Comercial Ribeirão (374) e Atacadão Ribeirão Pires (7.079) em Ribeirão Pires. Coop e Swift passaram a valer também para Ribeirão Pires.
+**Entraram:** Adega Revoada (59 itens), Adega Evolução (273), Adega RW (60), Adega Doidera (16), Mercado dos Doces (17) em Mauá; Santa Adega (366), Santa Adega Centro Alto (347), Comercial Ribeirão (373) e Atacadão Ribeirão Pires (7.079) em Ribeirão Pires. Coop e Swift passaram a valer também para Ribeirão Pires.
 
 **Redes com loja nas duas cidades:** Coop, 695 de 695 preços iguais. Swift, mesma região de preço no site. Atacadão, 293 de 4.851 itens em comum com preço diferente, coleta separada. Dia: o site da rede só lista a loja de Mauá.
 

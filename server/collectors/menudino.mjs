@@ -14,6 +14,10 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const SECAO_FORA_MD = /caipirinha|\bdose|drink|lanche|por[cç](?:[aã]o|[oõ]es)|chocolate/i;
 
+const UTENSILIO = /^(copos?|canudos?|abafador|alum[ií]nio|ta[cç]as?)(?![a-zà-ú])/i; // copo vazio, canudo, alumínio de narguilé
+const BEBIDA_COM_GELO = /\+.*\b(gelos?|energ[eé]tico|red ?bull)\b/i; // "whisky + energético + 4 gelo" é combo
+const TETO = 5000; // garrafa de adega de bairro não passa disso: acima é erro de digitação da loja (12/12/2026: pack a R$ 17.820)
+
 /** Itens de uma categoria no formato dos coletores (função pura, testada). */
 export function lerItens(itens, secao, { market, scope, site, collectedAt }) {
   const out = [];
@@ -23,12 +27,12 @@ export function lerItens(itens, secao, { market, scope, site, collectedAt }) {
     if (!bruto) continue;
     if (SECAO_FORA.test(secao) || SECAO_FORA_MD.test(secao)) { fora.secao++; continue; }
     const name = nomeComTipo(bruto, secao);
-    if (NOME_FORA.test(name) || /\b(c[oó]p[aã]o|dose)\b/i.test(name)) { fora.nome++; continue; }
+    if (NOME_FORA.test(name) || UTENSILIO.test(name) || BEBIDA_COM_GELO.test(name) || /\b(c[oó]p[aã]o|dose)\b/i.test(name)) { fora.nome++; continue; }
     // caixa, fardo ou pack só quando o comparador enxerga quantas unidades vêm
     if (/\b(caixa|fardo|pack|cx)\b/i.test(name) && parsePack(name) < 2) { fora.secao++; continue; }
     if (it.isPaused) { fora.pausado++; continue; }
     const price = Number(it.salePrice ?? it.minPrice);
-    if (!(price > 0)) { fora.semPreco++; continue; }
+    if (!(price > 0) || price > TETO) { fora.semPreco++; continue; }
     const t = [...name.matchAll(/(\d+(?:[.,]\d+)?)\s?(ml|l|lt|kg|g)\b/gi)].pop();
     const carvao = /carv[aã]o/i.test(name);
     out.push({

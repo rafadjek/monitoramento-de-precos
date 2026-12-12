@@ -11,12 +11,13 @@ const SITE = 'https://adegarevoada.com.br/';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
 const LOJA = { market: 'Adega Revoada', scope: 'Adega Revoada, R. Victório Chiarotti, 753, Jd. Mauá, Mauá (cardápio do site, entrega e retirada)', site: SITE };
 
-/** Cardápio da loja no formato dos coletores (função pura, testada). */
-export function lerMenu(dados, collectedAt) {
+/** Cardápio da loja no formato dos coletores (função pura, testada). disp = tabela de estoque que o site usa para
+ *  esconder o esgotado: { p22: { s: 0 } }; sem marca = à venda (disponibilidade.js do site). */
+export function lerMenu(dados, collectedAt, disp = {}) {
   const rows = new Map();
   for (const s of dados?.menu ?? []) {
     if (s.hide || /promo/i.test(s.nome)) continue; // "promoções do dia" repete item do cardápio ou traz cigarro
-    const itens = (s.itens ?? []).map((i) => ({ id: `adegarevoada:${i.id}`, name: i.n, salePrice: i.p, isPaused: i.off || i.cop }));
+    const itens = (s.itens ?? []).map((i) => ({ id: `adegarevoada:${i.id}`, name: i.n, salePrice: i.p, isPaused: i.off || i.cop || String(disp?.[i.id]?.s) === '0' }));
     for (const r of lerItens(itens, s.nome, { ...LOJA, collectedAt }).rows) rows.set(r.externalId, r);
   }
   return [...rows.values()];
@@ -29,11 +30,16 @@ async function main() {
     const api = html.match(/https:\/\/[a-z0-9]+\.supabase\.co/)?.[0];
     const chave = html.match(/"key":\s*"(eyJ[^"]+)"/)?.[1];
     if (!api || !chave) throw new Error('endereço do cardápio não achado na página (a página mudou?)');
-    const r = await fetch(`${api}/rest/v1/docs?select=data,updated_at&col=eq.site&id=eq.cardapio`, { headers: { 'User-Agent': UA, apikey: chave, Authorization: `Bearer ${chave}` }, signal: AbortSignal.timeout(30000) });
-    if (!r.ok) throw new Error(`cardápio respondeu HTTP ${r.status}`);
-    const [doc] = await r.json();
-    const rows = lerMenu(doc?.data, new Date().toISOString());
-    if (rows.length < 20) throw new Error(`só ${rows.length} itens`);
+    const ler = async (caminho) => {
+      const r = await fetch(`${api}/rest/v1/${caminho}`, { headers: { 'User-Agent': UA, apikey: chave, Authorization: `Bearer ${chave}` }, signal: AbortSignal.timeout(30000) });
+      if (!r.ok) throw new Error(`${caminho.split('?')[0]} respondeu HTTP ${r.status}`);
+      return (await r.json())[0];
+    };
+    const doc = await ler('docs?select=data,updated_at&col=eq.site&id=eq.cardapio');
+    const disp = (await ler('rev_cardapio_disp?select=itens&id=eq.1'))?.itens?.itens; // coluna itens = { itens, mixers, gelos }
+    if (!disp || !Object.keys(disp).length) throw new Error('tabela de estoque vazia: sem ela entraria item esgotado');
+    const rows = lerMenu(doc?.data, new Date().toISOString(), disp);
+    if (rows.length < 10) throw new Error(`só ${rows.length} itens`);
     fs.writeFileSync(fileURLToPath(new URL('../data/extraido/adegarevoada.json', import.meta.url)), JSON.stringify(rows, null, 2));
     console.log(`adegarevoada: ${rows.length} itens (cardápio de ${doc.updated_at})`);
   } catch (e) { console.error('adegarevoada:', e.message, '; mantendo arquivo anterior'); process.exit(1); }

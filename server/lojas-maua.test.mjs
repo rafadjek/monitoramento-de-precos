@@ -22,12 +22,18 @@ test('Adega Revoada: seção escondida, promoção do dia, item desligado e por�
   assert.deepEqual(rows.map((r) => [r.name, r.price, r.size]), [['Skol lata 350ml', 4.5, '350ml']]);
   assert.equal(rows[0].market, 'Adega Revoada');
   assert.deepEqual(menuRevoada(null, QUANDO), []);
+  // estoque: só a marca s = 0 esconde; item sem marca (ou só com gelo/mistura zerada) continua à venda
+  const menu = { menu: [{ nome: 'Cervejas', itens: [{ id: 'p1', n: 'Skol lata 350ml', p: 4.5 }, { id: 'p2', n: 'Brahma 350ml', p: 5 }, { id: 'p3', n: 'Amstel 350ml', p: 5 }] }] };
+  assert.deepEqual(menuRevoada(menu, QUANDO, { p1: { s: 0 }, p2: { g: { Coco: 0 } } }).map((r) => r.name), ['Brahma 350ml', 'Amstel 350ml']);
 });
 
 test('Adega Evolução: preço vem em centavos; arquivo sem a lista dá zero itens', () => {
   const rows = lerCatalogo('window.PRODUTOS = [\n {"id":1,"nome":"Heineken 330ml","grupo":"Cervejas","centavos":799}\n];', QUANDO);
   assert.equal(rows.length, 1);
   assert.equal(rows[0].price, 7.99);
+  const fora = [['STELLA 330ML', 799, true], ['STELLA PACK C/6', 1782000], ['COPO AVULSO', 100], ['ALUMINIO ESCAPE AVULSO', 50], ['WHISKY CHANCELER 1 L + 1 ENERGETICO 1L + 4 GELO', 3500], ['GELO DE COCO', 250]];
+  const js = `window.PRODUTOS = ${JSON.stringify(fora.map(([nome, centavos, esgotado], id) => ({ id, nome, grupo: 'Cervejas', centavos, esgotado })), null, 1)};`;
+  assert.deepEqual(lerCatalogo(js, QUANDO).map((r) => r.name), ['GELO DE COCO']);
   assert.deepEqual(lerCatalogo('<html>fora do ar</html>', QUANDO), []);
 });
 

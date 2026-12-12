@@ -12,7 +12,7 @@ const LOJA = { market: 'Adega Evolução', scope: 'Adega Evolução, Av. Barão 
 export function lerCatalogo(js, collectedAt) {
   const m = js.match(/window\.PRODUTOS\s*=\s*(\[[\s\S]*?\n\])/);
   if (!m) return [];
-  return JSON.parse(m[1]).flatMap((p) => lerItens([{ id: `adegaevolucao:${p.id}`, name: p.nome, salePrice: p.centavos / 100 }], p.grupo, { ...LOJA, collectedAt }).rows);
+  return JSON.parse(m[1]).flatMap((p) => lerItens([{ id: `adegaevolucao:${p.id}`, name: p.nome, salePrice: p.centavos / 100, isPaused: p.esgotado }], p.grupo, { ...LOJA, collectedAt }).rows);
 }
 
 async function main() {

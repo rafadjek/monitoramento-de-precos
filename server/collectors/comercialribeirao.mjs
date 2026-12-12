@@ -10,7 +10,7 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const PEDIDO = '111d873e-0fb6-4e48-88af-082c64b65e66/198bca71-8b1e-48d8-947f-79baa37b8fa7';
 const SECOES = { emporio: 'Mercearia', chocolate: 'Doces > Chocolate', 'doces-e-amendoins': 'Doces', confeitaria: 'Confeitaria' };
 const SECAO_FORA = /decorac|acessorio|corante|aditivo|utensilio|embalag|festa/i;
-const FORA = /\b(corante|glitter|p[oó] para decora|bico|esp[aá]tula|forminha|forma |saco|cortador|molde|vela|topo|embalag|papel|palito|pincel|carimbo|ejetor|transfer|antimofo|[aá]lcool)/i;
+const FORA = /\b(corante|glitter|p[oó] para decora|bico|esp[aá]tula|forminha|forma |saco|cortador|molde|vela|topo|embalag|papel|palito|pincel|carimbo|ejetor|transfer|antimofo)|(?<![a-zà-ú])[aá]lcool/i; // \b não funciona antes de "Á"
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** Produtos de uma resposta da loja (função pura, testada). */

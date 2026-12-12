@@ -248,12 +248,21 @@ const LOGOS: Record<string, { src?: string; bg?: string; word?: string; wordCls?
 
 const H_REM: Record<string, number> = { 'h-4': 1, 'h-5': 1.25, 'h-6': 1.5, 'h-7': 1.75, 'h-8': 2, 'h-9': 2.25, 'h-10': 2.5 };
 
+// Mesma rede com preço por loja: o logo é igual, então a etiqueta diz qual é a loja.
+const UNIDADE: Record<string, string> = {
+  'Atacadão': 'Mauá', 'Atacadão Ribeirão Pires': 'Rib. Pires',
+  'Santa Adega': 'Santa Luzia', 'Santa Adega Centro Alto': 'Centro Alto',
+  'Cheirin Bão Mauá': 'Mauá', 'Cheirin Bão Ribeirão Pires': 'Rib. Pires',
+  'Swift Lins': 'Lins', 'Drogaria São Paulo Lins': 'Lins',
+};
+
 export function MarketLogo({ name, h = 'h-8' }: { name: string; h?: string }) {
   const l = LOGOS[name];
   if (!l) return <span className="text-sm font-bold leading-tight">{name}</span>;
   const k = l.k ?? 1;
   const rem = (H_REM[h] ?? 2) * k;
-  return (
+  const un = UNIDADE[name];
+  const logo = (
     <span
       role="img"
       aria-label={name}
@@ -265,6 +274,8 @@ export function MarketLogo({ name, h = 'h-8' }: { name: string; h?: string }) {
       {l.word && <span aria-hidden className={`leading-none ${l.wordCls ?? ''}`}>{l.word}</span>}
     </span>
   );
+  if (!un) return logo;
+  return <span className="inline-flex items-center gap-1.5">{logo}<span aria-hidden className="whitespace-nowrap text-xs font-semibold text-muted">{un}</span></span>;
 }
 
 // Miniatura do logo em caixa de tamanho fixo (lista de mercados do filtro): todas alinhadas, qualquer formato de logo.
