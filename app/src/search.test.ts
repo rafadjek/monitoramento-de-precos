@@ -1,7 +1,7 @@
 // Teste da busca: node --test src/search.test.ts
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { haystack, match, oneEdit, parseQuery } from './search.ts';
+import { comeca, haystack, match, oneEdit, parseQuery } from './search.ts';
 
 const finds = (q: string, name: string) => match(haystack(name), parseQuery(q));
 
@@ -41,4 +41,12 @@ test('uma edição', () => {
   assert.ok(oneEdit('detrgente', 'detergente'));
   assert.ok(oneEdit('dteergente', 'detergente'));
   assert.ok(!oneEdit('macao', 'macarrao'));
+});
+
+test('nome que começa pelo termo vai na frente: "arroz" é o arroz, não a ração com arroz (12/12/2026)', () => {
+  const q = parseQuery('arroz');
+  assert.equal(comeca(haystack('Arroz Tio João Tipo 1 5kg'), q), true);
+  assert.equal(comeca(haystack('Alimento para Cães Carne com Arroz Dog Chow 85g'), q), false);
+  assert.equal(comeca(haystack('Refrigerante Coca-Cola 2L'), parseQuery('refri')), true, 'sinônimo também vale');
+  assert.equal(comeca(haystack('Leite'), []), false);
 });

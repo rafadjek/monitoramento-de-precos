@@ -6,7 +6,7 @@ import { ProductList } from './components/ProductList';
 import { CartPanel } from './components/CartPanel';
 import { Offers, OffersColumn, pickOffers } from './components/Offers';
 import { AllIcon, Icon } from './components/Parts';
-import { haystack, match, parseQuery } from './search';
+import { comeca, haystack, match, parseQuery } from './search';
 import type { HistMeta } from './history';
 import { CityAdBanner, CityAdCard, CityAdChip } from './components/CityAd';
 import { FilterBar } from './components/Filters';
@@ -277,7 +277,9 @@ function Comparador() {
     // achados só com erro de digitação: entram só quando a busca exata acha pouco (menos de 5), e vão para o fim
     const exact = r.filter((g) => (lvl.get(g.id) ?? 1) === 1);
     const out = exact.length >= 5 ? exact : r;
-    return out.sort((x, y) => ((lvl.get(x.id) ?? 1) - (lvl.get(y.id) ?? 1)) || by(x, y));
+    // com busca: primeiro os que começam pelo termo (o produto é o que foi buscado), depois a ordem escolhida
+    const frente = (g: Group) => (terms.length && sort === 'auto' && !comeca(hays.get(g.id)!, terms) ? 1 : 0);
+    return out.sort((x, y) => ((lvl.get(x.id) ?? 1) - (lvl.get(y.id) ?? 1)) || frente(x) - frente(y) || by(x, y));
   }, [groups, hays, terms, category, sel, sort, onlyFavs, favs]);
 
   const avisoMap = useMemo(() => new Map(avisos.map((a) => [a.g, a])), [avisos]);

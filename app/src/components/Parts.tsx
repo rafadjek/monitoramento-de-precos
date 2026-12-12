@@ -145,6 +145,7 @@ const LOGOS: Record<string, { src?: string; bg?: string; word?: string; wordCls?
   'Jhoy Pescados': { word: 'Jhoy', bg: '#0B4F6C', wordCls: 'font-display text-lg font-extrabold italic tracking-wide text-white' },
   Swift: { word: 'Swift', bg: '#C8102E', wordCls: 'font-display text-lg font-extrabold italic tracking-wide text-white' },
   'Swift Lins': { word: 'Swift', bg: '#C8102E', wordCls: 'font-display text-lg font-extrabold italic tracking-wide text-white' },
+  'Adega Carvalho': { src: 'logos/adega-carvalho.png', k: 1.2 },
   // 12/12/2026: lojas de bairro da varredura (foto de perfil da página; sem foto que sirva, letreiro na cor do tipo de loja)
   'Sacolão São Jorge': { src: 'logos/sacolao-sao-jorge.png', k: 1.2 },
   'Consulado do Churrasco': { src: 'logos/consulado-do-churrasco.png', k: 1.2 },

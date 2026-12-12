@@ -53,3 +53,10 @@ export function match(h: Haystack, terms: Term[]): 0 | 1 | 2 {
   }
   return level;
 }
+
+// O nome começa pelo que foi buscado ("arroz" -> "Arroz Tio João", não "Ração ... com Arroz"): vai antes, sem mudar
+// quem aparece. Sem isso a ordem por preço punha a ração de cachorro "com arroz" no topo (teste de 12/12/2026).
+export function comeca(h: Haystack, terms: Term[]): boolean {
+  const t = terms[0];
+  return !!t && t.alts.some((a) => h.text.startsWith(` ${a}`));
+}
