@@ -6,14 +6,14 @@ permissions:
 jobs:
   ver:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm, cache-dependency-path: server/package-lock.json }
       - run: npm ci --prefix server
       - working-directory: server
-        env: { CHROME_PATH: /usr/bin/google-chrome }
-        run: node recon/janela.mjs
+        env: { CHROME_PATH: /usr/bin/google-chrome, SOCIAL_OUT_DIR: jan, SOCIAL_FORCE: '1' }
+        run: mkdir -p jan && time node collectors/social.mjs
       - uses: actions/upload-artifact@v4
         with: { name: p, path: server/jan, retention-days: 1 }

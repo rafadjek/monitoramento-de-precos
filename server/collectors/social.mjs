@@ -1,6 +1,8 @@
 // Jornais de ofertas que só saem no Instagram e no Facebook (Nevada, STUK, Lourencini).
 // Decisão do Rafael em 10/11/2026: usar serviços de coleta (planos grátis) mesmo sabendo que a coleta automática
 // contraria os termos da Meta. Nenhuma conta pessoal é usada: os serviços acessam sem login, com a infraestrutura deles.
+// 12/12/2026: a 1ª opção é a janela de incorporação da própria Meta (social-janela.mjs): sem login, sem chave e sem cota;
+// os serviços abaixo viraram reserva para quando ela recusar.
 // Cadeia de reserva, separada para Instagram e Facebook: Apify -> Bright Data -> ScrapeCreators -> SocialCrawl (só Instagram) -> Crawlbase. Cada serviço só entra
 // se a chave dele existir (APIFY_TOKEN, BRIGHTDATA_TOKEN, SCRAPECREATORS_KEY) e passa a vez se falhar
 // (crédito acabou, bloqueio, erro) ou não trouxer nada.
@@ -21,6 +23,7 @@
 // Instagram recusa os servidores do GitHub), então é a coleta incremental que segura o gasto.
 import { dataDoCodigo } from './instagram-data.mjs';
 import { vez } from './social-vez.mjs';
+import { coletarJanela } from './social-janela.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -199,7 +202,6 @@ const MARKETS = {
 };
 let TARGETS = MARKETS; // perfis que o serviço pago vai consultar nesta rodada (muda depois da pré-checagem)
 const MOCK = process.env.SOCIAL_MOCK;
-if (!MOCK && !process.env.SOCIAL_PRECHECK_ONLY && !Object.values(KEYS).some(Boolean)) { console.log('social: nenhuma chave de serviço, pulando'); process.exit(0); }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const toIso = (t) => { if (t == null || t === '') return null; const n = Number(t); const d = Number.isFinite(n) ? new Date(n < 1e12 ? n * 1000 : n) : new Date(t); return isNaN(d) ? null : d.toISOString(); };
@@ -473,10 +475,36 @@ const PERFIS = readJson(STATUS_FILE, {}).perfis || {};
   }
 }
 const vezDe = (net, k) => (FORCE ? { dias: DAYS, posts: 6 } : vez(PERFIS[`${net}|${k}`], { sempre: MARKETS[k].segment !== 'bairro', minHoras: MIN_HORAS, maxDias: DAYS }));
+// Janela de incorporação: grátis, então todo perfil é lido uma vez por dia (redes de mercado, a cada MIN_HORAS).
+// Devolve os posts, ou null se a Meta recusou (aí vale a cadeia de reserva, no ritmo que cabe na cota dela).
+const USA_JANELA = !MOCK && !SKIP.has('janela');
+async function pelaJanela(net, comPerfil) {
+  const rede = net === 'ig' ? 'instagram' : 'facebook';
+  const passou = (k) => (Date.now() - (Date.parse(PERFIS[`${net}|${k}`]?.janela) || 0)) / 3600e3;
+  const naVez = Object.fromEntries(comPerfil.filter(([k, m]) => FORCE || passou(k) >= (m.segment === 'bairro' ? 16 : MIN_HORAS)));
+  if (!Object.keys(naVez).length) { console.log(`  ${rede}: todos os perfis lidos há pouco`); STATUS.servicos.push({ net, pulado: 'nenhum perfil na vez' }); return []; }
+  try {
+    const { posts, lidos, vazios } = await coletarJanela(net, naVez, CHROME);
+    const em = new Date().toISOString();
+    for (const k of lidos) { const s = (PERFIS[`${net}|${k}`] ??= {}); s.janela = em; s.visto = em; delete s.fechado; }
+    for (const k of vazios) (PERFIS[`${net}|${k}`] ??= {}).fechado = em; // não mostrado a visitante
+    for (const p of posts) { const s = PERFIS[`${net}|${p.market}`]; if (!(s.post >= p.when)) s.post = p.when; }
+    const novos = posts.filter((p) => recent(p.when));
+    ULTIMA_NOVA[net] = { em, alvos: lidos };
+    console.log(`  ${rede}: janela leu ${lidos.length} de ${Object.keys(naVez).length} perfis, ${novos.length} posts recentes${vazios.length ? `; sem conteúdo: ${vazios.join(', ')}` : ''}`);
+    STATUS.servicos.push({ net, name: 'janela', posts: novos.length, perfis: lidos.length, vazios });
+    return novos.map((p) => ({ ...p, via: 'janela' }));
+  } catch (e) {
+    console.warn(`  ${rede}: janela falhou (${e.message}); usando as reservas`);
+    STATUS.servicos.push({ net, name: 'janela', erro: String(e.message).slice(0, 200) });
+    return null;
+  }
+}
 async function collect(net) {
   const rede = net === 'ig' ? 'instagram' : 'facebook';
   // todos os mercados com perfil nesta rede; os de bairro no Instagram só se a pré-checagem achou post novo
   const comPerfil = Object.entries(MARKETS).filter(([, m]) => (net === 'ig' ? m.ig : m.fb));
+  if (USA_JANELA) { const p = await pelaJanela(net, comPerfil); if (p) { TARGETS = Object.fromEntries(comPerfil); return p; } }
   VEZ = Object.fromEntries(comPerfil.map(([k]) => [k, vezDe(net, k)]).filter(([, v]) => v));
   TARGETS = Object.fromEntries(comPerfil.filter(([k, m]) => VEZ[k] && (net !== 'ig' || m.segment !== 'bairro' || hasNew(PRE[m.ig], vistos[m.ig]))));
   const alvos = Object.keys(TARGETS);
@@ -519,7 +547,7 @@ const dailyUntil = (iso) => {
 };
 // Pré-checagem dos perfis de bairro (grátis). SOCIAL_SEM_PRECHECK=1 desliga (volta a chamar o serviço sempre).
 const bairroHandles = Object.entries(MARKETS).filter(([k, m]) => m.segment === 'bairro' && m.ig && vezDe('ig', k)).map(([, m]) => m.ig);
-if (bairroHandles.length && !process.env.SOCIAL_SEM_PRECHECK) {
+if (bairroHandles.length && !USA_JANELA && !process.env.SOCIAL_SEM_PRECHECK) {
   PRE = await precheck(bairroHandles);
   for (const [market, m] of Object.entries(MARKETS)) {
     if (m.segment !== 'bairro' || !m.ig || !PRE[m.ig]) continue;

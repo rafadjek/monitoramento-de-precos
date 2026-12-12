@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { lerFacebook, lerInstagram } from './collectors/social-janela.mjs';
+
+const T = 1797076722; // 12/12/2026 11h58 UTC
+const pagina = (midias) => `<script>x({"isProfileEmbed":true,"contextJSON":${JSON.stringify(JSON.stringify({ context: { username: 'loja', graphql_media: midias.map((m) => ({ shortcode_media: m })) } }))}})</script>`;
+
+test('janela do Instagram: foto, carrossel inteiro, vídeo fora, data e link do post', () => {
+  const r = lerInstagram(pagina([
+    { __typename: 'GraphImage', shortcode: 'A1', taken_at_timestamp: T, display_url: 'https://scontent.cdninstagram.com/a.jpg' },
+    { __typename: 'GraphSidecar', shortcode: 'B2', taken_at_timestamp: T, display_url: 'https://c/capa.jpg', edge_sidecar_to_children: { edges: [{ node: { display_url: 'https://c/1.jpg' } }, { node: { is_video: true, display_url: 'https://c/v.jpg' } }, { node: { display_url: 'https://c/2.jpg' } }] } },
+    { __typename: 'GraphVideo', is_video: true, shortcode: 'C3', taken_at_timestamp: T, display_url: 'https://c/v.jpg' },
+  ]));
+  assert.deepEqual(r.map((p) => [p.code, p.images.length]), [['A1', 1], ['B2', 2]]);
+  assert.equal(r[0].when, new Date(T * 1000).toISOString());
+  assert.equal(r[1].link, 'https://www.instagram.com/p/B2/');
+  assert.deepEqual(lerInstagram(pagina([])), []); // perfil aberto sem post é diferente de recusa
+});
+
+test('janela do Facebook: foto legível entra, álbum em miniatura e vídeo não; texto com colchete não quebra', () => {
+  const post = (x) => ({ message: 'Oferta ] [ "só hoje"', createdTime: T, attachmentType: 'photo', photoWidth: 512, photoHeight: 640, photoURL: 'https://scontent.xx.fbcdn.net/v/t39.30808-6/933_1620926116745005_278_n.jpg?x=1', ...x });
+  const html = `{"pageName":"Loja","timelinePosts":${JSON.stringify([post(), post({ attachmentType: 'album', albumPhotoURLs: ['https://a'] }), post({ photoWidth: 250, photoHeight: 250 }), post({ attachmentType: 'video' })])},"x":[1]}`;
+  const r = lerFacebook(html, 'https://www.facebook.com/loja');
+  assert.equal(r.length, 1);
+  assert.equal(r[0].code, '1620926116745005');
+  assert.equal(r[0].link, 'https://www.facebook.com/photo/?fbid=1620926116745005');
+});
+
+test('recusa, login ou página mudada: null (a reserva assume), nunca erro', () => {
+  for (const h of [null, '', '<html>Entrar no Facebook</html>', '"contextJSON":"{quebrado"', '"contextJSON":"{}"', '"timelinePosts":[{"a":', '"timelinePosts":null']) {
+    assert.equal(lerInstagram(h), null); assert.equal(lerFacebook(h, 'x'), null);
+  }
+});
