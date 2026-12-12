@@ -26,7 +26,17 @@ export function nomeComTipo(name, secao) {
 }
 
 /** Lê o JSON-LD do cardápio e devolve as linhas no formato dos coletores (função pura, testada). */
-export function lerCardapio(html, { market, scope, collectedAt, adega = true }) {
+// fardo: true (Adega Top Fest) = as seções de cerveja, long neck e ice vendem fardo; o item que diz quantas unidades
+// ("c 8uni", "c 15") fica, com a quantidade escrita do jeito que o comparador lê ("com 8 uni"); o que não diz sai.
+const SECAO_FARDO = /cerveja|long ?neck|\bices?\b|ice[´']?s/i;
+/** Nome de fardo com a quantidade no formato do comparador, ou null se o nome não diz (função pura, testada). */
+export function nomeDeFardo(name) {
+  const m = name.match(/\bc(?:om)?[\s/.]*(\d{1,2})\s*(?:un(?:i|id|idades)?)?\b/i);
+  if (!m || !(Number(m[1]) >= 2)) return null;
+  return `${name.replace(m[0], ' ').replace(/\s+/g, ' ').trim()} com ${m[1]} uni`;
+}
+
+export function lerCardapio(html, { market, scope, collectedAt, adega = true, fardo = false }) {
   const blocos = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
   const menu = blocos.map((b) => { try { return JSON.parse(b[1]); } catch { return null; } }).find((j) => j && j['@type'] === 'Menu');
   if (!menu) return null;
@@ -35,10 +45,11 @@ export function lerCardapio(html, { market, scope, collectedAt, adega = true }) 
   for (const sec of menu.hasMenuSection ?? []) {
     const secao = limpa(sec.name);
     for (const it of sec.hasMenuItem ?? []) {
-      const name = nomeComTipo(limpa(it.name), secao);
+      let name = nomeComTipo(limpa(it.name), secao);
       if (!limpa(it.name)) continue;
       if (SECAO_FORA.test(secao)) { fora.secao++; continue; }
       if (NOME_FORA.test(name)) { fora.nome++; continue; }
+      if (fardo && SECAO_FARDO.test(secao)) { const n = nomeDeFardo(name); if (!n) { fora.secao++; continue; } name = n; }
       if (/OutOfStock|SoldOut|Discontinued/i.test(it.offers?.availability ?? '')) { fora.esgotado++; continue; }
       const price = Number(it.offers?.price);
       if (!(price > 0)) { fora.semPreco++; continue; }
@@ -80,12 +91,12 @@ export function lerCardapio(html, { market, scope, collectedAt, adega = true }) 
 }
 
 /** Baixa o cardápio da loja e grava data/extraido/<arquivo>.json. Sai com erro (o run-all mantém o anterior) se falhar. */
-export async function coletarOlaClick({ slug, market, scope, arquivo, adega = true }) {
+export async function coletarOlaClick({ slug, market, scope, arquivo, adega = true, fardo = false }) {
   const tag = arquivo;
   const r = await fetch(`https://${slug}.ola.click/products`, { headers: { 'User-Agent': UA, Accept: 'text/html' }, signal: AbortSignal.timeout(45000) })
     .catch((e) => ({ ok: false, status: e.message }));
   if (!r.ok) { console.error(`${tag}: HTTP ${r.status}; mantendo arquivo anterior`); process.exit(1); }
-  const lido = lerCardapio(await r.text(), { market, scope, collectedAt: new Date().toISOString(), adega });
+  const lido = lerCardapio(await r.text(), { market, scope, collectedAt: new Date().toISOString(), adega, fardo });
   if (!lido) { console.error(`${tag}: cardápio sem JSON-LD (a página mudou?); mantendo arquivo anterior`); process.exit(1); }
   if (!lido.rows.length) { console.error(`${tag}: nenhum produto; mantendo arquivo anterior`); process.exit(1); }
   const dir = fileURLToPath(new URL('../data/extraido/', import.meta.url));
