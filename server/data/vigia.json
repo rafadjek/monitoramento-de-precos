@@ -1,10 +1,10 @@
 {
- "verificadoEm": "2026-12-12T19:31:29.799Z",
+ "verificadoEm": "2026-12-13T05:47:03.534Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Farmácia Unimed Lins",
-   "texto": "Farmácia Unimed Lins: dados coletados há 57 h"
+   "texto": "Farmácia Unimed Lins: dados coletados há 67 h"
   },
   {
    "tipo": "quantidade",
@@ -94,14 +94,14 @@
   {
    "chave": "coletor|Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-11T11:23:52.373Z",
-   "ultimo": "2026-12-12T19:31:29.799Z",
+   "ultimo": "2026-12-13T05:47:03.534Z",
    "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-12T19:31:29.799Z",
-   "texto": "Farmácia Unimed Lins: dados coletados há 57 h"
+   "ultimo": "2026-12-13T05:47:03.534Z",
+   "texto": "Farmácia Unimed Lins: dados coletados há 67 h"
   },
   {
    "chave": "social|Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar",
@@ -154,7 +154,7 @@
   {
    "chave": "quantidade|Adega Revoada: # produtos, o normal é #",
    "primeiro": "2026-12-12T16:51:27.442Z",
-   "ultimo": "2026-12-12T19:31:29.799Z",
+   "ultimo": "2026-12-13T05:47:03.534Z",
    "texto": "Adega Revoada: 59 produtos, o normal é 107"
   }
  ],
