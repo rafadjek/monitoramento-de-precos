@@ -1,10 +1,10 @@
 {
- "verificadoEm": "2026-12-13T06:46:38.329Z",
+ "verificadoEm": "2026-12-13T10:35:10.039Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Farmácia Unimed Lins",
-   "texto": "Farmácia Unimed Lins: dados coletados há 68 h"
+   "texto": "Farmácia Unimed Lins: dados coletados há 72 h"
   },
   {
    "tipo": "quantidade",
@@ -15,11 +15,6 @@
    "tipo": "conferencia",
    "mercado": "Farma Conde",
    "texto": "Farma Conde: mais de 10% da amostra não bate com a loja em duas conferências seguidas (13% e 13%)"
-  },
-  {
-   "tipo": "coletor",
-   "mercado": "Farmácia Unimed Lins",
-   "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   }
  ],
  "naoConferido": [
@@ -108,8 +103,8 @@
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-13T06:46:38.329Z",
-   "texto": "Farmácia Unimed Lins: dados coletados há 68 h"
+   "ultimo": "2026-12-13T10:35:10.039Z",
+   "texto": "Farmácia Unimed Lins: dados coletados há 72 h"
   },
   {
    "chave": "social|Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar",
@@ -162,13 +157,13 @@
   {
    "chave": "quantidade|Adega Revoada: # produtos, o normal é #",
    "primeiro": "2026-12-12T16:51:27.442Z",
-   "ultimo": "2026-12-13T06:46:38.329Z",
+   "ultimo": "2026-12-13T10:35:10.039Z",
    "texto": "Adega Revoada: 59 produtos, o normal é 107"
   },
   {
    "chave": "conferencia|Farma Conde: mais de # da amostra não bate com a loja em duas conferências seguidas (# e #)",
    "primeiro": "2026-12-13T06:46:38.329Z",
-   "ultimo": "2026-12-13T06:46:38.329Z",
+   "ultimo": "2026-12-13T10:35:10.039Z",
    "texto": "Farma Conde: mais de 10% da amostra não bate com a loja em duas conferências seguidas (13% e 13%)"
   }
  ],
@@ -691,16 +686,6 @@
   ],
   "drogariasaopaulo": [
    {
-    "em": "2026-12-06T09:48:36.877Z",
-    "n": 5787,
-    "cat": {
-     "farmacia": 2191,
-     "higiene": 2555,
-     "outros": 1041
-    },
-    "d50": 336
-   },
-   {
     "em": "2026-12-07T09:51:08.041Z",
     "n": 5775,
     "cat": {
@@ -769,18 +754,19 @@
      "outros": 1040
     },
     "d50": 330
+   },
+   {
+    "em": "2026-12-13T10:21:04.865Z",
+    "n": 5715,
+    "cat": {
+     "farmacia": 2149,
+     "higiene": 2526,
+     "outros": 1040
+    },
+    "d50": 329
    }
   ],
   "farmaconde": [
-   {
-    "em": "2026-12-05T09:52:30.064Z",
-    "n": 6130,
-    "cat": {
-     "outros": 4507,
-     "higiene": 1623
-    },
-    "d50": 423
-   },
    {
     "em": "2026-12-06T09:54:40.760Z",
     "n": 6197,
@@ -843,17 +829,18 @@
      "higiene": 1627
     },
     "d50": 445
+   },
+   {
+    "em": "2026-12-13T10:25:42.478Z",
+    "n": 6281,
+    "cat": {
+     "outros": 4666,
+     "higiene": 1615
+    },
+    "d50": 449
    }
   ],
   "tonybrj": [
-   {
-    "em": "2026-12-07T09:44:44.167Z",
-    "n": 176,
-    "cat": {
-     "alimenticios": 176
-    },
-    "d50": 0
-   },
    {
     "em": "2026-12-07T23:20:07.364Z",
     "n": 176,
@@ -904,6 +891,14 @@
    },
    {
     "em": "2026-12-12T10:24:03.425Z",
+    "n": 176,
+    "cat": {
+     "alimenticios": 176
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:25:43.678Z",
     "n": 176,
     "cat": {
      "alimenticios": 176
@@ -979,15 +974,6 @@
   ],
   "coopdrogaria": [
    {
-    "em": "2026-12-06T10:03:31.823Z",
-    "n": 8970,
-    "cat": {
-     "outros": 6230,
-     "higiene": 2740
-    },
-    "d50": 535
-   },
-   {
     "em": "2026-12-07T10:00:24.343Z",
     "n": 8946,
     "cat": {
@@ -1049,18 +1035,18 @@
      "higiene": 2842
     },
     "d50": 452
+   },
+   {
+    "em": "2026-12-13T10:02:43.219Z",
+    "n": 9021,
+    "cat": {
+     "outros": 6214,
+     "higiene": 2807
+    },
+    "d50": 452
    }
   ],
   "adegatrindade": [
-   {
-    "em": "2026-12-06T09:48:38.926Z",
-    "n": 96,
-    "cat": {
-     "alimenticios": 95,
-     "outros": 1
-    },
-    "d50": 0
-   },
    {
     "em": "2026-12-07T09:44:44.559Z",
     "n": 96,
@@ -1123,18 +1109,18 @@
      "outros": 1
     },
     "d50": 0
-   }
-  ],
-  "adegadublin": [
+   },
    {
-    "em": "2026-12-06T09:48:39.317Z",
-    "n": 53,
+    "em": "2026-12-13T10:25:44.002Z",
+    "n": 96,
     "cat": {
-     "alimenticios": 52,
+     "alimenticios": 95,
      "outros": 1
     },
     "d50": 0
-   },
+   }
+  ],
+  "adegadublin": [
    {
     "em": "2026-12-07T09:44:44.908Z",
     "n": 53,
@@ -1197,17 +1183,18 @@
      "outros": 1
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:25:44.421Z",
+    "n": 53,
+    "cat": {
+     "alimenticios": 52,
+     "outros": 1
+    },
+    "d50": 0
    }
   ],
   "polipet": [
-   {
-    "em": "2026-12-06T09:48:40.743Z",
-    "n": 2425,
-    "cat": {
-     "pet": 2425
-    },
-    "d50": 0
-   },
    {
     "em": "2026-12-07T09:44:45.954Z",
     "n": 2425,
@@ -1263,19 +1250,17 @@
      "pet": 2429
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:31:20.840Z",
+    "n": 2429,
+    "cat": {
+     "pet": 2429
+    },
+    "d50": 0
    }
   ],
   "clbhortifruti": [
-   {
-    "em": "2026-12-07T23:20:09.647Z",
-    "n": 253,
-    "cat": {
-     "alimenticios": 239,
-     "higiene": 5,
-     "limpeza": 9
-    },
-    "d50": 0
-   },
    {
     "em": "2026-12-08T09:50:28.873Z",
     "n": 253,
@@ -1341,6 +1326,16 @@
     "n": 274,
     "cat": {
      "alimenticios": 260,
+     "higiene": 5,
+     "limpeza": 9
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:30:23.235Z",
+    "n": 273,
+    "cat": {
+     "alimenticios": 259,
      "higiene": 5,
      "limpeza": 9
     },
@@ -1555,6 +1550,16 @@
      "higiene": 1894
     },
     "d50": 285
+   },
+   {
+    "em": "2026-12-13T10:30:21.945Z",
+    "n": 4391,
+    "cat": {
+     "farmacia": 1762,
+     "outros": 768,
+     "higiene": 1861
+    },
+    "d50": 282
    }
   ],
   "swiftlins": [
@@ -1668,6 +1673,15 @@
      "higiene": 3931
     },
     "d50": 1041
+   },
+   {
+    "em": "2026-12-13T10:00:19.964Z",
+    "n": 14767,
+    "cat": {
+     "outros": 10815,
+     "higiene": 3952
+    },
+    "d50": 1039
    }
   ],
   "mixgranel": [
@@ -1708,6 +1722,14 @@
     "n": 622,
     "cat": {
      "alimenticios": 622
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:30:23.743Z",
+    "n": 621,
+    "cat": {
+     "alimenticios": 621
     },
     "d50": 0
    }
@@ -1755,6 +1777,14 @@
    },
    {
     "em": "2026-12-12T10:24:27.348Z",
+    "n": 882,
+    "cat": {
+     "alimenticios": 882
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:30:25.624Z",
     "n": 882,
     "cat": {
      "alimenticios": 882
@@ -1810,6 +1840,14 @@
      "alimenticios": 244
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:30:26.552Z",
+    "n": 244,
+    "cat": {
+     "alimenticios": 244
+    },
+    "d50": 0
    }
   ],
   "jhoypescados": [
@@ -1847,6 +1885,14 @@
    },
    {
     "em": "2026-12-12T10:24:28.896Z",
+    "n": 14,
+    "cat": {
+     "alimenticios": 14
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:30:27.306Z",
     "n": 14,
     "cat": {
      "alimenticios": 14
@@ -1897,6 +1943,15 @@
     "cat": {
      "outros": 7364,
      "higiene": 7681
+    },
+    "d50": 519
+   },
+   {
+    "em": "2026-12-13T09:56:36.897Z",
+    "n": 15011,
+    "cat": {
+     "outros": 7361,
+     "higiene": 7650
     },
     "d50": 519
    }
@@ -1970,6 +2025,14 @@
      "alimenticios": 38
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:30:27.860Z",
+    "n": 38,
+    "cat": {
+     "alimenticios": 38
+    },
+    "d50": 0
    }
   ],
   "geladao": [
@@ -2017,6 +2080,15 @@
      "outros": 1
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:30:28.118Z",
+    "n": 12,
+    "cat": {
+     "alimenticios": 11,
+     "outros": 1
+    },
+    "d50": 0
    }
   ],
   "adegacarvalho": [
@@ -2037,6 +2109,15 @@
      "outros": 2
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:31:14.188Z",
+    "n": 126,
+    "cat": {
+     "alimenticios": 124,
+     "outros": 2
+    },
+    "d50": 0
    }
   ],
   "frukasu": [
@@ -2050,6 +2131,14 @@
    },
    {
     "em": "2026-12-12T10:24:30.173Z",
+    "n": 172,
+    "cat": {
+     "alimenticios": 172
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:30:28.487Z",
     "n": 172,
     "cat": {
      "alimenticios": 172
@@ -2075,6 +2164,15 @@
      "outros": 2
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:30:28.851Z",
+    "n": 55,
+    "cat": {
+     "alimenticios": 53,
+     "outros": 2
+    },
+    "d50": 0
    }
   ],
   "vineteria": [
@@ -2088,6 +2186,14 @@
    },
    {
     "em": "2026-12-12T10:24:31.019Z",
+    "n": 18,
+    "cat": {
+     "alimenticios": 18
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:30:29.146Z",
     "n": 18,
     "cat": {
      "alimenticios": 18
@@ -2198,6 +2304,15 @@
      "outros": 2
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:30:30.834Z",
+    "n": 121,
+    "cat": {
+     "alimenticios": 119,
+     "outros": 2
+    },
+    "d50": 0
    }
   ],
   "adegajeova": [
@@ -2224,6 +2339,14 @@
      "alimenticios": 84
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:30:31.518Z",
+    "n": 84,
+    "cat": {
+     "alimenticios": 84
+    },
+    "d50": 0
    }
   ],
   "boavista": [
@@ -2237,6 +2360,14 @@
    },
    {
     "em": "2026-12-12T10:25:22.797Z",
+    "n": 25,
+    "cat": {
+     "alimenticios": 25
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:30:31.952Z",
     "n": 25,
     "cat": {
      "alimenticios": 25
@@ -2258,6 +2389,14 @@
     "n": 85,
     "cat": {
      "alimenticios": 85
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:30:32.651Z",
+    "n": 84,
+    "cat": {
+     "alimenticios": 84
     },
     "d50": 0
    }
@@ -2286,6 +2425,14 @@
      "pet": 1399
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-13T09:56:37.651Z",
+    "n": 1395,
+    "cat": {
+     "pet": 1395
+    },
+    "d50": 0
    }
   ],
   "adegarevoada": [
@@ -2307,6 +2454,14 @@
    },
    {
     "em": "2026-12-12T16:50:24.377Z",
+    "n": 59,
+    "cat": {
+     "alimenticios": 59
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:30:33.510Z",
     "n": 59,
     "cat": {
      "alimenticios": 59
@@ -2338,6 +2493,14 @@
      "alimenticios": 273
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:30:33.710Z",
+    "n": 273,
+    "cat": {
+     "alimenticios": 273
+    },
+    "d50": 0
    }
   ],
   "adegarw": [
@@ -2359,6 +2522,14 @@
    },
    {
     "em": "2026-12-12T16:44:56.364Z",
+    "n": 60,
+    "cat": {
+     "alimenticios": 60
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:30:34.526Z",
     "n": 60,
     "cat": {
      "alimenticios": 60
@@ -2390,6 +2561,14 @@
      "alimenticios": 16
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:30:35.241Z",
+    "n": 16,
+    "cat": {
+     "alimenticios": 16
+    },
+    "d50": 0
    }
   ],
   "mercadodosdoces": [
@@ -2411,6 +2590,14 @@
    },
    {
     "em": "2026-12-12T16:50:24.434Z",
+    "n": 17,
+    "cat": {
+     "alimenticios": 17
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:30:35.303Z",
     "n": 17,
     "cat": {
      "alimenticios": 17
@@ -2445,6 +2632,15 @@
      "outros": 2
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:31:05.249Z",
+    "n": 358,
+    "cat": {
+     "alimenticios": 356,
+     "outros": 2
+    },
+    "d50": 0
    }
   ],
   "santaadega2": [
@@ -2468,6 +2664,15 @@
    },
    {
     "em": "2026-12-12T16:50:24.471Z",
+    "n": 347,
+    "cat": {
+     "alimenticios": 345,
+     "outros": 2
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:31:05.642Z",
     "n": 347,
     "cat": {
      "alimenticios": 345,
@@ -2500,6 +2705,14 @@
      "alimenticios": 373
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:31:05.680Z",
+    "n": 373,
+    "cat": {
+     "alimenticios": 373
+    },
+    "d50": 0
    }
   ],
   "atacadaorp": [
@@ -2524,6 +2737,17 @@
      "outros": 65
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:21:05.291Z",
+    "n": 6977,
+    "cat": {
+     "higiene": 1264,
+     "alimenticios": 5028,
+     "limpeza": 620,
+     "outros": 65
+    },
+    "d50": 0
    }
   ],
   "essenciasdocampo": [
@@ -2537,6 +2761,14 @@
    },
    {
     "em": "2026-12-12T17:25:38.370Z",
+    "n": 79,
+    "cat": {
+     "alimenticios": 79
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:31:14.220Z",
     "n": 79,
     "cat": {
      "alimenticios": 79
@@ -2690,7 +2922,7 @@
   }
  ],
  "redisparos": {
-  "farmacias:unimedlins": "2026-12-12T10:30:00.233Z",
+  "farmacias:unimedlins": "2026-12-13T10:35:10.039Z",
   "farmacias:estanciapet": "2026-12-12T06:01:11.035Z",
   "farmacias:pirataadega": "2026-12-12T10:30:00.233Z",
   "farmacias:nostravamos": "2026-12-12T10:30:00.233Z"
