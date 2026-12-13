@@ -1,19 +1,19 @@
 {
   "stats": {
     "ofertas-dia": {
-      "siteCount": 2432,
-      "lidos": 2432
+      "siteCount": 2364,
+      "lidos": 2364
     },
     "peixaria": {
       "siteCount": 679,
       "lidos": 400
     },
-    "acougue": {
-      "siteCount": 1581,
-      "lidos": 600
-    },
     "hortifruti": {
       "siteCount": 2361,
+      "lidos": 600
+    },
+    "acougue": {
+      "siteCount": 1581,
       "lidos": 600
     },
     "padaria": {
@@ -21,8 +21,8 @@
       "lidos": 600
     },
     "basicos-e-matinais": {
-      "siteCount": 3471,
-      "lidos": 1200
+      "siteCount": 3472,
+      "lidos": 1100
     },
     "mercearia-doce": {
       "siteCount": 7637,
@@ -49,10 +49,10 @@
       "lidos": 1800
     }
   },
-  "requests": 151,
+  "requests": 149,
   "aborted": null,
-  "seconds": 499,
-  "ofertaDia": 2432,
-  "precoBaixou": 1498,
-  "produtos": 8499
+  "seconds": 502,
+  "ofertaDia": 2364,
+  "precoBaixou": 1486,
+  "produtos": 8474
 }
