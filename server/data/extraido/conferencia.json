@@ -1,6 +1,6 @@
 {
- "geradoEm": "2026-12-13T06:21:01.740Z",
- "semente": 1846532847,
+ "geradoEm": "2026-12-13T11:53:15.885Z",
+ "semente": 1866466993,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
@@ -8,56 +8,45 @@
    "metodo": "página do produto",
    "noSite": true,
    "produtosNoSite": 3374,
-   "coletadoEm": "2026-12-13T05:48:10.738Z",
-   "loja": null,
-   "conferidos": 0,
-   "batem": 0,
+   "coletadoEm": "2026-12-13T10:58:28.871Z",
+   "loja": "Av. Barão de Mauá, 2005",
+   "conferidos": 15,
+   "batem": 15,
    "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
-   "erro": "loja errada na página do Spani (lida: nenhuma); página: \"Ir para o conteúdo principal | Ir para a navegação | Supermercados Online – Loja Virtual | Pular para conteúdo | Produtos | Contato | Atualizações do sistema | Área de injeção de componentes dinâmicos. | © 2025 Supermercados Online. Todos os direitos reservados.\"",
+   "erro": null,
    "divergencias": [],
    "inconclusivosLista": []
   },
   "Atacadão": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 6858,
-   "coletadoEm": "2026-12-13T05:49:28.021Z",
+   "produtosNoSite": 6795,
+   "coletadoEm": "2026-12-13T10:58:25.134Z",
    "loja": "Mauá Itapark",
-   "conferidos": 15,
+   "conferidos": 14,
    "batem": 14,
-   "divergentes": 1,
-   "inconclusivos": 0,
+   "divergentes": 0,
+   "inconclusivos": 1,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
+   "divergencias": [],
+   "inconclusivosLista": [
     {
-     "id": "atacadao:33547",
-     "nome": "Desodorante Leite de Colônia Tradicional 200ml",
-     "url": "https://www.atacadao.com.br/desodorante-leite-de-colonia-tradicional-frasco-com-200ml-4869-33547/p",
-     "nossoPreco": 8.45,
-     "listPrice": 9.05,
-     "condicao": "a partir de 3 un",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 9.05,
-       "rotulo": "1 unidade · R$ 9,05"
-      }
-     ],
-     "menorNaLoja": 9.05,
-     "diferencaPct": -6.6,
-     "motivo": "a loja não mostra R$ 8,45; o menor que ela mostra é R$ 9,05"
+     "id": "atacadao:9696e1a908b4",
+     "nome": "Inseticida Aerossol Proinset Multi Inseticida Frasco com 350ml",
+     "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=13g0nUWQ5wqfDSzow313CYE_8fG0yH8D4",
+     "nossoPreco": 7.49,
+     "motivo": "erro na leitura: page.goto: Download is starting"
     }
-   ],
-   "inconclusivosLista": []
+   ]
   },
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4523,
-   "coletadoEm": "2026-12-13T05:58:15.692Z",
+   "produtosNoSite": 4565,
+   "coletadoEm": "2026-12-13T11:08:41.993Z",
    "loja": "Barão de Mauá",
    "conferidos": 15,
    "batem": 15,
@@ -71,8 +60,8 @@
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8474,
-   "coletadoEm": "2026-12-13T05:35:03.291Z",
+   "produtosNoSite": 8488,
+   "coletadoEm": "2026-12-13T10:45:14.412Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -87,45 +76,22 @@
    "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
    "noSite": true,
    "produtosNoSite": 9637,
-   "coletadoEm": "2026-12-13T05:31:44.447Z",
+   "coletadoEm": "2026-12-13T10:42:12.768Z",
    "loja": "loja 1705 (06 Mauá)",
    "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "semar:7975783",
-     "nome": "Acem Bovino Reserva Friboi Miolo (Aproximadamente 500g)",
-     "url": "https://www.semarentrega.com.br/loja-06-maua/produto/acem-bovino-reserva-friboi-miolo-aproximadamente-500g",
-     "nossoPreco": 47.89,
-     "listPrice": null,
-     "condicao": "preço por kg",
-     "tipo": "menor-preco-nao-usado",
-     "precosNaLoja": [
-      {
-       "valor": 47.89,
-       "rotulo": "preço de tabela"
-      },
-      {
-       "valor": 43.9,
-       "rotulo": "promoção da loja"
-      }
-     ],
-     "menorNaLoja": 43.9,
-     "diferencaPct": 9.1,
-     "motivo": "a loja mostra R$ 43,90 (promoção da loja) e o site publica R$ 47,89"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   },
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6387,
-   "coletadoEm": "2026-12-13T05:31:34.111Z",
+   "produtosNoSite": 6386,
+   "coletadoEm": "2026-12-13T10:42:06.296Z",
    "loja": "loja 1643",
    "conferidos": 15,
    "batem": 15,
@@ -139,8 +105,8 @@
   "Drogaria São Paulo": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 5742,
-   "coletadoEm": "2026-12-12T10:24:02.307Z",
+   "produtosNoSite": 5715,
+   "coletadoEm": "2026-12-13T10:21:04.865Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
    "batem": 15,
@@ -154,60 +120,23 @@
   "Farma Conde": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 6218,
-   "coletadoEm": "2026-12-12T10:24:23.877Z",
+   "produtosNoSite": 6281,
+   "coletadoEm": "2026-12-13T10:25:42.478Z",
    "loja": "site (retirada nas lojas de Mauá)",
    "conferidos": 15,
-   "batem": 13,
-   "divergentes": 2,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "farma-conde:198267",
-     "nome": "Luftal 75mg/ml Gotas Frasco 30ml",
-     "url": "https://www.farmaconde.com.br/luftal-75mg-ml-gotas-frasco-30ml/p",
-     "nossoPreco": 53.29,
-     "listPrice": 66.55,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 51.89,
-       "rotulo": "preço (Farma Conde)"
-      }
-     ],
-     "menorNaLoja": 51.89,
-     "diferencaPct": 2.7,
-     "motivo": "a loja não mostra R$ 53,29; o menor que ela mostra é R$ 51,89"
-    },
-    {
-     "id": "farma-conde:287107",
-     "nome": "Sabonete Barra Hidratante Cloy Milk Care 80g",
-     "url": "https://www.farmaconde.com.br/sabonete-barra-hidratante-cloy-milk-care-80g/p",
-     "nossoPreco": 3.69,
-     "listPrice": 3.99,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 3.99,
-       "rotulo": "preço (Farma Conde)"
-      }
-     ],
-     "menorNaLoja": 3.99,
-     "diferencaPct": -7.5,
-     "motivo": "a loja não mostra R$ 3,69; o menor que ela mostra é R$ 3,99"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   },
   "Coop Drogaria": {
    "metodo": "simulação de retirada em cada loja (preço que o site mostra ao escolher a loja)",
    "noSite": true,
-   "produtosNoSite": 8894,
-   "coletadoEm": "2026-12-12T10:05:47.225Z",
+   "produtosNoSite": 9021,
+   "coletadoEm": "2026-12-13T10:02:43.219Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
    "batem": 15,
@@ -222,128 +151,22 @@
    "metodo": "página do produto",
    "noSite": true,
    "produtosNoSite": 8550,
-   "coletadoEm": "2026-12-13T05:42:53.964Z",
-   "loja": null,
-   "conferidos": 0,
-   "batem": 0,
+   "coletadoEm": "2026-12-13T10:53:05.525Z",
+   "loja": "Rua João Moreira da Silva, 377",
+   "conferidos": 15,
+   "batem": 15,
    "divergentes": 0,
-   "inconclusivos": 15,
+   "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": [
-    {
-     "id": "kawakami:2399",
-     "nome": "Pimentão Amarelo (aprox. 500g)",
-     "url": "https://www.kawakami.com.br/produto/2399/pimentao-amarelo-aprox-500g",
-     "nossoPreco": 20.62,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:2371",
-     "nome": "Maçã Gala (aprox. 1kg)",
-     "url": "https://www.kawakami.com.br/produto/2371/maca-gala-aprox-1kg",
-     "nossoPreco": 8.79,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:2381",
-     "nome": "Inhame (aprox. 500g)",
-     "url": "https://www.kawakami.com.br/produto/2381/inhame-aprox-500g",
-     "nossoPreco": 9.36,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:2459",
-     "nome": "Mamão Formosa Unid. (aprox. 2kg)",
-     "url": "https://www.kawakami.com.br/produto/2459/mamao-formosa-unid-aprox-2kg",
-     "nossoPreco": 8.76,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:2405",
-     "nome": "Melão Verde Sapo (aprox. 2,3kg)",
-     "url": "https://www.kawakami.com.br/produto/2405/melao-verde-sapo-aprox-23kg",
-     "nossoPreco": 6.07,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:2370",
-     "nome": "Mamão Papaya (aprox. 850g)",
-     "url": "https://www.kawakami.com.br/produto/2370/mamao-papaya-aprox-850g",
-     "nossoPreco": 8.67,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:2763",
-     "nome": "Abobrinha Paulista Verde (aprox. 1kg)",
-     "url": "https://www.kawakami.com.br/produto/2763/abobrinha-paulista-verde-aprox-1kg",
-     "nossoPreco": 1.99,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:2444",
-     "nome": "Repolho Verde (aprox. 2kg)",
-     "url": "https://www.kawakami.com.br/produto/2444/repolho-verde-aprox-2kg",
-     "nossoPreco": 4.67,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:21171",
-     "nome": "Sabonete Liq Rexona 250ml Fresh",
-     "url": "https://www.kawakami.com.br/produto/21171/sabonete-liq-rexona-250ml-fresh",
-     "nossoPreco": 16.56,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:1963",
-     "nome": "Limpador Destac Piso Laminado 750ml",
-     "url": "https://www.kawakami.com.br/produto/1963/limpador-destac-piso-laminado-750ml",
-     "nossoPreco": 22.38,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:2718",
-     "nome": "Desodorante Roll On Rexona 50ml Men Sem Perfume",
-     "url": "https://www.kawakami.com.br/produto/2718/desodorante-roll-on-rexona-50ml-men-sem-perfume",
-     "nossoPreco": 12.98,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:6019",
-     "nome": "Tintura Embelleze Maxton 1.7 Preto Azula",
-     "url": "https://www.kawakami.com.br/produto/6019/tintura-embelleze-maxton-17-preto-azula",
-     "nossoPreco": 20.79,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:19283",
-     "nome": "Creme Tratamento Novex 1kg Dorama",
-     "url": "https://www.kawakami.com.br/produto/19283/creme-tratamento-novex-1kg-dorama",
-     "nossoPreco": 36.22,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:13539",
-     "nome": "Coxinha Da Asa Copacol 1kg Bdj Cong",
-     "url": "https://www.kawakami.com.br/produto/13539/coxinha-da-asa-copacol-1kg-bdj-cong",
-     "nossoPreco": 18.39,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:19417",
-     "nome": "Bisc Waffer Ferrero Hanuta 22g",
-     "url": "https://www.kawakami.com.br/produto/19417/bisc-waffer-ferrero-hanuta-22g",
-     "nossoPreco": 4.98,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    }
-   ]
+   "inconclusivosLista": []
   },
   "Drogaria São Paulo Lins": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 4432,
-   "coletadoEm": "2026-12-12T10:29:11.871Z",
+   "produtosNoSite": 4391,
+   "coletadoEm": "2026-12-13T10:30:21.945Z",
    "loja": "site (retirada na loja de Lins)",
    "conferidos": 15,
    "batem": 15,
