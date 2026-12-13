@@ -1,10 +1,10 @@
 {
- "verificadoEm": "2026-12-13T11:37:42.830Z",
+ "verificadoEm": "2026-12-13T12:14:12.387Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Farmácia Unimed Lins",
-   "texto": "Farmácia Unimed Lins: dados coletados há 73 h"
+   "texto": "Farmácia Unimed Lins: dados coletados há 74 h"
   },
   {
    "tipo": "quantidade",
@@ -12,20 +12,12 @@
    "texto": "Adega Revoada: 59 produtos, o normal é 107"
   },
   {
-   "tipo": "conferencia",
-   "mercado": "Farma Conde",
-   "texto": "Farma Conde: mais de 10% da amostra não bate com a loja em duas conferências seguidas (13% e 13%)"
-  },
-  {
    "tipo": "coletor",
    "mercado": "Farmácia Unimed Lins",
    "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   }
  ],
- "naoConferido": [
-  "Spani: conferência com a loja falhou (0 conferidos, loja errada na página do Spani (lida: nenhuma); página: \"Ir para o conteúdo prin)",
-  "Kawakami: conferência com a loja falhou (0 conferidos)"
- ],
+ "naoConferido": [],
  "alertas": [
   {
    "chave": "conferencia|Atacadão: # da amostra não bate com a loja",
@@ -102,14 +94,14 @@
   {
    "chave": "coletor|Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-11T11:23:52.373Z",
-   "ultimo": "2026-12-13T11:37:42.830Z",
+   "ultimo": "2026-12-13T12:14:12.387Z",
    "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-13T11:37:42.830Z",
-   "texto": "Farmácia Unimed Lins: dados coletados há 73 h"
+   "ultimo": "2026-12-13T12:14:12.387Z",
+   "texto": "Farmácia Unimed Lins: dados coletados há 74 h"
   },
   {
    "chave": "social|Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar",
@@ -162,7 +154,7 @@
   {
    "chave": "quantidade|Adega Revoada: # produtos, o normal é #",
    "primeiro": "2026-12-12T16:51:27.442Z",
-   "ultimo": "2026-12-13T11:37:42.830Z",
+   "ultimo": "2026-12-13T12:14:12.387Z",
    "texto": "Adega Revoada: 59 produtos, o normal é 107"
   },
   {
@@ -174,17 +166,6 @@
  ],
  "coletas": {
   "atacadao": [
-   {
-    "em": "2026-12-09T10:54:21.577Z",
-    "n": 6633,
-    "cat": {
-     "higiene": 1132,
-     "alimenticios": 4847,
-     "limpeza": 604,
-     "outros": 50
-    },
-    "d50": 0
-   },
    {
     "em": "2026-12-10T05:43:34.355Z",
     "n": 6610,
@@ -261,19 +242,20 @@
      "outros": 50
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:58:25.134Z",
+    "n": 6634,
+    "cat": {
+     "higiene": 1159,
+     "alimenticios": 4835,
+     "limpeza": 591,
+     "outros": 49
+    },
+    "d50": 0
    }
   ],
   "spani": [
-   {
-    "em": "2026-12-09T10:52:35.355Z",
-    "n": 3323,
-    "cat": {
-     "alimenticios": 2363,
-     "higiene": 595,
-     "limpeza": 365
-    },
-    "d50": 5
-   },
    {
     "em": "2026-12-10T05:42:23.304Z",
     "n": 3324,
@@ -343,19 +325,19 @@
      "limpeza": 375
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:58:28.871Z",
+    "n": 3374,
+    "cat": {
+     "alimenticios": 2414,
+     "higiene": 585,
+     "limpeza": 375
+    },
+    "d50": 4
    }
   ],
   "coop": [
-   {
-    "em": "2026-12-10T05:57:34.556Z",
-    "n": 4395,
-    "cat": {
-     "alimenticios": 3420,
-     "higiene": 500,
-     "limpeza": 475
-    },
-    "d50": 1
-   },
    {
     "em": "2026-12-10T11:06:33.598Z",
     "n": 4455,
@@ -425,20 +407,19 @@
      "limpeza": 505
     },
     "d50": 1
+   },
+   {
+    "em": "2026-12-13T11:08:41.993Z",
+    "n": 4565,
+    "cat": {
+     "alimenticios": 3551,
+     "higiene": 509,
+     "limpeza": 505
+    },
+    "d50": 1
    }
   ],
   "nagumo": [
-   {
-    "em": "2026-12-10T05:34:41.512Z",
-    "n": 8456,
-    "cat": {
-     "alimenticios": 6000,
-     "higiene": 1450,
-     "limpeza": 849,
-     "outros": 157
-    },
-    "d50": 7
-   },
    {
     "em": "2026-12-10T10:44:44.796Z",
     "n": 8453,
@@ -515,20 +496,20 @@
      "outros": 175
     },
     "d50": 6
+   },
+   {
+    "em": "2026-12-13T10:45:14.412Z",
+    "n": 8488,
+    "cat": {
+     "alimenticios": 5980,
+     "outros": 192,
+     "higiene": 1456,
+     "limpeza": 860
+    },
+    "d50": 6
    }
   ],
   "semar": [
-   {
-    "em": "2026-12-08T05:31:42.128Z",
-    "n": 9731,
-    "cat": {
-     "alimenticios": 6206,
-     "outros": 1333,
-     "higiene": 1250,
-     "limpeza": 942
-    },
-    "d50": 2
-   },
    {
     "em": "2026-12-08T10:42:05.109Z",
     "n": 9754,
@@ -605,19 +586,20 @@
      "limpeza": 940
     },
     "d50": 4
+   },
+   {
+    "em": "2026-12-13T10:42:12.768Z",
+    "n": 9637,
+    "cat": {
+     "alimenticios": 6132,
+     "outros": 1347,
+     "higiene": 1218,
+     "limpeza": 940
+    },
+    "d50": 4
    }
   ],
   "extra": [
-   {
-    "em": "2026-12-10T05:31:36.275Z",
-    "n": 6292,
-    "cat": {
-     "alimenticios": 4689,
-     "limpeza": 894,
-     "higiene": 709
-    },
-    "d50": 21
-   },
    {
     "em": "2026-12-10T10:41:31.577Z",
     "n": 6292,
@@ -683,6 +665,16 @@
     "n": 6387,
     "cat": {
      "alimenticios": 4759,
+     "limpeza": 908,
+     "higiene": 720
+    },
+    "d50": 38
+   },
+   {
+    "em": "2026-12-13T10:42:06.296Z",
+    "n": 6386,
+    "cat": {
+     "alimenticios": 4758,
      "limpeza": 908,
      "higiene": 720
     },
@@ -913,14 +905,6 @@
   ],
   "swift": [
    {
-    "em": "2026-12-10T06:26:26.196Z",
-    "n": 946,
-    "cat": {
-     "alimenticios": 946
-    },
-    "d50": 0
-   },
-   {
     "em": "2026-12-10T11:24:25.662Z",
     "n": 946,
     "cat": {
@@ -970,6 +954,14 @@
    },
    {
     "em": "2026-12-13T06:14:38.495Z",
+    "n": 949,
+    "cat": {
+     "alimenticios": 949
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-13T11:25:45.386Z",
     "n": 949,
     "cat": {
      "alimenticios": 949
@@ -1413,20 +1405,20 @@
      "higiene": 2139
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:53:05.525Z",
+    "n": 8550,
+    "cat": {
+     "pet": 164,
+     "alimenticios": 5206,
+     "limpeza": 1042,
+     "higiene": 2138
+    },
+    "d50": 15
    }
   ],
   "amigao": [
-   {
-    "em": "2026-12-10T05:49:37.376Z",
-    "n": 6488,
-    "cat": {
-     "alimenticios": 4519,
-     "higiene": 954,
-     "pet": 515,
-     "limpeza": 500
-    },
-    "d50": 0
-   },
    {
     "em": "2026-12-10T10:58:22.342Z",
     "n": 6603,
@@ -1503,6 +1495,17 @@
      "limpeza": 526
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-13T10:58:21.596Z",
+    "n": 6556,
+    "cat": {
+     "alimenticios": 4523,
+     "higiene": 987,
+     "pet": 520,
+     "limpeza": 526
+    },
+    "d50": 0
    }
   ],
   "drogariasaopaulolins": [
@@ -1569,14 +1572,6 @@
   ],
   "swiftlins": [
    {
-    "em": "2026-12-10T06:27:27.210Z",
-    "n": 797,
-    "cat": {
-     "alimenticios": 797
-    },
-    "d50": 0
-   },
-   {
     "em": "2026-12-10T11:25:25.612Z",
     "n": 797,
     "cat": {
@@ -1626,6 +1621,14 @@
    },
    {
     "em": "2026-12-13T06:15:41.948Z",
+    "n": 792,
+    "cat": {
+     "alimenticios": 792
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-13T11:26:48.429Z",
     "n": 792,
     "cat": {
      "alimenticios": 792
@@ -2784,23 +2787,6 @@
  },
  "conferencias": [
   {
-   "em": "2026-12-09T11:56:05.612Z",
-   "pct": {
-    "Spani": 0,
-    "Atacadão": 0,
-    "Coop": 0,
-    "Nagumo": 0,
-    "Semar": 0,
-    "Extra": 0,
-    "Drogaria São Paulo": 0,
-    "Farma Conde": 0,
-    "Coop Drogaria": 0,
-    "Kawakami": 0,
-    "Drogaria São Paulo Lins": 0
-   },
-   "falhas": {}
-  },
-  {
    "em": "2026-12-10T06:33:43.572Z",
    "pct": {
     "Atacadão": 13,
@@ -2924,6 +2910,23 @@
     "Spani": "0 conferidos, loja errada na página do Spani (lida: nenhuma); página: \"Ir para o conteúdo prin",
     "Kawakami": "0 conferidos"
    }
+  },
+  {
+   "em": "2026-12-13T11:53:15.885Z",
+   "pct": {
+    "Spani": 0,
+    "Atacadão": 0,
+    "Coop": 0,
+    "Nagumo": 0,
+    "Semar": 0,
+    "Extra": 0,
+    "Drogaria São Paulo": 0,
+    "Farma Conde": 0,
+    "Coop Drogaria": 0,
+    "Kawakami": 0,
+    "Drogaria São Paulo Lins": 0
+   },
+   "falhas": {}
   }
  ],
  "redisparos": {
