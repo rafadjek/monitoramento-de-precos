@@ -1,10 +1,10 @@
 {
- "verificadoEm": "2026-12-14T10:42:10.073Z",
+ "verificadoEm": "2026-12-14T11:44:42.834Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Farmácia Unimed Lins",
-   "texto": "Farmácia Unimed Lins: dados coletados há 96 h"
+   "texto": "Farmácia Unimed Lins: dados coletados há 97 h"
   },
   {
    "tipo": "quantidade",
@@ -15,6 +15,11 @@
    "tipo": "leitura",
    "mercado": null,
    "texto": "encartes: 15 páginas ficaram sem leitura (11 download HTTP 500; 4 download HTTP 502); mercados: Bom Preço Lins, AnimaPet Lins, Bom Preço Gourmet Lins, Mercadinho Parceiro, Pet Folia Rações"
+  },
+  {
+   "tipo": "coletor",
+   "mercado": "Farmácia Unimed Lins",
+   "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   }
  ],
  "naoConferido": [
@@ -97,14 +102,14 @@
   {
    "chave": "coletor|Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-11T11:23:52.373Z",
-   "ultimo": "2026-12-14T06:46:29.833Z",
+   "ultimo": "2026-12-14T11:44:42.834Z",
    "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-14T10:42:10.073Z",
-   "texto": "Farmácia Unimed Lins: dados coletados há 96 h"
+   "ultimo": "2026-12-14T11:44:42.834Z",
+   "texto": "Farmácia Unimed Lins: dados coletados há 97 h"
   },
   {
    "chave": "social|Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar",
@@ -169,13 +174,13 @@
   {
    "chave": "leitura|encartes: # páginas ficaram sem leitura (# download HTTP #; # download HTTP #); mercados: Bom Preço Lins, AnimaPet Lins, Bom Preço Gourmet Lins, Mercadinho Parceiro, Pet Folia Rações",
    "primeiro": "2026-12-14T06:46:29.833Z",
-   "ultimo": "2026-12-14T10:42:10.073Z",
+   "ultimo": "2026-12-14T11:44:42.834Z",
    "texto": "encartes: 15 páginas ficaram sem leitura (11 download HTTP 500; 4 download HTTP 502); mercados: Bom Preço Lins, AnimaPet Lins, Bom Preço Gourmet Lins, Mercadinho Parceiro, Pet Folia Rações"
   },
   {
    "chave": "quantidade|Bom Preço Lins: # produtos, o normal é #",
    "primeiro": "2026-12-14T10:42:10.073Z",
-   "ultimo": "2026-12-14T10:42:10.073Z",
+   "ultimo": "2026-12-14T11:44:42.834Z",
    "texto": "Bom Preço Lins: 60 produtos, o normal é 85"
   }
  ],
