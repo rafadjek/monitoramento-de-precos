@@ -1,71 +1,63 @@
 {
- "geradoEm": "2026-12-14T06:21:12.838Z",
- "semente": 1932943946,
+ "geradoEm": "2026-12-14T11:51:59.765Z",
+ "semente": 1952790873,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3372,
-   "coletadoEm": "2026-12-14T05:47:57.091Z",
-   "loja": null,
-   "conferidos": 0,
-   "batem": 0,
+   "produtosNoSite": 3371,
+   "coletadoEm": "2026-12-14T10:57:37.309Z",
+   "loja": "Av. Barão de Mauá, 2005",
+   "conferidos": 15,
+   "batem": 15,
    "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
-   "erro": "loja errada na página do Spani (lida: nenhuma); página: \"Ir para o conteúdo principal | Ir para a navegação | Supermercados Online – Loja Virtual | Pular para conteúdo | Produtos | Contato | Atualizações do sistema | Área de injeção de componentes dinâmicos. | © 2025 Supermercados Online. Todos os direitos reservados.\"",
+   "erro": null,
    "divergencias": [],
    "inconclusivosLista": []
   },
   "Atacadão": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 6727,
-   "coletadoEm": "2026-12-14T05:49:16.409Z",
+   "produtosNoSite": 6622,
+   "coletadoEm": "2026-12-14T10:58:58.856Z",
    "loja": "Mauá Itapark",
-   "conferidos": 14,
-   "batem": 13,
+   "conferidos": 15,
+   "batem": 14,
    "divergentes": 1,
-   "inconclusivos": 1,
+   "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
    "divergencias": [
     {
-     "id": "atacadao:24090",
-     "nome": "Biscoito Adria Mousse Chocolate ao Leite 130g",
-     "url": "https://www.atacadao.com.br/biscoito-adria-mousse-chocolate-70732-24090/p",
-     "nossoPreco": 2.59,
-     "listPrice": 2.89,
-     "condicao": "a partir de 2 un",
+     "id": "atacadao:7127",
+     "nome": "Massa para Pastel Batiê Disco 500g",
+     "url": "https://www.atacadao.com.br/massa-para-pastel-batie-disco-pacote-com-500g-75129-7127/p",
+     "nossoPreco": 7.5,
+     "listPrice": 7.9,
+     "condicao": "a partir de 3 un",
      "tipo": "preco-diferente",
      "precosNaLoja": [
       {
-       "valor": 2.89,
-       "rotulo": "1 unidade · R$ 2,89"
+       "valor": 7.9,
+       "rotulo": "1 unidade · R$ 7,90"
       }
      ],
-     "menorNaLoja": 2.89,
-     "diferencaPct": -10.4,
-     "motivo": "a loja não mostra R$ 2,59; o menor que ela mostra é R$ 2,89"
+     "menorNaLoja": 7.9,
+     "diferencaPct": -5.1,
+     "motivo": "a loja não mostra R$ 7,50; o menor que ela mostra é R$ 7,90"
     }
    ],
-   "inconclusivosLista": [
-    {
-     "id": "atacadao:c7636d3170cc",
-     "nome": "Creme Condicionante SKALA",
-     "url": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1BoW8qZlZqBVIivhSeZGzONysv7GE1lM9",
-     "nossoPreco": 9.49,
-     "motivo": "erro na leitura: page.goto: Download is starting"
-    }
-   ]
+   "inconclusivosLista": []
   },
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4528,
-   "coletadoEm": "2026-12-14T06:00:09.131Z",
+   "produtosNoSite": 4509,
+   "coletadoEm": "2026-12-14T11:07:47.439Z",
    "loja": "Barão de Mauá",
    "conferidos": 15,
    "batem": 15,
@@ -79,23 +71,55 @@
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8362,
-   "coletadoEm": "2026-12-14T05:35:08.832Z",
+   "produtosNoSite": 8357,
+   "coletadoEm": "2026-12-14T10:44:52.299Z",
    "loja": "038-MAUA",
    "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
+   "batem": 14,
+   "divergentes": 1,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
+   "divergencias": [
+    {
+     "id": "nagumo:206388",
+     "nome": "Carne Suína Copa Lombo com Osso Fatiada",
+     "url": "https://www.nagumo.com.br/categoria/departamentos/acougue/suino/suino-refrigerado/carne-su%C3%ADna-copa-lombo-com-osso-fatiada-206388.html",
+     "nossoPreco": 19.98,
+     "listPrice": 22.98,
+     "condicao": "preço por kg",
+     "tipo": "menor-preco-nao-usado",
+     "precosNaLoja": [
+      {
+       "valor": 22.98,
+       "rotulo": "Preço baixou! De R$ 22,98"
+      },
+      {
+       "valor": 19.98,
+       "rotulo": "Por: R$ 19,98"
+      },
+      {
+       "valor": 9.99,
+       "rotulo": "Peso médio por unidade 500g R$ 9,99"
+      },
+      {
+       "valor": 19.98,
+       "rotulo": "R$ 9,99 R$ 19,98/kg",
+       "porPeso": true
+      }
+     ],
+     "menorNaLoja": 9.99,
+     "diferencaPct": 100,
+     "motivo": "a loja mostra R$ 9,99 (Peso médio por unidade 500g R$ 9,99) e o site publica R$ 19,98"
+    }
+   ],
    "inconclusivosLista": []
   },
   "Semar": {
    "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
    "noSite": true,
    "produtosNoSite": 9595,
-   "coletadoEm": "2026-12-14T05:32:00.683Z",
+   "coletadoEm": "2026-12-14T10:41:50.293Z",
    "loja": "loja 1705 (06 Mauá)",
    "conferidos": 15,
    "batem": 15,
@@ -110,79 +134,37 @@
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
    "produtosNoSite": 6311,
-   "coletadoEm": "2026-12-14T05:31:45.760Z",
+   "coletadoEm": "2026-12-14T10:41:45.086Z",
    "loja": "loja 1643",
    "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "extra:99543",
-     "nome": "Laranja Importada Granel 500g (Aprox. 2 a 3 Unid)",
-     "url": "https://www.extramercado.com.br/produto/99543/laranja-importada-granel-500g-aprox-2-a-3-unid",
-     "nossoPreco": 9.48,
-     "listPrice": null,
-     "condicao": "preço por kg; porção de aprox. 500 g por R$ 4,74",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 4.74,
-       "rotulo": "preço da loja"
-      },
-      {
-       "valor": 4.74,
-       "rotulo": "preço de venda"
-      }
-     ],
-     "menorNaLoja": 4.74,
-     "diferencaPct": 100,
-     "motivo": "a loja não mostra R$ 9,48; o menor que ela mostra é R$ 4,74"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   },
   "Drogaria São Paulo": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 5715,
-   "coletadoEm": "2026-12-13T10:21:04.865Z",
+   "produtosNoSite": 5680,
+   "coletadoEm": "2026-12-14T10:30:49.579Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "drogaria-sao-paulo:883271",
-     "nome": "Pasta de Dente Gel Carmed Fini Minhocas 70g",
-     "url": "https://www.drogariasaopaulo.com.br/pasta-de-dente-gel-carmed-fini-minhocas-70g/p",
-     "nossoPreco": 19.9,
-     "listPrice": null,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 13.08,
-       "rotulo": "preço (Drogaria São Paulo)"
-      }
-     ],
-     "menorNaLoja": 13.08,
-     "diferencaPct": 52.1,
-     "motivo": "a loja não mostra R$ 19,90; o menor que ela mostra é R$ 13,08"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   },
   "Farma Conde": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 6281,
-   "coletadoEm": "2026-12-13T10:25:42.478Z",
+   "produtosNoSite": 6273,
+   "coletadoEm": "2026-12-14T10:35:57.173Z",
    "loja": "site (retirada nas lojas de Mauá)",
    "conferidos": 15,
    "batem": 15,
@@ -196,8 +178,8 @@
   "Coop Drogaria": {
    "metodo": "simulação de retirada em cada loja (preço que o site mostra ao escolher a loja)",
    "noSite": true,
-   "produtosNoSite": 9021,
-   "coletadoEm": "2026-12-13T10:02:43.219Z",
+   "produtosNoSite": 8907,
+   "coletadoEm": "2026-12-14T10:09:21.265Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
    "batem": 15,
@@ -212,128 +194,22 @@
    "metodo": "página do produto",
    "noSite": true,
    "produtosNoSite": 8531,
-   "coletadoEm": "2026-12-14T05:42:27.282Z",
-   "loja": null,
-   "conferidos": 0,
-   "batem": 0,
+   "coletadoEm": "2026-12-14T10:52:10.865Z",
+   "loja": "Rua João Moreira da Silva, 377",
+   "conferidos": 15,
+   "batem": 15,
    "divergentes": 0,
-   "inconclusivos": 15,
+   "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": [
-    {
-     "id": "kawakami:3370",
-     "nome": "Tomate Colibri (aprox. 1kg)",
-     "url": "https://www.kawakami.com.br/produto/3370/tomate-colibri-aprox-1kg",
-     "nossoPreco": 11.37,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:2371",
-     "nome": "Maçã Gala (aprox. 1kg)",
-     "url": "https://www.kawakami.com.br/produto/2371/maca-gala-aprox-1kg",
-     "nossoPreco": 8.79,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:2401",
-     "nome": "Tomate Extra (aprox. 1kg)",
-     "url": "https://www.kawakami.com.br/produto/2401/tomate-extra-aprox-1kg",
-     "nossoPreco": 22.56,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:2437",
-     "nome": "Pimenta Doce (aprox. 500g)",
-     "url": "https://www.kawakami.com.br/produto/2437/pimenta-doce-aprox-500g",
-     "nossoPreco": 12.22,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:2378",
-     "nome": "Pera Park (aprox. 1kg)",
-     "url": "https://www.kawakami.com.br/produto/2378/pera-park-aprox-1kg",
-     "nossoPreco": 12.38,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:2433",
-     "nome": "Abobrinha Brasileira (aprox. 1kg)",
-     "url": "https://www.kawakami.com.br/produto/2433/abobrinha-brasileira-aprox-1kg",
-     "nossoPreco": 5.94,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:2395",
-     "nome": "Manga Tommy (aprox. 700g)",
-     "url": "https://www.kawakami.com.br/produto/2395/manga-tommy-aprox-700g",
-     "nossoPreco": 3.73,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:2446",
-     "nome": "Repolho Roxo (aprox. 1,5kg)",
-     "url": "https://www.kawakami.com.br/produto/2446/repolho-roxo-aprox-15kg",
-     "nossoPreco": 6.2,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:2888",
-     "nome": "Salg. Torcida 60g Bacon",
-     "url": "https://www.kawakami.com.br/produto/2888/salg-torcida-60g-bacon",
-     "nossoPreco": 3.88,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:19505",
-     "nome": "Desod. Physalis 140ml Conforto",
-     "url": "https://www.kawakami.com.br/produto/19505/desod-physalis-140ml-conforto",
-     "nossoPreco": 29.9,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:21547",
-     "nome": "Molho Salsaretti American Bur. 350g",
-     "url": "https://www.kawakami.com.br/produto/21547/molho-salsaretti-american-bur-350g",
-     "nossoPreco": 12.98,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:13335",
-     "nome": "Cerveja Burguesa 269ml Lt",
-     "url": "https://www.kawakami.com.br/produto/13335/cerveja-burguesa-269ml-lt",
-     "nossoPreco": 2.87,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:13395",
-     "nome": "Refr. Pepsi 2lt Zero",
-     "url": "https://www.kawakami.com.br/produto/13395/refr-pepsi-2lt-zero",
-     "nossoPreco": 7.99,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:8827",
-     "nome": "Caldo Maggi 35g Carne",
-     "url": "https://www.kawakami.com.br/produto/8827/caldo-maggi-35g-carne",
-     "nossoPreco": 1.94,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    },
-    {
-     "id": "kawakami:19359",
-     "nome": "100% Whey Max 900g Ref Cookies Cream",
-     "url": "https://www.kawakami.com.br/produto/19359/100-whey-max-900g-ref-cookies-cream",
-     "nossoPreco": 179.9,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    }
-   ]
+   "inconclusivosLista": []
   },
   "Drogaria São Paulo Lins": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 4391,
-   "coletadoEm": "2026-12-13T10:30:21.945Z",
+   "produtosNoSite": 4341,
+   "coletadoEm": "2026-12-14T10:40:48.463Z",
    "loja": "site (retirada na loja de Lins)",
    "conferidos": 15,
    "batem": 15,
