@@ -1,10 +1,10 @@
 {
- "verificadoEm": "2026-12-14T06:46:29.833Z",
+ "verificadoEm": "2026-12-14T10:41:26.508Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Farmácia Unimed Lins",
-   "texto": "Farmácia Unimed Lins: dados coletados há 92 h"
+   "texto": "Farmácia Unimed Lins: dados coletados há 96 h"
   },
   {
    "tipo": "quantidade",
@@ -15,11 +15,6 @@
    "tipo": "leitura",
    "mercado": null,
    "texto": "encartes: 15 páginas ficaram sem leitura (11 download HTTP 500; 4 download HTTP 502); mercados: Bom Preço Lins, AnimaPet Lins, Bom Preço Gourmet Lins, Mercadinho Parceiro, Pet Folia Rações"
-  },
-  {
-   "tipo": "coletor",
-   "mercado": "Farmácia Unimed Lins",
-   "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   }
  ],
  "naoConferido": [
@@ -108,8 +103,8 @@
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-14T06:46:29.833Z",
-   "texto": "Farmácia Unimed Lins: dados coletados há 92 h"
+   "ultimo": "2026-12-14T10:41:26.508Z",
+   "texto": "Farmácia Unimed Lins: dados coletados há 96 h"
   },
   {
    "chave": "social|Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar",
@@ -162,7 +157,7 @@
   {
    "chave": "quantidade|Adega Revoada: # produtos, o normal é #",
    "primeiro": "2026-12-12T16:51:27.442Z",
-   "ultimo": "2026-12-14T06:46:29.833Z",
+   "ultimo": "2026-12-14T10:41:26.508Z",
    "texto": "Adega Revoada: 59 produtos, o normal é 107"
   },
   {
@@ -174,7 +169,7 @@
   {
    "chave": "leitura|encartes: # páginas ficaram sem leitura (# download HTTP #; # download HTTP #); mercados: Bom Preço Lins, AnimaPet Lins, Bom Preço Gourmet Lins, Mercadinho Parceiro, Pet Folia Rações",
    "primeiro": "2026-12-14T06:46:29.833Z",
-   "ultimo": "2026-12-14T06:46:29.833Z",
+   "ultimo": "2026-12-14T10:41:26.508Z",
    "texto": "encartes: 15 páginas ficaram sem leitura (11 download HTTP 500; 4 download HTTP 502); mercados: Bom Preço Lins, AnimaPet Lins, Bom Preço Gourmet Lins, Mercadinho Parceiro, Pet Folia Rações"
   }
  ],
