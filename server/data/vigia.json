@@ -1,10 +1,10 @@
 {
- "verificadoEm": "2026-12-15T11:46:26.547Z",
+ "verificadoEm": "2026-12-15T12:48:33.257Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Farmácia Unimed Lins",
-   "texto": "Farmácia Unimed Lins: dados coletados há 121 h"
+   "texto": "Farmácia Unimed Lins: dados coletados há 122 h"
   },
   {
    "tipo": "quantidade",
@@ -86,14 +86,14 @@
   {
    "chave": "coletor|Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-11T11:23:52.373Z",
-   "ultimo": "2026-12-15T11:46:26.547Z",
+   "ultimo": "2026-12-15T12:48:33.257Z",
    "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-15T11:46:26.547Z",
-   "texto": "Farmácia Unimed Lins: dados coletados há 121 h"
+   "ultimo": "2026-12-15T12:48:33.257Z",
+   "texto": "Farmácia Unimed Lins: dados coletados há 122 h"
   },
   {
    "chave": "social|Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar",
@@ -164,19 +164,19 @@
   {
    "chave": "quantidade|Bom Preço Lins: # produtos, o normal é #",
    "primeiro": "2026-12-14T10:42:10.073Z",
-   "ultimo": "2026-12-15T11:46:26.547Z",
+   "ultimo": "2026-12-15T12:48:33.257Z",
    "texto": "Bom Preço Lins: 30 produtos, o normal é 84"
   },
   {
    "chave": "coletor|Adega Carvalho: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-15T11:33:35.589Z",
-   "ultimo": "2026-12-15T11:46:26.547Z",
+   "ultimo": "2026-12-15T12:48:33.257Z",
    "texto": "Adega Carvalho: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "coletor|Atacadão Ribeirão Pires: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-15T11:33:35.589Z",
-   "ultimo": "2026-12-15T11:46:26.547Z",
+   "ultimo": "2026-12-15T12:48:33.257Z",
    "texto": "Atacadão Ribeirão Pires: a coleta das farmácias falhou e a nova tentativa também"
   }
  ],
@@ -273,16 +273,6 @@
   ],
   "spani": [
    {
-    "em": "2026-12-11T05:47:47.615Z",
-    "n": 3316,
-    "cat": {
-     "alimenticios": 2360,
-     "higiene": 591,
-     "limpeza": 365
-    },
-    "d50": 0
-   },
-   {
     "em": "2026-12-11T10:57:45.486Z",
     "n": 3315,
     "cat": {
@@ -351,19 +341,19 @@
      "limpeza": 380
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-15T10:59:12.676Z",
+    "n": 3406,
+    "cat": {
+     "alimenticios": 2426,
+     "higiene": 600,
+     "limpeza": 380
+    },
+    "d50": 3
    }
   ],
   "coop": [
-   {
-    "em": "2026-12-11T11:08:32.879Z",
-    "n": 4495,
-    "cat": {
-     "alimenticios": 3498,
-     "higiene": 506,
-     "limpeza": 491
-    },
-    "d50": 1
-   },
    {
     "em": "2026-12-12T06:29:55.097Z",
     "n": 4483,
@@ -433,20 +423,19 @@
      "limpeza": 499
     },
     "d50": 2
+   },
+   {
+    "em": "2026-12-15T11:10:56.963Z",
+    "n": 4529,
+    "cat": {
+     "alimenticios": 3514,
+     "higiene": 505,
+     "limpeza": 510
+    },
+    "d50": 2
    }
   ],
   "nagumo": [
-   {
-    "em": "2026-12-11T10:44:52.430Z",
-    "n": 8506,
-    "cat": {
-     "alimenticios": 5998,
-     "higiene": 1473,
-     "limpeza": 864,
-     "outros": 171
-    },
-    "d50": 8
-   },
    {
     "em": "2026-12-12T06:04:56.954Z",
     "n": 8500,
@@ -521,6 +510,17 @@
      "limpeza": 870,
      "higiene": 1447,
      "outros": 92
+    },
+    "d50": 4
+   },
+   {
+    "em": "2026-12-15T10:45:47.104Z",
+    "n": 8282,
+    "cat": {
+     "alimenticios": 5863,
+     "limpeza": 870,
+     "higiene": 1447,
+     "outros": 102
     },
     "d50": 4
    }
@@ -617,16 +617,6 @@
   ],
   "extra": [
    {
-    "em": "2026-12-11T10:41:49.627Z",
-    "n": 5815,
-    "cat": {
-     "alimenticios": 4279,
-     "limpeza": 823,
-     "higiene": 713
-    },
-    "d50": 38
-   },
-   {
     "em": "2026-12-12T06:01:28.356Z",
     "n": 6516,
     "cat": {
@@ -691,6 +681,16 @@
     "n": 6357,
     "cat": {
      "alimenticios": 4733,
+     "limpeza": 909,
+     "higiene": 715
+    },
+    "d50": 32
+   },
+   {
+    "em": "2026-12-15T10:42:15.976Z",
+    "n": 6354,
+    "cat": {
+     "alimenticios": 4730,
      "limpeza": 909,
      "higiene": 715
     },
@@ -921,14 +921,6 @@
   ],
   "swift": [
    {
-    "em": "2026-12-11T11:25:29.174Z",
-    "n": 951,
-    "cat": {
-     "alimenticios": 951
-    },
-    "d50": 0
-   },
-   {
     "em": "2026-12-12T06:45:08.892Z",
     "n": 948,
     "cat": {
@@ -978,6 +970,14 @@
    },
    {
     "em": "2026-12-15T06:53:31.610Z",
+    "n": 952,
+    "cat": {
+     "alimenticios": 952
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-15T11:37:34.850Z",
     "n": 952,
     "cat": {
      "alimenticios": 952
@@ -1357,17 +1357,6 @@
   ],
   "kawakami": [
    {
-    "em": "2026-12-11T05:42:16.466Z",
-    "n": 8558,
-    "cat": {
-     "pet": 164,
-     "alimenticios": 5215,
-     "limpeza": 1042,
-     "higiene": 2137
-    },
-    "d50": 0
-   },
-   {
     "em": "2026-12-11T10:52:09.844Z",
     "n": 8558,
     "cat": {
@@ -1443,20 +1432,20 @@
      "higiene": 2136
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-15T10:53:07.557Z",
+    "n": 8576,
+    "cat": {
+     "pet": 164,
+     "alimenticios": 5235,
+     "limpeza": 1040,
+     "higiene": 2137
+    },
+    "d50": 20
    }
   ],
   "amigao": [
-   {
-    "em": "2026-12-11T10:59:39.867Z",
-    "n": 6560,
-    "cat": {
-     "alimenticios": 4538,
-     "higiene": 983,
-     "pet": 518,
-     "limpeza": 521
-    },
-    "d50": 0
-   },
    {
     "em": "2026-12-12T06:21:07.124Z",
     "n": 6603,
@@ -1531,6 +1520,17 @@
      "higiene": 969,
      "pet": 515,
      "limpeza": 521
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-15T11:00:58.198Z",
+    "n": 6522,
+    "cat": {
+     "alimenticios": 4520,
+     "higiene": 967,
+     "pet": 515,
+     "limpeza": 520
     },
     "d50": 0
    }
@@ -1619,14 +1619,6 @@
   ],
   "swiftlins": [
    {
-    "em": "2026-12-11T11:26:33.606Z",
-    "n": 799,
-    "cat": {
-     "alimenticios": 799
-    },
-    "d50": 0
-   },
-   {
     "em": "2026-12-12T06:46:09.435Z",
     "n": 794,
     "cat": {
@@ -1679,6 +1671,14 @@
     "n": 790,
     "cat": {
      "alimenticios": 790
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-15T11:38:40.350Z",
+    "n": 789,
+    "cat": {
+     "alimenticios": 789
     },
     "d50": 0
    }
