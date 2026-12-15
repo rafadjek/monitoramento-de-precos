@@ -1,10 +1,10 @@
 {
- "verificadoEm": "2026-12-14T12:11:49.525Z",
+ "verificadoEm": "2026-12-15T07:50:25.530Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Farmácia Unimed Lins",
-   "texto": "Farmácia Unimed Lins: dados coletados há 98 h"
+   "texto": "Farmácia Unimed Lins: dados coletados há 117 h"
   },
   {
    "tipo": "quantidade",
@@ -19,18 +19,6 @@
  ],
  "naoConferido": [],
  "alertas": [
-  {
-   "chave": "conferencia|Atacadão: # da amostra não bate com a loja",
-   "primeiro": "2026-12-01T02:36:57.317Z",
-   "ultimo": "2026-12-01T02:36:57.317Z",
-   "texto": "Atacadão: 33% da amostra não bate com a loja"
-  },
-  {
-   "chave": "categoria|Nagumo, outros: # produtos, o normal é #",
-   "primeiro": "2026-12-01T05:31:07.828Z",
-   "ultimo": "2026-12-01T05:31:07.828Z",
-   "texto": "Nagumo, outros: 163 produtos, o normal é 249"
-  },
   {
    "chave": "conferencia|Coop: # da amostra não bate com a loja",
    "primeiro": "2026-12-01T05:31:07.828Z",
@@ -94,14 +82,14 @@
   {
    "chave": "coletor|Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-11T11:23:52.373Z",
-   "ultimo": "2026-12-14T12:11:49.525Z",
+   "ultimo": "2026-12-15T07:50:25.530Z",
    "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-14T12:11:49.525Z",
-   "texto": "Farmácia Unimed Lins: dados coletados há 98 h"
+   "ultimo": "2026-12-15T07:50:25.530Z",
+   "texto": "Farmácia Unimed Lins: dados coletados há 117 h"
   },
   {
    "chave": "social|Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar",
@@ -172,7 +160,7 @@
   {
    "chave": "quantidade|Bom Preço Lins: # produtos, o normal é #",
    "primeiro": "2026-12-14T10:42:10.073Z",
-   "ultimo": "2026-12-14T12:11:49.525Z",
+   "ultimo": "2026-12-15T07:50:25.530Z",
    "texto": "Bom Preço Lins: 60 produtos, o normal é 85"
   }
  ],
@@ -269,16 +257,6 @@
   ],
   "spani": [
    {
-    "em": "2026-12-10T15:04:24.545Z",
-    "n": 3319,
-    "cat": {
-     "alimenticios": 2362,
-     "higiene": 592,
-     "limpeza": 365
-    },
-    "d50": 5
-   },
-   {
     "em": "2026-12-11T05:47:47.615Z",
     "n": 3316,
     "cat": {
@@ -347,19 +325,19 @@
      "limpeza": 375
     },
     "d50": 4
+   },
+   {
+    "em": "2026-12-15T05:47:56.643Z",
+    "n": 3406,
+    "cat": {
+     "alimenticios": 2426,
+     "higiene": 600,
+     "limpeza": 380
+    },
+    "d50": 0
    }
   ],
   "coop": [
-   {
-    "em": "2026-12-11T05:56:56.648Z",
-    "n": 4441,
-    "cat": {
-     "alimenticios": 3457,
-     "higiene": 501,
-     "limpeza": 483
-    },
-    "d50": 1
-   },
    {
     "em": "2026-12-11T11:08:32.879Z",
     "n": 4495,
@@ -429,20 +407,19 @@
      "limpeza": 500
     },
     "d50": 1
+   },
+   {
+    "em": "2026-12-15T05:58:53.919Z",
+    "n": 4471,
+    "cat": {
+     "alimenticios": 3475,
+     "higiene": 497,
+     "limpeza": 499
+    },
+    "d50": 2
    }
   ],
   "nagumo": [
-   {
-    "em": "2026-12-11T05:34:39.013Z",
-    "n": 8494,
-    "cat": {
-     "higiene": 1473,
-     "alimenticios": 6000,
-     "limpeza": 864,
-     "outros": 157
-    },
-    "d50": 8
-   },
    {
     "em": "2026-12-11T10:44:52.430Z",
     "n": 8506,
@@ -519,6 +496,17 @@
      "outros": 155
     },
     "d50": 5
+   },
+   {
+    "em": "2026-12-15T05:34:58.164Z",
+    "n": 8279,
+    "cat": {
+     "alimenticios": 5870,
+     "limpeza": 870,
+     "higiene": 1447,
+     "outros": 92
+    },
+    "d50": 4
    }
   ],
   "semar": [
@@ -613,16 +601,6 @@
   ],
   "extra": [
    {
-    "em": "2026-12-11T05:31:34.002Z",
-    "n": 5805,
-    "cat": {
-     "alimenticios": 4269,
-     "limpeza": 823,
-     "higiene": 713
-    },
-    "d50": 38
-   },
-   {
     "em": "2026-12-11T10:41:49.627Z",
     "n": 5815,
     "cat": {
@@ -691,6 +669,16 @@
      "higiene": 719
     },
     "d50": 38
+   },
+   {
+    "em": "2026-12-15T05:31:41.850Z",
+    "n": 6357,
+    "cat": {
+     "alimenticios": 4733,
+     "limpeza": 909,
+     "higiene": 715
+    },
+    "d50": 32
    }
   ],
   "drogariasaopaulo": [
@@ -917,14 +905,6 @@
   ],
   "swift": [
    {
-    "em": "2026-12-11T06:45:01.263Z",
-    "n": 951,
-    "cat": {
-     "alimenticios": 951
-    },
-    "d50": 0
-   },
-   {
     "em": "2026-12-11T11:25:29.174Z",
     "n": 951,
     "cat": {
@@ -977,6 +957,14 @@
     "n": 949,
     "cat": {
      "alimenticios": 949
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-15T06:53:31.610Z",
+    "n": 952,
+    "cat": {
+     "alimenticios": 952
     },
     "d50": 0
    }
@@ -1353,17 +1341,6 @@
   ],
   "kawakami": [
    {
-    "em": "2026-12-10T14:57:36.065Z",
-    "n": 8551,
-    "cat": {
-     "pet": 164,
-     "alimenticios": 5204,
-     "limpeza": 1043,
-     "higiene": 2140
-    },
-    "d50": 9
-   },
-   {
     "em": "2026-12-11T05:42:16.466Z",
     "n": 8558,
     "cat": {
@@ -1439,20 +1416,20 @@
      "higiene": 2137
     },
     "d50": 15
+   },
+   {
+    "em": "2026-12-15T05:41:55.196Z",
+    "n": 8576,
+    "cat": {
+     "pet": 164,
+     "alimenticios": 5236,
+     "limpeza": 1040,
+     "higiene": 2136
+    },
+    "d50": 0
    }
   ],
   "amigao": [
-   {
-    "em": "2026-12-11T05:50:15.035Z",
-    "n": 6565,
-    "cat": {
-     "alimenticios": 4541,
-     "higiene": 983,
-     "pet": 520,
-     "limpeza": 521
-    },
-    "d50": 0
-   },
    {
     "em": "2026-12-11T10:59:39.867Z",
     "n": 6560,
@@ -1527,6 +1504,17 @@
      "higiene": 976,
      "pet": 515,
      "limpeza": 519
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-15T05:52:35.806Z",
+    "n": 6522,
+    "cat": {
+     "alimenticios": 4517,
+     "higiene": 969,
+     "pet": 515,
+     "limpeza": 521
     },
     "d50": 0
    }
@@ -1605,14 +1593,6 @@
   ],
   "swiftlins": [
    {
-    "em": "2026-12-11T06:46:02.517Z",
-    "n": 799,
-    "cat": {
-     "alimenticios": 799
-    },
-    "d50": 0
-   },
-   {
     "em": "2026-12-11T11:26:33.606Z",
     "n": 799,
     "cat": {
@@ -1665,6 +1645,14 @@
     "n": 792,
     "cat": {
      "alimenticios": 792
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-15T06:54:33.159Z",
+    "n": 790,
+    "cat": {
+     "alimenticios": 790
     },
     "d50": 0
    }
