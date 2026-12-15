@@ -1,15 +1,30 @@
 {
- "verificadoEm": "2026-12-15T10:41:48.142Z",
+ "verificadoEm": "2026-12-15T11:33:35.589Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Farmácia Unimed Lins",
-   "texto": "Farmácia Unimed Lins: dados coletados há 120 h"
+   "texto": "Farmácia Unimed Lins: dados coletados há 121 h"
   },
   {
    "tipo": "quantidade",
    "mercado": "Bom Preço Lins",
    "texto": "Bom Preço Lins: 30 produtos, o normal é 84"
+  },
+  {
+   "tipo": "coletor",
+   "mercado": "Adega Carvalho",
+   "texto": "Adega Carvalho: a coleta das farmácias falhou e a nova tentativa também"
+  },
+  {
+   "tipo": "coletor",
+   "mercado": "Farmácia Unimed Lins",
+   "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
+  },
+  {
+   "tipo": "coletor",
+   "mercado": "Atacadão Ribeirão Pires",
+   "texto": "Atacadão Ribeirão Pires: a coleta das farmácias falhou e a nova tentativa também"
   }
  ],
  "naoConferido": [],
@@ -71,14 +86,14 @@
   {
    "chave": "coletor|Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-11T11:23:52.373Z",
-   "ultimo": "2026-12-15T07:50:25.530Z",
+   "ultimo": "2026-12-15T11:33:35.589Z",
    "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-15T10:41:48.142Z",
-   "texto": "Farmácia Unimed Lins: dados coletados há 120 h"
+   "ultimo": "2026-12-15T11:33:35.589Z",
+   "texto": "Farmácia Unimed Lins: dados coletados há 121 h"
   },
   {
    "chave": "social|Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar",
@@ -149,8 +164,20 @@
   {
    "chave": "quantidade|Bom Preço Lins: # produtos, o normal é #",
    "primeiro": "2026-12-14T10:42:10.073Z",
-   "ultimo": "2026-12-15T10:41:48.142Z",
+   "ultimo": "2026-12-15T11:33:35.589Z",
    "texto": "Bom Preço Lins: 30 produtos, o normal é 84"
+  },
+  {
+   "chave": "coletor|Adega Carvalho: a coleta das farmácias falhou e a nova tentativa também",
+   "primeiro": "2026-12-15T11:33:35.589Z",
+   "ultimo": "2026-12-15T11:33:35.589Z",
+   "texto": "Adega Carvalho: a coleta das farmácias falhou e a nova tentativa também"
+  },
+  {
+   "chave": "coletor|Atacadão Ribeirão Pires: a coleta das farmácias falhou e a nova tentativa também",
+   "primeiro": "2026-12-15T11:33:35.589Z",
+   "ultimo": "2026-12-15T11:33:35.589Z",
+   "texto": "Atacadão Ribeirão Pires: a coleta das farmácias falhou e a nova tentativa também"
   }
  ],
  "coletas": {
