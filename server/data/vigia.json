@@ -1,10 +1,10 @@
 {
- "verificadoEm": "2026-12-16T07:14:35.876Z",
+ "verificadoEm": "2026-12-16T07:35:29.238Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Atacadão",
-   "texto": "Atacadão: dados coletados há 44 h"
+   "texto": "Atacadão: dados coletados há 45 h"
   },
   {
    "tipo": "idade",
@@ -34,7 +34,7 @@
   {
    "tipo": "sem-conferencia",
    "mercado": null,
-   "texto": "conferência com as lojas sem resultado novo há 43 h"
+   "texto": "conferência com as lojas sem resultado novo há 44 h"
   },
   {
    "tipo": "coletor",
@@ -93,7 +93,7 @@
   {
    "chave": "idade|Semar: dados coletados há # h",
    "primeiro": "2026-12-09T17:37:13.793Z",
-   "ultimo": "2026-12-16T07:14:35.876Z",
+   "ultimo": "2026-12-16T07:35:29.238Z",
    "texto": "Semar: dados coletados há 45 h"
   },
   {
@@ -105,13 +105,13 @@
   {
    "chave": "coletor|Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-11T11:23:52.373Z",
-   "ultimo": "2026-12-16T07:14:35.876Z",
+   "ultimo": "2026-12-16T07:35:29.238Z",
    "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-16T07:14:35.876Z",
+   "ultimo": "2026-12-16T07:35:29.238Z",
    "texto": "Farmácia Unimed Lins: dados coletados há 141 h"
   },
   {
@@ -183,44 +183,44 @@
   {
    "chave": "quantidade|Bom Preço Lins: # produtos, o normal é #",
    "primeiro": "2026-12-14T10:42:10.073Z",
-   "ultimo": "2026-12-16T07:14:35.876Z",
+   "ultimo": "2026-12-16T07:35:29.238Z",
    "texto": "Bom Preço Lins: 30 produtos, o normal é 84"
   },
   {
    "chave": "coletor|Adega Carvalho: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-15T11:33:35.589Z",
-   "ultimo": "2026-12-16T07:14:35.876Z",
+   "ultimo": "2026-12-16T07:35:29.238Z",
    "texto": "Adega Carvalho: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "coletor|Atacadão Ribeirão Pires: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-15T11:33:35.589Z",
-   "ultimo": "2026-12-16T07:14:35.876Z",
+   "ultimo": "2026-12-16T07:35:29.238Z",
    "texto": "Atacadão Ribeirão Pires: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Atacadão: dados coletados há # h",
    "primeiro": "2026-12-16T07:14:35.876Z",
-   "ultimo": "2026-12-16T07:14:35.876Z",
-   "texto": "Atacadão: dados coletados há 44 h"
+   "ultimo": "2026-12-16T07:35:29.238Z",
+   "texto": "Atacadão: dados coletados há 45 h"
   },
   {
    "chave": "idade|Atacadão Ribeirão Pires: dados coletados há # h",
    "primeiro": "2026-12-16T07:14:35.876Z",
-   "ultimo": "2026-12-16T07:14:35.876Z",
+   "ultimo": "2026-12-16T07:35:29.238Z",
    "texto": "Atacadão Ribeirão Pires: dados coletados há 45 h"
   },
   {
    "chave": "idade|Adega Carvalho: dados coletados há # h",
    "primeiro": "2026-12-16T07:14:35.876Z",
-   "ultimo": "2026-12-16T07:14:35.876Z",
+   "ultimo": "2026-12-16T07:35:29.238Z",
    "texto": "Adega Carvalho: dados coletados há 45 h"
   },
   {
    "chave": "sem-conferencia|conferência com as lojas sem resultado novo há # h",
    "primeiro": "2026-12-16T07:14:35.876Z",
-   "ultimo": "2026-12-16T07:14:35.876Z",
-   "texto": "conferência com as lojas sem resultado novo há 43 h"
+   "ultimo": "2026-12-16T07:35:29.238Z",
+   "texto": "conferência com as lojas sem resultado novo há 44 h"
   }
  ],
  "coletas": {
