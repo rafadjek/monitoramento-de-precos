@@ -1,14 +1,14 @@
 {
- "geradoEm": "2026-12-14T11:51:59.765Z",
- "semente": 1952790873,
+ "geradoEm": "2026-12-16T11:49:10.300Z",
+ "semente": 2125421408,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3371,
-   "coletadoEm": "2026-12-14T10:57:37.309Z",
+   "produtosNoSite": 3400,
+   "coletadoEm": "2026-12-16T10:58:44.587Z",
    "loja": "Av. Barão de Mauá, 2005",
    "conferidos": 15,
    "batem": 15,
@@ -20,35 +20,21 @@
    "inconclusivosLista": []
   },
   "Atacadão": {
-   "metodo": "página do produto",
-   "noSite": true,
-   "produtosNoSite": 6622,
-   "coletadoEm": "2026-12-14T10:58:58.856Z",
-   "loja": "Mauá Itapark",
-   "conferidos": 15,
-   "batem": 14,
+   "metodo": null,
+   "noSite": false,
+   "produtosNoSite": 0,
+   "coletadoEm": null,
+   "loja": null,
+   "conferidos": 0,
+   "batem": 0,
    "divergentes": 1,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
    "divergencias": [
     {
-     "id": "atacadao:7127",
-     "nome": "Massa para Pastel Batiê Disco 500g",
-     "url": "https://www.atacadao.com.br/massa-para-pastel-batie-disco-pacote-com-500g-75129-7127/p",
-     "nossoPreco": 7.5,
-     "listPrice": 7.9,
-     "condicao": "a partir de 3 un",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 7.9,
-       "rotulo": "1 unidade · R$ 7,90"
-      }
-     ],
-     "menorNaLoja": 7.9,
-     "diferencaPct": -5.1,
-     "motivo": "a loja não mostra R$ 7,50; o menor que ela mostra é R$ 7,90"
+     "tipo": "mercado-fora-do-site",
+     "motivo": "Atacadão não aparece nos dados publicados (app/public/data); a coleta falhou ou o mercado foi retirado"
     }
    ],
    "inconclusivosLista": []
@@ -56,8 +42,8 @@
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4509,
-   "coletadoEm": "2026-12-14T11:07:47.439Z",
+   "produtosNoSite": 4617,
+   "coletadoEm": "2026-12-16T11:09:59.440Z",
    "loja": "Barão de Mauá",
    "conferidos": 15,
    "batem": 15,
@@ -71,8 +57,8 @@
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8357,
-   "coletadoEm": "2026-12-14T10:44:52.299Z",
+   "produtosNoSite": 8395,
+   "coletadoEm": "2026-12-16T10:45:41.622Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 14,
@@ -82,59 +68,64 @@
    "erro": null,
    "divergencias": [
     {
-     "id": "nagumo:206388",
-     "nome": "Carne Suína Copa Lombo com Osso Fatiada",
-     "url": "https://www.nagumo.com.br/categoria/departamentos/acougue/suino/suino-refrigerado/carne-su%C3%ADna-copa-lombo-com-osso-fatiada-206388.html",
-     "nossoPreco": 19.98,
-     "listPrice": 22.98,
+     "id": "nagumo:963",
+     "nome": "Presunto Sem Capa Seara",
+     "url": "https://www.nagumo.com.br/categoria/departamentos/frios-e-laticinios/refrigerados/embutidos-e-defumados/presunto-sem-capa-seara-963.html",
+     "nossoPreco": 24.9,
+     "listPrice": 44.9,
      "condicao": "preço por kg",
      "tipo": "menor-preco-nao-usado",
      "precosNaLoja": [
       {
-       "valor": 22.98,
-       "rotulo": "Preço baixou! De R$ 22,98"
+       "valor": 44.9,
+       "rotulo": "Preço baixou! De R$ 44,90"
       },
       {
-       "valor": 19.98,
-       "rotulo": "Por: R$ 19,98"
+       "valor": 24.9,
+       "rotulo": "Por: R$ 24,90"
       },
       {
-       "valor": 9.99,
-       "rotulo": "Peso médio por unidade 500g R$ 9,99"
+       "valor": 4.98,
+       "rotulo": "Peso médio por unidade 200g R$ 4,98"
       },
       {
-       "valor": 19.98,
-       "rotulo": "R$ 9,99 R$ 19,98/kg",
+       "valor": 24.9,
+       "rotulo": "R$ 4,98 R$ 24,90/kg",
        "porPeso": true
       }
      ],
-     "menorNaLoja": 9.99,
-     "diferencaPct": 100,
-     "motivo": "a loja mostra R$ 9,99 (Peso médio por unidade 500g R$ 9,99) e o site publica R$ 19,98"
+     "menorNaLoja": 4.98,
+     "diferencaPct": 400,
+     "motivo": "a loja mostra R$ 4,98 (Peso médio por unidade 200g R$ 4,98) e o site publica R$ 24,90"
     }
    ],
    "inconclusivosLista": []
   },
   "Semar": {
-   "metodo": "API da loja (busca oSuper, loja 06 Mauá)",
-   "noSite": true,
-   "produtosNoSite": 9595,
-   "coletadoEm": "2026-12-14T10:41:50.293Z",
-   "loja": "loja 1705 (06 Mauá)",
-   "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
+   "metodo": null,
+   "noSite": false,
+   "produtosNoSite": 0,
+   "coletadoEm": null,
+   "loja": null,
+   "conferidos": 0,
+   "batem": 0,
+   "divergentes": 1,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
+   "divergencias": [
+    {
+     "tipo": "mercado-fora-do-site",
+     "motivo": "Semar não aparece nos dados publicados (app/public/data); a coleta falhou ou o mercado foi retirado"
+    }
+   ],
    "inconclusivosLista": []
   },
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6311,
-   "coletadoEm": "2026-12-14T10:41:45.086Z",
+   "produtosNoSite": 6297,
+   "coletadoEm": "2026-12-16T10:42:25.629Z",
    "loja": "loja 1643",
    "conferidos": 15,
    "batem": 15,
@@ -148,8 +139,8 @@
   "Drogaria São Paulo": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 5680,
-   "coletadoEm": "2026-12-14T10:30:49.579Z",
+   "produtosNoSite": 5702,
+   "coletadoEm": "2026-12-16T10:22:19.135Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
    "batem": 15,
@@ -163,8 +154,8 @@
   "Farma Conde": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 6273,
-   "coletadoEm": "2026-12-14T10:35:57.173Z",
+   "produtosNoSite": 6178,
+   "coletadoEm": "2026-12-16T10:26:44.533Z",
    "loja": "site (retirada nas lojas de Mauá)",
    "conferidos": 15,
    "batem": 15,
@@ -178,8 +169,8 @@
   "Coop Drogaria": {
    "metodo": "simulação de retirada em cada loja (preço que o site mostra ao escolher a loja)",
    "noSite": true,
-   "produtosNoSite": 8907,
-   "coletadoEm": "2026-12-14T10:09:21.265Z",
+   "produtosNoSite": 9017,
+   "coletadoEm": "2026-12-16T10:04:00.250Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
    "batem": 15,
@@ -193,8 +184,8 @@
   "Kawakami": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8531,
-   "coletadoEm": "2026-12-14T10:52:10.865Z",
+   "produtosNoSite": 8627,
+   "coletadoEm": "2026-12-16T10:53:04.345Z",
    "loja": "Rua João Moreira da Silva, 377",
    "conferidos": 15,
    "batem": 15,
@@ -208,17 +199,44 @@
   "Drogaria São Paulo Lins": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 4341,
-   "coletadoEm": "2026-12-14T10:40:48.463Z",
+   "produtosNoSite": 4393,
+   "coletadoEm": "2026-12-16T10:31:14.202Z",
    "loja": "site (retirada na loja de Lins)",
-   "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
-   "inconclusivos": 0,
+   "conferidos": 14,
+   "batem": 13,
+   "divergentes": 1,
+   "inconclusivos": 1,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
-   "inconclusivosLista": []
+   "divergencias": [
+    {
+     "id": "drogaria-sao-paulo-lins:179159",
+     "nome": "Tinta de Cabelo Wella Koleston 28 Preto Azulado",
+     "url": "https://www.drogariasaopaulo.com.br/tintura-koleston-28-preto-azulado/p",
+     "nossoPreco": 27.9,
+     "listPrice": 32.99,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 23.9,
+       "rotulo": "preço (Drogaria São Paulo)"
+      }
+     ],
+     "menorNaLoja": 23.9,
+     "diferencaPct": 16.7,
+     "motivo": "a loja não mostra R$ 27,90; o menor que ela mostra é R$ 23,90"
+    }
+   ],
+   "inconclusivosLista": [
+    {
+     "id": "drogaria-sao-paulo-lins:190829",
+     "nome": "Fosfato Sódico de Prednisolona 3mg Genérico Biosintética 60ml Solução Oral",
+     "url": "https://www.drogariasaopaulo.com.br/prednisolona-3mg-biosintetica-60ml/p",
+     "nossoPreco": 13.59,
+     "motivo": "API respondeu HTTP 500"
+    }
+   ]
   }
  }
 }
