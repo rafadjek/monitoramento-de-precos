@@ -1,6 +1,6 @@
 {
- "geradoEm": "2026-12-18T07:02:28.307Z",
- "semente": 133535768,
+ "geradoEm": "2026-12-18T11:53:57.537Z",
+ "semente": 151024998,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
@@ -8,7 +8,7 @@
    "metodo": "página do produto",
    "noSite": true,
    "produtosNoSite": 3438,
-   "coletadoEm": "2026-12-18T05:48:57.949Z",
+   "coletadoEm": "2026-12-18T10:59:22.439Z",
    "loja": "Av. Barão de Mauá, 2005",
    "conferidos": 15,
    "batem": 15,
@@ -42,8 +42,8 @@
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4552,
-   "coletadoEm": "2026-12-18T05:59:17.195Z",
+   "produtosNoSite": 4601,
+   "coletadoEm": "2026-12-18T11:09:27.124Z",
    "loja": "Barão de Mauá",
    "conferidos": 15,
    "batem": 15,
@@ -57,8 +57,8 @@
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8410,
-   "coletadoEm": "2026-12-18T05:35:13.781Z",
+   "produtosNoSite": 8475,
+   "coletadoEm": "2026-12-18T10:45:43.384Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -92,8 +92,8 @@
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6375,
-   "coletadoEm": "2026-12-18T05:31:46.424Z",
+   "produtosNoSite": 6372,
+   "coletadoEm": "2026-12-18T10:42:20.580Z",
    "loja": "loja 1643",
    "conferidos": 15,
    "batem": 15,
@@ -107,53 +107,98 @@
   "Drogaria São Paulo": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 5702,
-   "coletadoEm": "2026-12-17T10:18:15.087Z",
+   "produtosNoSite": 5696,
+   "coletadoEm": "2026-12-18T10:21:02.417Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
+   "batem": 12,
+   "divergentes": 3,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
+   "divergencias": [
+    {
+     "id": "drogaria-sao-paulo:785792",
+     "nome": "Creme Facial Uniformizador Nívea Beleza Radiante 7 em 1 100g",
+     "url": "https://www.drogariasaopaulo.com.br/creme-facial-nivea-beleza-radiante-pele-negra-100g/p",
+     "nossoPreco": 31.9,
+     "listPrice": 39.99,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 29.99,
+       "rotulo": "preço (Drogaria São Paulo)"
+      }
+     ],
+     "menorNaLoja": 29.99,
+     "diferencaPct": 6.4,
+     "motivo": "a loja não mostra R$ 31,90; o menor que ela mostra é R$ 29,99"
+    },
+    {
+     "id": "drogaria-sao-paulo:726443",
+     "nome": "Desodorante em Barra Antitranspirante Old Spice Amadeirado Masculino 50g",
+     "url": "https://www.drogariasaopaulo.com.br/desodorante-em-barra-antitranspirante-old-spice-protecao-epica-lenha-50g/p",
+     "nossoPreco": 23.19,
+     "listPrice": 23.99,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 23.09,
+       "rotulo": "preço (Drogaria São Paulo)"
+      }
+     ],
+     "menorNaLoja": 23.09,
+     "diferencaPct": 0.4,
+     "motivo": "a loja não mostra R$ 23,19; o menor que ela mostra é R$ 23,09"
+    },
+    {
+     "id": "drogaria-sao-paulo:805807",
+     "nome": "Desodorante Aerossol Nívea Pearl&Beauty Antitranspirante 48h 200ml",
+     "url": "https://www.drogariasaopaulo.com.br/desodorante-aerossol-nivea-pearl-beauty-antitranspirante-150ml/p",
+     "nossoPreco": 18.9,
+     "listPrice": 22.59,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 16.59,
+       "rotulo": "preço (Drogaria São Paulo)"
+      }
+     ],
+     "menorNaLoja": 16.59,
+     "diferencaPct": 13.9,
+     "motivo": "a loja não mostra R$ 18,90; o menor que ela mostra é R$ 16,59"
+    }
+   ],
    "inconclusivosLista": []
   },
   "Farma Conde": {
-   "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
-   "noSite": true,
-   "produtosNoSite": 6178,
-   "coletadoEm": "2026-12-16T10:26:44.533Z",
-   "loja": "site (retirada nas lojas de Mauá)",
+   "metodo": null,
+   "noSite": false,
+   "produtosNoSite": 0,
+   "coletadoEm": null,
+   "loja": null,
    "conferidos": 0,
    "batem": 0,
-   "divergentes": 0,
-   "inconclusivos": 2,
-   "bloqueado": true,
+   "divergentes": 1,
+   "inconclusivos": 0,
+   "bloqueado": false,
    "erro": null,
-   "divergencias": [],
-   "inconclusivosLista": [
+   "divergencias": [
     {
-     "id": "farma-conde:28175",
-     "nome": "Dersani Hidrogel Alginato Frasco 85g",
-     "url": "https://www.farmaconde.com.br/dersani-hidrogel-alginato-frasco-85g/p",
-     "nossoPreco": 85.89,
-     "motivo": "bloqueado pela loja (HTTP 403)"
-    },
-    {
-     "id": "farma-conde:826024",
-     "nome": "Cristalin Colírio Frasco 15ml",
-     "url": "https://www.farmaconde.com.br/cristalin-colirio-frasco-15ml/p",
-     "nossoPreco": 14.5,
-     "motivo": "bloqueado pela loja (HTTP 403)"
+     "tipo": "mercado-fora-do-site",
+     "motivo": "Farma Conde não aparece nos dados publicados (app/public/data); a coleta falhou ou o mercado foi retirado"
     }
-   ]
+   ],
+   "inconclusivosLista": []
   },
   "Coop Drogaria": {
    "metodo": "simulação de retirada em cada loja (preço que o site mostra ao escolher a loja)",
    "noSite": true,
-   "produtosNoSite": 9065,
-   "coletadoEm": "2026-12-17T10:06:49.905Z",
+   "produtosNoSite": 9185,
+   "coletadoEm": "2026-12-18T10:07:43.759Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
    "batem": 15,
@@ -167,8 +212,8 @@
   "Kawakami": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8640,
-   "coletadoEm": "2026-12-18T05:43:33.056Z",
+   "produtosNoSite": 8639,
+   "coletadoEm": "2026-12-18T10:53:44.290Z",
    "loja": "Rua João Moreira da Silva, 377",
    "conferidos": 15,
    "batem": 15,
@@ -182,16 +227,35 @@
   "Drogaria São Paulo Lins": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 4390,
-   "coletadoEm": "2026-12-17T10:15:25.059Z",
+   "produtosNoSite": 4378,
+   "coletadoEm": "2026-12-18T10:16:42.916Z",
    "loja": "site (retirada na loja de Lins)",
    "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
+   "batem": 14,
+   "divergentes": 1,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
+   "divergencias": [
+    {
+     "id": "drogaria-sao-paulo-lins:814946",
+     "nome": "Esmalte Secante Risqué Care Express 8ml",
+     "url": "https://www.drogariasaopaulo.com.br/esmalte-secante-risque-care-express-8ml/p",
+     "nossoPreco": 10.99,
+     "listPrice": 11.99,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 11.09,
+       "rotulo": "preço (Drogaria São Paulo)"
+      }
+     ],
+     "menorNaLoja": 11.09,
+     "diferencaPct": -0.9,
+     "motivo": "a loja não mostra R$ 10,99; o menor que ela mostra é R$ 11,09"
+    }
+   ],
    "inconclusivosLista": []
   }
  }
