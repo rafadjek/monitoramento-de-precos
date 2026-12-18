@@ -1,14 +1,14 @@
 {
- "geradoEm": "2026-12-17T12:18:05.745Z",
- "semente": 66073206,
+ "geradoEm": "2026-12-18T07:02:28.307Z",
+ "semente": 133535768,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3439,
-   "coletadoEm": "2026-12-17T10:58:32.831Z",
+   "produtosNoSite": 3438,
+   "coletadoEm": "2026-12-18T05:48:57.949Z",
    "loja": "Av. Barão de Mauá, 2005",
    "conferidos": 15,
    "batem": 15,
@@ -42,8 +42,8 @@
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4559,
-   "coletadoEm": "2026-12-17T11:08:35.821Z",
+   "produtosNoSite": 4552,
+   "coletadoEm": "2026-12-18T05:59:17.195Z",
    "loja": "Barão de Mauá",
    "conferidos": 15,
    "batem": 15,
@@ -57,51 +57,16 @@
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8460,
-   "coletadoEm": "2026-12-17T10:45:47.019Z",
+   "produtosNoSite": 8410,
+   "coletadoEm": "2026-12-18T05:35:13.781Z",
    "loja": "038-MAUA",
    "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "nagumo:15172",
-     "nome": "Linguiça Toscana Frimesa",
-     "url": "https://www.nagumo.com.br/categoria/departamentos/frios-e-laticinios/refrigerados/embutidos-e-defumados/lingui%C3%A7a-toscana-frimesa-15172.html",
-     "nossoPreco": 11.98,
-     "listPrice": 21.98,
-     "condicao": "preço por kg",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 6.49,
-       "rotulo": "Peso médio por unidade 500g R$ 6,49"
-      },
-      {
-       "valor": 5.99,
-       "rotulo": "R$ 6,49 R$ 5,99"
-      },
-      {
-       "valor": 11.98,
-       "rotulo": "Com Cartão Nagumo: R$ 11,98/kg",
-       "cartaoDaLoja": true,
-       "porPeso": true
-      },
-      {
-       "valor": 12.98,
-       "rotulo": "Sem Cartão Nagumo: R$ 12,98/kg",
-       "cartaoDaLoja": true,
-       "porPeso": true
-      }
-     ],
-     "menorNaLoja": 5.99,
-     "diferencaPct": 100,
-     "motivo": "a loja não mostra R$ 11,98; o menor que ela mostra é R$ 5,99"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   },
   "Semar": {
@@ -127,8 +92,8 @@
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6272,
-   "coletadoEm": "2026-12-17T10:42:39.352Z",
+   "produtosNoSite": 6375,
+   "coletadoEm": "2026-12-18T05:31:46.424Z",
    "loja": "loja 1643",
    "conferidos": 15,
    "batem": 15,
@@ -163,115 +128,24 @@
    "conferidos": 0,
    "batem": 0,
    "divergentes": 0,
-   "inconclusivos": 15,
-   "bloqueado": false,
+   "inconclusivos": 2,
+   "bloqueado": true,
    "erro": null,
    "divergencias": [],
    "inconclusivosLista": [
     {
-     "id": "farma-conde:168716",
-     "nome": "Oxalato de Escitalopram 20mg/ml Eurofarma Genérico Gotas Frasco 15ml",
-     "url": "https://www.farmaconde.com.br/oxalato-de-escitalopram-20mg-ml-eurofarma-generico-gotas-frasco-15ml/p",
-     "nossoPreco": 56.89,
-     "motivo": "API respondeu HTTP 406"
+     "id": "farma-conde:28175",
+     "nome": "Dersani Hidrogel Alginato Frasco 85g",
+     "url": "https://www.farmaconde.com.br/dersani-hidrogel-alginato-frasco-85g/p",
+     "nossoPreco": 85.89,
+     "motivo": "bloqueado pela loja (HTTP 403)"
     },
     {
-     "id": "farma-conde:299401",
-     "nome": "Flexsim Colágeno Tipo II 40mg 30 Cápsulas",
-     "url": "https://www.farmaconde.com.br/flexsim-colageno-tipo-ii-40mg-30-capsulas/p",
-     "nossoPreco": 90.59,
-     "motivo": "API respondeu HTTP 406"
-    },
-    {
-     "id": "farma-conde:169508",
-     "nome": "Albistin 25.000UI/g Creme Vaginal 60g + 14 Aplicadores",
-     "url": "https://www.farmaconde.com.br/albistin-25-000ui-g-creme-vaginal-60g---14-aplicadores/p",
-     "nossoPreco": 28.29,
-     "motivo": "API respondeu HTTP 406"
-    },
-    {
-     "id": "farma-conde:165761",
-     "nome": "Montelair 5mg Caixa 30 Comprimidos Mastigáveis",
-     "url": "https://www.farmaconde.com.br/montelair-5mg-caixa-30-comprimidos-mastigaveis/p",
-     "nossoPreco": 63.79,
-     "motivo": "API respondeu HTTP 406"
-    },
-    {
-     "id": "farma-conde:155077",
-     "nome": "Dorflex Analgésico e Relaxante Muscular 10 comprimidos",
-     "url": "https://www.farmaconde.com.br/dorflex-blister-10-comprimidos-155077-7891058002916/p",
-     "nossoPreco": 6.79,
-     "motivo": "API respondeu HTTP 406"
-    },
-    {
-     "id": "farma-conde:796821",
-     "nome": "Amoxicilina 400mg Eurofarma Genérico Suspensão Frasco 100ml",
-     "url": "https://www.farmaconde.com.br/amoxicilina-400mg-eurofarma-generico-suspensao-frasco-100ml/p",
-     "nossoPreco": 30.59,
-     "motivo": "API respondeu HTTP 406"
-    },
-    {
-     "id": "farma-conde:285018",
-     "nome": "Protetor Diário Intimus com Indicador de Troca 80 Unidades",
-     "url": "https://www.farmaconde.com.br/protetor-diario-intimus-com-indicador-de-troca-80-unidades/p",
-     "nossoPreco": 27.89,
-     "motivo": "API respondeu HTTP 406"
-    },
-    {
-     "id": "farma-conde:188235",
-     "nome": "Amoxicilina 500mg + Clavulanato de Potássio 125mg Sandoz Genérico Caixa 12 Comprimidos",
-     "url": "https://www.farmaconde.com.br/amoxicilina-500mg---clavulanato-de-potassio-125mg-sandoz-generico-caixa-12-comprimidos/p",
-     "nossoPreco": 60.89,
-     "motivo": "API respondeu HTTP 406"
-    },
-    {
-     "id": "farma-conde:284843",
-     "nome": "Desodorante Rexona Aerossol Masculino Clinical Intense Fresh 91g",
-     "url": "https://www.farmaconde.com.br/desodorante-rexona-aerossol-masculino-clinical-intense-fresh-91g/p",
-     "nossoPreco": 20.49,
-     "motivo": "API respondeu HTTP 406"
-    },
-    {
-     "id": "farma-conde:300026",
-     "nome": "Loção Hidratante Banho a Banho Amêndoas e Pistache 400ml",
-     "url": "https://www.farmaconde.com.br/locao-hidratante-banho-a-banho-amendoas-e-pistache-400ml/p",
-     "nossoPreco": 18.89,
-     "motivo": "API respondeu HTTP 406"
-    },
-    {
-     "id": "farma-conde:279307",
-     "nome": "Sorox Sabor Uva Frasco 550ml",
-     "url": "https://www.farmaconde.com.br/sorox-sabor-uva-frasco-550ml/p",
-     "nossoPreco": 13.89,
-     "motivo": "API respondeu HTTP 406"
-    },
-    {
-     "id": "farma-conde:299293",
-     "nome": "Desodorante Antitranspirante Old Spice Twist Stick Gel Vip Masculino 80g",
-     "url": "https://www.farmaconde.com.br/desodorante-antitranspirante-old-spice-twist-stick-gel-vip-masculino-80g/p",
-     "nossoPreco": 24.99,
-     "motivo": "API respondeu HTTP 406"
-    },
-    {
-     "id": "farma-conde:168179",
-     "nome": "Bala Mastigavel Fruittella Morango 40g",
-     "url": "https://www.farmaconde.com.br/bala-mastigavel-fruittella-morango-40g/p",
-     "nossoPreco": 3.99,
-     "motivo": "API respondeu HTTP 406"
-    },
-    {
-     "id": "farma-conde:892794",
-     "nome": "Traqueia para Inalador Ultrassônico",
-     "url": "https://www.farmaconde.com.br/traqueia-para-inalador-ultrassonico/p",
-     "nossoPreco": 52.99,
-     "motivo": "API respondeu HTTP 406"
-    },
-    {
-     "id": "farma-conde:286260",
-     "nome": "Patrulha Canina Livro Passatempos Animais Ciranda Cultural",
-     "url": "https://www.farmaconde.com.br/patrulha-canina-livro-passatempos-animais-ciranda-cultural/p",
-     "nossoPreco": 12.99,
-     "motivo": "API respondeu HTTP 406"
+     "id": "farma-conde:826024",
+     "nome": "Cristalin Colírio Frasco 15ml",
+     "url": "https://www.farmaconde.com.br/cristalin-colirio-frasco-15ml/p",
+     "nossoPreco": 14.5,
+     "motivo": "bloqueado pela loja (HTTP 403)"
     }
    ]
   },
@@ -293,134 +167,17 @@
   "Kawakami": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8650,
-   "coletadoEm": "2026-12-17T10:53:03.933Z",
+   "produtosNoSite": 8640,
+   "coletadoEm": "2026-12-18T05:43:33.056Z",
    "loja": "Rua João Moreira da Silva, 377",
-   "conferidos": 14,
-   "batem": 8,
-   "divergentes": 6,
-   "inconclusivos": 1,
+   "conferidos": 15,
+   "batem": 15,
+   "divergentes": 0,
+   "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "kawakami:20839",
-     "nome": "Bisc Recheado Glub 100g Chocolate",
-     "url": "https://www.kawakami.com.br/produto/20839/bisc-recheado-glub-100g-chocolate",
-     "nossoPreco": 1.09,
-     "listPrice": 1.38,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 1.38,
-       "rotulo": "Adicionar a lista R$ 1,38"
-      }
-     ],
-     "menorNaLoja": 1.38,
-     "diferencaPct": -21,
-     "motivo": "a loja não mostra R$ 1,09; o menor que ela mostra é R$ 1,38"
-    },
-    {
-     "id": "kawakami:3985",
-     "nome": "Creme Skala 1kg Sou Mais Cachos",
-     "url": "https://www.kawakami.com.br/produto/3985/creme-skala-1kg-sou-mais-cachos",
-     "nossoPreco": 10.98,
-     "listPrice": 18.2,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 18.2,
-       "rotulo": "Adicionar a lista R$ 18,20"
-      }
-     ],
-     "menorNaLoja": 18.2,
-     "diferencaPct": -39.7,
-     "motivo": "a loja não mostra R$ 10,98; o menor que ela mostra é R$ 18,20"
-    },
-    {
-     "id": "kawakami:2915",
-     "nome": "Detergente Minuano 500ml Coco",
-     "url": "https://www.kawakami.com.br/produto/2915/detergente-minuano-500ml-coco",
-     "nossoPreco": 1.98,
-     "listPrice": 2.88,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 2.88,
-       "rotulo": "Adicionar a lista R$ 2,88"
-      }
-     ],
-     "menorNaLoja": 2.88,
-     "diferencaPct": -31.2,
-     "motivo": "a loja não mostra R$ 1,98; o menor que ela mostra é R$ 2,88"
-    },
-    {
-     "id": "kawakami:4985",
-     "nome": "Gelatina Apti 20g Maracuja",
-     "url": "https://www.kawakami.com.br/produto/4985/gelatina-apti-20g-maracuja",
-     "nossoPreco": 1.25,
-     "listPrice": 1.98,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 1.98,
-       "rotulo": "Adicionar a lista R$ 1,98"
-      }
-     ],
-     "menorNaLoja": 1.98,
-     "diferencaPct": -36.9,
-     "motivo": "a loja não mostra R$ 1,25; o menor que ela mostra é R$ 1,98"
-    },
-    {
-     "id": "kawakami:11115",
-     "nome": "Sabonete Dove 90g Erva Doce/camom",
-     "url": "https://www.kawakami.com.br/produto/11115/sabonete-dove-90g-erva-docecamom",
-     "nossoPreco": 3.99,
-     "listPrice": 6.68,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 6.68,
-       "rotulo": "Adicionar a lista R$ 6,68"
-      }
-     ],
-     "menorNaLoja": 6.68,
-     "diferencaPct": -40.3,
-     "motivo": "a loja não mostra R$ 3,99; o menor que ela mostra é R$ 6,68"
-    },
-    {
-     "id": "kawakami:17402",
-     "nome": "Mac. Panco Lamen 85g Hot Gal. Baiana",
-     "url": "https://www.kawakami.com.br/produto/17402/mac-panco-lamen-85g-hot-gal-baiana",
-     "nossoPreco": 1.69,
-     "listPrice": 1.99,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 1.99,
-       "rotulo": "Adicionar a lista R$ 1,99"
-      }
-     ],
-     "menorNaLoja": 1.99,
-     "diferencaPct": -15.1,
-     "motivo": "a loja não mostra R$ 1,69; o menor que ela mostra é R$ 1,99"
-    }
-   ],
-   "inconclusivosLista": [
-    {
-     "id": "kawakami:17819",
-     "nome": "Creme P/pentear Niely Gold 500ml Hidratacao",
-     "url": "https://www.kawakami.com.br/produto/17819/creme-ppentear-niely-gold-500ml-hidratacao",
-     "nossoPreco": 34.39,
-     "motivo": "página sem a loja de retirada (não dá para saber de qual loja é o preço)"
-    }
-   ]
+   "divergencias": [],
+   "inconclusivosLista": []
   },
   "Drogaria São Paulo Lins": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
