@@ -1,35 +1,35 @@
 {
- "verificadoEm": "2026-12-18T19:22:47.978Z",
+ "verificadoEm": "2026-12-19T07:16:39.899Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Atacadão",
-   "texto": "Atacadão: dados coletados há 104 h"
+   "texto": "Atacadão: dados coletados há 116 h"
   },
   {
    "tipo": "idade",
    "mercado": "Atacadão Ribeirão Pires",
-   "texto": "Atacadão Ribeirão Pires: dados coletados há 105 h"
+   "texto": "Atacadão Ribeirão Pires: dados coletados há 117 h"
   },
   {
    "tipo": "idade",
    "mercado": "Semar",
-   "texto": "Semar: dados coletados há 105 h"
+   "texto": "Semar: dados coletados há 117 h"
   },
   {
    "tipo": "idade",
    "mercado": "Farma Conde",
-   "texto": "Farma Conde: dados coletados há 57 h"
+   "texto": "Farma Conde: dados coletados há 69 h"
   },
   {
    "tipo": "idade",
    "mercado": "Adega Carvalho",
-   "texto": "Adega Carvalho: dados coletados há 105 h"
+   "texto": "Adega Carvalho: dados coletados há 117 h"
   },
   {
    "tipo": "idade",
    "mercado": "Farmácia Unimed Lins",
-   "texto": "Farmácia Unimed Lins: dados coletados há 201 h"
+   "texto": "Farmácia Unimed Lins: dados coletados há 213 h"
   },
   {
    "tipo": "sem-conferencia",
@@ -67,7 +67,10 @@
    "texto": "Atacadão Ribeirão Pires: a coleta das farmácias falhou e a nova tentativa também"
   }
  ],
- "naoConferido": [],
+ "naoConferido": [
+  "Spani: conferência com a loja falhou (0 conferidos, loja bloqueou)",
+  "Kawakami: conferência com a loja falhou (0 conferidos, loja bloqueou)"
+ ],
  "alertas": [
   {
    "chave": "encarte|Carne e Cia Lins: # imagens de encarte lidas e nenhuma oferta encontrada",
@@ -84,8 +87,8 @@
   {
    "chave": "idade|Semar: dados coletados há # h",
    "primeiro": "2026-12-09T17:37:13.793Z",
-   "ultimo": "2026-12-18T19:22:47.978Z",
-   "texto": "Semar: dados coletados há 105 h"
+   "ultimo": "2026-12-19T07:16:39.899Z",
+   "texto": "Semar: dados coletados há 117 h"
   },
   {
    "chave": "idade|Kawakami: dados coletados há # h",
@@ -96,14 +99,14 @@
   {
    "chave": "coletor|Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-11T11:23:52.373Z",
-   "ultimo": "2026-12-18T19:22:47.978Z",
+   "ultimo": "2026-12-19T07:16:39.899Z",
    "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-18T19:22:47.978Z",
-   "texto": "Farmácia Unimed Lins: dados coletados há 201 h"
+   "ultimo": "2026-12-19T07:16:39.899Z",
+   "texto": "Farmácia Unimed Lins: dados coletados há 213 h"
   },
   {
    "chave": "social|Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar",
@@ -180,32 +183,32 @@
   {
    "chave": "coletor|Adega Carvalho: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-15T11:33:35.589Z",
-   "ultimo": "2026-12-18T19:22:47.978Z",
+   "ultimo": "2026-12-19T07:16:39.899Z",
    "texto": "Adega Carvalho: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "coletor|Atacadão Ribeirão Pires: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-15T11:33:35.589Z",
-   "ultimo": "2026-12-18T19:22:47.978Z",
+   "ultimo": "2026-12-19T07:16:39.899Z",
    "texto": "Atacadão Ribeirão Pires: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Atacadão: dados coletados há # h",
    "primeiro": "2026-12-16T07:14:35.876Z",
-   "ultimo": "2026-12-18T19:22:47.978Z",
-   "texto": "Atacadão: dados coletados há 104 h"
+   "ultimo": "2026-12-19T07:16:39.899Z",
+   "texto": "Atacadão: dados coletados há 116 h"
   },
   {
    "chave": "idade|Atacadão Ribeirão Pires: dados coletados há # h",
    "primeiro": "2026-12-16T07:14:35.876Z",
-   "ultimo": "2026-12-18T19:22:47.978Z",
-   "texto": "Atacadão Ribeirão Pires: dados coletados há 105 h"
+   "ultimo": "2026-12-19T07:16:39.899Z",
+   "texto": "Atacadão Ribeirão Pires: dados coletados há 117 h"
   },
   {
    "chave": "idade|Adega Carvalho: dados coletados há # h",
    "primeiro": "2026-12-16T07:14:35.876Z",
-   "ultimo": "2026-12-18T19:22:47.978Z",
-   "texto": "Adega Carvalho: dados coletados há 105 h"
+   "ultimo": "2026-12-19T07:16:39.899Z",
+   "texto": "Adega Carvalho: dados coletados há 117 h"
   },
   {
    "chave": "sem-conferencia|conferência com as lojas sem resultado novo há # h",
@@ -216,32 +219,32 @@
   {
    "chave": "sem-conferencia|Atacadão: conferência com a loja falhou duas vezes seguidas (# conferidos)",
    "primeiro": "2026-12-17T07:00:33.020Z",
-   "ultimo": "2026-12-18T19:22:47.978Z",
+   "ultimo": "2026-12-19T07:16:39.899Z",
    "texto": "Atacadão: conferência com a loja falhou duas vezes seguidas (0 conferidos)"
   },
   {
    "chave": "sem-conferencia|Semar: conferência com a loja falhou duas vezes seguidas (# conferidos)",
    "primeiro": "2026-12-17T07:00:33.020Z",
-   "ultimo": "2026-12-18T19:22:47.978Z",
+   "ultimo": "2026-12-19T07:16:39.899Z",
    "texto": "Semar: conferência com a loja falhou duas vezes seguidas (0 conferidos)"
   },
   {
    "chave": "coletor|Farma Conde: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-17T11:25:27.613Z",
-   "ultimo": "2026-12-18T19:22:47.978Z",
+   "ultimo": "2026-12-19T07:16:39.899Z",
    "texto": "Farma Conde: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "sem-conferencia|Farma Conde: conferência com a loja falhou duas vezes seguidas (# conferidos)",
    "primeiro": "2026-12-17T12:36:43.653Z",
-   "ultimo": "2026-12-18T19:22:47.978Z",
+   "ultimo": "2026-12-19T07:16:39.899Z",
    "texto": "Farma Conde: conferência com a loja falhou duas vezes seguidas (0 conferidos)"
   },
   {
    "chave": "idade|Farma Conde: dados coletados há # h",
    "primeiro": "2026-12-17T19:28:29.927Z",
-   "ultimo": "2026-12-18T19:22:47.978Z",
-   "texto": "Farma Conde: dados coletados há 57 h"
+   "ultimo": "2026-12-19T07:16:39.899Z",
+   "texto": "Farma Conde: dados coletados há 69 h"
   },
   {
    "chave": "sem-conferencia|Farma Conde: conferência com a loja falhou duas vezes seguidas (# conferidos, loja bloqueou)",
@@ -343,16 +346,6 @@
   ],
   "spani": [
    {
-    "em": "2026-12-15T05:47:56.643Z",
-    "n": 3406,
-    "cat": {
-     "alimenticios": 2426,
-     "higiene": 600,
-     "limpeza": 380
-    },
-    "d50": 0
-   },
-   {
     "em": "2026-12-15T10:59:12.676Z",
     "n": 3406,
     "cat": {
@@ -421,19 +414,19 @@
      "limpeza": 380
     },
     "d50": 8
+   },
+   {
+    "em": "2026-12-19T05:48:33.357Z",
+    "n": 3423,
+    "cat": {
+     "alimenticios": 2427,
+     "higiene": 616,
+     "limpeza": 380
+    },
+    "d50": 0
    }
   ],
   "coop": [
-   {
-    "em": "2026-12-15T05:58:53.919Z",
-    "n": 4471,
-    "cat": {
-     "alimenticios": 3475,
-     "higiene": 497,
-     "limpeza": 499
-    },
-    "d50": 2
-   },
    {
     "em": "2026-12-15T11:10:56.963Z",
     "n": 4529,
@@ -503,20 +496,19 @@
      "limpeza": 526
     },
     "d50": 1
+   },
+   {
+    "em": "2026-12-19T05:57:37.304Z",
+    "n": 4597,
+    "cat": {
+     "alimenticios": 3553,
+     "higiene": 513,
+     "limpeza": 531
+    },
+    "d50": 1
    }
   ],
   "nagumo": [
-   {
-    "em": "2026-12-15T05:34:58.164Z",
-    "n": 8279,
-    "cat": {
-     "alimenticios": 5870,
-     "limpeza": 870,
-     "higiene": 1447,
-     "outros": 92
-    },
-    "d50": 4
-   },
    {
     "em": "2026-12-15T10:45:47.104Z",
     "n": 8282,
@@ -593,6 +585,17 @@
      "limpeza": 859
     },
     "d50": 18
+   },
+   {
+    "em": "2026-12-19T05:34:59.057Z",
+    "n": 8605,
+    "cat": {
+     "alimenticios": 6051,
+     "outros": 206,
+     "higiene": 1476,
+     "limpeza": 872
+    },
+    "d50": 20
    }
   ],
   "semar": [
@@ -687,16 +690,6 @@
   ],
   "extra": [
    {
-    "em": "2026-12-15T05:31:41.850Z",
-    "n": 6357,
-    "cat": {
-     "alimenticios": 4733,
-     "limpeza": 909,
-     "higiene": 715
-    },
-    "d50": 32
-   },
-   {
     "em": "2026-12-15T10:42:15.976Z",
     "n": 6354,
     "cat": {
@@ -765,6 +758,16 @@
      "higiene": 721
     },
     "d50": 29
+   },
+   {
+    "em": "2026-12-19T05:31:37.252Z",
+    "n": 6320,
+    "cat": {
+     "alimenticios": 4706,
+     "limpeza": 898,
+     "higiene": 716
+    },
+    "d50": 28
    }
   ],
   "drogariasaopaulo": [
@@ -991,14 +994,6 @@
   ],
   "swift": [
    {
-    "em": "2026-12-15T06:53:31.610Z",
-    "n": 952,
-    "cat": {
-     "alimenticios": 952
-    },
-    "d50": 0
-   },
-   {
     "em": "2026-12-15T11:37:34.850Z",
     "n": 952,
     "cat": {
@@ -1051,6 +1046,14 @@
     "n": 947,
     "cat": {
      "alimenticios": 947
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-19T06:56:17.963Z",
+    "n": 934,
+    "cat": {
+     "alimenticios": 934
     },
     "d50": 0
    }
@@ -1427,17 +1430,6 @@
   ],
   "kawakami": [
    {
-    "em": "2026-12-15T05:41:55.196Z",
-    "n": 8576,
-    "cat": {
-     "pet": 164,
-     "alimenticios": 5236,
-     "limpeza": 1040,
-     "higiene": 2136
-    },
-    "d50": 0
-   },
-   {
     "em": "2026-12-15T10:53:07.557Z",
     "n": 8576,
     "cat": {
@@ -1513,20 +1505,20 @@
      "higiene": 2143
     },
     "d50": 7
+   },
+   {
+    "em": "2026-12-19T05:43:55.187Z",
+    "n": 8655,
+    "cat": {
+     "pet": 164,
+     "alimenticios": 5289,
+     "limpeza": 1058,
+     "higiene": 2144
+    },
+    "d50": 0
    }
   ],
   "amigao": [
-   {
-    "em": "2026-12-15T05:52:35.806Z",
-    "n": 6522,
-    "cat": {
-     "alimenticios": 4517,
-     "higiene": 969,
-     "pet": 515,
-     "limpeza": 521
-    },
-    "d50": 0
-   },
    {
     "em": "2026-12-15T11:00:58.198Z",
     "n": 6522,
@@ -1601,6 +1593,17 @@
      "higiene": 980,
      "pet": 516,
      "limpeza": 510
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-19T05:48:28.123Z",
+    "n": 6564,
+    "cat": {
+     "alimenticios": 4563,
+     "higiene": 980,
+     "pet": 514,
+     "limpeza": 507
     },
     "d50": 0
    }
@@ -1689,14 +1692,6 @@
   ],
   "swiftlins": [
    {
-    "em": "2026-12-15T06:54:33.159Z",
-    "n": 790,
-    "cat": {
-     "alimenticios": 790
-    },
-    "d50": 0
-   },
-   {
     "em": "2026-12-15T11:38:40.350Z",
     "n": 789,
     "cat": {
@@ -1749,6 +1744,14 @@
     "n": 776,
     "cat": {
      "alimenticios": 776
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-19T06:57:16.024Z",
+    "n": 760,
+    "cat": {
+     "alimenticios": 760
     },
     "d50": 0
    }
@@ -3651,23 +3654,6 @@
  },
  "conferencias": [
   {
-   "em": "2026-12-13T11:53:15.885Z",
-   "pct": {
-    "Spani": 0,
-    "Atacadão": 0,
-    "Coop": 0,
-    "Nagumo": 0,
-    "Semar": 0,
-    "Extra": 0,
-    "Drogaria São Paulo": 0,
-    "Farma Conde": 0,
-    "Coop Drogaria": 0,
-    "Kawakami": 0,
-    "Drogaria São Paulo Lins": 0
-   },
-   "falhas": {}
-  },
-  {
    "em": "2026-12-14T06:21:12.838Z",
    "pct": {
     "Atacadão": 7,
@@ -3790,6 +3776,24 @@
     "Atacadão": "0 conferidos",
     "Semar": "0 conferidos",
     "Farma Conde": "0 conferidos"
+   }
+  },
+  {
+   "em": "2026-12-19T07:00:00.382Z",
+   "pct": {
+    "Coop": 0,
+    "Nagumo": 0,
+    "Extra": 7,
+    "Drogaria São Paulo": 7,
+    "Coop Drogaria": 0,
+    "Drogaria São Paulo Lins": 7
+   },
+   "falhas": {
+    "Spani": "0 conferidos, loja bloqueou",
+    "Atacadão": "0 conferidos",
+    "Semar": "0 conferidos",
+    "Farma Conde": "0 conferidos",
+    "Kawakami": "0 conferidos, loja bloqueou"
    }
   }
  ],
