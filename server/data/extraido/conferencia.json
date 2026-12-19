@@ -1,6 +1,6 @@
 {
- "geradoEm": "2026-12-19T07:00:00.382Z",
- "semente": 219787843,
+ "geradoEm": "2026-12-19T12:13:55.153Z",
+ "semente": 238622614,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
@@ -8,7 +8,7 @@
    "metodo": "página do produto",
    "noSite": true,
    "produtosNoSite": 3423,
-   "coletadoEm": "2026-12-19T05:48:33.357Z",
+   "coletadoEm": "2026-12-19T10:58:53.987Z",
    "loja": null,
    "conferidos": 0,
    "batem": 0,
@@ -19,17 +19,17 @@
    "divergencias": [],
    "inconclusivosLista": [
     {
-     "id": "spani:12904",
-     "nome": "Tomate Kg",
-     "url": "https://www.spanionline.com.br/produto/12904/tomate-kg",
-     "nossoPreco": 21.09,
+     "id": "spani:15377",
+     "nome": "Maionese Hemmer 500g Tradicional",
+     "url": "https://www.spanionline.com.br/produto/15377/maionese-hemmer-500g-tradicional",
+     "nossoPreco": 7.59,
      "motivo": "bloqueado pela loja (HTTP 403)"
     },
     {
-     "id": "spani:3659",
-     "nome": "Isotônico Gatorade 500ml Tangerina",
-     "url": "https://www.spanionline.com.br/produto/3659/isotonico-gatorade-500ml-tangerina",
-     "nossoPreco": 5.49,
+     "id": "spani:12952",
+     "nome": "Fralda Babysec Ultrasec Mega Galinha Pintadinha Xg 30 Unidades",
+     "url": "https://www.spanionline.com.br/produto/12952/fralda-babysec-ultrasec-mega-galinha-pintadinha-xg-30-unidades",
+     "nossoPreco": 36.9,
      "motivo": "bloqueado pela loja (HTTP 403)"
     }
    ]
@@ -57,38 +57,23 @@
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4597,
-   "coletadoEm": "2026-12-19T05:57:37.304Z",
+   "produtosNoSite": 4643,
+   "coletadoEm": "2026-12-19T11:08:18.911Z",
    "loja": "Barão de Mauá",
-   "conferidos": 13,
-   "batem": 13,
+   "conferidos": 15,
+   "batem": 15,
    "divergentes": 0,
-   "inconclusivos": 2,
+   "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": [
-    {
-     "id": "coop:40905511",
-     "nome": "Manteiga sem Sal Scala 200g",
-     "url": "https://www.coopsupermercado.com.br/manteiga-sem-sal-scala-200g-s/p",
-     "nossoPreco": 12.79,
-     "motivo": "bloco do produto não encontrado na página"
-    },
-    {
-     "id": "coop:40938512",
-     "nome": "Amaciante Concentrado Verão Tropical Downy 500ml",
-     "url": "https://www.coopsupermercado.com.br/amaciante-concentrado-verao-tropical-downy-500ml/p",
-     "nossoPreco": 14.39,
-     "motivo": "bloco do produto não encontrado na página"
-    }
-   ]
+   "inconclusivosLista": []
   },
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8605,
-   "coletadoEm": "2026-12-19T05:34:59.057Z",
+   "produtosNoSite": 8599,
+   "coletadoEm": "2026-12-19T10:45:16.407Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -122,82 +107,31 @@
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6320,
-   "coletadoEm": "2026-12-19T05:31:37.252Z",
+   "produtosNoSite": 6318,
+   "coletadoEm": "2026-12-19T10:41:54.411Z",
    "loja": "loja 1643",
    "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "extra:71370",
-     "nome": "Detergente Líquido de Limão QUALITÁ 500ml",
-     "url": "https://www.extramercado.com.br/produto/71370/detergente-liquido-de-limao-qualita-500ml",
-     "nossoPreco": 2.32,
-     "listPrice": 2.79,
-     "condicao": "cada levando 6 (leve 6 pague 5)",
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 2.79,
-       "rotulo": "preço da loja"
-      },
-      {
-       "valor": 2.79,
-       "rotulo": "preço de venda"
-      },
-      {
-       "valor": 2.33,
-       "rotulo": "leve 6 pague 5 (preço de cada)"
-      },
-      {
-       "valor": 2.51,
-       "rotulo": "promoção (preço de cada)",
-       "cartaoDaLoja": true
-      }
-     ],
-     "menorNaLoja": 2.33,
-     "diferencaPct": -0.4,
-     "motivo": "a loja não mostra R$ 2,32; o menor que ela mostra é R$ 2,33"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   },
   "Drogaria São Paulo": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 5696,
-   "coletadoEm": "2026-12-18T10:21:02.417Z",
+   "produtosNoSite": 5713,
+   "coletadoEm": "2026-12-19T10:22:20.582Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "drogaria-sao-paulo:904554",
-     "nome": "Shampoo Vult Glow Acid Reparação 350ml",
-     "url": "https://www.drogariasaopaulo.com.br/shampoo-vult-glow-acid-reparacao-350ml/p",
-     "nossoPreco": 24.59,
-     "listPrice": 24.99,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 24.29,
-       "rotulo": "preço (Drogaria São Paulo)"
-      }
-     ],
-     "menorNaLoja": 24.29,
-     "diferencaPct": 1.2,
-     "motivo": "a loja não mostra R$ 24,59; o menor que ela mostra é R$ 24,29"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   },
   "Farma Conde": {
@@ -223,8 +157,8 @@
   "Coop Drogaria": {
    "metodo": "simulação de retirada em cada loja (preço que o site mostra ao escolher a loja)",
    "noSite": true,
-   "produtosNoSite": 9185,
-   "coletadoEm": "2026-12-18T10:07:43.759Z",
+   "produtosNoSite": 9142,
+   "coletadoEm": "2026-12-19T10:10:09.147Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
    "batem": 15,
@@ -239,7 +173,7 @@
    "metodo": "página do produto",
    "noSite": true,
    "produtosNoSite": 8655,
-   "coletadoEm": "2026-12-19T05:43:55.187Z",
+   "coletadoEm": "2026-12-19T10:53:47.222Z",
    "loja": null,
    "conferidos": 0,
    "batem": 0,
@@ -250,17 +184,17 @@
    "divergencias": [],
    "inconclusivosLista": [
     {
-     "id": "kawakami:2455",
-     "nome": "Pera Vermelha (aprox. 1kg)",
-     "url": "https://www.kawakami.com.br/produto/2455/pera-vermelha-aprox-1kg",
-     "nossoPreco": 11.55,
+     "id": "kawakami:1484",
+     "nome": "Creme Dental Colgate 90g Mpa",
+     "url": "https://www.kawakami.com.br/produto/1484/creme-dental-colgate-90g-mpa",
+     "nossoPreco": 4.98,
      "motivo": "bloqueado pela loja (HTTP 403)"
     },
     {
-     "id": "kawakami:2955",
-     "nome": "Melão Amarelo (aprox. 2,6kg)",
-     "url": "https://www.kawakami.com.br/produto/2955/melao-amarelo-aprox-26kg",
-     "nossoPreco": 5.83,
+     "id": "kawakami:15058",
+     "nome": "Kit Shamp 800ml +cond 500ml Keratex Reconst Capila",
+     "url": "https://www.kawakami.com.br/produto/15058/kit-shamp-800ml-cond-500ml-keratex-reconst-capila",
+     "nossoPreco": 13.98,
      "motivo": "bloqueado pela loja (HTTP 403)"
     }
    ]
@@ -268,35 +202,16 @@
   "Drogaria São Paulo Lins": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 4378,
-   "coletadoEm": "2026-12-18T10:16:42.916Z",
+   "produtosNoSite": 4426,
+   "coletadoEm": "2026-12-19T10:19:40.549Z",
    "loja": "site (retirada na loja de Lins)",
    "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "drogaria-sao-paulo-lins:821519",
-     "nome": "Chocolate Garoto Talento Branco Com Cereais E Passas 85g",
-     "url": "https://www.drogariasaopaulo.com.br/chocolate-garoto-talento-branco-com-cereais-e-passas-85g/p",
-     "nossoPreco": 11.49,
-     "listPrice": null,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 12.99,
-       "rotulo": "preço (Drogaria São Paulo)"
-      }
-     ],
-     "menorNaLoja": 12.99,
-     "diferencaPct": -11.5,
-     "motivo": "a loja não mostra R$ 11,49; o menor que ela mostra é R$ 12,99"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   }
  }
