@@ -1,23 +1,38 @@
 {
- "geradoEm": "2026-12-18T11:53:57.537Z",
- "semente": 151024998,
+ "geradoEm": "2026-12-19T07:00:00.382Z",
+ "semente": 219787843,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3438,
-   "coletadoEm": "2026-12-18T10:59:22.439Z",
-   "loja": "Av. Barão de Mauá, 2005",
-   "conferidos": 15,
-   "batem": 15,
+   "produtosNoSite": 3423,
+   "coletadoEm": "2026-12-19T05:48:33.357Z",
+   "loja": null,
+   "conferidos": 0,
+   "batem": 0,
    "divergentes": 0,
-   "inconclusivos": 0,
-   "bloqueado": false,
+   "inconclusivos": 2,
+   "bloqueado": true,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": []
+   "inconclusivosLista": [
+    {
+     "id": "spani:12904",
+     "nome": "Tomate Kg",
+     "url": "https://www.spanionline.com.br/produto/12904/tomate-kg",
+     "nossoPreco": 21.09,
+     "motivo": "bloqueado pela loja (HTTP 403)"
+    },
+    {
+     "id": "spani:3659",
+     "nome": "Isotônico Gatorade 500ml Tangerina",
+     "url": "https://www.spanionline.com.br/produto/3659/isotonico-gatorade-500ml-tangerina",
+     "nossoPreco": 5.49,
+     "motivo": "bloqueado pela loja (HTTP 403)"
+    }
+   ]
   },
   "Atacadão": {
    "metodo": null,
@@ -42,23 +57,38 @@
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4601,
-   "coletadoEm": "2026-12-18T11:09:27.124Z",
+   "produtosNoSite": 4597,
+   "coletadoEm": "2026-12-19T05:57:37.304Z",
    "loja": "Barão de Mauá",
-   "conferidos": 15,
-   "batem": 15,
+   "conferidos": 13,
+   "batem": 13,
    "divergentes": 0,
-   "inconclusivos": 0,
+   "inconclusivos": 2,
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": []
+   "inconclusivosLista": [
+    {
+     "id": "coop:40905511",
+     "nome": "Manteiga sem Sal Scala 200g",
+     "url": "https://www.coopsupermercado.com.br/manteiga-sem-sal-scala-200g-s/p",
+     "nossoPreco": 12.79,
+     "motivo": "bloco do produto não encontrado na página"
+    },
+    {
+     "id": "coop:40938512",
+     "nome": "Amaciante Concentrado Verão Tropical Downy 500ml",
+     "url": "https://www.coopsupermercado.com.br/amaciante-concentrado-verao-tropical-downy-500ml/p",
+     "nossoPreco": 14.39,
+     "motivo": "bloco do produto não encontrado na página"
+    }
+   ]
   },
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8475,
-   "coletadoEm": "2026-12-18T10:45:43.384Z",
+   "produtosNoSite": 8605,
+   "coletadoEm": "2026-12-19T05:34:59.057Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -92,16 +122,48 @@
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6372,
-   "coletadoEm": "2026-12-18T10:42:20.580Z",
+   "produtosNoSite": 6320,
+   "coletadoEm": "2026-12-19T05:31:37.252Z",
    "loja": "loja 1643",
    "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
+   "batem": 14,
+   "divergentes": 1,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
+   "divergencias": [
+    {
+     "id": "extra:71370",
+     "nome": "Detergente Líquido de Limão QUALITÁ 500ml",
+     "url": "https://www.extramercado.com.br/produto/71370/detergente-liquido-de-limao-qualita-500ml",
+     "nossoPreco": 2.32,
+     "listPrice": 2.79,
+     "condicao": "cada levando 6 (leve 6 pague 5)",
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 2.79,
+       "rotulo": "preço da loja"
+      },
+      {
+       "valor": 2.79,
+       "rotulo": "preço de venda"
+      },
+      {
+       "valor": 2.33,
+       "rotulo": "leve 6 pague 5 (preço de cada)"
+      },
+      {
+       "valor": 2.51,
+       "rotulo": "promoção (preço de cada)",
+       "cartaoDaLoja": true
+      }
+     ],
+     "menorNaLoja": 2.33,
+     "diferencaPct": -0.4,
+     "motivo": "a loja não mostra R$ 2,32; o menor que ela mostra é R$ 2,33"
+    }
+   ],
    "inconclusivosLista": []
   },
   "Drogaria São Paulo": {
@@ -111,65 +173,29 @@
    "coletadoEm": "2026-12-18T10:21:02.417Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
-   "batem": 12,
-   "divergentes": 3,
+   "batem": 14,
+   "divergentes": 1,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
    "divergencias": [
     {
-     "id": "drogaria-sao-paulo:785792",
-     "nome": "Creme Facial Uniformizador Nívea Beleza Radiante 7 em 1 100g",
-     "url": "https://www.drogariasaopaulo.com.br/creme-facial-nivea-beleza-radiante-pele-negra-100g/p",
-     "nossoPreco": 31.9,
-     "listPrice": 39.99,
+     "id": "drogaria-sao-paulo:904554",
+     "nome": "Shampoo Vult Glow Acid Reparação 350ml",
+     "url": "https://www.drogariasaopaulo.com.br/shampoo-vult-glow-acid-reparacao-350ml/p",
+     "nossoPreco": 24.59,
+     "listPrice": 24.99,
      "condicao": null,
      "tipo": "preco-diferente",
      "precosNaLoja": [
       {
-       "valor": 29.99,
+       "valor": 24.29,
        "rotulo": "preço (Drogaria São Paulo)"
       }
      ],
-     "menorNaLoja": 29.99,
-     "diferencaPct": 6.4,
-     "motivo": "a loja não mostra R$ 31,90; o menor que ela mostra é R$ 29,99"
-    },
-    {
-     "id": "drogaria-sao-paulo:726443",
-     "nome": "Desodorante em Barra Antitranspirante Old Spice Amadeirado Masculino 50g",
-     "url": "https://www.drogariasaopaulo.com.br/desodorante-em-barra-antitranspirante-old-spice-protecao-epica-lenha-50g/p",
-     "nossoPreco": 23.19,
-     "listPrice": 23.99,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 23.09,
-       "rotulo": "preço (Drogaria São Paulo)"
-      }
-     ],
-     "menorNaLoja": 23.09,
-     "diferencaPct": 0.4,
-     "motivo": "a loja não mostra R$ 23,19; o menor que ela mostra é R$ 23,09"
-    },
-    {
-     "id": "drogaria-sao-paulo:805807",
-     "nome": "Desodorante Aerossol Nívea Pearl&Beauty Antitranspirante 48h 200ml",
-     "url": "https://www.drogariasaopaulo.com.br/desodorante-aerossol-nivea-pearl-beauty-antitranspirante-150ml/p",
-     "nossoPreco": 18.9,
-     "listPrice": 22.59,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 16.59,
-       "rotulo": "preço (Drogaria São Paulo)"
-      }
-     ],
-     "menorNaLoja": 16.59,
-     "diferencaPct": 13.9,
-     "motivo": "a loja não mostra R$ 18,90; o menor que ela mostra é R$ 16,59"
+     "menorNaLoja": 24.29,
+     "diferencaPct": 1.2,
+     "motivo": "a loja não mostra R$ 24,59; o menor que ela mostra é R$ 24,29"
     }
    ],
    "inconclusivosLista": []
@@ -212,17 +238,32 @@
   "Kawakami": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8639,
-   "coletadoEm": "2026-12-18T10:53:44.290Z",
-   "loja": "Rua João Moreira da Silva, 377",
-   "conferidos": 15,
-   "batem": 15,
+   "produtosNoSite": 8655,
+   "coletadoEm": "2026-12-19T05:43:55.187Z",
+   "loja": null,
+   "conferidos": 0,
+   "batem": 0,
    "divergentes": 0,
-   "inconclusivos": 0,
-   "bloqueado": false,
+   "inconclusivos": 2,
+   "bloqueado": true,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": []
+   "inconclusivosLista": [
+    {
+     "id": "kawakami:2455",
+     "nome": "Pera Vermelha (aprox. 1kg)",
+     "url": "https://www.kawakami.com.br/produto/2455/pera-vermelha-aprox-1kg",
+     "nossoPreco": 11.55,
+     "motivo": "bloqueado pela loja (HTTP 403)"
+    },
+    {
+     "id": "kawakami:2955",
+     "nome": "Melão Amarelo (aprox. 2,6kg)",
+     "url": "https://www.kawakami.com.br/produto/2955/melao-amarelo-aprox-26kg",
+     "nossoPreco": 5.83,
+     "motivo": "bloqueado pela loja (HTTP 403)"
+    }
+   ]
   },
   "Drogaria São Paulo Lins": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
@@ -238,22 +279,22 @@
    "erro": null,
    "divergencias": [
     {
-     "id": "drogaria-sao-paulo-lins:814946",
-     "nome": "Esmalte Secante Risqué Care Express 8ml",
-     "url": "https://www.drogariasaopaulo.com.br/esmalte-secante-risque-care-express-8ml/p",
-     "nossoPreco": 10.99,
-     "listPrice": 11.99,
+     "id": "drogaria-sao-paulo-lins:821519",
+     "nome": "Chocolate Garoto Talento Branco Com Cereais E Passas 85g",
+     "url": "https://www.drogariasaopaulo.com.br/chocolate-garoto-talento-branco-com-cereais-e-passas-85g/p",
+     "nossoPreco": 11.49,
+     "listPrice": null,
      "condicao": null,
      "tipo": "preco-diferente",
      "precosNaLoja": [
       {
-       "valor": 11.09,
+       "valor": 12.99,
        "rotulo": "preço (Drogaria São Paulo)"
       }
      ],
-     "menorNaLoja": 11.09,
-     "diferencaPct": -0.9,
-     "motivo": "a loja não mostra R$ 10,99; o menor que ela mostra é R$ 11,09"
+     "menorNaLoja": 12.99,
+     "diferencaPct": -11.5,
+     "motivo": "a loja não mostra R$ 11,49; o menor que ela mostra é R$ 12,99"
     }
    ],
    "inconclusivosLista": []
