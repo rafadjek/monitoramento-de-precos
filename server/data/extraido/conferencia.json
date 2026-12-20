@@ -1,14 +1,14 @@
 {
- "geradoEm": "2026-12-20T06:29:11.650Z",
- "semente": 304339111,
+ "geradoEm": "2026-12-20T12:15:21.739Z",
+ "semente": 325109200,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3408,
-   "coletadoEm": "2026-12-20T05:48:10.309Z",
+   "produtosNoSite": 3409,
+   "coletadoEm": "2026-12-20T11:00:26.978Z",
    "loja": null,
    "conferidos": 0,
    "batem": 0,
@@ -19,17 +19,17 @@
    "divergencias": [],
    "inconclusivosLista": [
     {
-     "id": "spani:6577",
-     "nome": "Óleo De Amêndoas Paixão 200ml",
-     "url": "https://www.spanionline.com.br/produto/6577/oleo-de-amendoas-paixao-200ml",
-     "nossoPreco": 24.9,
+     "id": "spani:5394",
+     "nome": "Iogurte Líquido Nestle 170g Morango",
+     "url": "https://www.spanionline.com.br/produto/5394/iogurte-liquido-nestle-170g-morango",
+     "nossoPreco": 3.29,
      "motivo": "bloqueado pela loja (HTTP 403)"
     },
     {
-     "id": "spani:11312",
-     "nome": "Biscoito Naga 800g Leite",
-     "url": "https://www.spanionline.com.br/produto/11312/biscoito-naga-800g-leite",
-     "nossoPreco": 10.49,
+     "id": "spani:1664",
+     "nome": "Adoçante Líquido Zero Cal 100ml Sucralose",
+     "url": "https://www.spanionline.com.br/produto/1664/adocante-liquido-zero-cal-100ml-sucralose",
+     "nossoPreco": 10.89,
      "motivo": "bloqueado pela loja (HTTP 403)"
     }
    ]
@@ -57,38 +57,23 @@
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4634,
-   "coletadoEm": "2026-12-20T05:58:30.026Z",
-   "loja": "Barão de Mauá",
-   "conferidos": 13,
-   "batem": 13,
+   "produtosNoSite": 4668,
+   "coletadoEm": "2026-12-20T11:11:46.260Z",
+   "loja": null,
+   "conferidos": 14,
+   "batem": 14,
    "divergentes": 0,
-   "inconclusivos": 2,
+   "inconclusivos": 0,
    "bloqueado": false,
-   "erro": null,
+   "erro": "loja errada na página da Coop (lida: nenhuma)",
    "divergencias": [],
-   "inconclusivosLista": [
-    {
-     "id": "coop:40903550",
-     "nome": "Panettone com Gotas de Chocolate Casa Suíça 400g",
-     "url": "https://www.coopsupermercado.com.br/panettone-com-gotas-de-chocolate-casa-suica-400g-s/p",
-     "nossoPreco": 18.99,
-     "motivo": "bloco do produto não encontrado na página"
-    },
-    {
-     "id": "coop:40940625",
-     "nome": "Cerveja Amber Lager Malte Caramelo Baden Baden 350Ml",
-     "url": "https://www.coopsupermercado.com.br/cerveja-amber-lager-malte-caramelo-baden-baden-350ml/p",
-     "nossoPreco": 5.79,
-     "motivo": "bloco do produto não encontrado na página"
-    }
-   ]
+   "inconclusivosLista": []
   },
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8510,
-   "coletadoEm": "2026-12-20T05:34:42.285Z",
+   "produtosNoSite": 8508,
+   "coletadoEm": "2026-12-20T10:45:51.957Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -122,8 +107,8 @@
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6196,
-   "coletadoEm": "2026-12-20T05:31:44.992Z",
+   "produtosNoSite": 6194,
+   "coletadoEm": "2026-12-20T10:42:27.909Z",
    "loja": "loja 1643",
    "conferidos": 15,
    "batem": 15,
@@ -137,35 +122,16 @@
   "Drogaria São Paulo": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 5713,
-   "coletadoEm": "2026-12-19T10:22:20.582Z",
+   "produtosNoSite": 5693,
+   "coletadoEm": "2026-12-20T10:21:14.007Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "drogaria-sao-paulo:902110",
-     "nome": "Odorizador Sanitário Pato Block Algodão 60ml Spray",
-     "url": "https://www.drogariasaopaulo.com.br/odorizador-sanitario-pato-block-algodao-60ml-spray/p",
-     "nossoPreco": 22.99,
-     "listPrice": null,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 20.89,
-       "rotulo": "preço (Drogaria São Paulo)"
-      }
-     ],
-     "menorNaLoja": 20.89,
-     "diferencaPct": 10.1,
-     "motivo": "a loja não mostra R$ 22,99; o menor que ela mostra é R$ 20,89"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   },
   "Farma Conde": {
@@ -191,8 +157,8 @@
   "Coop Drogaria": {
    "metodo": "simulação de retirada em cada loja (preço que o site mostra ao escolher a loja)",
    "noSite": true,
-   "produtosNoSite": 9142,
-   "coletadoEm": "2026-12-19T10:10:09.147Z",
+   "produtosNoSite": 7761,
+   "coletadoEm": "2026-12-20T10:07:48.789Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
    "batem": 15,
@@ -207,7 +173,7 @@
    "metodo": "página do produto",
    "noSite": true,
    "produtosNoSite": 8624,
-   "coletadoEm": "2026-12-20T05:42:44.131Z",
+   "coletadoEm": "2026-12-20T10:53:39.037Z",
    "loja": null,
    "conferidos": 0,
    "batem": 0,
@@ -218,17 +184,17 @@
    "divergencias": [],
    "inconclusivosLista": [
     {
-     "id": "kawakami:3110",
-     "nome": "Cebola Roxa (aprox. 500g)",
-     "url": "https://www.kawakami.com.br/produto/3110/cebola-roxa-aprox-500g",
-     "nossoPreco": 12.96,
+     "id": "kawakami:6161",
+     "nome": "Iog. Vigor Grego 90g Flocos",
+     "url": "https://www.kawakami.com.br/produto/6161/iog-vigor-grego-90g-flocos",
+     "nossoPreco": 3.29,
      "motivo": "bloqueado pela loja (HTTP 403)"
     },
     {
-     "id": "kawakami:2387",
-     "nome": "Batata Yacon (aprox. 1kg)",
-     "url": "https://www.kawakami.com.br/produto/2387/batata-yacon-aprox-1kg",
-     "nossoPreco": 15.14,
+     "id": "kawakami:19474",
+     "nome": "Energetico Monster 473ml Fiesta Mango Lo",
+     "url": "https://www.kawakami.com.br/produto/19474/energetico-monster-473ml-fiesta-mango-lo",
+     "nossoPreco": 8.99,
      "motivo": "bloqueado pela loja (HTTP 403)"
     }
    ]
@@ -236,35 +202,16 @@
   "Drogaria São Paulo Lins": {
    "metodo": "API pública do catálogo (preço do SKU, o mesmo da página do produto)",
    "noSite": true,
-   "produtosNoSite": 4426,
-   "coletadoEm": "2026-12-19T10:19:40.549Z",
+   "produtosNoSite": 4395,
+   "coletadoEm": "2026-12-20T10:16:51.963Z",
    "loja": "site (retirada na loja de Lins)",
    "conferidos": 15,
-   "batem": 14,
-   "divergentes": 1,
+   "batem": 15,
+   "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [
-    {
-     "id": "drogaria-sao-paulo-lins:857939",
-     "nome": "Shampoo Head & Shoulders Anticaspa Limpeza Refrescante 400ml",
-     "url": "https://www.drogariasaopaulo.com.br/shampoo-anticaspa-head-e-shoulders-limpeza-eficaz-400ml/p",
-     "nossoPreco": 28.59,
-     "listPrice": null,
-     "condicao": null,
-     "tipo": "preco-diferente",
-     "precosNaLoja": [
-      {
-       "valor": 18.99,
-       "rotulo": "preço (Drogaria São Paulo)"
-      }
-     ],
-     "menorNaLoja": 18.99,
-     "diferencaPct": 50.6,
-     "motivo": "a loja não mostra R$ 28,59; o menor que ela mostra é R$ 18,99"
-    }
-   ],
+   "divergencias": [],
    "inconclusivosLista": []
   }
  }
