@@ -1,14 +1,14 @@
 {
- "geradoEm": "2026-12-19T12:13:55.153Z",
- "semente": 238622614,
+ "geradoEm": "2026-12-20T06:29:11.650Z",
+ "semente": 304339111,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3423,
-   "coletadoEm": "2026-12-19T10:58:53.987Z",
+   "produtosNoSite": 3408,
+   "coletadoEm": "2026-12-20T05:48:10.309Z",
    "loja": null,
    "conferidos": 0,
    "batem": 0,
@@ -19,17 +19,17 @@
    "divergencias": [],
    "inconclusivosLista": [
     {
-     "id": "spani:15377",
-     "nome": "Maionese Hemmer 500g Tradicional",
-     "url": "https://www.spanionline.com.br/produto/15377/maionese-hemmer-500g-tradicional",
-     "nossoPreco": 7.59,
+     "id": "spani:6577",
+     "nome": "Óleo De Amêndoas Paixão 200ml",
+     "url": "https://www.spanionline.com.br/produto/6577/oleo-de-amendoas-paixao-200ml",
+     "nossoPreco": 24.9,
      "motivo": "bloqueado pela loja (HTTP 403)"
     },
     {
-     "id": "spani:12952",
-     "nome": "Fralda Babysec Ultrasec Mega Galinha Pintadinha Xg 30 Unidades",
-     "url": "https://www.spanionline.com.br/produto/12952/fralda-babysec-ultrasec-mega-galinha-pintadinha-xg-30-unidades",
-     "nossoPreco": 36.9,
+     "id": "spani:11312",
+     "nome": "Biscoito Naga 800g Leite",
+     "url": "https://www.spanionline.com.br/produto/11312/biscoito-naga-800g-leite",
+     "nossoPreco": 10.49,
      "motivo": "bloqueado pela loja (HTTP 403)"
     }
    ]
@@ -57,23 +57,38 @@
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4643,
-   "coletadoEm": "2026-12-19T11:08:18.911Z",
+   "produtosNoSite": 4634,
+   "coletadoEm": "2026-12-20T05:58:30.026Z",
    "loja": "Barão de Mauá",
-   "conferidos": 15,
-   "batem": 15,
+   "conferidos": 13,
+   "batem": 13,
    "divergentes": 0,
-   "inconclusivos": 0,
+   "inconclusivos": 2,
    "bloqueado": false,
    "erro": null,
    "divergencias": [],
-   "inconclusivosLista": []
+   "inconclusivosLista": [
+    {
+     "id": "coop:40903550",
+     "nome": "Panettone com Gotas de Chocolate Casa Suíça 400g",
+     "url": "https://www.coopsupermercado.com.br/panettone-com-gotas-de-chocolate-casa-suica-400g-s/p",
+     "nossoPreco": 18.99,
+     "motivo": "bloco do produto não encontrado na página"
+    },
+    {
+     "id": "coop:40940625",
+     "nome": "Cerveja Amber Lager Malte Caramelo Baden Baden 350Ml",
+     "url": "https://www.coopsupermercado.com.br/cerveja-amber-lager-malte-caramelo-baden-baden-350ml/p",
+     "nossoPreco": 5.79,
+     "motivo": "bloco do produto não encontrado na página"
+    }
+   ]
   },
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8599,
-   "coletadoEm": "2026-12-19T10:45:16.407Z",
+   "produtosNoSite": 8510,
+   "coletadoEm": "2026-12-20T05:34:42.285Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -107,8 +122,8 @@
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6318,
-   "coletadoEm": "2026-12-19T10:41:54.411Z",
+   "produtosNoSite": 6196,
+   "coletadoEm": "2026-12-20T05:31:44.992Z",
    "loja": "loja 1643",
    "conferidos": 15,
    "batem": 15,
@@ -126,12 +141,31 @@
    "coletadoEm": "2026-12-19T10:22:20.582Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
+   "batem": 14,
+   "divergentes": 1,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
+   "divergencias": [
+    {
+     "id": "drogaria-sao-paulo:902110",
+     "nome": "Odorizador Sanitário Pato Block Algodão 60ml Spray",
+     "url": "https://www.drogariasaopaulo.com.br/odorizador-sanitario-pato-block-algodao-60ml-spray/p",
+     "nossoPreco": 22.99,
+     "listPrice": null,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 20.89,
+       "rotulo": "preço (Drogaria São Paulo)"
+      }
+     ],
+     "menorNaLoja": 20.89,
+     "diferencaPct": 10.1,
+     "motivo": "a loja não mostra R$ 22,99; o menor que ela mostra é R$ 20,89"
+    }
+   ],
    "inconclusivosLista": []
   },
   "Farma Conde": {
@@ -172,8 +206,8 @@
   "Kawakami": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8655,
-   "coletadoEm": "2026-12-19T10:53:47.222Z",
+   "produtosNoSite": 8624,
+   "coletadoEm": "2026-12-20T05:42:44.131Z",
    "loja": null,
    "conferidos": 0,
    "batem": 0,
@@ -184,17 +218,17 @@
    "divergencias": [],
    "inconclusivosLista": [
     {
-     "id": "kawakami:1484",
-     "nome": "Creme Dental Colgate 90g Mpa",
-     "url": "https://www.kawakami.com.br/produto/1484/creme-dental-colgate-90g-mpa",
-     "nossoPreco": 4.98,
+     "id": "kawakami:3110",
+     "nome": "Cebola Roxa (aprox. 500g)",
+     "url": "https://www.kawakami.com.br/produto/3110/cebola-roxa-aprox-500g",
+     "nossoPreco": 12.96,
      "motivo": "bloqueado pela loja (HTTP 403)"
     },
     {
-     "id": "kawakami:15058",
-     "nome": "Kit Shamp 800ml +cond 500ml Keratex Reconst Capila",
-     "url": "https://www.kawakami.com.br/produto/15058/kit-shamp-800ml-cond-500ml-keratex-reconst-capila",
-     "nossoPreco": 13.98,
+     "id": "kawakami:2387",
+     "nome": "Batata Yacon (aprox. 1kg)",
+     "url": "https://www.kawakami.com.br/produto/2387/batata-yacon-aprox-1kg",
+     "nossoPreco": 15.14,
      "motivo": "bloqueado pela loja (HTTP 403)"
     }
    ]
@@ -206,12 +240,31 @@
    "coletadoEm": "2026-12-19T10:19:40.549Z",
    "loja": "site (retirada na loja de Lins)",
    "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
+   "batem": 14,
+   "divergentes": 1,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
+   "divergencias": [
+    {
+     "id": "drogaria-sao-paulo-lins:857939",
+     "nome": "Shampoo Head & Shoulders Anticaspa Limpeza Refrescante 400ml",
+     "url": "https://www.drogariasaopaulo.com.br/shampoo-anticaspa-head-e-shoulders-limpeza-eficaz-400ml/p",
+     "nossoPreco": 28.59,
+     "listPrice": null,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 18.99,
+       "rotulo": "preço (Drogaria São Paulo)"
+      }
+     ],
+     "menorNaLoja": 18.99,
+     "diferencaPct": 50.6,
+     "motivo": "a loja não mostra R$ 28,59; o menor que ela mostra é R$ 18,99"
+    }
+   ],
    "inconclusivosLista": []
   }
  }
