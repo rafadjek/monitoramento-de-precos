@@ -1,10 +1,10 @@
 {
- "verificadoEm": "2026-12-20T10:24:22.941Z",
+ "verificadoEm": "2026-12-20T10:41:54.772Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Atacadão",
-   "texto": "Atacadão: dados coletados há 143 h"
+   "texto": "Atacadão: dados coletados há 144 h"
   },
   {
    "tipo": "idade",
@@ -84,7 +84,7 @@
   {
    "chave": "idade|Semar: dados coletados há # h",
    "primeiro": "2026-12-09T17:37:13.793Z",
-   "ultimo": "2026-12-20T10:24:22.941Z",
+   "ultimo": "2026-12-20T10:41:54.772Z",
    "texto": "Semar: dados coletados há 144 h"
   },
   {
@@ -102,7 +102,7 @@
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-20T10:24:22.941Z",
+   "ultimo": "2026-12-20T10:41:54.772Z",
    "texto": "Farmácia Unimed Lins: dados coletados há 240 h"
   },
   {
@@ -192,19 +192,19 @@
   {
    "chave": "idade|Atacadão: dados coletados há # h",
    "primeiro": "2026-12-16T07:14:35.876Z",
-   "ultimo": "2026-12-20T10:24:22.941Z",
-   "texto": "Atacadão: dados coletados há 143 h"
+   "ultimo": "2026-12-20T10:41:54.772Z",
+   "texto": "Atacadão: dados coletados há 144 h"
   },
   {
    "chave": "idade|Atacadão Ribeirão Pires: dados coletados há # h",
    "primeiro": "2026-12-16T07:14:35.876Z",
-   "ultimo": "2026-12-20T10:24:22.941Z",
+   "ultimo": "2026-12-20T10:41:54.772Z",
    "texto": "Atacadão Ribeirão Pires: dados coletados há 144 h"
   },
   {
    "chave": "idade|Adega Carvalho: dados coletados há # h",
    "primeiro": "2026-12-16T07:14:35.876Z",
-   "ultimo": "2026-12-20T10:24:22.941Z",
+   "ultimo": "2026-12-20T10:41:54.772Z",
    "texto": "Adega Carvalho: dados coletados há 144 h"
   },
   {
@@ -216,13 +216,13 @@
   {
    "chave": "sem-conferencia|Atacadão: conferência com a loja falhou duas vezes seguidas (# conferidos)",
    "primeiro": "2026-12-17T07:00:33.020Z",
-   "ultimo": "2026-12-20T10:24:22.941Z",
+   "ultimo": "2026-12-20T10:41:54.772Z",
    "texto": "Atacadão: conferência com a loja falhou duas vezes seguidas (0 conferidos)"
   },
   {
    "chave": "sem-conferencia|Semar: conferência com a loja falhou duas vezes seguidas (# conferidos)",
    "primeiro": "2026-12-17T07:00:33.020Z",
-   "ultimo": "2026-12-20T10:24:22.941Z",
+   "ultimo": "2026-12-20T10:41:54.772Z",
    "texto": "Semar: conferência com a loja falhou duas vezes seguidas (0 conferidos)"
   },
   {
@@ -234,13 +234,13 @@
   {
    "chave": "sem-conferencia|Farma Conde: conferência com a loja falhou duas vezes seguidas (# conferidos)",
    "primeiro": "2026-12-17T12:36:43.653Z",
-   "ultimo": "2026-12-20T10:24:22.941Z",
+   "ultimo": "2026-12-20T10:41:54.772Z",
    "texto": "Farma Conde: conferência com a loja falhou duas vezes seguidas (0 conferidos)"
   },
   {
    "chave": "idade|Farma Conde: dados coletados há # h",
    "primeiro": "2026-12-17T19:28:29.927Z",
-   "ultimo": "2026-12-20T10:24:22.941Z",
+   "ultimo": "2026-12-20T10:41:54.772Z",
    "texto": "Farma Conde: dados coletados há 96 h"
   },
   {
@@ -252,25 +252,25 @@
   {
    "chave": "sem-conferencia|Spani: conferência com a loja falhou duas vezes seguidas (# conferidos, loja bloqueou)",
    "primeiro": "2026-12-19T12:30:36.590Z",
-   "ultimo": "2026-12-20T10:24:22.941Z",
+   "ultimo": "2026-12-20T10:41:54.772Z",
    "texto": "Spani: conferência com a loja falhou duas vezes seguidas (0 conferidos, loja bloqueou)"
   },
   {
    "chave": "sem-conferencia|Kawakami: conferência com a loja falhou duas vezes seguidas (# conferidos, loja bloqueou)",
    "primeiro": "2026-12-19T12:30:36.590Z",
-   "ultimo": "2026-12-20T10:24:22.941Z",
+   "ultimo": "2026-12-20T10:41:54.772Z",
    "texto": "Kawakami: conferência com a loja falhou duas vezes seguidas (0 conferidos, loja bloqueou)"
   },
   {
    "chave": "leitura|encartes: # páginas ficaram sem leitura (# fetch failed); mercados: Baronesa",
    "primeiro": "2026-12-20T06:46:08.413Z",
-   "ultimo": "2026-12-20T10:24:22.941Z",
+   "ultimo": "2026-12-20T10:41:54.772Z",
    "texto": "encartes: 5 páginas ficaram sem leitura (5 fetch failed); mercados: Baronesa"
   },
   {
    "chave": "categoria|Coop Drogaria, higiene: # produtos, o normal é #",
    "primeiro": "2026-12-20T10:24:22.941Z",
-   "ultimo": "2026-12-20T10:24:22.941Z",
+   "ultimo": "2026-12-20T10:41:54.772Z",
    "texto": "Coop Drogaria, higiene: 2060 produtos, o normal é 2786"
   }
  ],
