@@ -2,7 +2,8 @@ name: Vigia (confere e refaz coleta que falhou)
 
 # Roda depois de cada coleta e uma vez por dia (se o Worker de disparo parar, nenhuma coleta termina e só o horário
 # fixo percebe; atraso do GitHub aqui não atrapalha). Não coleta nada e não usa IA nem cota de terceiros.
-# Achou problema: a execução fica vermelha e o detalhe vai para server/data/vigia.json.
+# Achou problema: o detalhe vai para server/data/vigia.json e para o resumo da execução, que fica verde. Execução vermelha
+# faz o GitHub mandar e-mail, e o Rafael pediu para parar com isso (21/12/2026). Vermelho só se o próprio vigia quebrar.
 # Coleta que falhou ou não rodou: pede uma nova, no máximo uma a cada 20 h por workflow.
 on:
   workflow_run:
@@ -90,8 +91,8 @@ jobs:
         run: |
           gh workflow run farmacias.yml -R "$GITHUB_REPOSITORY" --ref main -f coletores="$LISTA" -f espera=60 || echo "::error::farmacias.yml: não foi possível pedir nova tentativa de $LISTA"
 
-      - name: Avisar (execução vermelha) se houver problema
+      - name: Anotar os problemas (sem deixar a execução vermelha)
         if: steps.vigia.outputs.problemas != '0'
         run: |
-          echo "Problemas encontrados: veja os avisos acima e server/data/vigia.json"
-          exit 1
+          echo "::warning::Problemas encontrados: veja server/data/vigia.json"
+          { echo "### Problemas"; jq -r '.problemas[].texto | "- " + .' server/data/vigia.json; } >> "$GITHUB_STEP_SUMMARY"
