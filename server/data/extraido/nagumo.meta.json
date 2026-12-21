@@ -1,8 +1,8 @@
 {
   "stats": {
     "ofertas-dia": {
-      "siteCount": 1597,
-      "lidos": 1597
+      "siteCount": 1725,
+      "lidos": 1725
     },
     "hortifruti": {
       "siteCount": 2361,
@@ -28,12 +28,12 @@
       "siteCount": 7637,
       "lidos": 1700
     },
-    "mercearia-salgada": {
-      "siteCount": 5512,
-      "lidos": 1500
-    },
     "frios-e-laticinios": {
       "siteCount": 7137,
+      "lidos": 1500
+    },
+    "mercearia-salgada": {
+      "siteCount": 5512,
       "lidos": 1500
     },
     "bebidas": {
@@ -49,10 +49,10 @@
       "lidos": 1800
     }
   },
-  "requests": 139,
+  "requests": 141,
   "aborted": null,
-  "seconds": 476,
-  "ofertaDia": 1597,
-  "precoBaixou": 1010,
-  "produtos": 8393
+  "seconds": 536,
+  "ofertaDia": 1725,
+  "precoBaixou": 1025,
+  "produtos": 8406
 }
