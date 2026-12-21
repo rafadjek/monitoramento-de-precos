@@ -207,7 +207,7 @@ for (let [market, rows] of porMercado) {
   const catalogCollected = rows.filter((r) => r.source !== 'encarte').map((r) => r.collectedAt).sort().at(-1) ?? lastCollected;
   if (CATALOG_MARKETS.has(market) && now - new Date(catalogCollected).getTime() > MAX_AGE_HOURS * 3600e3) {
     index.retired.push({ name: market, collectedAt: catalogCollected, maxAgeHours: MAX_AGE_HOURS });
-    console.log(`::warning::${market}: coleta de ${brDate(catalogCollected)}, mais de ${+(MAX_AGE_HOURS / 24).toFixed(1)} dias; fora do site até a próxima coleta`);
+    console.log(`::warning::${market}: coleta de ${brDate(catalogCollected)}, mais de ${+(MAX_AGE_HOURS / 24).toFixed(1)} dias; catálogo fora do site até a próxima coleta (folheto vigente continua)`);
     // o folheto tem validade própria: com o catálogo parado, a loja continua no site só com ele (Atacadão, 21/12/2026)
     rows = rows.filter((r) => r.source === 'encarte' && r.validUntil && new Date(r.validUntil).getTime() >= now);
     if (!rows.length) continue;

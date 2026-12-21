@@ -17,7 +17,7 @@ const PAGE = 20; // a API recusa mais que 20
 // Desde 14/12/2026, pedir além do item ~1.020 devolve dezenas de milhares de itens de uma vez, sempre os mesmos.
 // Departamento maior que isso é lido em fatias (nome A-Z, nome Z-A, subcategorias).
 const JANELA = 1000;
-const COBERTURA_MIN = 0.95; // menos que isso do total informado pela loja = coleta incompleta, não grava
+const COBERTURA_MIN = 0.9; // Mercearia (3.515) dá 95,5% pelas fatias, os outros 99-100% (21/12/2026); menos que isso do total informado pela loja = coleta incompleta, não grava
 const PAUSE_MS = 1100;
 const MAX_REQ = 1500;
 const MARKET = 'Semar';
