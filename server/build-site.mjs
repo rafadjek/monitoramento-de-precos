@@ -201,14 +201,17 @@ for (const f of fs.readdirSync(IN).filter((x) => x.endsWith('.json') && !x.inclu
 }
 // catálogo primeiro: rows[0] (segmento, escopo da loja) deve vir do catálogo, não do folheto
 for (const [m, r] of porMercado) porMercado.set(m, [...r.filter((o) => o.source !== 'encarte'), ...r.filter((o) => o.source === 'encarte')]);
-for (const [market, rows] of porMercado) {
-  const lastCollected = rows.map((r) => r.collectedAt).sort().at(-1);
+for (let [market, rows] of porMercado) {
+  let lastCollected = rows.map((r) => r.collectedAt).sort().at(-1);
   // a idade vale para o catálogo: um folheto novo não esconde um catálogo velho
   const catalogCollected = rows.filter((r) => r.source !== 'encarte').map((r) => r.collectedAt).sort().at(-1) ?? lastCollected;
   if (CATALOG_MARKETS.has(market) && now - new Date(catalogCollected).getTime() > MAX_AGE_HOURS * 3600e3) {
     index.retired.push({ name: market, collectedAt: catalogCollected, maxAgeHours: MAX_AGE_HOURS });
     console.log(`::warning::${market}: coleta de ${brDate(catalogCollected)}, mais de ${+(MAX_AGE_HOURS / 24).toFixed(1)} dias; fora do site até a próxima coleta`);
-    continue;
+    // o folheto tem validade própria: com o catálogo parado, a loja continua no site só com ele (Atacadão, 21/12/2026)
+    rows = rows.filter((r) => r.source === 'encarte' && r.validUntil && new Date(r.validUntil).getTime() >= now);
+    if (!rows.length) continue;
+    lastCollected = rows.map((r) => r.collectedAt).sort().at(-1);
   }
   const vigentes = rows.filter((o) => !o.validUntil || new Date(o.validUntil).getTime() >= now);
   const slim = [];

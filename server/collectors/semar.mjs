@@ -14,6 +14,10 @@ const STORE = '1705';
 const STORE_SLUG = 'loja-06-maua';
 const API = `https://sense.osuper.com.br/336/${STORE}/v2/search`;
 const PAGE = 20; // a API recusa mais que 20
+// Desde 14/12/2026, pedir além do item ~1.020 devolve dezenas de milhares de itens de uma vez, sempre os mesmos.
+// Departamento maior que isso é lido em fatias (nome A-Z, nome Z-A, subcategorias).
+const JANELA = 1000;
+const COBERTURA_MIN = 0.95; // menos que isso do total informado pela loja = coleta incompleta, não grava
 const PAUSE_MS = 1100;
 const MAX_REQ = 1500;
 const MARKET = 'Semar';
@@ -42,7 +46,7 @@ async function search(params) {
       const res = await fetch(u);
       const text = await res.text();
       return { status: res.status, text };
-    }, `${API}?brands=&tags=&sortField=_score&sortOrder=desc&size=${PAGE}&${params}`).catch((e) => ({ status: 0, text: e.message }));
+    }, `${API}?brands=&tags=&size=${PAGE}&${params}`).catch((e) => ({ status: 0, text: e.message }));
     if (r.status === 200) return JSON.parse(r.text);
     if (r.status === 403 || r.status === 429) throw new Error(`bloqueio ${r.status}`);
     await sleep(3000 * t);
@@ -92,69 +96,91 @@ function priceOf(h) {
 const collectedAt = new Date().toISOString();
 const CAMPANHA = /^(campanhas|ofertas)/i;
 const rows = new Map();
-const first = await search('categories=&from=0&search=');
+const first = await search('sortField=_score&sortOrder=desc&categories=&from=0&search=');
 const depts = (first.extraData?.categories || []).map((c) => c.key).filter((k) => !k.includes(' > ') && !/Campanhas/i.test(k));
 console.log('departamentos:', depts.map((d) => d.split(':')[1]).join(', '));
 // A API decodifica o parâmetro duas vezes: o "%" do nome ("VINHOS ... ATÉ 30% DE DESCONTO", 10/12/2026) vai como %2525.
 const catParam = (dept) => encodeURIComponent(dept).replace(/%25/g, '%2525');
+const facetas = (first.extraData?.categories || []).map((c) => c.key);
+const NOME_AZ = 'sortField=name.keyword&sortOrder=asc', NOME_ZA = 'sortField=name.keyword&sortOrder=desc';
+const PRECO_CRESC = 'sortField=pricing.price&sortOrder=asc', PRECO_DECR = 'sortField=pricing.price&sortOrder=desc';
 const falhas = [];
 for (const dept of depts) {
-  let from = 0, total = 0, got = 0;
-  try {
-  do {
-    const j = await search(`categories=${catParam(dept)}&from=${from}&search=`);
-    total = Math.min(j.total ?? 0, 10000);
-    for (const h of j.hits || []) {
-      // PRODUCT (por unidade) e VARIABLE (peso variável, vendido por kg: carnes, hortifrúti)
-      if (h.type && h.type !== 'PRODUCT' && h.type !== 'VARIABLE') continue;
-      const pr = priceOf(h);
-      // Item por kg: o preço da API é o do kg. Mesmo formato do Extra/Coop/folhetos: unitPrice e condição "preço por kg"
-      // (o site mostra a condição; o peso do nome, como "500g (Peso Aproximado)", é só a porção, não o tamanho).
-      const porKg = h.type === 'VARIABLE' || String(h.saleUnit).toUpperCase() === 'KG';
-      if (porKg) pr.condition = pr.condition ? `${pr.condition}; preço por kg` : 'preço por kg';
-      if (!h.name || !(pr.price > 0) || h.quantity?.inStock === 0) continue;
-      // a categoria mais detalhada do produto; as de campanha ("Campanhas > Folheto Semanal - 22 a 28/09", "Ofertas
-      // Semanal (03 a 09/11)") têm o nome mais longo e misturam de tudo, então não contam
-      const cat = (h.categories || []).filter((c) => c.startsWith(`store${STORE}:`)).map((c) => c.split(':')[1])
-        .filter((c) => !CAMPANHA.test(c)).sort((a, b) => b.length - a.length)[0] || dept.split(':')[1];
-      // produto já lido num departamento de verdade não troca pela seção de campanha
-      if (CAMPANHA.test(cat) && rows.has(String(h.id))) continue;
-      rows.set(String(h.id), {
-        market: MARKET,
-        externalId: String(h.id),
-        name: h.name.replace(/\s+/g, ' ').trim(),
-        brand: null, // o campo de marca da API vem sempre "Semar"
-        ean: null,
-        size: null,
-        price: pr.price,
-        listPrice: pr.listPrice,
-        unitPrice: porKg ? 'preço por kg' : h.saleUnit && h.saleUnit !== 'UN' ? `preço por ${h.saleUnit.toLowerCase()}` : null,
-        category: categoryOf(cat),
-        categoryRaw: cat,
-        imageUrl: h.image || null,
-        productUrl: `${SITE}/${STORE_SLUG}/produto/${h.slug}`,
-        validFrom: null,
-        validUntil: pr.validUntil,
-        validityNote: pr.validUntil ? 'oferta com data de fim informada pelo site' : 'preço vigente no momento da coleta',
-        condition: pr.condition,
-        storeScope: SCOPE,
-        collectedAt,
-      });
+  let total = 0;
+  const vistos = new Set(); // tudo o que a loja listou no departamento, com ou sem estoque
+  const subs = new Set();
+  // Lê uma fatia (departamento ou subcategoria, numa ordem) até o limite da janela.
+  const lerFatia = async (chave, ordem) => {
+    let fim = 0;
+    for (let from = 0; from < JANELA; from += PAGE) {
+      const j = await search(`${ordem}&categories=${catParam(chave)}&from=${from}&search=`);
+      if ((j.hits || []).length > PAGE) throw new Error(`resposta com ${j.hits.length} itens numa página de ${PAGE}`);
+      if (from === 0) fim = j.total ?? 0;
+      for (const h of j.hits || []) {
+        vistos.add(String(h.id));
+        for (const c of h.categories || []) if (c.startsWith(`${dept} > `) && c.split(' > ').length === 2) subs.add(c);
+        // PRODUCT (por unidade) e VARIABLE (peso variável, vendido por kg: carnes, hortifrúti)
+        if (h.type && h.type !== 'PRODUCT' && h.type !== 'VARIABLE') continue;
+        const pr = priceOf(h);
+        // Item por kg: o preço da API é o do kg. Mesmo formato do Extra/Coop/folhetos: unitPrice e condição "preço por kg"
+        // (o site mostra a condição; o peso do nome, como "500g (Peso Aproximado)", é só a porção, não o tamanho).
+        const porKg = h.type === 'VARIABLE' || String(h.saleUnit).toUpperCase() === 'KG';
+        if (porKg) pr.condition = pr.condition ? `${pr.condition}; preço por kg` : 'preço por kg';
+        if (!h.name || !(pr.price > 0) || h.quantity?.inStock === 0) continue;
+        // a categoria mais detalhada do produto; as de campanha ("Campanhas > Folheto Semanal - 22 a 28/09", "Ofertas
+        // Semanal (03 a 09/11)") têm o nome mais longo e misturam de tudo, então não contam
+        const cat = (h.categories || []).filter((c) => c.startsWith(`store${STORE}:`)).map((c) => c.split(':')[1])
+          .filter((c) => !CAMPANHA.test(c)).sort((a, b) => b.length - a.length)[0] || dept.split(':')[1];
+        // produto já lido num departamento de verdade não troca pela seção de campanha
+        if (CAMPANHA.test(cat) && rows.has(String(h.id))) continue;
+        rows.set(String(h.id), {
+          market: MARKET,
+          externalId: String(h.id),
+          name: h.name.replace(/\s+/g, ' ').trim(),
+          brand: null, // o campo de marca da API vem sempre "Semar"
+          ean: null,
+          size: null,
+          price: pr.price,
+          listPrice: pr.listPrice,
+          unitPrice: porKg ? 'preço por kg' : h.saleUnit && h.saleUnit !== 'UN' ? `preço por ${h.saleUnit.toLowerCase()}` : null,
+          category: categoryOf(cat),
+          categoryRaw: cat,
+          imageUrl: h.image || null,
+          productUrl: `${SITE}/${STORE_SLUG}/produto/${h.slug}`,
+          validFrom: null,
+          validUntil: pr.validUntil,
+          validityNote: pr.validUntil ? 'oferta com data de fim informada pelo site' : 'preço vigente no momento da coleta',
+          condition: pr.condition,
+          storeScope: SCOPE,
+          collectedAt,
+        });
+      }
+      if (!j.hasNext || !(j.hits || []).length || from + PAGE >= fim) break;
     }
-    got += (j.hits || []).length;
-    from += PAGE;
-    if (!j.hasNext) break;
-  } while (from < total);
+    return fim;
+  };
+  try {
+    total = await lerFatia(dept, NOME_AZ);
+    if (total > JANELA) await lerFatia(dept, NOME_ZA);
+    if (total > 2 * JANELA) {
+      for (const c of facetas) if (c.startsWith(`${dept} > `) && c.split(' > ').length === 2) subs.add(c);
+      for (const sub of subs) { // o conjunto cresce enquanto as fatias revelam subcategorias novas
+        if (vistos.size >= total) break;
+        if (await lerFatia(sub, NOME_AZ) > JANELA) await lerFatia(sub, NOME_ZA);
+      }
+      for (const ordem of [PRECO_CRESC, PRECO_DECR]) if (vistos.size < total) await lerFatia(dept, ordem);
+    }
+    if (vistos.size < total * COBERTURA_MIN) throw new Error(`cobertura: ${vistos.size} de ${total}`);
   } catch (e) {
     // bloqueio e teto de requisições param tudo; departamento que a API recusa é pulado (os produtos dele
     // costumam estar também nos departamentos de verdade) e só derruba a coleta se forem vários
-    if (/bloqueio|teto/.test(e.message)) throw e;
+    if (/bloqueio|teto|cobertura/.test(e.message)) throw e;
     falhas.push(dept.split(':')[1]);
     console.error(`semar: departamento "${dept.split(':')[1]}" pulado (${e.message})`);
     if (falhas.length > 2) throw new Error(`${falhas.length} departamentos falharam: ${falhas.join(', ')}`);
     continue;
   }
-  console.log(`${dept.split(':')[1]}: ${got} lidos (site informa ${total}); únicos ${rows.size}; requisições ${requests}`);
+  console.log(`${dept.split(':')[1]}: ${vistos.size} lidos (site informa ${total}); únicos ${rows.size}; requisições ${requests}`);
 }
 await browser.close();
 const out = [...rows.values()];

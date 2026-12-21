@@ -65,13 +65,15 @@ export function refinos(termo, nomes) {
 }
 
 async function consultar(termo) {
+  let motivo = '';
   for (let t = 0; t < 3; t++) {
-    const r = await fetch(`${BASE}/api/precos?termo=${encodeURIComponent(termo)}`, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(30000) }).catch(() => null);
+    const r = await fetch(`${BASE}/api/precos?termo=${encodeURIComponent(termo)}`, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(30000) }).catch((e) => { motivo = e.cause?.code || e.message; return null; });
     if (r?.ok) { const j = await r.json().catch(() => null); if (Array.isArray(j?.items)) return j.items; }
     if (r?.status === 400) return [];
+    if (r) motivo = `HTTP ${r.status}`;
     await sleep(5000 * (t + 1));
   }
-  throw new Error(`consulta "${termo}" falhou 3 vezes`);
+  throw new Error(`consulta "${termo}" falhou 3 vezes (${motivo})`);
 }
 
 async function main() {
