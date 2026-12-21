@@ -1,14 +1,14 @@
 {
- "geradoEm": "2026-12-20T12:15:21.739Z",
- "semente": 325109200,
+ "geradoEm": "2026-12-21T06:35:48.716Z",
+ "semente": 391136177,
  "amostraPorMercado": 15,
  "cooperadoConta": true,
  "mercados": {
   "Spani": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 3409,
-   "coletadoEm": "2026-12-20T11:00:26.978Z",
+   "produtosNoSite": 3398,
+   "coletadoEm": "2026-12-21T05:49:33.019Z",
    "loja": null,
    "conferidos": 0,
    "batem": 0,
@@ -19,17 +19,17 @@
    "divergencias": [],
    "inconclusivosLista": [
     {
-     "id": "spani:5394",
-     "nome": "Iogurte Líquido Nestle 170g Morango",
-     "url": "https://www.spanionline.com.br/produto/5394/iogurte-liquido-nestle-170g-morango",
-     "nossoPreco": 3.29,
+     "id": "spani:9838",
+     "nome": "Massa Pizza Aricanduva 35cm 450g",
+     "url": "https://www.spanionline.com.br/produto/9838/massa-pizza-aricanduva-35cm-450g",
+     "nossoPreco": 13.9,
      "motivo": "bloqueado pela loja (HTTP 403)"
     },
     {
-     "id": "spani:1664",
-     "nome": "Adoçante Líquido Zero Cal 100ml Sucralose",
-     "url": "https://www.spanionline.com.br/produto/1664/adocante-liquido-zero-cal-100ml-sucralose",
-     "nossoPreco": 10.89,
+     "id": "spani:15847",
+     "nome": "Iogurte Zero Vigor 1100g Batido",
+     "url": "https://www.spanionline.com.br/produto/15847/iogurte-zero-vigor-1100g-batido",
+     "nossoPreco": 16.49,
      "motivo": "bloqueado pela loja (HTTP 403)"
     }
    ]
@@ -57,23 +57,23 @@
   "Coop": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 4668,
-   "coletadoEm": "2026-12-20T11:11:46.260Z",
-   "loja": null,
-   "conferidos": 14,
-   "batem": 14,
+   "produtosNoSite": 4611,
+   "coletadoEm": "2026-12-21T06:00:31.532Z",
+   "loja": "Barão de Mauá",
+   "conferidos": 15,
+   "batem": 15,
    "divergentes": 0,
    "inconclusivos": 0,
    "bloqueado": false,
-   "erro": "loja errada na página da Coop (lida: nenhuma)",
+   "erro": null,
    "divergencias": [],
    "inconclusivosLista": []
   },
   "Nagumo": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8508,
-   "coletadoEm": "2026-12-20T10:45:51.957Z",
+   "produtosNoSite": 8393,
+   "coletadoEm": "2026-12-21T05:35:22.111Z",
    "loja": "038-MAUA",
    "conferidos": 15,
    "batem": 15,
@@ -107,8 +107,8 @@
   "Extra": {
    "metodo": "API da loja (bestPrices, loja 1643)",
    "noSite": true,
-   "produtosNoSite": 6194,
-   "coletadoEm": "2026-12-20T10:42:27.909Z",
+   "produtosNoSite": 6082,
+   "coletadoEm": "2026-12-21T05:31:48.859Z",
    "loja": "loja 1643",
    "conferidos": 15,
    "batem": 15,
@@ -126,12 +126,31 @@
    "coletadoEm": "2026-12-20T10:21:14.007Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
+   "batem": 14,
+   "divergentes": 1,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
+   "divergencias": [
+    {
+     "id": "drogaria-sao-paulo:708178",
+     "nome": "Desodorante Antitranspirante Aerossol Monange Feminino Detox Fresh 150ml",
+     "url": "https://www.drogariasaopaulo.com.br/desodorante-aerosol-monange-detox-fresh-capim-limao-e-gengibre-150ml/p",
+     "nossoPreco": 9.09,
+     "listPrice": 12.59,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 11.99,
+       "rotulo": "preço (Drogaria São Paulo)"
+      }
+     ],
+     "menorNaLoja": 11.99,
+     "diferencaPct": -24.2,
+     "motivo": "a loja não mostra R$ 9,09; o menor que ela mostra é R$ 11,99"
+    }
+   ],
    "inconclusivosLista": []
   },
   "Farma Conde": {
@@ -161,19 +180,162 @@
    "coletadoEm": "2026-12-20T10:07:48.789Z",
    "loja": "site (retirada nas lojas de Mauá e Ribeirão Pires)",
    "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
+   "batem": 10,
+   "divergentes": 5,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
+   "divergencias": [
+    {
+     "id": "coop-drogaria:689",
+     "nome": "Artrosil Aché 160mg Com 20 Cápsulas",
+     "url": "https://www.coopdrogaria.com.br/artrosil-ache-160mg--com-20-capsulas/p",
+     "nossoPreco": 73.9,
+     "listPrice": 86.96,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 78.49,
+       "rotulo": "retirada em Mauá Barão de Mauá"
+      },
+      {
+       "valor": 78.49,
+       "rotulo": "retirada em Mauá Shopping"
+      },
+      {
+       "valor": 78.49,
+       "rotulo": "retirada em Mauá Itapark"
+      },
+      {
+       "valor": 78.49,
+       "rotulo": "retirada em Ribeirão Pires Humberto de Campos"
+      }
+     ],
+     "menorNaLoja": 78.49,
+     "diferencaPct": -5.8,
+     "motivo": "a loja não mostra R$ 73,90; o menor que ela mostra é R$ 78,49"
+    },
+    {
+     "id": "coop-drogaria:2815",
+     "nome": "Basaglar 100UI com 5 refis para caneta de 3ml cada",
+     "url": "https://www.coopdrogaria.com.br/basaglar-100ui-com-5-refis-para-caneta-de-3ml-cada/p",
+     "nossoPreco": 264.2,
+     "listPrice": 310.86,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 274.99,
+       "rotulo": "retirada em Mauá Barão de Mauá"
+      }
+     ],
+     "menorNaLoja": 274.99,
+     "diferencaPct": -3.9,
+     "motivo": "a loja não mostra R$ 264,20; o menor que ela mostra é R$ 274,99"
+    },
+    {
+     "id": "coop-drogaria:4821",
+     "nome": "Vitanol-A Stiefel 0,025% Creme 30g",
+     "url": "https://www.coopdrogaria.com.br/vitanol-a-stiefel-0025-creme-30g/p",
+     "nossoPreco": 51.65,
+     "listPrice": 60.79,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 54.79,
+       "rotulo": "retirada em Mauá Barão de Mauá"
+      },
+      {
+       "valor": 54.79,
+       "rotulo": "retirada em Mauá Shopping"
+      },
+      {
+       "valor": 54.79,
+       "rotulo": "retirada em Mauá Itapark"
+      },
+      {
+       "valor": 54.79,
+       "rotulo": "retirada em Ribeirão Pires Humberto de Campos"
+      }
+     ],
+     "menorNaLoja": 54.79,
+     "diferencaPct": -5.7,
+     "motivo": "a loja não mostra R$ 51,65; o menor que ela mostra é R$ 54,79"
+    },
+    {
+     "id": "coop-drogaria:9308",
+     "nome": "Suplemento Alimentar Fixare Pro+ 60 Comprimidos",
+     "url": "https://www.coopdrogaria.com.br/fixare-pro-ems--com-60-comprimidos-efervescentes/p",
+     "nossoPreco": 246.99,
+     "listPrice": null,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 249.9,
+       "rotulo": "retirada em Mauá Barão de Mauá"
+      },
+      {
+       "valor": 249.9,
+       "rotulo": "retirada em Mauá Itapark"
+      },
+      {
+       "valor": 249.9,
+       "rotulo": "retirada em Ribeirão Pires Humberto de Campos"
+      },
+      {
+       "valor": 249.9,
+       "rotulo": "retirada em Ribeirão Pires Centro"
+      }
+     ],
+     "menorNaLoja": 249.9,
+     "diferencaPct": -1.2,
+     "motivo": "a loja não mostra R$ 246,99; o menor que ela mostra é R$ 249,90"
+    },
+    {
+     "id": "coop-drogaria:40934725",
+     "nome": "Protetor Solar Facial Stick Darrow Actine Tom 2 Fps50 13G",
+     "url": "https://www.coopdrogaria.com.br/protetor-solar-facial-stick-darrow-actine-tom-2-fps50-13g/p",
+     "nossoPreco": 138.59,
+     "listPrice": null,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 139.99,
+       "rotulo": "retirada em Mauá Barão de Mauá"
+      },
+      {
+       "valor": 139.99,
+       "rotulo": "retirada em Mauá Shopping"
+      },
+      {
+       "valor": 139.99,
+       "rotulo": "retirada em Mauá Itapark"
+      },
+      {
+       "valor": 139.99,
+       "rotulo": "retirada em Ribeirão Pires Humberto de Campos"
+      },
+      {
+       "valor": 139.99,
+       "rotulo": "retirada em Ribeirão Pires Centro"
+      }
+     ],
+     "menorNaLoja": 139.99,
+     "diferencaPct": -1,
+     "motivo": "a loja não mostra R$ 138,59; o menor que ela mostra é R$ 139,99"
+    }
+   ],
    "inconclusivosLista": []
   },
   "Kawakami": {
    "metodo": "página do produto",
    "noSite": true,
-   "produtosNoSite": 8624,
-   "coletadoEm": "2026-12-20T10:53:39.037Z",
+   "produtosNoSite": 8604,
+   "coletadoEm": "2026-12-21T05:42:48.419Z",
    "loja": null,
    "conferidos": 0,
    "batem": 0,
@@ -184,17 +346,17 @@
    "divergencias": [],
    "inconclusivosLista": [
     {
-     "id": "kawakami:6161",
-     "nome": "Iog. Vigor Grego 90g Flocos",
-     "url": "https://www.kawakami.com.br/produto/6161/iog-vigor-grego-90g-flocos",
-     "nossoPreco": 3.29,
+     "id": "kawakami:2384",
+     "nome": "Chuchu (aprox. 1kg)",
+     "url": "https://www.kawakami.com.br/produto/2384/chuchu-aprox-1kg",
+     "nossoPreco": 4.76,
      "motivo": "bloqueado pela loja (HTTP 403)"
     },
     {
-     "id": "kawakami:19474",
-     "nome": "Energetico Monster 473ml Fiesta Mango Lo",
-     "url": "https://www.kawakami.com.br/produto/19474/energetico-monster-473ml-fiesta-mango-lo",
-     "nossoPreco": 8.99,
+     "id": "kawakami:2399",
+     "nome": "Pimentão Amarelo (aprox. 500g)",
+     "url": "https://www.kawakami.com.br/produto/2399/pimentao-amarelo-aprox-500g",
+     "nossoPreco": 22.06,
      "motivo": "bloqueado pela loja (HTTP 403)"
     }
    ]
@@ -206,12 +368,31 @@
    "coletadoEm": "2026-12-20T10:16:51.963Z",
    "loja": "site (retirada na loja de Lins)",
    "conferidos": 15,
-   "batem": 15,
-   "divergentes": 0,
+   "batem": 14,
+   "divergentes": 1,
    "inconclusivos": 0,
    "bloqueado": false,
    "erro": null,
-   "divergencias": [],
+   "divergencias": [
+    {
+     "id": "drogaria-sao-paulo-lins:707651",
+     "nome": "Esmalte Risqué Diamond Gel Chá Branco 9,5ml",
+     "url": "https://www.drogariasaopaulo.com.br/esmalte-risque-diamond-gel-cha-branco-9-5ml/p",
+     "nossoPreco": 14.99,
+     "listPrice": null,
+     "condicao": null,
+     "tipo": "preco-diferente",
+     "precosNaLoja": [
+      {
+       "valor": 13.59,
+       "rotulo": "preço (Drogaria São Paulo)"
+      }
+     ],
+     "menorNaLoja": 13.59,
+     "diferencaPct": 10.3,
+     "motivo": "a loja não mostra R$ 14,99; o menor que ela mostra é R$ 13,59"
+    }
+   ],
    "inconclusivosLista": []
   }
  }
