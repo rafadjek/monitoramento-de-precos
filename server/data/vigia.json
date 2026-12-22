@@ -1,30 +1,30 @@
 {
- "verificadoEm": "2026-12-22T12:51:47.998Z",
+ "verificadoEm": "2026-12-22T20:38:39.074Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Atacadão",
-   "texto": "Atacadão: dados coletados há 194 h"
+   "texto": "Atacadão: dados coletados há 202 h"
   },
   {
    "tipo": "idade",
    "mercado": "Atacadão Ribeirão Pires",
-   "texto": "Atacadão Ribeirão Pires: dados coletados há 194 h"
+   "texto": "Atacadão Ribeirão Pires: dados coletados há 202 h"
   },
   {
    "tipo": "idade",
    "mercado": "Farma Conde",
-   "texto": "Farma Conde: dados coletados há 146 h"
+   "texto": "Farma Conde: dados coletados há 154 h"
   },
   {
    "tipo": "idade",
    "mercado": "Adega Carvalho",
-   "texto": "Adega Carvalho: dados coletados há 194 h"
+   "texto": "Adega Carvalho: dados coletados há 202 h"
   },
   {
    "tipo": "idade",
    "mercado": "Farmácia Unimed Lins",
-   "texto": "Farmácia Unimed Lins: dados coletados há 290 h"
+   "texto": "Farmácia Unimed Lins: dados coletados há 298 h"
   },
   {
    "tipo": "sem-conferencia",
@@ -50,6 +50,11 @@
    "tipo": "sem-conferencia",
    "mercado": "Kawakami",
    "texto": "Kawakami: conferência com a loja falhou duas vezes seguidas (0 conferidos, loja bloqueou)"
+  },
+  {
+   "tipo": "sem-conferencia",
+   "mercado": null,
+   "texto": "conferência com as lojas sem resultado novo há 33 h"
   },
   {
    "tipo": "coletor",
@@ -101,14 +106,14 @@
   {
    "chave": "coletor|Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-11T11:23:52.373Z",
-   "ultimo": "2026-12-22T12:51:47.998Z",
+   "ultimo": "2026-12-22T20:38:39.074Z",
    "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-22T12:51:47.998Z",
-   "texto": "Farmácia Unimed Lins: dados coletados há 290 h"
+   "ultimo": "2026-12-22T20:38:39.074Z",
+   "texto": "Farmácia Unimed Lins: dados coletados há 298 h"
   },
   {
    "chave": "social|Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar",
@@ -185,68 +190,68 @@
   {
    "chave": "coletor|Adega Carvalho: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-15T11:33:35.589Z",
-   "ultimo": "2026-12-22T12:51:47.998Z",
+   "ultimo": "2026-12-22T20:38:39.074Z",
    "texto": "Adega Carvalho: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "coletor|Atacadão Ribeirão Pires: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-15T11:33:35.589Z",
-   "ultimo": "2026-12-22T12:51:47.998Z",
+   "ultimo": "2026-12-22T20:38:39.074Z",
    "texto": "Atacadão Ribeirão Pires: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Atacadão: dados coletados há # h",
    "primeiro": "2026-12-16T07:14:35.876Z",
-   "ultimo": "2026-12-22T12:51:47.998Z",
-   "texto": "Atacadão: dados coletados há 194 h"
+   "ultimo": "2026-12-22T20:38:39.074Z",
+   "texto": "Atacadão: dados coletados há 202 h"
   },
   {
    "chave": "idade|Atacadão Ribeirão Pires: dados coletados há # h",
    "primeiro": "2026-12-16T07:14:35.876Z",
-   "ultimo": "2026-12-22T12:51:47.998Z",
-   "texto": "Atacadão Ribeirão Pires: dados coletados há 194 h"
+   "ultimo": "2026-12-22T20:38:39.074Z",
+   "texto": "Atacadão Ribeirão Pires: dados coletados há 202 h"
   },
   {
    "chave": "idade|Adega Carvalho: dados coletados há # h",
    "primeiro": "2026-12-16T07:14:35.876Z",
-   "ultimo": "2026-12-22T12:51:47.998Z",
-   "texto": "Adega Carvalho: dados coletados há 194 h"
+   "ultimo": "2026-12-22T20:38:39.074Z",
+   "texto": "Adega Carvalho: dados coletados há 202 h"
   },
   {
    "chave": "sem-conferencia|conferência com as lojas sem resultado novo há # h",
    "primeiro": "2026-12-16T07:14:35.876Z",
-   "ultimo": "2026-12-16T11:34:02.417Z",
-   "texto": "conferência com as lojas sem resultado novo há 48 h"
+   "ultimo": "2026-12-22T20:38:39.074Z",
+   "texto": "conferência com as lojas sem resultado novo há 33 h"
   },
   {
    "chave": "sem-conferencia|Atacadão: conferência com a loja falhou duas vezes seguidas (# conferidos)",
    "primeiro": "2026-12-17T07:00:33.020Z",
-   "ultimo": "2026-12-22T12:51:47.998Z",
+   "ultimo": "2026-12-22T20:38:39.074Z",
    "texto": "Atacadão: conferência com a loja falhou duas vezes seguidas (0 conferidos)"
   },
   {
    "chave": "sem-conferencia|Semar: conferência com a loja falhou duas vezes seguidas (# conferidos)",
    "primeiro": "2026-12-17T07:00:33.020Z",
-   "ultimo": "2026-12-22T12:51:47.998Z",
+   "ultimo": "2026-12-22T20:38:39.074Z",
    "texto": "Semar: conferência com a loja falhou duas vezes seguidas (0 conferidos)"
   },
   {
    "chave": "coletor|Farma Conde: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-17T11:25:27.613Z",
-   "ultimo": "2026-12-22T12:51:47.998Z",
+   "ultimo": "2026-12-22T20:38:39.074Z",
    "texto": "Farma Conde: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "sem-conferencia|Farma Conde: conferência com a loja falhou duas vezes seguidas (# conferidos)",
    "primeiro": "2026-12-17T12:36:43.653Z",
-   "ultimo": "2026-12-22T12:51:47.998Z",
+   "ultimo": "2026-12-22T20:38:39.074Z",
    "texto": "Farma Conde: conferência com a loja falhou duas vezes seguidas (0 conferidos)"
   },
   {
    "chave": "idade|Farma Conde: dados coletados há # h",
    "primeiro": "2026-12-17T19:28:29.927Z",
-   "ultimo": "2026-12-22T12:51:47.998Z",
-   "texto": "Farma Conde: dados coletados há 146 h"
+   "ultimo": "2026-12-22T20:38:39.074Z",
+   "texto": "Farma Conde: dados coletados há 154 h"
   },
   {
    "chave": "sem-conferencia|Farma Conde: conferência com a loja falhou duas vezes seguidas (# conferidos, loja bloqueou)",
@@ -257,13 +262,13 @@
   {
    "chave": "sem-conferencia|Spani: conferência com a loja falhou duas vezes seguidas (# conferidos, loja bloqueou)",
    "primeiro": "2026-12-19T12:30:36.590Z",
-   "ultimo": "2026-12-22T12:51:47.998Z",
+   "ultimo": "2026-12-22T20:38:39.074Z",
    "texto": "Spani: conferência com a loja falhou duas vezes seguidas (0 conferidos, loja bloqueou)"
   },
   {
    "chave": "sem-conferencia|Kawakami: conferência com a loja falhou duas vezes seguidas (# conferidos, loja bloqueou)",
    "primeiro": "2026-12-19T12:30:36.590Z",
-   "ultimo": "2026-12-22T12:51:47.998Z",
+   "ultimo": "2026-12-22T20:38:39.074Z",
    "texto": "Kawakami: conferência com a loja falhou duas vezes seguidas (0 conferidos, loja bloqueou)"
   },
   {
