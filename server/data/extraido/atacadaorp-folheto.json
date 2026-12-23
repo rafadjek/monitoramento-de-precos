@@ -1,6 +1,314 @@
 [
  {
   "market": "Atacadão Ribeirão Pires",
+  "externalId": "5ea316719d67",
+  "name": "Carne Bovina Contra Filé Friboi Porcionada Resfriada",
+  "brand": "Friboi",
+  "ean": null,
+  "size": null,
+  "price": 59.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=15p3Jbf8n72lLFLwP0006TE_njwkelXs8",
+  "imageBox": [
+   251,
+   41,
+   426,
+   248
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=15p3Jbf8n72lLFLwP0006TE_njwkelXs8",
+  "source": "encarte",
+  "condition": "R$ 49,90 no app",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-24T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "b3503b0da5ac",
+  "name": "Chester Perdigão Temperado Congelado Tradicional/Azeite Ervas Finas",
+  "brand": "Perdigão",
+  "ean": null,
+  "size": null,
+  "price": 21.78,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   207,
+   212,
+   339,
+   383
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "801b8cccf522",
+  "name": "Panettone/Chocottone Bauducco Frutas/Chocolate",
+  "brand": "Bauducco",
+  "ean": null,
+  "size": "908g",
+  "price": 41.9,
+  "listPrice": 49.89,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=15p3Jbf8n72lLFLwP0006TE_njwkelXs8",
+  "imageBox": [
+   250,
+   508,
+   424,
+   705
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=15p3Jbf8n72lLFLwP0006TE_njwkelXs8",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-24T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "7669a711b9c7",
+  "name": "Café Pilão Tradicional/Extra forte Almofada/Vácuo",
+  "brand": "Pilão",
+  "ean": null,
+  "size": "500g",
+  "price": 20.9,
+  "listPrice": 28.9,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=15p3Jbf8n72lLFLwP0006TE_njwkelXs8",
+  "imageBox": [
+   248,
+   741,
+   424,
+   939
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=15p3Jbf8n72lLFLwP0006TE_njwkelXs8",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-24T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "58de732ca463",
+  "name": "Macarrão com Ovos Dona Benta Espaguete/Parafuso/Pena",
+  "brand": "Dona Benta",
+  "ean": null,
+  "size": "500g",
+  "price": 2.59,
+  "listPrice": 3.49,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=15p3Jbf8n72lLFLwP0006TE_njwkelXs8",
+  "imageBox": [
+   452,
+   42,
+   629,
+   240
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=15p3Jbf8n72lLFLwP0006TE_njwkelXs8",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-24T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "e054961d53e9",
+  "name": "Refrigerante Guaraná Antarctica Original/Zero",
+  "brand": "Antarctica",
+  "ean": null,
+  "size": "2,5L",
+  "price": 6.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   121,
+   591,
+   242,
+   771
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "58986ade0367",
+  "name": "Cerveja Original",
+  "brand": "Original",
+  "ean": null,
+  "size": "269ml",
+  "price": 3.05,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   121,
+   864,
+   242,
+   965
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "cdb7bd2f61b5",
+  "name": "Energético Zero Monster Vários sabores",
+  "brand": "Monster",
+  "ean": null,
+  "size": "473ml",
+  "price": 8.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=15p3Jbf8n72lLFLwP0006TE_njwkelXs8",
+  "imageBox": [
+   451,
+   751,
+   625,
+   940
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=15p3Jbf8n72lLFLwP0006TE_njwkelXs8",
+  "source": "encarte",
+  "condition": "R$ 7,99 no app",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-24T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "bed93055591a",
+  "name": "Nutella Creme de Avelã",
+  "brand": "Nutella",
+  "ean": null,
+  "size": "140g",
+  "price": 10.99,
+  "listPrice": 14.99,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=15p3Jbf8n72lLFLwP0006TE_njwkelXs8",
+  "imageBox": [
+   654,
+   41,
+   827,
+   299
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=15p3Jbf8n72lLFLwP0006TE_njwkelXs8",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-24T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "e53db0eadb96",
+  "name": "Papel Higiênico Neve Folha Dupla",
+  "brand": "Neve",
+  "ean": null,
+  "size": "12 rolos 30m",
+  "price": 17.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "higiene",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   787,
+   790,
+   909,
+   965
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": "leve 12 pague 11",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "5480827954e0",
+  "name": "Pneu Westlake Z108",
+  "brand": "Westlake",
+  "ean": null,
+  "size": "175 75 R13",
+  "price": 259.9,
+  "listPrice": 269.9,
+  "unitPrice": null,
+  "category": "outros",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=15p3Jbf8n72lLFLwP0006TE_njwkelXs8",
+  "imageBox": [
+   654,
+   681,
+   832,
+   919
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=15p3Jbf8n72lLFLwP0006TE_njwkelXs8",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-24T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
   "externalId": "99447aadecc5",
   "name": "Leite Longa Vida Italac Semidesnatado/ Desnatado Com tampa TP com 1L",
   "brand": "Italac",
@@ -25,7 +333,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -53,7 +361,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -81,7 +389,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -109,7 +417,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -137,7 +445,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -165,7 +473,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -193,7 +501,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -221,7 +529,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -249,7 +557,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -277,7 +585,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -305,7 +613,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -333,7 +641,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -347,21 +655,21 @@
   "unitPrice": null,
   "category": "alimenticios",
   "categoryRaw": null,
-  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1Ms6EEDaGxdqq9gOAhSoIc6f6wvBsZCHE",
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
   "imageBox": [
-   805,
-   28,
-   928,
-   256
+   291,
+   122,
+   377,
+   210
   ],
-  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1Ms6EEDaGxdqq9gOAhSoIc6f6wvBsZCHE",
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
   "source": "encarte",
   "condition": "R$ 7,99 no app",
-  "validFrom": "2026-12-22T03:00:00.000Z",
-  "validUntil": "2026-12-29T02:59:59.000Z",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -389,7 +697,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -417,7 +725,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -425,27 +733,27 @@
   "name": "Nozes com Casca Quilo",
   "brand": null,
   "ean": null,
-  "size": null,
+  "size": "1kg",
   "price": 35.9,
   "listPrice": null,
   "unitPrice": null,
   "category": "alimenticios",
   "categoryRaw": null,
-  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1Ms6EEDaGxdqq9gOAhSoIc6f6wvBsZCHE",
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
   "imageBox": [
-   780,
-   691,
-   926,
-   965
+   655,
+   633,
+   741,
+   731
   ],
-  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1Ms6EEDaGxdqq9gOAhSoIc6f6wvBsZCHE",
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
   "source": "encarte",
-  "condition": "R$ 32,90 no app, preço por kg",
-  "validFrom": "2026-12-22T03:00:00.000Z",
-  "validUntil": "2026-12-29T02:59:59.000Z",
+  "condition": "R$ 32,90 no app, por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -473,7 +781,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -501,7 +809,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -529,7 +837,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -557,7 +865,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -585,7 +893,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -613,7 +921,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -641,7 +949,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -669,7 +977,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -697,7 +1005,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -725,7 +1033,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -753,7 +1061,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -781,7 +1089,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -809,7 +1117,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -837,7 +1145,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -865,7 +1173,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -893,7 +1201,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -921,7 +1229,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -949,7 +1257,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -977,7 +1285,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1005,7 +1313,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1033,7 +1341,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1061,7 +1369,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1089,7 +1397,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1117,7 +1425,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1145,7 +1453,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1173,7 +1481,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1201,7 +1509,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1229,7 +1537,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1257,7 +1565,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1285,7 +1593,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1313,7 +1621,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1341,7 +1649,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1369,7 +1677,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1397,7 +1705,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1425,7 +1733,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1453,7 +1761,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1481,7 +1789,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1509,7 +1817,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1537,7 +1845,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1565,7 +1873,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1593,7 +1901,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1621,7 +1929,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1649,7 +1957,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1677,7 +1985,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1705,7 +2013,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1733,7 +2041,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1761,7 +2069,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1789,7 +2097,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1817,7 +2125,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1845,7 +2153,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1873,7 +2181,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1901,7 +2209,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1929,7 +2237,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1957,7 +2265,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -1985,7 +2293,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2013,7 +2321,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2041,7 +2349,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2069,7 +2377,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2097,7 +2405,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2125,7 +2433,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2153,7 +2461,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2181,7 +2489,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2209,7 +2517,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2237,7 +2545,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2265,7 +2573,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2293,7 +2601,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2321,7 +2629,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2349,7 +2657,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2377,7 +2685,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2405,7 +2713,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2433,7 +2741,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2461,7 +2769,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2489,7 +2797,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2517,7 +2825,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2545,7 +2853,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2573,7 +2881,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2601,7 +2909,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2629,7 +2937,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2657,7 +2965,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2685,7 +2993,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2713,7 +3021,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2741,7 +3049,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2769,7 +3077,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2797,7 +3105,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2825,7 +3133,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2853,7 +3161,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2881,7 +3189,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2909,7 +3217,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2937,7 +3245,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2965,7 +3273,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -2993,7 +3301,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3021,7 +3329,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3049,7 +3357,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3077,7 +3385,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3105,7 +3413,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3133,7 +3441,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3161,7 +3469,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3189,7 +3497,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3217,7 +3525,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3245,7 +3553,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3273,7 +3581,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3301,7 +3609,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3329,7 +3637,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3357,7 +3665,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3385,7 +3693,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3413,7 +3721,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3441,7 +3749,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3469,7 +3777,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3497,7 +3805,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3525,7 +3833,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3553,7 +3861,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3581,7 +3889,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3609,7 +3917,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3637,7 +3945,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3665,7 +3973,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3693,7 +4001,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3721,7 +4029,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3749,7 +4057,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3777,7 +4085,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3805,7 +4113,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3833,7 +4141,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3861,7 +4169,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3889,7 +4197,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3917,7 +4225,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3945,7 +4253,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -3973,7 +4281,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4001,7 +4309,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4029,7 +4337,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4057,7 +4365,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4085,7 +4393,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4113,7 +4421,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4141,7 +4449,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4169,7 +4477,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4197,7 +4505,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4225,7 +4533,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4253,7 +4561,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4281,7 +4589,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4309,7 +4617,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4337,7 +4645,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4365,7 +4673,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4393,7 +4701,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4421,7 +4729,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4449,7 +4757,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4477,7 +4785,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4505,7 +4813,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4533,7 +4841,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4561,7 +4869,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4589,7 +4897,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4617,7 +4925,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4645,7 +4953,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4673,7 +4981,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4701,7 +5009,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4729,7 +5037,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4757,7 +5065,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4785,7 +5093,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4813,7 +5121,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4841,7 +5149,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4869,7 +5177,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4897,7 +5205,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4925,7 +5233,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4953,7 +5261,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -4981,7 +5289,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5009,7 +5317,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5037,7 +5345,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5065,7 +5373,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5093,7 +5401,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5121,7 +5429,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5149,7 +5457,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5177,7 +5485,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5205,7 +5513,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5233,7 +5541,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5261,7 +5569,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5289,7 +5597,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5317,7 +5625,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5345,7 +5653,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5373,7 +5681,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5401,7 +5709,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5429,7 +5737,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5457,7 +5765,7 @@
   "validUntil": "2026-12-29T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5485,7 +5793,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5513,7 +5821,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5541,7 +5849,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5569,7 +5877,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5597,7 +5905,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5625,7 +5933,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5653,7 +5961,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5681,7 +5989,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5709,7 +6017,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5737,7 +6045,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5765,7 +6073,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5793,7 +6101,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5821,7 +6129,7 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5849,7 +6157,1491 @@
   "validUntil": "2026-12-25T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "b7e1eb64d014",
+  "name": "Ave Millenium Ad’oro Temperada Congelada",
+  "brand": "Ad’oro",
+  "ean": null,
+  "size": null,
+  "price": 9.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   213,
+   9,
+   342,
+   191
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "b5d28043ce29",
+  "name": "Peru Perdigão Congelado",
+  "brand": "Perdigão",
+  "ean": null,
+  "size": null,
+  "price": 24.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   207,
+   400,
+   335,
+   569
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "b9d67ca9d7bb",
+  "name": "Espeto de Queijo Coalho Buritis",
+  "brand": "Buritis",
+  "ean": null,
+  "size": null,
+  "price": 49.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   207,
+   591,
+   345,
+   771
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "d6caf054d3ed",
+  "name": "Queijo Gorgonzola Quatá",
+  "brand": "Quatá",
+  "ean": null,
+  "size": null,
+  "price": 87.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   212,
+   790,
+   342,
+   965
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "3457da44e3b8",
+  "name": "Fiesta Assa Fácil Seara Congelado Temperado",
+  "brand": "Seara",
+  "ean": null,
+  "size": null,
+  "price": 22.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   375,
+   9,
+   506,
+   189
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "c3dcc51dab2e",
+  "name": "Frango Defumado Perdigão Resfriado",
+  "brand": "Perdigão",
+  "ean": null,
+  "size": null,
+  "price": 47.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   374,
+   213,
+   508,
+   383
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "4942ed31051c",
+  "name": "Lombo Temperado Sadia Congelado",
+  "brand": "Sadia",
+  "ean": null,
+  "size": null,
+  "price": 34.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   374,
+   400,
+   506,
+   569
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "c841cfc97c8c",
+  "name": "Peito de Peru Recheado Seara Congelado",
+  "brand": "Seara",
+  "ean": null,
+  "size": null,
+  "price": 54.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   373,
+   591,
+   505,
+   771
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "a33eddda2b15",
+  "name": "Peito de Peru Temperado Sadia Congelado Sem Osso",
+  "brand": "Sadia",
+  "ean": null,
+  "size": null,
+  "price": 59.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   372,
+   790,
+   506,
+   965
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "ed96f5cf0889",
+  "name": "Peru Sadia Congelado Temperado/Manteiga e Ervas",
+  "brand": "Sadia",
+  "ean": null,
+  "size": null,
+  "price": 26.89,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   541,
+   9,
+   673,
+   189
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "d2c184bd1e14",
+  "name": "Tender Mini Sadia Resfriado",
+  "brand": "Sadia",
+  "ean": null,
+  "size": null,
+  "price": 59.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   540,
+   213,
+   673,
+   383
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "7a195e7530a5",
+  "name": "Tender Perdigão Resfriado",
+  "brand": "Perdigão",
+  "ean": null,
+  "size": null,
+  "price": 57.8,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   540,
+   400,
+   672,
+   569
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "e468f17d8579",
+  "name": "Lombo Suíno Aurora/Sadia Congelado",
+  "brand": "Aurora/Sadia",
+  "ean": null,
+  "size": null,
+  "price": 17.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   540,
+   591,
+   672,
+   771
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "a39daff7e35a",
+  "name": "Tender Bolinha Seara Resfriado",
+  "brand": "Seara",
+  "ean": null,
+  "size": null,
+  "price": 49.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   539,
+   790,
+   672,
+   965
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "af12bdf0a2c0",
+  "name": "Peito de Fiesta Seara Congelado Air Fryer",
+  "brand": "Seara",
+  "ean": null,
+  "size": null,
+  "price": 19.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   706,
+   9,
+   838,
+   189
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "669ecd263d42",
+  "name": "Tender Sem Osso Frimesa Congelado",
+  "brand": "Frimesa",
+  "ean": null,
+  "size": null,
+  "price": 39.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   705,
+   213,
+   838,
+   383
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "e0bac2bb54e0",
+  "name": "Copa Lombo Recheada Aurora Congelada",
+  "brand": "Aurora",
+  "ean": null,
+  "size": null,
+  "price": 59.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   705,
+   400,
+   838,
+   569
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "b91d2b5c0bdc",
+  "name": "Pneu Dunlop Touring",
+  "brand": "Dunlop",
+  "ean": null,
+  "size": "175 65 R14",
+  "price": 299.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "outros",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   704,
+   591,
+   837,
+   771
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "fa5865208178",
+  "name": "Carvão Vegetal Bulnez Premium",
+  "brand": "Bulnez",
+  "ean": null,
+  "size": "5kg",
+  "price": 37.98,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   703,
+   790,
+   837,
+   965
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "c2d9c528d2c2",
+  "name": "Assadeira Marinex Opaline",
+  "brand": "Marinex",
+  "ean": null,
+  "size": "1,4L",
+  "price": 14.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "outros",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   871,
+   9,
+   981,
+   189
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "64ce58fc6968",
+  "name": "Energético Red Bull Vários sabores/sem açúcar",
+  "brand": "Red Bull",
+  "ean": null,
+  "size": "250ml",
+  "price": 7.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   867,
+   213,
+   982,
+   383
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "b360a87e990b",
+  "name": "Cerveja Heineken Original/Zero",
+  "brand": "Heineken",
+  "ean": null,
+  "size": "250ml",
+  "price": 4.39,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   867,
+   400,
+   981,
+   569
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "6420e6d0cab3",
+  "name": "Whisky Chivas 12 anos",
+  "brand": "Chivas",
+  "ean": null,
+  "size": "1L",
+  "price": 99.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   867,
+   591,
+   981,
+   771
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "0d6124793e23",
+  "name": "Espumante Garibaldi Vero Vários tipos",
+  "brand": "Garibaldi",
+  "ean": null,
+  "size": "750ml",
+  "price": 24.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   866,
+   790,
+   981,
+   965
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "f2fb549769f1",
+  "name": "Água Mineral Minalba Com gás",
+  "brand": "Minalba",
+  "ean": null,
+  "size": "1,5L",
+  "price": 2.89,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   122,
+   9,
+   242,
+   189
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "df717bb49dd3",
+  "name": "Água Mineral Minalba Com gás",
+  "brand": "Minalba",
+  "ean": null,
+  "size": "510ml",
+  "price": 1.59,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   122,
+   213,
+   242,
+   383
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "f940cdf37be8",
+  "name": "Refrigerante Coca-Cola Original/Sem açúcar",
+  "brand": "Coca-Cola",
+  "ean": null,
+  "size": "2,5L",
+  "price": 10.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   121,
+   400,
+   242,
+   569
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "eff690609424",
+  "name": "Refrigerante Sukita Vários sabores",
+  "brand": "Sukita",
+  "ean": null,
+  "size": "2L",
+  "price": 4.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   121,
+   790,
+   242,
+   965
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "56529f583a89",
+  "name": "Água de Coco Kero Coco",
+  "brand": "Kero Coco",
+  "ean": null,
+  "size": "200ml",
+  "price": 1.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   289,
+   9,
+   409,
+   189
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "ca0863dd3011",
+  "name": "Biscoito Porto Alegre Champagne",
+  "brand": "Porto Alegre",
+  "ean": null,
+  "size": "150g",
+  "price": 4.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   288,
+   213,
+   409,
+   383
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "02f97cc42e77",
+  "name": "Bombom Ferrero Rocher",
+  "brand": "Ferrero Rocher",
+  "ean": null,
+  "size": "8 unidades",
+  "price": 24.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   288,
+   400,
+   409,
+   569
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "7fe49b1e7f6c",
+  "name": "Bombom Ferrero Raffaello T9",
+  "brand": "Raffaello",
+  "ean": null,
+  "size": "9 unidades",
+  "price": 19.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   287,
+   591,
+   409,
+   771
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "fb86e9dd9972",
+  "name": "Achocolatado em Pó Nescau",
+  "brand": "Nescau",
+  "ean": null,
+  "size": "350g",
+  "price": 6.98,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   287,
+   790,
+   409,
+   881
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "33982e264872",
+  "name": "Cereal Matinal Nestlé Snow Flakes",
+  "brand": "Nestlé",
+  "ean": null,
+  "size": "800g",
+  "price": 12.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   287,
+   878,
+   409,
+   965
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "9d9e2e55d0ce",
+  "name": "Leite Condensado Piracanjuba Semidesnatado",
+  "brand": "Piracanjuba",
+  "ean": null,
+  "size": "395g",
+  "price": 5.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   456,
+   9,
+   576,
+   189
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "7db1a9aea1ab",
+  "name": "Creme de Leite Damare Leve",
+  "brand": "Damare",
+  "ean": null,
+  "size": "200g",
+  "price": 2.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   455,
+   213,
+   576,
+   383
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "5fc3e4452a42",
+  "name": "Macarrão com Ovos Adria Espaguete/Parafuso/Pena",
+  "brand": "Adria",
+  "ean": null,
+  "size": "500g",
+  "price": 2.49,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   455,
+   400,
+   576,
+   569
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "d0fa3d3a040b",
+  "name": "Panettone Visconti Frutas/Gotas sabor Chocolate",
+  "brand": "Visconti",
+  "ean": null,
+  "size": "400g",
+  "price": 10.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   454,
+   591,
+   576,
+   771
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "0d2dab5e6999",
+  "name": "Panetone Bulnez Frutas/Gotas de Chocolate",
+  "brand": "Bulnez",
+  "ean": null,
+  "size": "400g",
+  "price": 10.89,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   454,
+   790,
+   576,
+   965
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "9f4237a29f9b",
+  "name": "Milho Verde Predilecta",
+  "brand": "Predilecta",
+  "ean": null,
+  "size": "170g",
+  "price": 2.65,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   622,
+   9,
+   742,
+   189
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "68f3444eb627",
+  "name": "Farinha de Mandioca Yoki Temperada",
+  "brand": "Yoki",
+  "ean": null,
+  "size": "400g",
+  "price": 3.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   622,
+   213,
+   742,
+   383
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "247fbf7b4cf9",
+  "name": "Café Pilão/Melitta Almofada/Vácuo Tradicional/Extra forte",
+  "brand": "Pilão/Melitta",
+  "ean": null,
+  "size": "500g",
+  "price": 20.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   621,
+   400,
+   742,
+   569
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "2a9ffba8e958",
+  "name": "Arroz Prato Fino Agulhinha Tipo 1",
+  "brand": "Prato Fino",
+  "ean": null,
+  "size": "5kg",
+  "price": 26.49,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   621,
+   591,
+   742,
+   771
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "69dfe105a62d",
+  "name": "Maionese Hellmann’s",
+  "brand": "Hellmann’s",
+  "ean": null,
+  "size": "2x500g",
+  "price": 16.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   621,
+   790,
+   742,
+   965
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "922dc0175e38",
+  "name": "Mistura para Bolo Itaiquara Vários sabores",
+  "brand": "Itaiquara",
+  "ean": null,
+  "size": "390g",
+  "price": 1.98,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   789,
+   9,
+   909,
+   189
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "9fa1125af2b0",
+  "name": "Azeite de Oliva Andorinha Extra Virgem",
+  "brand": "Andorinha",
+  "ean": null,
+  "size": "500ml",
+  "price": 25.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   788,
+   213,
+   909,
+   383
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "42b835fa3d8f",
+  "name": "Desodorante Roll-On Rexona Várias fragrâncias",
+  "brand": "Rexona",
+  "ean": null,
+  "size": "50ml",
+  "price": 7.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "higiene",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   788,
+   400,
+   909,
+   569
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "7654fb5d8980",
+  "name": "Lava Roupas em Pó Tixan Primavera/Maciez",
+  "brand": "Tixan",
+  "ean": null,
+  "size": "1,6kg",
+  "price": 12.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "limpeza",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   787,
+   591,
+   909,
+   771
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "5248a074d1a5",
+  "name": "Lava Roupas em Pó Tixan Primavera/Maciez",
+  "brand": "Tixan",
+  "ean": null,
+  "size": "700g",
+  "price": 5.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "limpeza",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   955,
+   9,
+   1000,
+   189
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "e710f319d76a",
+  "name": "Amaciante de Roupas Baby Soft Carinho Azul",
+  "brand": "Baby Soft",
+  "ean": null,
+  "size": "2L",
+  "price": 6.49,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "limpeza",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   955,
+   213,
+   1000,
+   383
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "85462672d24a",
+  "name": "Amaciante para Roupas Concentrado Mon Bijou Várias fragrâncias",
+  "brand": "Mon Bijou",
+  "ean": null,
+  "size": "500ml",
+  "price": 6.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "limpeza",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   955,
+   400,
+   1000,
+   569
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "8f263e0bb12d",
+  "name": "Fralda Descartável Pampers Supersequinha Vários Tamanhos",
+  "brand": "Pampers",
+  "ean": null,
+  "size": null,
+  "price": 59.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "higiene",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   955,
+   591,
+   1000,
+   771
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "1988bd45ad26",
+  "name": "Amaciante para Roupas Concentrado Downy Várias fragrâncias",
+  "brand": "Downy",
+  "ean": null,
+  "size": "500ml",
+  "price": 8.19,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "limpeza",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "imageBox": [
+   955,
+   790,
+   1000,
+   965
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1IpTWPIsYgimo7mAVwzHbyWvFk8orLQk-",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5877,7 +7669,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5905,7 +7697,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5933,7 +7725,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5961,7 +7753,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -5989,7 +7781,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6017,7 +7809,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6045,7 +7837,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6073,7 +7865,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6101,7 +7893,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6129,7 +7921,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6157,7 +7949,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6185,7 +7977,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6213,7 +8005,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6241,7 +8033,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6269,7 +8061,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6297,7 +8089,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6325,7 +8117,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6353,7 +8145,7 @@
   "validUntil": "2026-12-28T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6381,7 +8173,7 @@
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6409,7 +8201,7 @@
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6437,7 +8229,7 @@
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6465,7 +8257,7 @@
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6493,7 +8285,7 @@
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6521,7 +8313,7 @@
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6549,7 +8341,7 @@
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6577,7 +8369,7 @@
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6605,7 +8397,7 @@
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6633,7 +8425,7 @@
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6661,7 +8453,7 @@
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6689,7 +8481,7 @@
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6717,7 +8509,7 @@
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6745,7 +8537,7 @@
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6773,7 +8565,7 @@
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6801,7 +8593,7 @@
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6829,7 +8621,7 @@
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6857,7 +8649,7 @@
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6885,7 +8677,7 @@
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6913,7 +8705,7 @@
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6941,7 +8733,7 @@
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6969,7 +8761,7 @@
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -6997,7 +8789,7 @@
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -7025,7 +8817,7 @@
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -7053,7 +8845,7 @@
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -7081,7 +8873,7 @@
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -7109,7 +8901,7 @@
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -7137,7 +8929,7 @@
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -7165,7 +8957,7 @@
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  },
  {
   "market": "Atacadão Ribeirão Pires",
@@ -7193,6 +8985,668 @@
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
   "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
-  "collectedAt": "2026-12-23T05:39:43.809Z"
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "f3f768c8a843",
+  "name": "Cola Instantâr",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 5.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "outros",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1cdkFAz7g_-8JAf1GZc7rzrmRj3Br0GWd",
+  "imageBox": null,
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1cdkFAz7g_-8JAf1GZc7rzrmRj3Br0GWd",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-28T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "894e6905673b",
+  "name": "Cola Instantâr",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 7.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "outros",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1cdkFAz7g_-8JAf1GZc7rzrmRj3Br0GWd",
+  "imageBox": null,
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1cdkFAz7g_-8JAf1GZc7rzrmRj3Br0GWd",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-28T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "8ede418a8184",
+  "name": "Pêssego Nacional Quilo",
+  "brand": null,
+  "ean": null,
+  "size": "1kg",
+  "price": 11.69,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "imageBox": [
+   290,
+   224,
+   375,
+   322
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "source": "encarte",
+  "condition": "R$ 10,49 no app, por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "75aac8c32e9d",
+  "name": "Ameixa Nacional Quilo",
+  "brand": null,
+  "ean": null,
+  "size": "1kg",
+  "price": 14.85,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "imageBox": [
+   291,
+   327,
+   374,
+   425
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "source": "encarte",
+  "condition": "R$ 13,35 no app, por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "6874e49d78a1",
+  "name": "Uva Niágara Caixa com 1,3kg",
+  "brand": null,
+  "ean": null,
+  "size": "1,3kg",
+  "price": 19.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "imageBox": [
+   292,
+   429,
+   376,
+   527
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "source": "encarte",
+  "condition": "R$ 17,90 no app",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "8302e606c46f",
+  "name": "Kiwi Bandeja com 550g",
+  "brand": null,
+  "ean": null,
+  "size": "550g",
+  "price": 13.8,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "imageBox": [
+   289,
+   531,
+   375,
+   629
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "source": "encarte",
+  "condition": "R$ 12,40 no app",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "844922a987ef",
+  "name": "Cenoura Quilo",
+  "brand": null,
+  "ean": null,
+  "size": "1kg",
+  "price": 6.98,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "imageBox": [
+   290,
+   633,
+   376,
+   731
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "source": "encarte",
+  "condition": "R$ 6,28 no app, por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "0a3a0d5bbce7",
+  "name": "Cenoura Caixa com 19 kg",
+  "brand": null,
+  "ean": null,
+  "size": "19kg",
+  "price": 130,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "imageBox": [
+   379,
+   633,
+   418,
+   731
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "source": "encarte",
+  "condition": "caixa com 19 kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "372c8bb82db4",
+  "name": "Melão Amarelo Quilo",
+  "brand": null,
+  "ean": null,
+  "size": "1kg",
+  "price": 4.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "imageBox": [
+   472,
+   121,
+   558,
+   210
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "source": "encarte",
+  "condition": "R$ 4,40 no app, por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "cb81ebb9a392",
+  "name": "Abacaxi Unidade",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 8.5,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "imageBox": [
+   473,
+   224,
+   559,
+   322
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "source": "encarte",
+  "condition": "R$ 7,65 no app",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "df24e7301086",
+  "name": "Limão-taiti Quilo",
+  "brand": null,
+  "ean": null,
+  "size": "1kg",
+  "price": 4.65,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "imageBox": [
+   472,
+   327,
+   559,
+   425
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "source": "encarte",
+  "condition": "R$ 4,15 no app, por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "35f809b8631d",
+  "name": "Vagem Macarrão Bandeja com 400g",
+  "brand": null,
+  "ean": null,
+  "size": "400g",
+  "price": 12.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "imageBox": [
+   472,
+   429,
+   559,
+   527
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "source": "encarte",
+  "condition": "R$ 11,61 no app",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "1eb8f3230291",
+  "name": "Batata Doce Quilo",
+  "brand": null,
+  "ean": null,
+  "size": "1kg",
+  "price": 3.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "imageBox": [
+   655,
+   122,
+   741,
+   210
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "source": "encarte",
+  "condition": "R$ 3,59 no app, por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "56e0bdb01e77",
+  "name": "Batata Doce Caixa com 19 kg",
+  "brand": null,
+  "ean": null,
+  "size": "19kg",
+  "price": 75,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "imageBox": [
+   617,
+   122,
+   654,
+   210
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "source": "encarte",
+  "condition": "caixa com 19 kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "39de3d666277",
+  "name": "Chuchu Quilo",
+  "brand": null,
+  "ean": null,
+  "size": "1kg",
+  "price": 2.75,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "imageBox": [
+   654,
+   224,
+   741,
+   322
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "source": "encarte",
+  "condition": "R$ 2,47 no app, por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "eac65d5519f2",
+  "name": "Chuchu Caixa com 19 kg",
+  "brand": null,
+  "ean": null,
+  "size": "19kg",
+  "price": 49.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "imageBox": [
+   617,
+   224,
+   653,
+   322
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "source": "encarte",
+  "condition": "caixa com 19 kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "2241e7f7be8c",
+  "name": "Pepino Comum Quilo",
+  "brand": null,
+  "ean": null,
+  "size": "1kg",
+  "price": 3.85,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "imageBox": [
+   655,
+   327,
+   741,
+   425
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "source": "encarte",
+  "condition": "R$ 3,46 no app, por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "f384a3516d40",
+  "name": "Pepino Comum Caixa com 19 kg",
+  "brand": null,
+  "ean": null,
+  "size": "19kg",
+  "price": 71.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "imageBox": [
+   617,
+   327,
+   653,
+   425
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "source": "encarte",
+  "condition": "caixa com 19 kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "99328b442d74",
+  "name": "Alho a granel Quilo",
+  "brand": null,
+  "ean": null,
+  "size": "1kg",
+  "price": 17.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "imageBox": [
+   655,
+   429,
+   741,
+   527
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "71c159432cf0",
+  "name": "Tâmara Freakin Awesome Khalas com Caroço Pacote com 200g",
+  "brand": "Freakin Awesome",
+  "ean": null,
+  "size": "200g",
+  "price": 3.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "imageBox": [
+   744,
+   122,
+   832,
+   210
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "f997371c96b4",
+  "name": "Ovo Branco Grande Bandeja com 20 unidades",
+  "brand": null,
+  "ean": null,
+  "size": "20 unidades",
+  "price": 11.5,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "imageBox": [
+   744,
+   224,
+   832,
+   322
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "6c40dc2b6ea8",
+  "name": "Alface Americana Unidade",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 4.59,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "imageBox": [
+   744,
+   327,
+   832,
+   425
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "794d8026bb73",
+  "name": "Alho Super Alho/Bulnez/Rainha/Garlic Foods Triturado Balde com 2kg",
+  "brand": "Super Alho/Bulnez/Rainha/Garlic Foods",
+  "ean": null,
+  "size": "2kg",
+  "price": 9.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "imageBox": [
+   744,
+   531,
+   832,
+   629
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "source": "encarte",
+  "condition": "R$ 8,91 no app",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
+ },
+ {
+  "market": "Atacadão Ribeirão Pires",
+  "externalId": "d5216d1c62cb",
+  "name": "Alho Descascado Pacote com 1kg",
+  "brand": null,
+  "ean": null,
+  "size": "1kg",
+  "price": 21.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "imageBox": [
+   744,
+   633,
+   832,
+   731
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1G4xN1aEOPizMpWNrkcjMYxEt6shYIsaV",
+  "source": "encarte",
+  "condition": "R$ 19,71 no app",
+  "validFrom": "2026-12-23T03:00:00.000Z",
+  "validUntil": "2026-12-25T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+  "collectedAt": "2026-12-23T10:42:58.747Z"
  }
 ]
