@@ -1,31 +1,31 @@
 {
-  "startedAt": "2026-12-24T11:01:13.952Z",
-  "finishedAt": "2026-12-24T11:03:01.679Z",
-  "total": 3418,
+  "startedAt": "2026-12-25T05:47:59.184Z",
+  "finishedAt": "2026-12-25T05:49:20.549Z",
+  "total": 3408,
   "perDept": {
-    "Biscoitos e chocolates": 423,
+    "Biscoitos e chocolates": 422,
     "Bebidas": 466,
     "Mercearia": 351,
-    "Cereais e farinaceos": 103,
+    "Cereais e farinaceos": 102,
     "Padaria": 84,
-    "Carnes": 127,
-    "Hortifruti": 80,
+    "Carnes": 126,
+    "Hortifruti": 77,
     "Matinais e sobremesas": 299,
-    "Frios e laticinios": 336,
-    "Congelados": 138,
+    "Frios e laticinios": 332,
+    "Congelados": 137,
     "Perfumaria e higiene": 627,
-    "Limpeza": 384
+    "Limpeza": 385
   },
   "skippedDepartments": [
     "Bazar e utilidades",
     "Pet"
   ],
-  "unavailable": 675,
+  "unavailable": 686,
   "discarded": 0,
   "requests": 52,
   "storeScope": "Spani Mauá 1 - Av. Barão de Mauá, 2005, Jardim Nóbrega, Mauá/SP, CEP 09340440 (retirada na loja; centro de distribuição 17, selecionado como o site faz ao escolher a loja)",
   "storeId": 17,
   "jornal": {
-    "erro": "esperava 1 PDF do jornal e achei 2"
+    "erro": "esperava 1 PDF do jornal e achei 0"
   }
 }
