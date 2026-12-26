@@ -1,30 +1,30 @@
 {
- "verificadoEm": "2026-12-25T20:20:18.933Z",
+ "verificadoEm": "2026-12-26T07:33:46.219Z",
  "problemas": [
   {
    "tipo": "idade",
    "mercado": "Atacadão",
-   "texto": "Atacadão: dados coletados há 273 h"
+   "texto": "Atacadão: dados coletados há 285 h"
   },
   {
    "tipo": "idade",
    "mercado": "Atacadão Ribeirão Pires",
-   "texto": "Atacadão Ribeirão Pires: dados coletados há 274 h"
+   "texto": "Atacadão Ribeirão Pires: dados coletados há 285 h"
   },
   {
    "tipo": "idade",
    "mercado": "Farma Conde",
-   "texto": "Farma Conde: dados coletados há 226 h"
+   "texto": "Farma Conde: dados coletados há 237 h"
   },
   {
    "tipo": "idade",
    "mercado": "Adega Carvalho",
-   "texto": "Adega Carvalho: dados coletados há 274 h"
+   "texto": "Adega Carvalho: dados coletados há 285 h"
   },
   {
    "tipo": "idade",
    "mercado": "Farmácia Unimed Lins",
-   "texto": "Farmácia Unimed Lins: dados coletados há 370 h"
+   "texto": "Farmácia Unimed Lins: dados coletados há 381 h"
   },
   {
    "tipo": "sem-conferencia",
@@ -54,7 +54,7 @@
   {
    "tipo": "sem-conferencia",
    "mercado": null,
-   "texto": "conferência com as lojas sem resultado novo há 104 h"
+   "texto": "conferência com as lojas sem resultado novo há 116 h"
   },
   {
    "tipo": "coletor",
@@ -88,26 +88,20 @@
   {
    "chave": "coletor|Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-11T11:23:52.373Z",
-   "ultimo": "2026-12-25T20:20:18.933Z",
+   "ultimo": "2026-12-26T07:33:46.219Z",
    "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-25T20:20:18.933Z",
-   "texto": "Farmácia Unimed Lins: dados coletados há 370 h"
+   "ultimo": "2026-12-26T07:33:46.219Z",
+   "texto": "Farmácia Unimed Lins: dados coletados há 381 h"
   },
   {
    "chave": "social|Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar",
    "primeiro": "2026-12-12T03:45:50.892Z",
    "ultimo": "2026-12-12T11:31:17.714Z",
    "texto": "Facebook: nenhum serviço de coleta funcionou na última rodada (apify: limite do mês esgotado; brightdata: pacote não ficou pronto a tempo; scrapecreators: sem crédito); as ofertas dos perfis só desta rede param de entrar"
-  },
-  {
-   "chave": "sem-dados|Estância Pet Shop: arquivo de dados vazio ou ilegível",
-   "primeiro": "2026-12-12T06:01:11.035Z",
-   "ultimo": "2026-12-12T06:01:11.035Z",
-   "texto": "Estância Pet Shop: arquivo de dados vazio ou ilegível"
   },
   {
    "chave": "conferencia|Kawakami: # da amostra não bate com a loja",
@@ -172,68 +166,68 @@
   {
    "chave": "coletor|Adega Carvalho: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-15T11:33:35.589Z",
-   "ultimo": "2026-12-25T20:20:18.933Z",
+   "ultimo": "2026-12-26T07:33:46.219Z",
    "texto": "Adega Carvalho: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "coletor|Atacadão Ribeirão Pires: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-15T11:33:35.589Z",
-   "ultimo": "2026-12-25T20:20:18.933Z",
+   "ultimo": "2026-12-26T07:33:46.219Z",
    "texto": "Atacadão Ribeirão Pires: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Atacadão: dados coletados há # h",
    "primeiro": "2026-12-16T07:14:35.876Z",
-   "ultimo": "2026-12-25T20:20:18.933Z",
-   "texto": "Atacadão: dados coletados há 273 h"
+   "ultimo": "2026-12-26T07:33:46.219Z",
+   "texto": "Atacadão: dados coletados há 285 h"
   },
   {
    "chave": "idade|Atacadão Ribeirão Pires: dados coletados há # h",
    "primeiro": "2026-12-16T07:14:35.876Z",
-   "ultimo": "2026-12-25T20:20:18.933Z",
-   "texto": "Atacadão Ribeirão Pires: dados coletados há 274 h"
+   "ultimo": "2026-12-26T07:33:46.219Z",
+   "texto": "Atacadão Ribeirão Pires: dados coletados há 285 h"
   },
   {
    "chave": "idade|Adega Carvalho: dados coletados há # h",
    "primeiro": "2026-12-16T07:14:35.876Z",
-   "ultimo": "2026-12-25T20:20:18.933Z",
-   "texto": "Adega Carvalho: dados coletados há 274 h"
+   "ultimo": "2026-12-26T07:33:46.219Z",
+   "texto": "Adega Carvalho: dados coletados há 285 h"
   },
   {
    "chave": "sem-conferencia|conferência com as lojas sem resultado novo há # h",
    "primeiro": "2026-12-16T07:14:35.876Z",
-   "ultimo": "2026-12-25T20:20:18.933Z",
-   "texto": "conferência com as lojas sem resultado novo há 104 h"
+   "ultimo": "2026-12-26T07:33:46.219Z",
+   "texto": "conferência com as lojas sem resultado novo há 116 h"
   },
   {
    "chave": "sem-conferencia|Atacadão: conferência com a loja falhou duas vezes seguidas (# conferidos)",
    "primeiro": "2026-12-17T07:00:33.020Z",
-   "ultimo": "2026-12-25T20:20:18.933Z",
+   "ultimo": "2026-12-26T07:33:46.219Z",
    "texto": "Atacadão: conferência com a loja falhou duas vezes seguidas (0 conferidos)"
   },
   {
    "chave": "sem-conferencia|Semar: conferência com a loja falhou duas vezes seguidas (# conferidos)",
    "primeiro": "2026-12-17T07:00:33.020Z",
-   "ultimo": "2026-12-25T20:20:18.933Z",
+   "ultimo": "2026-12-26T07:33:46.219Z",
    "texto": "Semar: conferência com a loja falhou duas vezes seguidas (0 conferidos)"
   },
   {
    "chave": "coletor|Farma Conde: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-17T11:25:27.613Z",
-   "ultimo": "2026-12-25T20:20:18.933Z",
+   "ultimo": "2026-12-26T07:33:46.219Z",
    "texto": "Farma Conde: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "sem-conferencia|Farma Conde: conferência com a loja falhou duas vezes seguidas (# conferidos)",
    "primeiro": "2026-12-17T12:36:43.653Z",
-   "ultimo": "2026-12-25T20:20:18.933Z",
+   "ultimo": "2026-12-26T07:33:46.219Z",
    "texto": "Farma Conde: conferência com a loja falhou duas vezes seguidas (0 conferidos)"
   },
   {
    "chave": "idade|Farma Conde: dados coletados há # h",
    "primeiro": "2026-12-17T19:28:29.927Z",
-   "ultimo": "2026-12-25T20:20:18.933Z",
-   "texto": "Farma Conde: dados coletados há 226 h"
+   "ultimo": "2026-12-26T07:33:46.219Z",
+   "texto": "Farma Conde: dados coletados há 237 h"
   },
   {
    "chave": "sem-conferencia|Farma Conde: conferência com a loja falhou duas vezes seguidas (# conferidos, loja bloqueou)",
@@ -244,13 +238,13 @@
   {
    "chave": "sem-conferencia|Spani: conferência com a loja falhou duas vezes seguidas (# conferidos, loja bloqueou)",
    "primeiro": "2026-12-19T12:30:36.590Z",
-   "ultimo": "2026-12-25T20:20:18.933Z",
+   "ultimo": "2026-12-26T07:33:46.219Z",
    "texto": "Spani: conferência com a loja falhou duas vezes seguidas (0 conferidos, loja bloqueou)"
   },
   {
    "chave": "sem-conferencia|Kawakami: conferência com a loja falhou duas vezes seguidas (# conferidos, loja bloqueou)",
    "primeiro": "2026-12-19T12:30:36.590Z",
-   "ultimo": "2026-12-25T20:20:18.933Z",
+   "ultimo": "2026-12-26T07:33:46.219Z",
    "texto": "Kawakami: conferência com a loja falhou duas vezes seguidas (0 conferidos, loja bloqueou)"
   },
   {
@@ -383,16 +377,6 @@
   ],
   "spani": [
    {
-    "em": "2026-12-22T05:47:39.200Z",
-    "n": 3394,
-    "cat": {
-     "alimenticios": 2404,
-     "higiene": 612,
-     "limpeza": 378
-    },
-    "d50": 0
-   },
-   {
     "em": "2026-12-22T10:58:54.473Z",
     "n": 3394,
     "cat": {
@@ -461,19 +445,19 @@
      "limpeza": 385
     },
     "d50": 4
+   },
+   {
+    "em": "2026-12-26T05:49:28.454Z",
+    "n": 3407,
+    "cat": {
+     "alimenticios": 2395,
+     "higiene": 627,
+     "limpeza": 385
+    },
+    "d50": 0
    }
   ],
   "coop": [
-   {
-    "em": "2026-12-22T05:57:18.933Z",
-    "n": 4576,
-    "cat": {
-     "alimenticios": 3548,
-     "higiene": 502,
-     "limpeza": 526
-    },
-    "d50": 1
-   },
    {
     "em": "2026-12-22T11:08:41.853Z",
     "n": 4601,
@@ -543,20 +527,19 @@
      "limpeza": 536
     },
     "d50": 1
+   },
+   {
+    "em": "2026-12-26T05:58:59.108Z",
+    "n": 4589,
+    "cat": {
+     "alimenticios": 3549,
+     "higiene": 504,
+     "limpeza": 536
+    },
+    "d50": 1
    }
   ],
   "nagumo": [
-   {
-    "em": "2026-12-22T05:35:03.014Z",
-    "n": 8448,
-    "cat": {
-     "alimenticios": 5946,
-     "higiene": 1473,
-     "outros": 165,
-     "limpeza": 864
-    },
-    "d50": 12
-   },
    {
     "em": "2026-12-22T10:45:42.655Z",
     "n": 8475,
@@ -633,20 +616,20 @@
      "outros": 124
     },
     "d50": 7
+   },
+   {
+    "em": "2026-12-26T05:35:08.281Z",
+    "n": 8364,
+    "cat": {
+     "alimenticios": 5892,
+     "higiene": 1483,
+     "limpeza": 865,
+     "outros": 124
+    },
+    "d50": 8
    }
   ],
   "semar": [
-   {
-    "em": "2026-12-22T05:31:53.989Z",
-    "n": 9537,
-    "cat": {
-     "alimenticios": 6044,
-     "outros": 1346,
-     "higiene": 1212,
-     "limpeza": 935
-    },
-    "d50": 0
-   },
    {
     "em": "2026-12-22T10:42:24.887Z",
     "n": 9536,
@@ -723,19 +706,20 @@
      "limpeza": 931
     },
     "d50": 3
+   },
+   {
+    "em": "2026-12-26T05:31:55.864Z",
+    "n": 9576,
+    "cat": {
+     "alimenticios": 6039,
+     "outros": 1394,
+     "higiene": 1212,
+     "limpeza": 931
+    },
+    "d50": 3
    }
   ],
   "extra": [
-   {
-    "em": "2026-12-22T05:31:40.460Z",
-    "n": 6395,
-    "cat": {
-     "alimenticios": 4785,
-     "limpeza": 892,
-     "higiene": 718
-    },
-    "d50": 41
-   },
    {
     "em": "2026-12-22T10:42:18.709Z",
     "n": 6409,
@@ -805,6 +789,16 @@
      "higiene": 702
     },
     "d50": 32
+   },
+   {
+    "em": "2026-12-26T05:31:41.023Z",
+    "n": 6149,
+    "cat": {
+     "alimenticios": 4586,
+     "limpeza": 861,
+     "higiene": 702
+    },
+    "d50": 33
    }
   ],
   "drogariasaopaulo": [
@@ -1031,14 +1025,6 @@
   ],
   "swift": [
    {
-    "em": "2026-12-22T07:08:15.317Z",
-    "n": 941,
-    "cat": {
-     "alimenticios": 941
-    },
-    "d50": 0
-   },
-   {
     "em": "2026-12-22T11:45:18.935Z",
     "n": 941,
     "cat": {
@@ -1088,6 +1074,14 @@
    },
    {
     "em": "2026-12-25T11:44:55.945Z",
+    "n": 945,
+    "cat": {
+     "alimenticios": 945
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-26T06:34:55.527Z",
     "n": 945,
     "cat": {
      "alimenticios": 945
@@ -1467,17 +1461,6 @@
   ],
   "kawakami": [
    {
-    "em": "2026-12-22T05:42:04.811Z",
-    "n": 8610,
-    "cat": {
-     "pet": 164,
-     "alimenticios": 5259,
-     "limpeza": 1052,
-     "higiene": 2135
-    },
-    "d50": 0
-   },
-   {
     "em": "2026-12-22T10:53:14.885Z",
     "n": 8610,
     "cat": {
@@ -1553,20 +1536,20 @@
      "higiene": 2139
     },
     "d50": 0
+   },
+   {
+    "em": "2026-12-26T05:43:40.990Z",
+    "n": 8570,
+    "cat": {
+     "pet": 164,
+     "alimenticios": 5223,
+     "limpeza": 1044,
+     "higiene": 2139
+    },
+    "d50": 0
    }
   ],
   "amigao": [
-   {
-    "em": "2026-12-22T05:50:43.036Z",
-    "n": 6500,
-    "cat": {
-     "alimenticios": 4514,
-     "higiene": 971,
-     "pet": 513,
-     "limpeza": 502
-    },
-    "d50": 0
-   },
    {
     "em": "2026-12-22T11:00:54.119Z",
     "n": 6500,
@@ -1641,6 +1624,17 @@
      "higiene": 950,
      "pet": 496,
      "limpeza": 483
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-26T05:50:52.549Z",
+    "n": 6388,
+    "cat": {
+     "alimenticios": 4457,
+     "higiene": 952,
+     "pet": 495,
+     "limpeza": 484
     },
     "d50": 0
    }
@@ -1729,14 +1723,6 @@
   ],
   "swiftlins": [
    {
-    "em": "2026-12-22T07:09:16.344Z",
-    "n": 784,
-    "cat": {
-     "alimenticios": 784
-    },
-    "d50": 0
-   },
-   {
     "em": "2026-12-22T11:46:27.937Z",
     "n": 784,
     "cat": {
@@ -1786,6 +1772,14 @@
    },
    {
     "em": "2026-12-25T11:46:01.988Z",
+    "n": 766,
+    "cat": {
+     "alimenticios": 766
+    },
+    "d50": 0
+   },
+   {
+    "em": "2026-12-26T06:36:00.889Z",
     "n": 766,
     "cat": {
      "alimenticios": 766
