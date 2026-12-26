@@ -1,8 +1,8 @@
 {
   "stats": {
     "ofertas-dia": {
-      "siteCount": 1177,
-      "lidos": 1177
+      "siteCount": 1172,
+      "lidos": 1172
     },
     "peixaria": {
       "siteCount": 679,
@@ -24,13 +24,13 @@
       "siteCount": 3472,
       "lidos": 1100
     },
-    "mercearia-salgada": {
-      "siteCount": 5512,
-      "lidos": 1500
-    },
     "mercearia-doce": {
       "siteCount": 7637,
       "lidos": 1700
+    },
+    "mercearia-salgada": {
+      "siteCount": 5512,
+      "lidos": 1500
     },
     "frios-e-laticinios": {
       "siteCount": 7135,
@@ -51,8 +51,8 @@
   },
   "requests": 135,
   "aborted": null,
-  "seconds": 491,
-  "ofertaDia": 1177,
-  "precoBaixou": 691,
+  "seconds": 542,
+  "ofertaDia": 1172,
+  "precoBaixou": 1032,
   "produtos": 8364
 }
