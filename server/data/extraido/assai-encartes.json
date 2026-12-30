@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "market": "Assaí",
+    "validFrom": "2026-12-28T03:00:00.000Z",
+    "validUntil": "2027-01-01T02:59:59.000Z",
+    "vigente": true,
+    "validityNote": null,
+    "stores": [
+      "Assaí Ribeirão Pires",
+      "Assaí Shop. Mauá"
+    ],
+    "images": [
+      "https://www.assai.com.br/sites/default/files/sp_semanal_1.png",
+      "https://www.assai.com.br/sites/default/files/sp_semanal_2.png",
+      "https://www.assai.com.br/sites/default/files/sp_semanal_3.png",
+      "https://www.assai.com.br/sites/default/files/sp_semanal_4.png"
+    ],
+    "storeScope": "Encarte das lojas Assaí Ribeirão Pires e Mauá",
+    "collectedAt": "2026-12-30T05:31:42.241Z"
+  },
+  {
+    "market": "Assaí",
+    "validFrom": "2026-12-29T03:00:00.000Z",
+    "validUntil": "2026-12-31T02:59:59.000Z",
+    "vigente": true,
+    "validityNote": null,
+    "stores": [
+      "Assaí Ribeirão Pires",
+      "Assaí Shop. Mauá"
+    ],
+    "images": [
+      "https://www.assai.com.br/sites/default/files/sp_flv_1.png",
+      "https://www.assai.com.br/sites/default/files/sp_flv_2.png"
+    ],
+    "storeScope": "Encarte das lojas Assaí Ribeirão Pires e Mauá",
+    "collectedAt": "2026-12-30T05:31:42.241Z"
+  }
+]
