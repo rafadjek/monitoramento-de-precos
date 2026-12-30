@@ -1,6 +1,454 @@
 [
  {
   "market": "Atacadão",
+  "externalId": "124b4191f87d",
+  "name": "Arroz Branco Namorado Tipo 1 Pacote com 5kg",
+  "brand": "Namorado",
+  "ean": null,
+  "size": "5kg",
+  "price": 19.89,
+  "listPrice": 22.48,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "imageBox": [
+   196,
+   27,
+   373,
+   264
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2026-12-31T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "b0409bf972ab",
+  "name": "Café Pilão Almofada/Vácuo Tradicional/Extra Forte Unidade com 500g",
+  "brand": "Pilão",
+  "ean": null,
+  "size": "500g",
+  "price": 20.9,
+  "listPrice": 28.9,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "imageBox": [
+   173,
+   256,
+   373,
+   493
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2026-12-31T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "a5538d833f56",
+  "name": "Farinha de Mandioca Yoki Pacote com 400g Temperada",
+  "brand": "Yoki",
+  "ean": null,
+  "size": "400g",
+  "price": 3.59,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "imageBox": [
+   290,
+   507,
+   365,
+   737
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2026-12-31T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "f41e103d91c3",
+  "name": "Leite Condensado Moça Integral Lata Pack com 6x395g",
+  "brand": "Moça",
+  "ean": null,
+  "size": "6x395g",
+  "price": 44.94,
+  "listPrice": 49.74,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "imageBox": [
+   231,
+   731,
+   370,
+   970
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2026-12-31T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "1f7e83d9a03c",
+  "name": "Bombom Nestlé Especialidades Chocolate Criolito Caixeta com 220g",
+  "brand": "Nestlé",
+  "ean": null,
+  "size": "220g",
+  "price": 9.99,
+  "listPrice": 18.49,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "imageBox": [
+   336,
+   30,
+   523,
+   256
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2026-12-31T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "237e521fb3bc",
+  "name": "Ovo Branco Grande Bandeja com 20 unidades",
+  "brand": null,
+  "ean": null,
+  "size": "20 unidades",
+  "price": 9.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "imageBox": [
+   582,
+   816,
+   683,
+   924
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "95e916f9e788",
+  "name": "Energético Dopping Vários sabores Pet com 2L",
+  "brand": "Dopping",
+  "ean": null,
+  "size": "2L",
+  "price": 5.79,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "imageBox": [
+   599,
+   264,
+   674,
+   493
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2026-12-31T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "d79229e9ec1a",
+  "name": "Carne Bovina Contra Filé Friboi/Bife Ancho Resfriada Bovino Maturatta",
+  "brand": "Friboi/Maturatta",
+  "ean": null,
+  "size": "por kg",
+  "price": 59.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "imageBox": [
+   330,
+   483,
+   525,
+   748
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "source": "encarte",
+  "condition": "R$ 41,90 preço por kg",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2026-12-31T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "71ac75ba702a",
+  "name": "Frango Seara Coxinha da Asa Congelada IQF Pacote com 1kg",
+  "brand": "Seara",
+  "ean": null,
+  "size": "1kg",
+  "price": 12.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "imageBox": [
+   319,
+   737,
+   521,
+   973
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "source": "encarte",
+  "condition": "R$ 11,90 APP",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2026-12-31T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "ce640f329c52",
+  "name": "Água de Coco Kero Coco",
+  "brand": "Kero",
+  "ean": null,
+  "size": null,
+  "price": 9.9,
+  "listPrice": 15.9,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "imageBox": [
+   590,
+   30,
+   673,
+   255
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2026-12-31T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "a50b233b4496",
+  "name": "Refrigerante Coca-Cola Original/Sem açúcar Pet com 2,5L",
+  "brand": "Coca-Cola",
+  "ean": null,
+  "size": "2,5L",
+  "price": 9.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "imageBox": [
+   436,
+   488,
+   687,
+   738
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2026-12-31T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "719089c53636",
+  "name": "Cerveja Heineken Long Neck com 250ml Original/Zero",
+  "brand": "Heineken",
+  "ean": null,
+  "size": "250ml",
+  "price": 4.39,
+  "listPrice": 5.59,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "imageBox": [
+   541,
+   742,
+   676,
+   968
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2026-12-31T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "5f64ed512aba",
+  "name": "Fralda Descartável Pampers SuperSequinha Jumbo Vários tamanhos",
+  "brand": "Pampers",
+  "ean": null,
+  "size": "Jumbo",
+  "price": 59.9,
+  "listPrice": 89.9,
+  "unitPrice": null,
+  "category": "higiene",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "imageBox": [
+   746,
+   30,
+   830,
+   273
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2026-12-31T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "8a46274e749f",
+  "name": "Personal Vip Papel Higiênico Folha Dupla Pacote com 12 rolos 30m",
+  "brand": "Personal Vip",
+  "ean": null,
+  "size": "12 rolos",
+  "price": 16.9,
+  "listPrice": 20.9,
+  "unitPrice": null,
+  "category": "higiene",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "imageBox": [
+   616,
+   258,
+   845,
+   502
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2026-12-31T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "3ab1e1da6f8a",
+  "name": "Tixan Lava Roupas em Pó Caixeta com 1,6kg Primavera/Maciez",
+  "brand": "Tixan",
+  "ean": null,
+  "size": "1,6kg",
+  "price": 12.69,
+  "listPrice": 16.9,
+  "unitPrice": null,
+  "category": "limpeza",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "imageBox": [
+   664,
+   504,
+   841,
+   744
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2026-12-31T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "b17f7dd8f0c7",
+  "name": "Downy Amaciante para Roupas Concentrado Frasco com 500ml Várias fragrâncias",
+  "brand": "Downy",
+  "ean": null,
+  "size": "500ml",
+  "price": 7.99,
+  "listPrice": 12.9,
+  "unitPrice": null,
+  "category": "limpeza",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "imageBox": [
+   695,
+   735,
+   838,
+   982
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1dn44onSdY0A1QBp4wvUVM8Pmj8XAFw5o",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2026-12-31T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
   "externalId": "e299812c108c",
   "name": "Açúcar Refinado Bulnez Pacote com 1kg",
   "brand": "Bulnez",
@@ -24,8 +472,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -52,8 +500,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -80,8 +528,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -108,8 +556,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -136,8 +584,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -164,8 +612,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -192,8 +640,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -220,8 +668,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -243,8 +691,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -271,8 +719,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -299,8 +747,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -327,8 +775,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -355,8 +803,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -370,21 +818,21 @@
   "unitPrice": null,
   "category": "alimenticios",
   "categoryRaw": null,
-  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1K7EN0JM9maHct3ILbWwL01BHo7H-3b0U",
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
   "imageBox": [
-   790,
    435,
-   930,
-   615
+   648,
+   538,
+   751
   ],
-  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1K7EN0JM9maHct3ILbWwL01BHo7H-3b0U",
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
   "source": "encarte",
-  "condition": "R$ 3,10 no app por kg",
-  "validFrom": "2026-12-29T03:00:00.000Z",
-  "validUntil": "2027-01-05T02:59:59.000Z",
+  "condition": "R$ 3,10 no app",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -411,8 +859,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -439,8 +887,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -467,8 +915,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -495,8 +943,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -523,8 +971,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -551,8 +999,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -579,8 +1027,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -607,8 +1055,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -635,8 +1083,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -663,8 +1111,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -691,8 +1139,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -719,8 +1167,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -747,8 +1195,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -775,8 +1223,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -803,8 +1251,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -831,8 +1279,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -859,8 +1307,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -887,8 +1335,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -915,8 +1363,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -943,8 +1391,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -971,8 +1419,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -999,8 +1447,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1027,8 +1475,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1055,8 +1503,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1083,8 +1531,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1111,8 +1559,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1139,8 +1587,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1167,8 +1615,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1195,8 +1643,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1223,8 +1671,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1251,8 +1699,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1279,8 +1727,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1307,8 +1755,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1335,8 +1783,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1363,8 +1811,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1391,8 +1839,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1419,8 +1867,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1447,8 +1895,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1475,8 +1923,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1503,8 +1951,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1531,8 +1979,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1559,8 +2007,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1587,8 +2035,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1615,8 +2063,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1643,8 +2091,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1671,8 +2119,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1699,8 +2147,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1727,8 +2175,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1755,8 +2203,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1783,8 +2231,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1811,8 +2259,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1839,8 +2287,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1867,8 +2315,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1895,8 +2343,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1923,8 +2371,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1951,8 +2399,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -1979,8 +2427,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2007,8 +2455,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2035,8 +2483,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2063,8 +2511,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2091,8 +2539,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2119,8 +2567,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2147,8 +2595,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2175,8 +2623,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2203,8 +2651,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2231,8 +2679,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2259,8 +2707,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2287,8 +2735,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2315,8 +2763,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2343,8 +2791,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2371,8 +2819,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2399,8 +2847,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2427,8 +2875,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2455,8 +2903,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2483,8 +2931,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2511,8 +2959,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2539,8 +2987,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2567,8 +3015,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2595,8 +3043,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2623,8 +3071,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2651,8 +3099,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2679,8 +3127,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2707,8 +3155,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2735,8 +3183,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2763,8 +3211,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2791,8 +3239,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2819,8 +3267,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2847,8 +3295,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2875,8 +3323,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2903,8 +3351,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2931,8 +3379,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2959,8 +3407,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -2982,8 +3430,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3010,8 +3458,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3038,8 +3486,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3066,8 +3514,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3094,8 +3542,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3122,8 +3570,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3150,8 +3598,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3178,8 +3626,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3206,8 +3654,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3234,8 +3682,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3262,8 +3710,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3290,8 +3738,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3318,8 +3766,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3346,8 +3794,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3374,8 +3822,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3402,8 +3850,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3430,8 +3878,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3458,8 +3906,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3486,8 +3934,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3514,8 +3962,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3542,8 +3990,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3570,8 +4018,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3598,8 +4046,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3626,8 +4074,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3654,8 +4102,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3682,8 +4130,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3710,8 +4158,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3738,8 +4186,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3766,8 +4214,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3794,8 +4242,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3822,8 +4270,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3850,8 +4298,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3878,8 +4326,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3906,8 +4354,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3934,8 +4382,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3962,8 +4410,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -3990,8 +4438,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4018,8 +4466,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4046,8 +4494,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4074,8 +4522,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4102,8 +4550,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4130,8 +4578,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4158,8 +4606,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4186,8 +4634,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4214,8 +4662,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4242,8 +4690,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4270,8 +4718,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4298,8 +4746,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4326,8 +4774,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4354,8 +4802,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4382,8 +4830,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4410,8 +4858,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4438,8 +4886,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4466,8 +4914,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4494,8 +4942,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4522,8 +4970,1655 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-05T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "a2c5cfc8bc05",
+  "name": "Óleo de Soja Liza",
+  "brand": "Liza",
+  "ean": null,
+  "size": "900ml",
+  "price": 7.29,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   263,
+   38,
+   337,
+   243
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "d89082035e68",
+  "name": "Arroz Kicaldo Agulhinha Tipo 1",
+  "brand": "Kicaldo",
+  "ean": null,
+  "size": "5kg",
+  "price": 19.29,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   261,
+   268,
+   338,
+   485
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "67c67a9177d5",
+  "name": "Farinha de Mandioca Yoki Tradicional",
+  "brand": "Yoki",
+  "ean": null,
+  "size": "800g",
+  "price": 3.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   138,
+   505,
+   333,
+   723
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "a48868750043",
+  "name": "Farinha de Mandioca Yoki Temperada",
+  "brand": "Yoki",
+  "ean": null,
+  "size": "800g",
+  "price": 7.98,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   129,
+   505,
+   347,
+   723
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "36f5694bfa02",
+  "name": "Creme de Leite Nestlé",
+  "brand": "Nestlé",
+  "ean": null,
+  "size": "300g",
+  "price": 6.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   259,
+   738,
+   338,
+   946
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "47991512e621",
+  "name": "Leite Condensado Italac",
+  "brand": "Italac",
+  "ean": null,
+  "size": "395g",
+  "price": 5.79,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   266,
+   29,
+   488,
+   258
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "b6dfe04c4331",
+  "name": "Refrigerante Coca-Cola Original/Sem açúcar",
+  "brand": "Coca-Cola",
+  "ean": null,
+  "size": "2.5L",
+  "price": 9.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   398,
+   281,
+   483,
+   471
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "2b51b3f66710",
+  "name": "Cerveja Heineken Original/Zero",
+  "brand": "Heineken",
+  "ean": null,
+  "size": "330ml",
+  "price": 5.39,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   399,
+   521,
+   478,
+   711
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "a1e23e919515",
+  "name": "Sorvete Nobrelli Duo Baunilha e Morango/Nata e Chocolate",
+  "brand": "Nobrelli",
+  "ean": null,
+  "size": "1.3L",
+  "price": 9.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   394,
+   739,
+   482,
+   957
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "1a7e356629da",
+  "name": "Carne Bovina Picanha Maturatta Resfriada",
+  "brand": "Maturatta",
+  "ean": null,
+  "size": null,
+  "price": 111.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   455,
+   19,
+   619,
+   448
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "R$ 89,92 OFERT",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "9b62b14d8e38",
+  "name": "Carne Bovina Bife Ancho Maturatta Resfriada",
+  "brand": "Maturatta",
+  "ean": null,
+  "size": null,
+  "price": 49.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   532,
+   234,
+   617,
+   767
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "9ccb0c58e6e4",
+  "name": "Carne Bovina Filé Friboi Porcionada Resfriada",
+  "brand": "Friboi",
+  "ean": null,
+  "size": null,
+  "price": 49.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   527,
+   308,
+   615,
+   1000
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "R$ 41,30 APP",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "b2d773913aba",
+  "name": "Carne Bovina Fraldinha Friboi Resfriada",
+  "brand": "Friboi",
+  "ean": null,
+  "size": null,
+  "price": 41.3,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   531,
+   742,
+   615,
+   943
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "8465174b747a",
+  "name": "Asa de Frango Sadia Congelada",
+  "brand": "Sadia",
+  "ean": null,
+  "size": "1kg",
+  "price": 13.98,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   544,
+   264,
+   762,
+   495
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "13671b5cf0ca",
+  "name": "Linguiça de Carne Suina Nobre Congelada",
+  "brand": "Nobre",
+  "ean": null,
+  "size": "5kg",
+  "price": 64.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   575,
+   31,
+   759,
+   264
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "808f3d3aa6ad",
+  "name": "Batata Pré-Frita Uai Congelada",
+  "brand": "Uai",
+  "ean": null,
+  "size": "400g",
+  "price": 18.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   544,
+   463,
+   767,
+   982
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "R$ 10,70 APP",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "79565b084049",
+  "name": "Pão de Alho Santa Massa",
+  "brand": "Santa Massa",
+  "ean": null,
+  "size": "400g",
+  "price": 20.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": null,
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "R$ 10,70 APP",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "d49a972fdec5",
+  "name": "Uva Thompson",
+  "brand": "Frutim",
+  "ean": null,
+  "size": "500g",
+  "price": 9.85,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   826,
+   33,
+   938,
+   244
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "f1651fef9f5d",
+  "name": "Maçã Fuji Nacional",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 5.98,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   855,
+   399,
+   935,
+   607
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "ec669792ec45",
+  "name": "Nectarina Nacional",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 12.85,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   857,
+   790,
+   935,
+   985
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "8e157a32a45d",
+  "name": "Limão-taiti",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 4.79,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   863,
+   589,
+   938,
+   885
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "121dfe016a5d",
+  "name": "Feijão Carioca Tipo 1 Kicaldo",
+  "brand": "Kicaldo",
+  "ean": null,
+  "size": "1kg",
+  "price": 7.89,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   165,
+   17,
+   244,
+   227
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "8e8ad4f25eb3",
+  "name": "Molho de Tomate Pomarola Tradicional",
+  "brand": "Pomarola",
+  "ean": null,
+  "size": "200g",
+  "price": 1.79,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   46,
+   208,
+   248,
+   418
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "b146cf58a1c2",
+  "name": "Chips Doritos Queijo Nacho",
+  "brand": "Doritos",
+  "ean": null,
+  "size": "257g",
+  "price": 19.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   63,
+   402,
+   247,
+   603
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "R$ 17,90 APP",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "7744f726151b",
+  "name": "Espeto de Queijo Coalho Quatá Tradicional/Orégano",
+  "brand": "Quatá",
+  "ean": null,
+  "size": "300g",
+  "price": 23.8,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   29,
+   782,
+   249,
+   983
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "R$ 18,90 APP",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "fa8bf5503804",
+  "name": "Sorvete Nestlé Vários sabores",
+  "brand": "Nestlé",
+  "ean": null,
+  "size": "1,5L",
+  "price": 19.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   165,
+   577,
+   242,
+   802
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "b32de8e03ae6",
+  "name": "Filé de Peixe Tilápia Copacol Congelado",
+  "brand": "Copacol",
+  "ean": null,
+  "size": "800g",
+  "price": 37.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   165,
+   212,
+   394,
+   414
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "R$ 35,50 APP",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "873be2485db5",
+  "name": "Meio da Asa de Frango Seara Congelada ZIP",
+  "brand": "Seara",
+  "ean": null,
+  "size": "1kg",
+  "price": 25.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   198,
+   381,
+   393,
+   617
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "c2b22af3fbd7",
+  "name": "Queijo Coalho Ipanema Espeto",
+  "brand": "Ipanema",
+  "ean": null,
+  "size": null,
+  "price": 21.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   183,
+   26,
+   394,
+   223
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "R$ 18,90 APP",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "8dc04241dac9",
+  "name": "Água Mineral Minalba Sem gás",
+  "brand": "Minalba",
+  "ean": null,
+  "size": "1,5L",
+  "price": 2.89,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   202,
+   580,
+   389,
+   783
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "R$ 1,59 Pet com 510 ml",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "a10a5b22d958",
+  "name": "Água Mineral Crystal Com Gás",
+  "brand": "Crystal",
+  "ean": null,
+  "size": "1,5L",
+  "price": 2.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   305,
+   768,
+   388,
+   987
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "f660a405d0e9",
+  "name": "Refrigerante Coca-Cola Original/Sem açúcar",
+  "brand": "Coca-Cola",
+  "ean": null,
+  "size": "200ml",
+  "price": 2.09,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   375,
+   31,
+   539,
+   233
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "R$ 1,99 APP",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "8ba378687f25",
+  "name": "Whisky Johnnie Walker Red Label",
+  "brand": "Johnnie Walker",
+  "ean": null,
+  "size": "750ml",
+  "price": 61.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   405,
+   277,
+   526,
+   478
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "R$ 59,90 APP",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "aac076a66672",
+  "name": "Espumante Garibaldi Vero Vários tipos",
+  "brand": "Garibaldi",
+  "ean": null,
+  "size": "750ml",
+  "price": 24.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   400,
+   520,
+   539,
+   722
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "R$ 23,90 APP",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "7c6559a32557",
+  "name": "Espumante San Martin Vários tipos",
+  "brand": "San Martin",
+  "ean": null,
+  "size": "660ml",
+  "price": 16.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   450,
+   729,
+   533,
+   960
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "4e749682df43",
+  "name": "Cerveja Budweiser Original/Zero",
+  "brand": "Budweiser",
+  "ean": null,
+  "size": "330ml",
+  "price": 5.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   544,
+   46,
+   685,
+   237
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "R$ 5,49 APP",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "4b38ec18ac5c",
+  "name": "Cerveja Corona Extra",
+  "brand": "Corona",
+  "ean": null,
+  "size": "269ml",
+  "price": 4.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   479,
+   269,
+   688,
+   467
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "R$ 4,59 APP",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "9009410a8aa8",
+  "name": "Copo de Plástico Descartável Cristalcopo Transparente/Branco",
+  "brand": "Cristalcopo",
+  "ean": null,
+  "size": "180ml",
+  "price": 4.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "higiene",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   481,
+   491,
+   681,
+   720
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "R$ 4,49 APP",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "930e7d52a558",
+  "name": "Folha de Alumínio Pratsy",
+  "brand": "Pratsy",
+  "ean": null,
+  "size": "30cm x 4m",
+  "price": 3.68,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "outros",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   471,
+   728,
+   678,
+   950
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "R$ 3,38 APP",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "fce64465718a",
+  "name": "Cadeira de Praia Alumínio - Alta",
+  "brand": "Bel",
+  "ean": null,
+  "size": "Unidade",
+  "price": 69.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "outros",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   690,
+   50,
+   831,
+   248
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "R$ 59,90 APP",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "6344c0714fdd",
+  "name": "Caixa Térmica Mor Preta 26L",
+  "brand": "Mor",
+  "ean": null,
+  "size": "26L",
+  "price": 69.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "outros",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   686,
+   278,
+   827,
+   479
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "R$ 59,90 APP",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "93c292d99c74",
+  "name": "Amaciante para Roupas Ypê Várias Fragrâncias",
+  "brand": "Ypê",
+  "ean": null,
+  "size": "2L",
+  "price": 8.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "limpeza",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   690,
+   520,
+   831,
+   710
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "R$ 7,99 APP",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "7fec5746933e",
+  "name": "Pó Lava Roupas Assim Triplação Bicarbonato",
+  "brand": "Assim",
+  "ean": null,
+  "size": "800g",
+  "price": 6.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "limpeza",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "imageBox": [
+   694,
+   765,
+   833,
+   956
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1JJVN6erCcz0p26cksA5cvHPtERlZLfAQ",
+  "source": "encarte",
+  "condition": "R$ 6,29 APP",
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "0303652e6bb9",
+  "name": "Carne Bovina Contrafilé Reserva Resfriada",
+  "brand": "Reserva",
+  "ean": null,
+  "size": null,
+  "price": 71.9,
+  "listPrice": 75.9,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "imageBox": [
+   230,
+   34,
+   375,
+   276
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "source": "encarte",
+  "condition": "R$ 65,90 no app / preço por kg",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-04T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "344d0991d722",
+  "name": "Carne Bovina Coxão Mole Reserva Resfriada",
+  "brand": "Reserva",
+  "ean": null,
+  "size": null,
+  "price": 58.9,
+  "listPrice": 62.9,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "imageBox": [
+   230,
+   290,
+   373,
+   518
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "source": "encarte",
+  "condition": "R$ 54,90 no app / preço por kg",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-04T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "91731a59ee84",
+  "name": "Carne Bovina Músculo/Moída Reserva Resfriada",
+  "brand": "Reserva",
+  "ean": null,
+  "size": null,
+  "price": 42.9,
+  "listPrice": 49.9,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "imageBox": [
+   233,
+   528,
+   373,
+   737
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-04T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "b6315e984399",
+  "name": "Carne Bovina Coxão Duro/Moída Reserva Resfriada",
+  "brand": "Reserva",
+  "ean": null,
+  "size": null,
+  "price": 49.9,
+  "listPrice": 58.9,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "imageBox": [
+   235,
+   742,
+   373,
+   965
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-04T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "eb4c06562d2a",
+  "name": "Bisteca Suína Carré/Bisteca Resfriada Congelada Pedaço/Fatiada",
+  "brand": "Seara",
+  "ean": null,
+  "size": null,
+  "price": 15.49,
+  "listPrice": 16.79,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "imageBox": [
+   383,
+   37,
+   491,
+   259
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-04T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "6f2d321edf1e",
+  "name": "Coxinha da Asa de Frango Resfriada",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 14.79,
+  "listPrice": 17.99,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "imageBox": [
+   384,
+   275,
+   492,
+   499
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-04T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "62e8a9838528",
+  "name": "Coxa e Sobrecoxa de Frango Resfriada",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 9.9,
+  "listPrice": 11.89,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "imageBox": [
+   384,
+   508,
+   492,
+   723
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-04T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "b6450616ff65",
+  "name": "Linguiça Toscana Alegra Resfriada",
+  "brand": "Alegra",
+  "ean": null,
+  "size": null,
+  "price": 12.99,
+  "listPrice": 18.99,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "imageBox": [
+   385,
+   730,
+   492,
+   960
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-04T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "507bd5caea8d",
+  "name": "Linguiça tipo Calabresa Perdigão Resfriada",
+  "brand": "Perdigão",
+  "ean": null,
+  "size": null,
+  "price": 25.9,
+  "listPrice": 30.9,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "imageBox": [
+   576,
+   14,
+   690,
+   244
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-04T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "3c6d12fa58c7",
+  "name": "Presunto Cozido Aurora Fatiado",
+  "brand": "Aurora",
+  "ean": null,
+  "size": null,
+  "price": 28.9,
+  "listPrice": 35.9,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "imageBox": [
+   577,
+   251,
+   691,
+   480
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-04T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "1fd33c2f30c9",
+  "name": "Salame Italiano Fatiado Ceratti Fatiado",
+  "brand": "Ceratti",
+  "ean": null,
+  "size": null,
+  "price": 99.9,
+  "listPrice": 119.9,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "imageBox": [
+   577,
+   492,
+   691,
+   723
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-04T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "e44dfe13d46d",
+  "name": "Queijo Mussarela Piracanjuba Fatiado",
+  "brand": "Piracanjuba",
+  "ean": null,
+  "size": null,
+  "price": 45.9,
+  "listPrice": 55.9,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "imageBox": [
+   578,
+   731,
+   691,
+   965
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-04T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "938d6b26c02a",
+  "name": "Pão Baguete Tradicional/Mini",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 18.9,
+  "listPrice": 22.9,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "imageBox": [
+   771,
+   15,
+   886,
+   244
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "source": "encarte",
+  "condition": "R$ 1,89 a cada 100g",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-04T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "c6ddbcc2bc22",
+  "name": "Fatia Húngara Vários sabores",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 35.9,
+  "listPrice": 39.9,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "imageBox": [
+   771,
+   251,
+   886,
+   480
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "source": "encarte",
+  "condition": "R$ 3,59 a cada 100g",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-04T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "5452611cf3d4",
+  "name": "Pão de Queijo Lanche/Mini",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 35.9,
+  "listPrice": 37.9,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "imageBox": [
+   771,
+   492,
+   886,
+   723
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "source": "encarte",
+  "condition": "R$ 3,59 a cada 100g",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-04T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "47c5a28ab5bc",
+  "name": "Pão Cervejinha/Roseta",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 21.9,
+  "listPrice": 23.9,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "imageBox": [
+   771,
+   731,
+   886,
+   965
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc",
+  "source": "encarte",
+  "condition": "R$ 2,19 a cada 100g",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-04T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4545,8 +6640,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4568,8 +6663,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4591,8 +6686,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4614,8 +6709,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4637,8 +6732,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4660,8 +6755,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4683,8 +6778,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4706,8 +6801,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4729,8 +6824,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4752,8 +6847,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4775,8 +6870,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4798,8 +6893,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4821,8 +6916,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4844,8 +6939,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4867,8 +6962,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4890,8 +6985,8 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4913,8 +7008,691 @@
   "validFrom": "2026-12-29T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "01f96a723dbe",
+  "name": "Pneu Dunlop Touring SP 175 70 R14 Unidade",
+  "brand": "Dunlop",
+  "ean": null,
+  "size": "175 70 R14",
+  "price": 419.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "outros",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1HvdkksxQxF8EfWvttShVMza_exakL8LU",
+  "imageBox": null,
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1HvdkksxQxF8EfWvttShVMza_exakL8LU",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "c1720bbd21e7",
+  "name": "Pneu FM800 Dunlop 185 60 R15 SP Unidade",
+  "brand": "Dunlop",
+  "ean": null,
+  "size": "185 60 R15",
+  "price": 419.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "outros",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1HvdkksxQxF8EfWvttShVMza_exakL8LU",
+  "imageBox": null,
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1HvdkksxQxF8EfWvttShVMza_exakL8LU",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "d380a717b934",
+  "name": "Pneu Dunlop SP Touring 185/65 R14 185 70 R14 Unidade",
+  "brand": "Dunlop",
+  "ean": null,
+  "size": "185/65 R14",
+  "price": 409.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "outros",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1HvdkksxQxF8EfWvttShVMza_exakL8LU",
+  "imageBox": null,
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1HvdkksxQxF8EfWvttShVMza_exakL8LU",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "2f2af8f54701",
+  "name": "Pneu Dunlop SP FM800 195 60 R15 Unidade",
+  "brand": "Dunlop",
+  "ean": null,
+  "size": "195 60 R15",
+  "price": 459.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "outros",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1HvdkksxQxF8EfWvttShVMza_exakL8LU",
+  "imageBox": null,
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1HvdkksxQxF8EfWvttShVMza_exakL8LU",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "56195c309389",
+  "name": "Pneu Dunlop FM800 195 65 R15 SP Unidade",
+  "brand": "Dunlop",
+  "ean": null,
+  "size": "195 65 R15",
+  "price": 449.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "outros",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1HvdkksxQxF8EfWvttShVMza_exakL8LU",
+  "imageBox": null,
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1HvdkksxQxF8EfWvttShVMza_exakL8LU",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "ae95034b001c",
+  "name": "Pneu Westlake 175 75 R13 Z108 Unidade",
+  "brand": "Westlake",
+  "ean": null,
+  "size": "175 75 R13",
+  "price": 259.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "outros",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1HvdkksxQxF8EfWvttShVMza_exakL8LU",
+  "imageBox": null,
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1HvdkksxQxF8EfWvttShVMza_exakL8LU",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "59fba8c563b7",
+  "name": "Pneu Dunlop SP FM800 205 55 R16 Unidade",
+  "brand": "Dunlop",
+  "ean": null,
+  "size": "205 55 R16",
+  "price": 459.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "outros",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1HvdkksxQxF8EfWvttShVMza_exakL8LU",
+  "imageBox": null,
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1HvdkksxQxF8EfWvttShVMza_exakL8LU",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "9012da6b2bf3",
+  "name": "Pneu Westlake 185/60 R15 Z108 185 65 R15 Z108 Unidade",
+  "brand": "Westlake",
+  "ean": null,
+  "size": "185/60 R15",
+  "price": 364.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "outros",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1HvdkksxQxF8EfWvttShVMza_exakL8LU",
+  "imageBox": null,
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1HvdkksxQxF8EfWvttShVMza_exakL8LU",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "b8787ee4c9df",
+  "name": "Pneu Westlake 175 75 R14 Z108 Unidade",
+  "brand": "Westlake",
+  "ean": null,
+  "size": "175 75 R14",
+  "price": 289.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "outros",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1HvdkksxQxF8EfWvttShVMza_exakL8LU",
+  "imageBox": null,
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1HvdkksxQxF8EfWvttShVMza_exakL8LU",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-29T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "e218770e8a1f",
+  "name": "Abacaxi Unidade",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 8.85,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "imageBox": [
+   297,
+   138,
+   392,
+   242
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "source": "encarte",
+  "condition": "R$ 7,95 no app",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "e2aba493d600",
+  "name": "Banana Nanica Quilo",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 4.89,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "imageBox": [
+   297,
+   308,
+   389,
+   413
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "source": "encarte",
+  "condition": "R$ 4,40 no app",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "8e796240037f",
+  "name": "Melão Amarelo Quilo",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 5.8,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "imageBox": [
+   295,
+   480,
+   392,
+   584
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "source": "encarte",
+  "condition": "R$ 5,19 no app",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "ca7f5651d5c9",
+  "name": "Pêssego Nacional Quilo",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 12.89,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "imageBox": [
+   260,
+   648,
+   388,
+   751
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "source": "encarte",
+  "condition": "R$ 11,60 no app",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "01d8c8788f2c",
+  "name": "Ameixa Nacional Quilo",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 14.5,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "imageBox": [
+   256,
+   816,
+   388,
+   924
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "source": "encarte",
+  "condition": "R$ 12,99 no app",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "438315804c48",
+  "name": "Maçã Nacional Fuji Quilo",
+  "brand": "Fuji",
+  "ean": null,
+  "size": null,
+  "price": 5.98,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "imageBox": [
+   438,
+   138,
+   539,
+   242
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "source": "encarte",
+  "condition": "R$ 5,40 no app",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "b69ee1ffb4f5",
+  "name": "Limão-taiti Quilo",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 4.79,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "imageBox": [
+   438,
+   308,
+   538,
+   413
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "source": "encarte",
+  "condition": "R$ 4,30 no app",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "d6655114efee",
+  "name": "Uva Thompson Bandeja com 500g",
+  "brand": "Thompson",
+  "ean": null,
+  "size": "500g",
+  "price": 9.85,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "imageBox": [
+   436,
+   480,
+   538,
+   584
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "source": "encarte",
+  "condition": "R$ 8,80 no app",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "287c04166064",
+  "name": "Abóbora Italiana Quilo",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 6.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "imageBox": [
+   433,
+   816,
+   537,
+   924
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "source": "encarte",
+  "condition": "R$ 6,29 no app",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "3d97317ae321",
+  "name": "Batata Doce Quilo",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 4.39,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "imageBox": [
+   587,
+   138,
+   687,
+   242
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "source": "encarte",
+  "condition": "R$ 3,95 no app",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "ffb1b07c1d45",
+  "name": "Beterraba Quilo",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 7.98,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "imageBox": [
+   587,
+   308,
+   686,
+   413
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "source": "encarte",
+  "condition": "R$ 7,18 no app",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "07b890cf15f0",
+  "name": "Mandioca-aipim Quilo",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 3.49,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "imageBox": [
+   585,
+   480,
+   686,
+   584
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "source": "encarte",
+  "condition": "R$ 3,14 no app",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "bb3eb2ced6e3",
+  "name": "Pepino Comum Quilo",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 3.95,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "imageBox": [
+   584,
+   648,
+   685,
+   751
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "source": "encarte",
+  "condition": "R$ 3,55 no app",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "92e38eda230d",
+  "name": "Alho a granel Quilo",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 16.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "imageBox": [
+   731,
+   138,
+   832,
+   242
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "source": "encarte",
+  "condition": "preço por kg",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "392e9c5acf32",
+  "name": "Tâmara Freakin Awesome Khalas com Caroço Pacote com 200g",
+  "brand": "Freakin Awesome",
+  "ean": null,
+  "size": "200g",
+  "price": 3.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "imageBox": [
+   730,
+   308,
+   831,
+   485
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "dcb790051fef",
+  "name": "Alho Super Alho/Bulnez/Rainha/Garlic Foods Triturado Balde com 2kg",
+  "brand": "Garlic Foods",
+  "ean": null,
+  "size": "2kg",
+  "price": 9.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "imageBox": [
+   729,
+   515,
+   831,
+   715
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "9fca97baefd6",
+  "name": "Alho Descascado Pacote com 1kg",
+  "brand": null,
+  "ean": null,
+  "size": "1kg",
+  "price": 21.9,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "imageBox": [
+   728,
+   751,
+   830,
+   924
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=14myOtWUiUscGqm2inC4DRyqZSiVXWIaJ",
+  "source": "encarte",
+  "condition": "R$ 19,71 no app",
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-01T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4941,8 +7719,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4969,8 +7747,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -4997,8 +7775,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5025,8 +7803,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5053,8 +7831,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5081,8 +7859,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5109,8 +7887,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5137,8 +7915,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5165,8 +7943,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5193,8 +7971,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5221,8 +7999,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5249,8 +8027,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5277,8 +8055,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5305,8 +8083,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5333,8 +8111,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5361,8 +8139,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-04T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5389,8 +8167,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5417,8 +8195,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5445,8 +8223,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5473,8 +8251,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5501,8 +8279,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5529,8 +8307,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5557,8 +8335,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5585,8 +8363,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5613,8 +8391,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5641,8 +8419,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5669,8 +8447,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5697,8 +8475,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5725,8 +8503,8 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  },
  {
   "market": "Atacadão",
@@ -5753,7 +8531,231 @@
   "validFrom": "2026-12-15T03:00:00.000Z",
   "validUntil": "2027-01-01T02:59:59.000Z",
   "validityNote": "folheto do Atacadão",
-  "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
-  "collectedAt": "2026-12-30T05:39:36.787Z"
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "e3f979a4ba3c",
+  "name": "Arroz Biguá 5 Estrelas",
+  "brand": "Biguá",
+  "ean": null,
+  "size": null,
+  "price": 17.89,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1qWXYFdNqNoNGLpt-wdHdk4A6t-Lj5bwX",
+  "imageBox": [
+   274,
+   0,
+   347,
+   409
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1qWXYFdNqNoNGLpt-wdHdk4A6t-Lj5bwX",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-05T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "dee78d9d6d6e",
+  "name": "Feijão Carioca",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 6.49,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1qWXYFdNqNoNGLpt-wdHdk4A6t-Lj5bwX",
+  "imageBox": [
+   270,
+   255,
+   346,
+   515
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1qWXYFdNqNoNGLpt-wdHdk4A6t-Lj5bwX",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-05T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "f685de3b88b6",
+  "name": "Café Bom Jesus",
+  "brand": "Bom Jesus",
+  "ean": null,
+  "size": null,
+  "price": 17.49,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1qWXYFdNqNoNGLpt-wdHdk4A6t-Lj5bwX",
+  "imageBox": [
+   269,
+   482,
+   348,
+   760
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1qWXYFdNqNoNGLpt-wdHdk4A6t-Lj5bwX",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-05T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "ae7c4622e7ce",
+  "name": "Mistura Láctea",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 2.99,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1qWXYFdNqNoNGLpt-wdHdk4A6t-Lj5bwX",
+  "imageBox": [
+   267,
+   727,
+   344,
+   988
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1qWXYFdNqNoNGLpt-wdHdk4A6t-Lj5bwX",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-05T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "21bfb785fd74",
+  "name": "Refrigerante Tiss",
+  "brand": "Tiss",
+  "ean": null,
+  "size": null,
+  "price": 3.79,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1qWXYFdNqNoNGLpt-wdHdk4A6t-Lj5bwX",
+  "imageBox": [
+   768,
+   17,
+   845,
+   282
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1qWXYFdNqNoNGLpt-wdHdk4A6t-Lj5bwX",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-05T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "c73148b6a22b",
+  "name": "Cachaça D'Ouro",
+  "brand": "D'Ouro",
+  "ean": null,
+  "size": null,
+  "price": 2.79,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "alimenticios",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1qWXYFdNqNoNGLpt-wdHdk4A6t-Lj5bwX",
+  "imageBox": [
+   766,
+   253,
+   841,
+   514
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1qWXYFdNqNoNGLpt-wdHdk4A6t-Lj5bwX",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-05T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "b55459bfd37e",
+  "name": "Creme Dental",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 1.19,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "higiene",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1qWXYFdNqNoNGLpt-wdHdk4A6t-Lj5bwX",
+  "imageBox": [
+   763,
+   483,
+   840,
+   747
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1qWXYFdNqNoNGLpt-wdHdk4A6t-Lj5bwX",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-05T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
+ },
+ {
+  "market": "Atacadão",
+  "externalId": "3498dec3a3ae",
+  "name": "Sabonete Suave",
+  "brand": null,
+  "ean": null,
+  "size": null,
+  "price": 0.85,
+  "listPrice": null,
+  "unitPrice": null,
+  "category": "higiene",
+  "categoryRaw": null,
+  "imageUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1qWXYFdNqNoNGLpt-wdHdk4A6t-Lj5bwX",
+  "imageBox": [
+   764,
+   728,
+   840,
+   992
+  ],
+  "productUrl": "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1qWXYFdNqNoNGLpt-wdHdk4A6t-Lj5bwX",
+  "source": "encarte",
+  "condition": null,
+  "validFrom": "2026-12-30T03:00:00.000Z",
+  "validUntil": "2027-01-05T02:59:59.000Z",
+  "validityNote": "folheto do Atacadão",
+  "storeScope": "Folheto das lojas de Mauá: Mauá Itapark, Mauá João Ramalho",
+  "collectedAt": "2026-12-30T10:43:16.219Z"
  }
 ]
