@@ -1,5 +1,5 @@
 {
- "verificadoEm": "2026-12-30T10:41:43.468Z",
+ "verificadoEm": "2026-12-30T11:26:28.557Z",
  "problemas": [
   {
    "tipo": "idade",
@@ -9,22 +9,22 @@
   {
    "tipo": "idade",
    "mercado": "Atacadão Ribeirão Pires",
-   "texto": "Atacadão Ribeirão Pires: dados coletados há 384 h"
+   "texto": "Atacadão Ribeirão Pires: dados coletados há 385 h"
   },
   {
    "tipo": "idade",
    "mercado": "Semar",
-   "texto": "Semar: dados coletados há 72 h"
+   "texto": "Semar: dados coletados há 73 h"
   },
   {
    "tipo": "idade",
    "mercado": "Farma Conde",
-   "texto": "Farma Conde: dados coletados há 336 h"
+   "texto": "Farma Conde: dados coletados há 337 h"
   },
   {
    "tipo": "idade",
    "mercado": "Adega Carvalho",
-   "texto": "Adega Carvalho: dados coletados há 384 h"
+   "texto": "Adega Carvalho: dados coletados há 385 h"
   },
   {
    "tipo": "desconto",
@@ -34,7 +34,7 @@
   {
    "tipo": "idade",
    "mercado": "Farmácia Unimed Lins",
-   "texto": "Farmácia Unimed Lins: dados coletados há 480 h"
+   "texto": "Farmácia Unimed Lins: dados coletados há 481 h"
   },
   {
    "tipo": "leitura",
@@ -70,6 +70,41 @@
    "tipo": "sem-conferencia",
    "mercado": null,
    "texto": "conferência com as lojas sem resultado novo há 215 h"
+  },
+  {
+   "tipo": "coletor",
+   "mercado": "Farma Conde",
+   "texto": "Farma Conde: a coleta das farmácias falhou e a nova tentativa também"
+  },
+  {
+   "tipo": "coletor",
+   "mercado": "Adega Carvalho",
+   "texto": "Adega Carvalho: a coleta das farmácias falhou e a nova tentativa também"
+  },
+  {
+   "tipo": "coletor",
+   "mercado": "Farmácia Unimed Lins",
+   "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
+  },
+  {
+   "tipo": "coletor",
+   "mercado": "Adega Cabeça",
+   "texto": "Adega Cabeça: a coleta das farmácias falhou e a nova tentativa também"
+  },
+  {
+   "tipo": "coletor",
+   "mercado": "Adega Jeová",
+   "texto": "Adega Jeová: a coleta das farmácias falhou e a nova tentativa também"
+  },
+  {
+   "tipo": "coletor",
+   "mercado": "Adega Doidera",
+   "texto": "Adega Doidera: a coleta das farmácias falhou e a nova tentativa também"
+  },
+  {
+   "tipo": "coletor",
+   "mercado": "Atacadão Ribeirão Pires",
+   "texto": "Atacadão Ribeirão Pires: a coleta das farmácias falhou e a nova tentativa também"
   }
  ],
  "naoConferido": [],
@@ -77,20 +112,20 @@
   {
    "chave": "idade|Semar: dados coletados há # h",
    "primeiro": "2026-12-09T17:37:13.793Z",
-   "ultimo": "2026-12-30T10:41:43.468Z",
-   "texto": "Semar: dados coletados há 72 h"
+   "ultimo": "2026-12-30T11:26:28.557Z",
+   "texto": "Semar: dados coletados há 73 h"
   },
   {
    "chave": "coletor|Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-11T11:23:52.373Z",
-   "ultimo": "2026-12-30T08:04:52.052Z",
+   "ultimo": "2026-12-30T11:26:28.557Z",
    "texto": "Farmácia Unimed Lins: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Farmácia Unimed Lins: dados coletados há # h",
    "primeiro": "2026-12-12T03:45:50.892Z",
-   "ultimo": "2026-12-30T10:41:43.468Z",
-   "texto": "Farmácia Unimed Lins: dados coletados há 480 h"
+   "ultimo": "2026-12-30T11:26:28.557Z",
+   "texto": "Farmácia Unimed Lins: dados coletados há 481 h"
   },
   {
    "chave": "conferencia|Kawakami: # da amostra não bate com a loja",
@@ -107,68 +142,68 @@
   {
    "chave": "coletor|Adega Carvalho: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-15T11:33:35.589Z",
-   "ultimo": "2026-12-30T08:04:52.052Z",
+   "ultimo": "2026-12-30T11:26:28.557Z",
    "texto": "Adega Carvalho: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "coletor|Atacadão Ribeirão Pires: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-15T11:33:35.589Z",
-   "ultimo": "2026-12-30T08:04:52.052Z",
+   "ultimo": "2026-12-30T11:26:28.557Z",
    "texto": "Atacadão Ribeirão Pires: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "idade|Atacadão: dados coletados há # h",
    "primeiro": "2026-12-16T07:14:35.876Z",
-   "ultimo": "2026-12-30T10:41:43.468Z",
+   "ultimo": "2026-12-30T11:26:28.557Z",
    "texto": "Atacadão: dados coletados há 384 h"
   },
   {
    "chave": "idade|Atacadão Ribeirão Pires: dados coletados há # h",
    "primeiro": "2026-12-16T07:14:35.876Z",
-   "ultimo": "2026-12-30T10:41:43.468Z",
-   "texto": "Atacadão Ribeirão Pires: dados coletados há 384 h"
+   "ultimo": "2026-12-30T11:26:28.557Z",
+   "texto": "Atacadão Ribeirão Pires: dados coletados há 385 h"
   },
   {
    "chave": "idade|Adega Carvalho: dados coletados há # h",
    "primeiro": "2026-12-16T07:14:35.876Z",
-   "ultimo": "2026-12-30T10:41:43.468Z",
-   "texto": "Adega Carvalho: dados coletados há 384 h"
+   "ultimo": "2026-12-30T11:26:28.557Z",
+   "texto": "Adega Carvalho: dados coletados há 385 h"
   },
   {
    "chave": "sem-conferencia|conferência com as lojas sem resultado novo há # h",
    "primeiro": "2026-12-16T07:14:35.876Z",
-   "ultimo": "2026-12-30T10:41:43.468Z",
+   "ultimo": "2026-12-30T11:26:28.557Z",
    "texto": "conferência com as lojas sem resultado novo há 215 h"
   },
   {
    "chave": "sem-conferencia|Atacadão: conferência com a loja falhou duas vezes seguidas (# conferidos)",
    "primeiro": "2026-12-17T07:00:33.020Z",
-   "ultimo": "2026-12-30T10:41:43.468Z",
+   "ultimo": "2026-12-30T11:26:28.557Z",
    "texto": "Atacadão: conferência com a loja falhou duas vezes seguidas (0 conferidos)"
   },
   {
    "chave": "sem-conferencia|Semar: conferência com a loja falhou duas vezes seguidas (# conferidos)",
    "primeiro": "2026-12-17T07:00:33.020Z",
-   "ultimo": "2026-12-30T10:41:43.468Z",
+   "ultimo": "2026-12-30T11:26:28.557Z",
    "texto": "Semar: conferência com a loja falhou duas vezes seguidas (0 conferidos)"
   },
   {
    "chave": "coletor|Farma Conde: a coleta das farmácias falhou e a nova tentativa também",
    "primeiro": "2026-12-17T11:25:27.613Z",
-   "ultimo": "2026-12-30T08:04:52.052Z",
+   "ultimo": "2026-12-30T11:26:28.557Z",
    "texto": "Farma Conde: a coleta das farmácias falhou e a nova tentativa também"
   },
   {
    "chave": "sem-conferencia|Farma Conde: conferência com a loja falhou duas vezes seguidas (# conferidos)",
    "primeiro": "2026-12-17T12:36:43.653Z",
-   "ultimo": "2026-12-30T10:41:43.468Z",
+   "ultimo": "2026-12-30T11:26:28.557Z",
    "texto": "Farma Conde: conferência com a loja falhou duas vezes seguidas (0 conferidos)"
   },
   {
    "chave": "idade|Farma Conde: dados coletados há # h",
    "primeiro": "2026-12-17T19:28:29.927Z",
-   "ultimo": "2026-12-30T10:41:43.468Z",
-   "texto": "Farma Conde: dados coletados há 336 h"
+   "ultimo": "2026-12-30T11:26:28.557Z",
+   "texto": "Farma Conde: dados coletados há 337 h"
   },
   {
    "chave": "sem-conferencia|Farma Conde: conferência com a loja falhou duas vezes seguidas (# conferidos, loja bloqueou)",
@@ -179,13 +214,13 @@
   {
    "chave": "sem-conferencia|Spani: conferência com a loja falhou duas vezes seguidas (# conferidos, loja bloqueou)",
    "primeiro": "2026-12-19T12:30:36.590Z",
-   "ultimo": "2026-12-30T10:41:43.468Z",
+   "ultimo": "2026-12-30T11:26:28.557Z",
    "texto": "Spani: conferência com a loja falhou duas vezes seguidas (0 conferidos, loja bloqueou)"
   },
   {
    "chave": "sem-conferencia|Kawakami: conferência com a loja falhou duas vezes seguidas (# conferidos, loja bloqueou)",
    "primeiro": "2026-12-19T12:30:36.590Z",
-   "ultimo": "2026-12-30T10:41:43.468Z",
+   "ultimo": "2026-12-30T11:26:28.557Z",
    "texto": "Kawakami: conferência com a loja falhou duas vezes seguidas (0 conferidos, loja bloqueou)"
   },
   {
@@ -227,14 +262,32 @@
   {
    "chave": "desconto|Kawakami: # itens com # ou mais de desconto, o normal é #",
    "primeiro": "2026-12-29T12:14:16.292Z",
-   "ultimo": "2026-12-30T10:41:43.468Z",
+   "ultimo": "2026-12-30T11:26:28.557Z",
    "texto": "Kawakami: 44 itens com 50% ou mais de desconto, o normal é 0"
   },
   {
    "chave": "leitura|encartes: # páginas ficaram sem leitura (# prazo da rodada esgotado; fica para a próxima; # fetch failed); mercados: Baronesa, Petland Lins, Romavi Nutri, Nevada, Casa Hirata, Pavoni Carnes, Frangolândia Lins, Atacadão, Atacadão Ribeirão Pires",
    "primeiro": "2026-12-30T08:04:52.052Z",
-   "ultimo": "2026-12-30T10:41:43.468Z",
+   "ultimo": "2026-12-30T11:26:28.557Z",
    "texto": "encartes: 19 páginas ficaram sem leitura (18 prazo da rodada esgotado; fica para a próxima; 1 fetch failed); mercados: Baronesa, Petland Lins, Romavi Nutri, Nevada, Casa Hirata, Pavoni Carnes, Frangolândia Lins, Atacadão, Atacadão Ribeirão Pires"
+  },
+  {
+   "chave": "coletor|Adega Cabeça: a coleta das farmácias falhou e a nova tentativa também",
+   "primeiro": "2026-12-30T11:26:28.557Z",
+   "ultimo": "2026-12-30T11:26:28.557Z",
+   "texto": "Adega Cabeça: a coleta das farmácias falhou e a nova tentativa também"
+  },
+  {
+   "chave": "coletor|Adega Jeová: a coleta das farmácias falhou e a nova tentativa também",
+   "primeiro": "2026-12-30T11:26:28.557Z",
+   "ultimo": "2026-12-30T11:26:28.557Z",
+   "texto": "Adega Jeová: a coleta das farmácias falhou e a nova tentativa também"
+  },
+  {
+   "chave": "coletor|Adega Doidera: a coleta das farmácias falhou e a nova tentativa também",
+   "primeiro": "2026-12-30T11:26:28.557Z",
+   "ultimo": "2026-12-30T11:26:28.557Z",
+   "texto": "Adega Doidera: a coleta das farmácias falhou e a nova tentativa também"
   }
  ],
  "coletas": {
