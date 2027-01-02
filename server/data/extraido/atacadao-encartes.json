@@ -2,6 +2,27 @@
   {
     "market": "Atacadão",
     "arquivo": "atacadao-folheto",
+    "offerId": "1R6gBTcBtHilZ_I3XrL0S6sJWt17qDaof",
+    "validFrom": "2027-01-02T03:00:00.000Z",
+    "validUntil": "2027-01-03T02:59:59.000Z",
+    "validityNote": "folheto do Atacadão",
+    "stores": [
+      "Mauá João Ramalho",
+      "Mauá Itapark"
+    ],
+    "storeScope": "Folheto das lojas de Mauá: Mauá João Ramalho, Mauá Itapark",
+    "referer": "https://www.atacadao.com.br/institucional/nossas-lojas",
+    "images": [
+      "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1R6gBTcBtHilZ_I3XrL0S6sJWt17qDaof"
+    ],
+    "imageKeys": [
+      "atacadao:1R6gBTcBtHilZ_I3XrL0S6sJWt17qDaof"
+    ],
+    "collectedAt": "2027-01-02T05:39:45.466Z"
+  },
+  {
+    "market": "Atacadão",
+    "arquivo": "atacadao-folheto",
     "offerId": "1ubkfscbWIkQK40-o358SO10vSjzOj6XO",
     "validFrom": "2026-12-29T03:00:00.000Z",
     "validUntil": "2027-01-05T02:59:59.000Z",
@@ -18,7 +39,7 @@
     "imageKeys": [
       "atacadao:1ubkfscbWIkQK40-o358SO10vSjzOj6XO"
     ],
-    "collectedAt": "2027-01-01T10:43:04.725Z"
+    "collectedAt": "2027-01-02T05:39:45.466Z"
   },
   {
     "market": "Atacadão",
@@ -39,7 +60,7 @@
     "imageKeys": [
       "atacadao:1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc"
     ],
-    "collectedAt": "2027-01-01T10:43:04.725Z"
+    "collectedAt": "2027-01-02T05:39:45.466Z"
   },
   {
     "market": "Atacadão",
@@ -60,7 +81,7 @@
     "imageKeys": [
       "atacadao:1KZwdpStTGZjWZ-Qle4CEjWaYQNELYmF8"
     ],
-    "collectedAt": "2027-01-01T10:43:04.725Z"
+    "collectedAt": "2027-01-02T05:39:45.466Z"
   },
   {
     "market": "Atacadão",
@@ -81,7 +102,27 @@
     "imageKeys": [
       "atacadao:1nOIHJs3yqUZPhz_PdjPXCUDPf5PEcHDx"
     ],
-    "collectedAt": "2027-01-01T10:43:04.725Z"
+    "collectedAt": "2027-01-02T05:39:45.466Z"
+  },
+  {
+    "market": "Atacadão Ribeirão Pires",
+    "arquivo": "atacadaorp-folheto",
+    "offerId": "1R6gBTcBtHilZ_I3XrL0S6sJWt17qDaof",
+    "validFrom": "2027-01-02T03:00:00.000Z",
+    "validUntil": "2027-01-03T02:59:59.000Z",
+    "validityNote": "folheto do Atacadão",
+    "stores": [
+      "Ribeirão Pires"
+    ],
+    "storeScope": "Folheto das lojas de Ribeirão Pires: Ribeirão Pires",
+    "referer": "https://www.atacadao.com.br/institucional/nossas-lojas",
+    "images": [
+      "https://apigw.cloud.carrefour.com.br/api-middleware-flyer-services/api/v2/Flyer/?id=1R6gBTcBtHilZ_I3XrL0S6sJWt17qDaof"
+    ],
+    "imageKeys": [
+      "atacadao:1R6gBTcBtHilZ_I3XrL0S6sJWt17qDaof"
+    ],
+    "collectedAt": "2027-01-02T05:39:46.804Z"
   },
   {
     "market": "Atacadão Ribeirão Pires",
@@ -101,7 +142,7 @@
     "imageKeys": [
       "atacadao:1ubkfscbWIkQK40-o358SO10vSjzOj6XO"
     ],
-    "collectedAt": "2027-01-01T10:43:06.006Z"
+    "collectedAt": "2027-01-02T05:39:46.804Z"
   },
   {
     "market": "Atacadão Ribeirão Pires",
@@ -121,7 +162,7 @@
     "imageKeys": [
       "atacadao:1tWQkhdkmcRff5cMyGHtU2OV8M4mviFuc"
     ],
-    "collectedAt": "2027-01-01T10:43:06.006Z"
+    "collectedAt": "2027-01-02T05:39:46.804Z"
   },
   {
     "market": "Atacadão Ribeirão Pires",
@@ -141,7 +182,7 @@
     "imageKeys": [
       "atacadao:1KZwdpStTGZjWZ-Qle4CEjWaYQNELYmF8"
     ],
-    "collectedAt": "2027-01-01T10:43:06.006Z"
+    "collectedAt": "2027-01-02T05:39:46.804Z"
   },
   {
     "market": "Atacadão Ribeirão Pires",
@@ -161,6 +202,6 @@
     "imageKeys": [
       "atacadao:1nOIHJs3yqUZPhz_PdjPXCUDPf5PEcHDx"
     ],
-    "collectedAt": "2027-01-01T10:43:06.006Z"
+    "collectedAt": "2027-01-02T05:39:46.804Z"
   }
 ]
