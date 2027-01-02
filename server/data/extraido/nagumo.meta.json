@@ -1,16 +1,16 @@
 {
   "stats": {
     "ofertas-dia": {
-      "siteCount": 554,
-      "lidos": 554
-    },
-    "hortifruti": {
-      "siteCount": 2361,
-      "lidos": 600
+      "siteCount": 1029,
+      "lidos": 1029
     },
     "peixaria": {
       "siteCount": 679,
       "lidos": 400
+    },
+    "hortifruti": {
+      "siteCount": 2361,
+      "lidos": 600
     },
     "acougue": {
       "siteCount": 1582,
@@ -49,10 +49,10 @@
       "lidos": 1800
     }
   },
-  "requests": 128,
+  "requests": 133,
   "aborted": null,
-  "seconds": 453,
-  "ofertaDia": 554,
-  "precoBaixou": 639,
-  "produtos": 8011
+  "seconds": 502,
+  "ofertaDia": 1029,
+  "precoBaixou": 655,
+  "produtos": 8025
 }
